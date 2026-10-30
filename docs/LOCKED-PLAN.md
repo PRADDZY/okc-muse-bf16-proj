@@ -20,11 +20,11 @@ user confirmed the paid balance is GPU-eligible and explicitly authorized one
 run. Daytona browser login is complete. The authenticated `Personal` org has
 no existing sandboxes and reports per-sandbox limits of 4 vCPUs, 8 GiB memory,
 and 10 GB disk. H200 capacity was 18 on-demand / 13 spot at 2026-10-30
-14:55:56 UTC; refresh immediately before create. Use one on-demand H200, four
-vCPUs, 8 GiB RAM, 10 GB disk, and a 30-minute TTL, then delete it as soon as
-the run finishes. Current published rates imply a maximum around $2.44 for
-that 30-minute reservation, excluding any billing changes. No more than one
-sandbox or one candidate execution is authorized by this instruction.
+15:00:59.949 UTC. One on-demand H200 was used with four vCPUs, 8 GiB RAM,
+10 GB disk, and a 30-minute TTL; it was deleted after the run. Current
+published rates imply a maximum around $2.44 for a full 30-minute reservation,
+excluding billing changes. The actual estimated charge is recorded below.
+No more than one sandbox or one candidate execution was authorized.
 
 Use the CUDA 13.0 PyTorch development image, because the candidate builds CUDA
 extensions and links `libcublasLt.so.13`. The run executes the route-grid
@@ -35,6 +35,31 @@ create attempts were rejected before provisioning (missing org context, then
 snapshot plus explicit resources); they created no sandbox and spent no credit.
 This preflight adds no official check or scored run.
 
+### Result (2026-10-30)
+
+One sandbox was created after removing `queue_timeout`, which the org does not
+support. It used image `pytorch/pytorch:2.11.0-cuda13.0-cudnn9-devel`, an
+NVIDIA H200 (143,771 MiB), CUDA 13.0.88, and PyTorch 2.11.0+cu130. The route
+candidate completed preparation in 80.95 s including weight generation, then
+passed all nine TASK.md-style correctness cases. This is not an official OKC
+check or score.
+
+The new GQX grid candidates did not meet the 1.5% two-batch gate on any of the
+eight large projection shapes; every portfolio choice remained the incumbent.
+The per-shape timings and correctness errors are archived in
+`profiles/daytona_preflight.2026-10-30.json`. The optional CUTLASS route was
+unavailable because `flashinfer` (which supplies CUTLASS headers) was absent.
+The inherited single-batch large-cuBLASLt tuner printed several faster plans,
+but those are development-only observations and need an official check before
+promotion.
+
+The controller's create-to-cleanup wall time was about 200 s. At the published
+on-demand H200, CPU, RAM, and disk rates, that corresponds to an estimated
+$0.27; Daytona's wallet/usage API returned 401 for wallet reads, so the settled
+charge could not be verified. `daytona list` confirmed no sandboxes remained.
+One failed create request with the unsupported queue-timeout field was rejected
+before provisioning; no sandbox or charge resulted from that request.
+
 Sources (checked 2026-10-30):
 - https://www.daytona.io/docs/en/gpu-sandboxes/
 - https://www.daytona.io/docs/en/billing/
@@ -43,7 +68,7 @@ Sources (checked 2026-10-30):
 Our best scored job eeffc67036b44877 passed 9/9 tests at 1.577445x
 (3062.42 microseconds; 95% interval 1.55378–1.60111x). The leaderboard
 snapshot placed PRADDZY 25th, fifth at about 1.607x and first at about 1.650x.
-The user reported the latest rank had fallen to 27th at 2026-10-30 14:57 UTC;
+The user reported the latest rank had fallen to 27th around 2026-10-30 14:57 UTC;
 refresh the official board before the next scored run.
 The gap to the fifth-place snapshot is approximately 1.84% less aggregate
 time. Aim for a margin around 1.64–1.65x; this is a target, not a prediction.

@@ -1,0 +1,79 @@
+{
+  "date_utc": "2026-10-30",
+  "kind": "development_preflight",
+  "official_okc_check": false,
+  "official_score": null,
+  "leaderboard_rank": {
+    "value": 27,
+    "source": "user report",
+    "reported_at_utc_approx": "2026-10-30T14:57Z"
+  },
+  "candidate": {
+    "file": "submission.route_grid.py",
+    "sha256": "2f86d7179d8354dc99709a7362fc21a6ba95ec2baae04f993841123c47a7303d",
+    "repo_commit_before_result_artifact": "6279ec9"
+  },
+  "daytona": {
+    "sandbox_id": "5d2af4b6-e872-41c1-b669-40cba805691e",
+    "image": "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-devel",
+    "gpu": "NVIDIA H200",
+    "gpu_memory_mib": 143771,
+    "cuda": "13.0.88",
+    "torch": "2.11.0+cu130",
+    "resources": {
+      "gpu_units": 1,
+      "cpu": 4,
+      "memory_gib": 8,
+      "disk_gib": 10,
+      "ttl_minutes": 30,
+      "spot": false
+    },
+    "capacity_observed_at_utc": "2026-10-30T15:00:59.949Z",
+    "capacity_h200_on_demand": 18,
+    "capacity_h200_spot": 13,
+    "controller_create_to_cleanup_seconds": 200,
+    "deleted": true,
+    "remaining_sandboxes_after_cli_check": 0,
+    "estimated_cost_usd": 0.27,
+    "exact_cost_verified": false,
+    "wallet_api_statuses": [401, 404, 404],
+    "failed_create_requests_before_success": [
+      "missing organization context",
+      "snapshot combined with explicit resources",
+      "queue timeout unsupported by this organization"
+    ]
+  },
+  "preparation": {
+    "weights_ready_seconds": 0.29,
+    "elapsed_seconds_including_weight_generation": 80.95,
+    "cutlass_route": "disabled: flashinfer (CUTLASS headers) not installed"
+  },
+  "large_projection_portfolio": [
+    {"layer": "qkv_gate", "m": 128, "incumbent_us": [17.41, 17.54], "winner": "incumbent", "candidate_count": 12},
+    {"layer": "pooler", "m": 128, "incumbent_us": [24.16, 23.87], "winner": "incumbent", "candidate_count": 14},
+    {"layer": "qkv_gate", "m": 256, "incumbent_us": [21.63, 21.73], "winner": "incumbent", "candidate_count": 12},
+    {"layer": "o", "m": 128, "incumbent_us": [10.56, 10.40], "winner": "incumbent", "candidate_count": 12},
+    {"layer": "o", "m": 256, "incumbent_us": [12.51, 12.26], "winner": "incumbent", "candidate_count": 12},
+    {"layer": "pooler", "m": 256, "incumbent_us": [28.77, 28.83], "winner": "incumbent", "candidate_count": 13},
+    {"layer": "unpooler", "m": 128, "incumbent_us": [23.07, 22.91], "winner": "incumbent", "candidate_count": 12},
+    {"layer": "unpooler", "m": 256, "incumbent_us": [28.45, 28.35], "winner": "incumbent", "candidate_count": 12}
+  ],
+  "inherited_cublaslt_single_batch_search": [
+    {"layer": "pooler", "m": 128, "incumbent_us": 24.99, "best_label": "red2", "best_us": 23.65, "configs": 46},
+    {"layer": "qkv_gate", "m": 256, "incumbent_us": 21.76, "best_label": "swz1", "best_us": 21.12, "configs": 38},
+    {"layer": "pooler", "m": 256, "incumbent_us": 28.61, "best_label": "red6", "best_us": 27.87, "configs": 47},
+    {"layer": "unpooler", "m": 256, "incumbent_us": 27.52, "best_label": "red4", "best_us": 27.10, "configs": 51}
+  ],
+  "correctness": [
+    {"m": 1, "layer": "qkv_gate", "dist": "normal", "passed": true, "rel_l2": 0.0, "worst_row_rel_l2": 0.0},
+    {"m": 7, "layer": "pooler", "dist": "normal", "passed": true, "rel_l2": 0.0001438, "worst_row_rel_l2": 0.0002172},
+    {"m": 33, "layer": "o", "dist": "normal", "passed": true, "rel_l2": 0.00007379, "worst_row_rel_l2": 0.0002137},
+    {"m": 130, "layer": "unpooler", "dist": "normal", "passed": true, "rel_l2": 0.0001260, "worst_row_rel_l2": 0.0002687},
+    {"m": 5, "layer": "unpooler", "dist": "normal", "passed": true, "rel_l2": 0.000006900, "worst_row_rel_l2": 0.00001557},
+    {"m": 8, "layer": "router", "dist": "normal", "passed": true, "rel_l2": 0.000002396, "worst_row_rel_l2": 0.000002545},
+    {"m": 9, "layer": "router", "dist": "outliers", "passed": true, "rel_l2": 0.000002333, "worst_row_rel_l2": 0.000002648},
+    {"m": 512, "layer": "qkv_gate", "dist": "outliers", "passed": true, "rel_l2": 0.0002199, "worst_row_rel_l2": 0.0005670},
+    {"m": 1000, "layer": "unpooler", "dist": "outliers", "passed": true, "rel_l2": 0.0001607, "worst_row_rel_l2": 0.0003469}
+  ],
+  "conclusion": "All nine correctness cases passed. The new GQX/GQ route-grid candidates did not beat their incumbents by 1.5% in both timing batches on the eight large projection shapes, so no new route was selected. The inherited single-batch cuBLASLt results are development observations only."
+}

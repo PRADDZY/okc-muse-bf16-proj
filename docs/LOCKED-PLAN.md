@@ -18,12 +18,14 @@ time. Aim for a margin around 1.64–1.65x; this is a target, not a prediction.
 
 ## Archive and provenance
 
-Create the new private repository PRADDZY/okc-muse-bf16-proj. MuxKernel is an
-unrelated project. Use the local muse_bf16_proj folder as the checkout and the
-Instabox directory as a working mirror. Commit and push every logical source
-change, including regressions, then associate each frozen source hash with its
-OKC job and results. The current code contains notices for upstream
-contributions; preserve them and record source revisions and licenses.
+The private repository PRADDZY/okc-muse-bf16-proj is created at
+https://github.com/PRADDZY/okc-muse-bf16-proj. Its initial archive commit is
+f62fefa on main. MuxKernel is an unrelated project. Use the local
+muse_bf16_proj folder as the checkout and the Instabox directory as a working
+mirror. Commit and push every logical source change, including regressions,
+then associate each frozen source hash with its OKC job and results. The
+current code contains notices for upstream contributions; preserve them and
+record source revisions and licenses.
 
 There are 29 remote JSON profile records, plus per-shape text profiles and
 logs. Preserve these with every local snapshot. Reconstruct the experiment

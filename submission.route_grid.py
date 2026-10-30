@@ -6688,6 +6688,8 @@ def _portfolio_route_tune(weights, state):
         # Call the preserved parent entry point so the baseline is exactly the
         # route that kernel_fn would run, including any shape-specific wrappers.
         incumbent_op = lambda d=incumbent_data: _portfolio_parent_kernel(d, state)
+        parent_route = state.get("choice", {}).get(key)
+        parent_uses_lt_plan = key in state.get("klarge_plans", {})
         ops = [("incumbent", incumbent_op, None)]
         for route in routes:
             if route == "cutlass" and (layer not in state.get("cut_layers", ()) or _cut_ext is None):
@@ -6700,6 +6702,12 @@ def _portfolio_route_tune(weights, state):
                 bn = _gqx_bn(m)
                 if (layer, bn) not in GQX_CONFIGS:
                     continue
+            # For shapes without a cuBLASLt plan, the parent dispatch uses its
+            # recorded route directly. Do not benchmark an identical route as
+            # a separate candidate or let timing noise appear as a promotion.
+            if (not parent_uses_lt_plan and parent_route is not None
+                    and parent_route[0] == route):
+                continue
             disabled = _route_key(layer, m, route) in state.get("disabled", ())
             if not disabled:
                 ops.append((route, lambda r=route, x=x, layer=layer, m=m, n=n, k=k:

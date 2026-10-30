@@ -16,6 +16,14 @@ snapshot placed PRADDZY 25th, fifth at about 1.607x and first at about 1.650x.
 The gap to the fifth-place snapshot is approximately 1.84% less aggregate
 time. Aim for a margin around 1.64–1.65x; this is a target, not a prediction.
 
+Moving from 1.57745x to 1.70x requires a 1.567 product of load-level
+improvement factors. If gains came only from verify16 and verify32, each load
+would need about 20.1% less time (66.26 to 52.94 us and 81.36 to 65.00 us).
+The six high-M qkv_gate/pooler/unpooler shapes reaching their published floors
+would leave those loads near 50.44/60.47 us and imply an idealized 1.7345x
+score with other loads unchanged. This is a ceiling scenario, not a forecast;
+budget work across the measured whole-load totals.
+
 ## Archive and provenance
 
 The private repository PRADDZY/okc-muse-bf16-proj is created at
@@ -133,7 +141,7 @@ the exact tuning shape, so portfolio comparisons include the route that the
 current dispatch actually uses. The GQ grid now keeps only its supported CL=2
 low-stage variants; GQX CL=4 remains a separate unmeasured experiment. The
 candidate SHA-256 is
-`e09bc8dccd434434fec690d15bbc71fe1af13e38e001bbff91e71b225a0a3b1b`. Treat
+`9efd169addd568d1bad2c3edca1786eab1756bf34683071033c952db58fb564b`. Treat
 this as offline-prepared, not validated; run the correctness gate before any
 timing after quota resets.
 

@@ -13,8 +13,8 @@ research needed to reproduce and later publish the work.
 - Leaderboard snapshot: rank 25; the user later reported rank 27 on 2026-10-30
 - Fifth-place cutoff in the archived snapshot: about 1.607x
 - Target: verified top five, then at least 1.70x and the best measured score
-- Official scores use OKC H200 runs; the authorized Daytona H200 preflight is
-  development-only and does not establish a leaderboard score
+- Official scores use OKC H200 runs; the Daytona preflight and full comparison
+  are development-only and do not establish a leaderboard score
 
 Check the official leaderboard, screening state, and daily allowance before
 using any of these dated values.
@@ -30,7 +30,8 @@ measured aggregate improvement.
 
 - submission.py: current best scored source
 - submission.*.py: preserved candidate snapshots
-- profiles/: official JSON summaries, per-shape profiles, and logs
+- profiles/: official JSON summaries, per-shape profiles, Daytona development
+  benchmarks, and logs
 - archive/instabox/: remote-only historical source variants
 - TASK.md and AGENTS.md: challenge contract and workflow
 - docs/LOCKED-PLAN.md: experiment order, quota budget, and paper leads

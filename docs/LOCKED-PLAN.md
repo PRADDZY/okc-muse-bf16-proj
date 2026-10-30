@@ -58,7 +58,49 @@ on-demand H200, CPU, RAM, and disk rates, that corresponds to an estimated
 $0.27; Daytona's wallet/usage API returned 401 for wallet reads, so the settled
 charge could not be verified. `daytona list` confirmed no sandboxes remained.
 One failed create request with the unsupported queue-timeout field was rejected
-before provisioning; no sandbox or charge resulted from that request.
+before provisioning; no sandbox or charge resulted from that request. That first
+authorization covered one preflight candidate. The user later authorized the
+separate full comparison below, also limited to one sandbox.
+
+## Full Daytona H200 comparison (2026-10-30 16:00-16:02 UTC)
+
+After the preflight, the user explicitly requested one proper full run. This
+authorization covered one comparative benchmark in one H200 sandbox; it does
+not authorize another Daytona run. The sandbox used the same CUDA 13.0 PyTorch
+image, 4 vCPUs, 8 GiB RAM, 10 GiB disk, and a 30-minute TTL. Capacity just
+before create was 25 on-demand / 21 spot H200 units. `nvidia-smi` verified an
+NVIDIA H200 with 143,771 MiB. The sandbox was deleted after the benchmark;
+`daytona list` returned no active sandboxes and lookup of its ID returned not
+found. The exact settled wallet charge was not queried.
+
+The runner compared the SGLang H200 cuBLAS contract from `baseline.py` against
+the official incumbent and `submission.route_grid.py` on all 30 scored shapes.
+Both candidates passed all 9 extended TASK.md cases plus all 30 scored-shape
+correctness cases (39/39 each). Timing used CUDA graphs, two separately seeded
+inputs per shape, ten paired measurements per input with order swapped, a
+128 MiB read reduction before each replay, and a 4 us graph fixed-cost
+subtraction. Score intervals below are a local bootstrap over paired ratios,
+not OKC confidence intervals.
+
+- Incumbent: 1.5700208x estimated six-load geometric mean; local bootstrap 95%
+  interval [1.56413, 1.57854].
+- `route_grid`: 1.5734730x; local bootstrap 95% interval [1.56618, 1.58032].
+- The 0.22% relative difference is inconclusive because the intervals overlap.
+  Do not promote the route-grid candidate or change the official submission.
+  Its weakest measured case remained unpooler M=256 at about 1.036x; qkv_gate
+  M=256 was about 1.118x and pooler M=256 about 1.254x.
+- The official best remains job `eeffc67036b44877`, 1.577445x, 9/9, with no
+  new OKC check or scored run from this development benchmark.
+
+The complete per-shape timings, paired samples, correctness, source hashes,
+and environment are in `profiles/daytona_full_20261030T155804Z.json`; console
+output is in the adjacent `.log`. Incumbent SHA-256:
+`ea983fdb0467bd3c06574065c3e90ba1c23944446fcc91229b7c02e2c28deae8`;
+route-grid SHA-256: `2f86d7179d8354dc99709a7362fc21a6ba95ec2baae04f993841123c47a7303d`.
+The repeatable benchmark and lifecycle scripts are in `tools/` and were pushed
+to the private repository before the run. The baseline is an explicit
+`F.linear`/cuBLAS adapter following `baseline.py`'s documented H200 path; this
+is an off-board estimate, not an official SGLang timing or leaderboard score.
 
 Sources (checked 2026-10-30):
 - https://www.daytona.io/docs/en/gpu-sandboxes/

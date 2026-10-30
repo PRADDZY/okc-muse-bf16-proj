@@ -7,8 +7,35 @@ quota values before the next official run.
 
 Reach a verified provisional top-five position on muse_bf16_proj, then continue
 toward at least 1.70x and the best measured speedup. Use official OKC H200
-quota only. Do not rent or request additional GPUs. The next quota reset was
-listed as 2026-10-31 00:00 UTC / 05:30 IST; query okc problems before running.
+quota for all scored submissions. Daytona may be used only for bounded,
+non-scoring development and preflight if the user's existing credits are GPU
+eligible and H200 capacity is available. Do not buy compute or request more
+credits. The next quota reset was listed as 2026-10-31 00:00 UTC / 05:30 IST;
+query okc problems before running.
+
+## Daytona preflight (conditional; as of 2026-10-30)
+
+The user reports $900 in Daytona credits. The credit category and expiration
+are unverified. Daytona's billing docs say free credits cannot pay for GPU
+sandbox usage; confirm the wallet's paid/GPU-eligible balance and expiration
+before launch. Current listed H200 rates are $4.54/GPU-hour on-demand and
+$2.61/GPU-hour spot, before separately billed CPU, memory, and disk. A short
+preflight can check the build, correctness, and candidate ranking, but its
+timings are not official OKC results. Check current H200 capacity immediately
+before creating one sandbox and delete it after the run. The official Windows
+CLI v0.227.0 is installed locally and browser login has completed. The
+authenticated CLI lists one `Personal` organization, with per-sandbox maxima
+of 4 vCPUs, 8 GiB memory, and 10 GB disk; it lists no existing sandboxes.
+This CLI version has no billing-wallet command and its create help has no
+explicit GPU-type selector. The $900 credit class/expiry and live H200
+capacity remain unknown. Verify wallet and H200 capacity in the dashboard or
+authenticated API, then select H200 explicitly before any launch. No sandbox
+has been created and no credits have been used.
+
+Sources (checked 2026-10-30):
+- https://www.daytona.io/docs/en/gpu-sandboxes/
+- https://www.daytona.io/docs/en/billing/
+- https://www.daytona.io/pricing
 
 Our best scored job eeffc67036b44877 passed 9/9 tests at 1.577445x
 (3062.42 microseconds; 95% interval 1.55378–1.60111x). The leaderboard

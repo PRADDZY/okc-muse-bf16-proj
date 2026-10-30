@@ -13,24 +13,27 @@ eligible and H200 capacity is available. Do not buy compute or request more
 credits. The next quota reset was listed as 2026-10-31 00:00 UTC / 05:30 IST;
 query okc problems before running.
 
-## Daytona preflight (conditional; as of 2026-10-30)
+## Daytona preflight (one approved development run; 2026-10-30)
 
-The user reports $900 in Daytona credits. The credit category and expiration
-are unverified. Daytona's billing docs say free credits cannot pay for GPU
-sandbox usage; confirm the wallet's paid/GPU-eligible balance and expiration
-before launch. Current listed H200 rates are $4.54/GPU-hour on-demand and
-$2.61/GPU-hour spot, before separately billed CPU, memory, and disk. A short
-preflight can check the build, correctness, and candidate ranking, but its
-timings are not official OKC results. Check current H200 capacity immediately
-before creating one sandbox and delete it after the run. The official Windows
-CLI v0.227.0 is installed locally and browser login has completed. The
-authenticated CLI lists one `Personal` organization, with per-sandbox maxima
-of 4 vCPUs, 8 GiB memory, and 10 GB disk; it lists no existing sandboxes.
-This CLI version has no billing-wallet command and its create help has no
-explicit GPU-type selector. The $900 credit class/expiry and live H200
-capacity remain unknown. Verify wallet and H200 capacity in the dashboard or
-authenticated API, then select H200 explicitly before any launch. No sandbox
-has been created and no credits have been used.
+The wallet screenshot shows $0.00 free credits and $974.29 paid credits; the
+user confirmed the paid balance is GPU-eligible and explicitly authorized one
+run. Daytona browser login is complete. The authenticated `Personal` org has
+no existing sandboxes and reports per-sandbox limits of 4 vCPUs, 8 GiB memory,
+and 10 GB disk. H200 capacity was 18 on-demand / 13 spot at 2026-10-30
+14:55:56 UTC; refresh immediately before create. Use one on-demand H200, four
+vCPUs, 8 GiB RAM, 10 GB disk, and a 30-minute TTL, then delete it as soon as
+the run finishes. Current published rates imply a maximum around $2.44 for
+that 30-minute reservation, excluding any billing changes. No more than one
+sandbox or one candidate execution is authorized by this instruction.
+
+Use the CUDA 13.0 PyTorch development image, because the candidate builds CUDA
+extensions and links `libcublasLt.so.13`. The run executes the route-grid
+candidate's correctness-gated comparisons and the nine TASK.md-style cases.
+Candidate source SHA-256: `2f86d7179d8354dc99709a7362fc21a6ba95ec2baae04f993841123c47a7303d`.
+These are off-board development results, not an OKC score. The two earlier
+create attempts were rejected before provisioning (missing org context, then
+snapshot plus explicit resources); they created no sandbox and spent no credit.
+This preflight adds no official check or scored run.
 
 Sources (checked 2026-10-30):
 - https://www.daytona.io/docs/en/gpu-sandboxes/
@@ -40,6 +43,8 @@ Sources (checked 2026-10-30):
 Our best scored job eeffc67036b44877 passed 9/9 tests at 1.577445x
 (3062.42 microseconds; 95% interval 1.55378–1.60111x). The leaderboard
 snapshot placed PRADDZY 25th, fifth at about 1.607x and first at about 1.650x.
+The user reported the latest rank had fallen to 27th at 2026-10-30 14:57 UTC;
+refresh the official board before the next scored run.
 The gap to the fifth-place snapshot is approximately 1.84% less aggregate
 time. Aim for a margin around 1.64–1.65x; this is a target, not a prediction.
 

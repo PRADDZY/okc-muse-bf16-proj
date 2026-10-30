@@ -6639,7 +6639,15 @@ GQX_CONFIGS.update({
 # is generated from these tables during prepare().
 _PORTFOLIO_GRID_CONFIGS = {
     "gq": {128: ((1, 2, 2),), 256: ((1, 2, 2),)},
-    "gqx": {128: ((1, 2, 2), (1, 4, 2)), 256: ((1, 2, 2), (1, 4, 2))},
+    # GQX reduces K within each CTA cluster, so CL=8 does not rely on a
+    # grid-wide waiting protocol. Add a wider NWG=2 row tile at BN=128 and
+    # low-stage CL=8 layouts to test whether more K parallelism pays for the
+    # extra DSMEM reduction. Runtime output checks and the two-batch 1.5%
+    # promotion gate still decide whether any route is used.
+    "gqx": {
+        128: ((1, 2, 2), (1, 4, 2), (1, 8, 2), (2, 2, 2)),
+        256: ((1, 2, 2), (1, 4, 2), (1, 8, 3)),
+    },
 }
 for _family, _by_bn in _PORTFOLIO_GRID_CONFIGS.items():
     _table = GQ_CONFIGS if _family == "gq" else GQX_CONFIGS

@@ -10,9 +10,11 @@ research needed to reproduce and later publish the work.
 - Best official job: eeffc67036b44877
 - Score: 1.577445x; 3062.42 microseconds; confidence interval 1.55378–1.60111x
 - Correctness: 9/9 tests passed
-- Leaderboard snapshot: rank 25; today's fifth-place cutoff about 1.607x
+- Leaderboard snapshot: rank 25; the user later reported rank 27 on 2026-10-30
+- Fifth-place cutoff in the archived snapshot: about 1.607x
 - Target: verified top five, then at least 1.70x and the best measured score
-- Hardware: official OKC H200 runs only
+- Official scores use OKC H200 runs; the authorized Daytona H200 preflight is
+  development-only and does not establish a leaderboard score
 
 Check the official leaderboard, screening state, and daily allowance before
 using any of these dated values.

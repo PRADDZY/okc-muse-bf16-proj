@@ -142,15 +142,28 @@ dispatch uses. It avoids timing a duplicate of that parent route, keeps only
 supported GQ CL=2 low-stage variants, and requires output shape, dtype,
 finiteness, global/row error, and an exact-column power-of-two probe to pass
 before route selection. GQX CL=4 remains a separate unmeasured experiment.
-The candidate SHA-256 is
-`04b1360cf69dfb842305399b8b46f21a33e0c9a3108798a4caf73cdbb9f8b2c2`. Treat
-this as offline-prepared, not validated; run the correctness gate before any
-timing after quota resets.
+
+A static route audit found the built-in uncompressed TMA + WGMMA `gemm90`
+backend was absent from the large-M portfolio sweep. The current candidate
+adds it for each scored M=128/256 projection shape; its output must pass the
+same prepare-time gate, and it replaces the incumbent only with a 1.5% median
+win. This expands the route search but does not assert a speedup. The current
+candidate SHA-256 is
+`94744093b06201f848c912667fa5922e9761b96669107d5fdf3881fa154226bc`. No GPU validation has run: the latest
+quota read at 2026-10-30 13:44 UTC showed Muse at 20/20 checks and 10/10
+scored runs. Recheck quota before any official evaluation.
 
 The best-profile headroom estimate uses the official SGLang floors and the
 recorded 30-shape results in `profiles/submission.combo_autotune_v2.eeffc67036b44877.txt`.
 It assumes a single shape reaches its floor and does not include variance or
 implementation feasibility; it is only a prioritization aid.
+
+As another optimistic reference, the per-shape minimum latency across 29
+passing archived profiles, combined against the current SGLang shape times,
+gives a synthetic score proxy of about 1.6234x. These minima came from
+different candidates and runs, so this is not a valid measured score. It
+indicates that recovering historical route wins alone will not establish
+1.70x; new measured gains are required.
 
 ## Acceptance and publication record
 

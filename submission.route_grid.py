@@ -6665,14 +6665,17 @@ def _portfolio_route_tune(weights, state):
     sink = torch.empty((1024,), dtype=torch.float32, device=device)
     generator = torch.Generator(device=device).manual_seed(AUTOTUNE_SEED + 19517)
     portfolios = {
-        ("qkv_gate", 128): ("gqx", "wide", "torchT", "torch"),
-        ("pooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "wide", "torchT", "torch"),
-        ("o", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("pooler", 256): ("gq", "gqx", "wide", "torchT", "cutlass", "torch"),
-        ("unpooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        # gemm is the existing uncompressed TMA + WGMMA route. It was omitted
+        # from prior large-M sweeps, so compare it directly against the current
+        # cuBLASLt or custom-kernel incumbent before any route can be selected.
+        ("qkv_gate", 128): ("gemm", "gqx", "wide", "torchT", "torch"),
+        ("pooler", 128): ("gemm", "gq", "gqx", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gemm", "gqx", "wide", "torchT", "torch"),
+        ("o", 128): ("gemm", "gq", "gqx", "wide", "torchT", "torch"),
+        ("o", 256): ("gemm", "gq", "gqx", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gemm", "gq", "gqx", "wide", "torchT", "cutlass", "torch"),
+        ("unpooler", 128): ("gemm", "gq", "gqx", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gemm", "gq", "gqx", "wide", "torchT", "torch"),
     }
     state["combo_route_choices"] = {}
     for key, routes in portfolios.items():

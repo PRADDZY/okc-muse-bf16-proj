@@ -979,7 +979,7 @@ static void launch_gemm90(const at::Tensor& W, const at::Tensor& Wst, const at::
 }
 
 void gemm90(at::Tensor W, at::Tensor Wst, at::Tensor x, at::Tensor out, at::Tensor ws, at::Tensor counters,
-            int64_t M, int64_t N, int64_t Kp, int64_t Kx, int64_t splits, int64_t nwg, int64_t bn, int64_t as) {
+            int64_t M, int64_t N, int64_t Kp, int64_t Kx, int64_t splits, int64_t nwg, int64_t bn, int64_t as, int64_t stages) {
   bool out_f32 = out.scalar_type() == at::kFloat;
   @@GEMM_DISPATCH@@
   TORCH_CHECK(false, "gemm90: no config");
@@ -1722,7 +1722,7 @@ void skinny_tma_a(torch::Tensor Wp, torch::Tensor x, torch::Tensor out, torch::T
                 int64_t M, int64_t N, int64_t Kp, int64_t Kx, int64_t splits, int64_t mt, int64_t rg, int64_t wsn,
                 int64_t comp, int64_t nrg, int64_t ks, int64_t dg);
 void gemm90(torch::Tensor W, torch::Tensor Wst, torch::Tensor x, torch::Tensor out, torch::Tensor ws, torch::Tensor counters,
-            int64_t M, int64_t N, int64_t Kp, int64_t Kx, int64_t splits, int64_t nwg, int64_t bn, int64_t as);
+            int64_t M, int64_t N, int64_t Kp, int64_t Kx, int64_t splits, int64_t nwg, int64_t bn, int64_t as, int64_t stages);
 void wide(torch::Tensor Wst, torch::Tensor x, torch::Tensor out, torch::Tensor ws, torch::Tensor counters, torch::Tensor ptab,
           int64_t pmax, int64_t base4, int64_t M, int64_t N, int64_t K, int64_t splits, int64_t nwg, int64_t tok);
 void gq(torch::Tensor W, torch::Tensor x, torch::Tensor out, int64_t M, int64_t N, int64_t K, int64_t bn, int64_t nwg,
@@ -1814,6 +1814,10 @@ GEMM_CONFIGS = {  # (layer, bn) -> (nwg, splits, stages); grid = (N / (64 nwg), 
     ("router", 256): (2, 32, 4),
 }
 
+# Additional NWG=1 kernels for the large-M route portfolio. These templates
+# are compiled once; split counts remain runtime arguments to gemm90.
+GEMM_PORTFOLIO_VARIANT_TEMPLATES = ((1, 128, 8), (1, 256, 5))
+
 
 GEMM_DIAG = False   # diagnostic: also time gemm90 variants (TMA-2D A vs contiguous pre-swizzled A) on m 65..256
 
@@ -1822,11 +1826,16 @@ GEMM_DIAG = False   # diagnostic: also time gemm90 variants (TMA-2D A vs contigu
 
 def _gemm_src(sm90):
     lines = []
-    for (layer, bn), (nwg, splits, stages) in sorted(GEMM_CONFIGS.items()):
-        f32 = layer == "router"
+    configs = {
+        (nwg, bn, stages, layer == "router")
+        for (layer, bn), (nwg, _splits, stages) in GEMM_CONFIGS.items()
+    }
+    configs.update((nwg, bn, stages, False)
+                   for nwg, bn, stages in GEMM_PORTFOLIO_VARIANT_TEMPLATES)
+    for nwg, bn, stages, f32 in sorted(configs):
         ot = "float" if f32 else "__nv_bfloat16"
         for a_s in ((0, 1) if (not f32 and GEMM_DIAG) else (0,)):
-            lines.append(f"if (nwg == {nwg} && bn == {bn} && out_f32 == {str(f32).lower()} && as == {a_s}) "
+            lines.append(f"if (nwg == {nwg} && bn == {bn} && stages == {stages} && out_f32 == {str(f32).lower()} && as == {a_s}) "
                          f"{{ launch_gemm90<{nwg}, {bn}, {stages}, {str(bool(a_s)).lower()}, {ot}>(W, Wst, x, out, ws, counters, M, N, Kp, Kx, splits); return; }}")
     bns = sorted({bn for (_, bn) in GEMM_CONFIGS})
     return (GEMM_SRC.replace("@@WGMMA_SS_DEFS@@", wgmma_ss_defs(bns))
@@ -3621,11 +3630,26 @@ def _run_wide(x, layer, m, n, k, state):
 
 def _run_gemm(x, layer, m, n, k, state):
     bn = 64 if m <= 64 else 128 if m <= 128 else 256
-    nwg, splits, _ = GEMM_CONFIGS[(layer, bn)]
+    return _run_gemm_cfg(x, layer, m, n, k, state, GEMM_CONFIGS[(layer, bn)])
+
+
+def _run_gemm_cfg(x, layer, m, n, k, state, cfg):
+    bn = 64 if m <= 64 else 128 if m <= 128 else 256
+    nwg, splits, stages = cfg
     out = torch.empty((m, n), dtype=torch.float32 if layer == "router" else torch.bfloat16, device=x.device)
     w = state["router_cat"] if layer == "router" else state["raw"][layer]
-    _get_ext().gemm90(w, state["dummy"], x, out, state["mid_ws_shared"], state["mid_cnt"][layer], m, n, w.shape[1], k,
-                      splits, nwg, bn, 0)
+    if tuple(cfg) == GEMM_CONFIGS[(layer, bn)]:
+        counters = state["mid_cnt"][layer]
+    else:
+        # GEMM's monotonic semaphore is valid only while a counter sees one
+        # fixed split count. Keep each autotune config on its own counter.
+        counter_key = (layer, bn, nwg, splits, stages)
+        config_counters = state.setdefault("combo_gemm_counters", {})
+        if counter_key not in config_counters:
+            config_counters[counter_key] = torch.zeros(n // 16, dtype=torch.int32, device=x.device)
+        counters = config_counters[counter_key]
+    _get_ext().gemm90(w, state["dummy"], x, out, state["mid_ws_shared"], counters, m, n, w.shape[1], k,
+                      splits, nwg, bn, 0, stages)
     return out
 
 
@@ -6659,6 +6683,15 @@ def _portfolio_run_cfg(route, cfg, x, layer, m, n, k, state):
     return _run_gq_family(x, layer, m, n, k, state, {(layer, bn): cfg}, bn_fn, route)
 
 
+def _portfolio_gemm_variants(layer, m, n):
+    bn = 128 if m <= 128 else 256
+    _, default_splits, _ = GEMM_CONFIGS[(layer, bn)]
+    row_ctas = n // 64
+    target_splits = max(1, min(default_splits, (128 + row_ctas // 2) // row_ctas))
+    stages = 8 if bn == 128 else 5
+    return tuple((1, splits, stages) for splits in dict.fromkeys((target_splits, default_splits)))
+
+
 def _portfolio_route_tune(weights, state):
     device = weights["o"].device
     flush = torch.ones((L2_FLUSH_ROWS, 1024), dtype=torch.float32, device=device)
@@ -6681,22 +6714,26 @@ def _portfolio_route_tune(weights, state):
     for key, routes in portfolios.items():
         layer, m = key
         n, k = state["raw"][layer].shape
-        x = torch.randn((m, k), device=device, generator=generator).to(torch.bfloat16)
-        outlier_cols = torch.randperm(k, device=device, generator=generator)[:max(1, k // 100)]
-        x[:, outlier_cols] = x[:, outlier_cols] * 30
-        # Mirror the judge's exact-column probe: one BF16 row has a single
-        # power-of-two activation, while the remaining rows include outliers.
-        x[0].zero_()
-        probe_col = int(torch.randint(k, (), device=device, generator=generator).item())
-        probe_sign = 1 if torch.randint(2, (), device=device, generator=generator).item() else -1
-        probe_power = int(torch.randint(3, 8, (), device=device, generator=generator).item())
-        x[0, probe_col] = probe_sign * (2 ** probe_power)
+        samples = []
+        for _ in range(2):
+            sample = torch.randn((m, k), device=device, generator=generator).to(torch.bfloat16)
+            outlier_cols = torch.randperm(k, device=device, generator=generator)[:max(1, k // 100)]
+            sample[:, outlier_cols] = sample[:, outlier_cols] * 30
+            # Mirror the judge's exact-column probe: one BF16 row has a single
+            # power-of-two activation, while the remaining rows include outliers.
+            sample[0].zero_()
+            probe_col = int(torch.randint(k, (), device=device, generator=generator).item())
+            probe_sign = 1 if torch.randint(2, (), device=device, generator=generator).item() else -1
+            probe_power = int(torch.randint(3, 8, (), device=device, generator=generator).item())
+            sample[0, probe_col] = probe_sign * (2 ** probe_power)
+            samples.append(sample)
+        # Keep immutable validation/timing samples separate from the graph's
+        # input buffer; copying a later sample into x must not overwrite sample 0.
+        x = samples[0].clone()
         incumbent_data = {"x": x, "config": {"layer": layer, "m": m, "n": n, "k": k}}
-        # Validate each route before timing it; the wide fallback was not part of
-        # the parent's H200 self-test because WIDE_BF16 is disabled there.
-        ref = (x.double() @ weights[layer].double().T).to(torch.bfloat16).double()
-        ref_rows = ref.norm(dim=1)
-        row_floor = ref_rows.mean() * 0.1
+        # Validate each route on two independent samples before timing it. The
+        # wide fallback was not part of the parent's H200 self-test because
+        # WIDE_BF16 is disabled there.
         expected_dtype = torch.float32 if layer == "router" else torch.bfloat16
         # Call the preserved parent entry point so the baseline is exactly the
         # route that kernel_fn would run, including any shape-specific wrappers.
@@ -6718,13 +6755,19 @@ def _portfolio_route_tune(weights, state):
             # For shapes without a cuBLASLt plan, the parent dispatch uses its
             # recorded route directly. Do not benchmark an identical route as
             # a separate candidate or let timing noise appear as a promotion.
-            if (not parent_uses_lt_plan and parent_route is not None
-                    and parent_route[0] == route):
-                continue
+            duplicate_parent = (not parent_uses_lt_plan and parent_route is not None
+                                and parent_route[0] == route)
             disabled = _route_key(layer, m, route) in state.get("disabled", ())
             if not disabled:
-                ops.append((route, lambda r=route, x=x, layer=layer, m=m, n=n, k=k:
-                            _run((r,), x, layer, m, n, k, state), (route,)))
+                if not duplicate_parent:
+                    ops.append((route, lambda r=route, x=x, layer=layer, m=m, n=n, k=k:
+                                _run((r,), x, layer, m, n, k, state), (route,)))
+                if route == "gemm":
+                    for cfg in _portfolio_gemm_variants(layer, m, n):
+                        ops.append((f"gemm_{cfg[0]}_{cfg[1]}_{cfg[2]}",
+                                    lambda cfg=cfg, x=x, layer=layer, m=m, n=n, k=k:
+                                        _run_gemm_cfg(x, layer, m, n, k, state, cfg),
+                                    ("gemm_cfg", cfg)))
             if route in _PORTFOLIO_GRID_CONFIGS:
                 bn = (_gq_bn if route == "gq" else _gqx_bn)(m)
                 for cfg in _PORTFOLIO_GRID_CONFIGS[route].get(bn, ()):
@@ -6735,24 +6778,35 @@ def _portfolio_route_tune(weights, state):
         names, graphs, route_choices = [], [], []
         for name, op, route_choice in ops:
             try:
-                out = op()
-                if not isinstance(out, torch.Tensor) or tuple(out.shape) != (m, n) or out.dtype != expected_dtype:
-                    print(f"[portfolio] {layer} m={m}: skipped {name}: output contract", file=sys.stderr)
-                    continue
-                torch.cuda.synchronize()
-                if not bool(torch.isfinite(out).all().item()):
-                    print(f"[portfolio] {layer} m={m}: skipped {name}: non-finite output", file=sys.stderr)
-                    continue
-                delta = out.double() - ref
-                rel_error = (delta.norm() / ref.norm()).item()
-                row_error = (delta.norm(dim=1) / torch.maximum(ref_rows, row_floor)).max().item()
-                probe_error = (delta[0].norm() / ref[0].norm().clamp(min=1e-30)).item()
-                if not (rel_error < 9e-3 and row_error < 4.5e-2 and probe_error < 1e-3):
-                    print(
-                        f"[portfolio] {layer} m={m}: skipped {name}: accuracy "
-                        f"rel={rel_error:.3e} row={row_error:.3e} probe={probe_error:.3e}",
-                        file=sys.stderr,
-                    )
+                valid = True
+                for sample_index, sample in enumerate(samples):
+                    x.copy_(sample)
+                    ref = (sample.double() @ weights[layer].double().T).to(torch.bfloat16).double()
+                    ref_rows = ref.norm(dim=1)
+                    row_floor = ref_rows.mean() * 0.1
+                    out = op()
+                    if not isinstance(out, torch.Tensor) or tuple(out.shape) != (m, n) or out.dtype != expected_dtype:
+                        print(f"[portfolio] {layer} m={m}: skipped {name}: output contract sample={sample_index}", file=sys.stderr)
+                        valid = False
+                        break
+                    torch.cuda.synchronize()
+                    if not bool(torch.isfinite(out).all().item()):
+                        print(f"[portfolio] {layer} m={m}: skipped {name}: non-finite output sample={sample_index}", file=sys.stderr)
+                        valid = False
+                        break
+                    delta = out.double() - ref
+                    rel_error = (delta.norm() / ref.norm()).item()
+                    row_error = (delta.norm(dim=1) / torch.maximum(ref_rows, row_floor)).max().item()
+                    probe_error = (delta[0].norm() / ref[0].norm().clamp(min=1e-30)).item()
+                    if not (rel_error < 9e-3 and row_error < 4.5e-2 and probe_error < 1e-3):
+                        print(
+                            f"[portfolio] {layer} m={m}: skipped {name}: accuracy "
+                            f"sample={sample_index} rel={rel_error:.3e} row={row_error:.3e} probe={probe_error:.3e}",
+                            file=sys.stderr,
+                        )
+                        valid = False
+                        break
+                if not valid:
                     continue
                 graph = torch.cuda.CUDAGraph()
                 with torch.cuda.graph(graph):
@@ -6767,34 +6821,52 @@ def _portfolio_route_tune(weights, state):
             continue
         if len(graphs) < 2:
             continue
-        timings = [[] for _ in graphs]
-        events = []
-        for rep in range(10):
-            offset = rep % len(graphs)
-            order = list(range(offset, len(graphs))) + list(range(offset))
-            if rep & 1:
-                order.reverse()
-            for i in order:
-                torch.sum(flush, dim=0, out=sink)
-                start = torch.cuda.Event(enable_timing=True)
-                end = torch.cuda.Event(enable_timing=True)
-                start.record()
-                graphs[i].replay()
-                end.record()
-                events.append((i, start, end))
-        torch.cuda.synchronize()
-        for i, start, end in events:
-            timings[i].append(start.elapsed_time(end))
-        medians = [sorted(values)[len(values) // 2] for values in timings]
+        medians_by_batch = []
+        for batch_index, sample in enumerate(samples):
+            x.copy_(sample)
+            torch.cuda.synchronize()
+            timings = [[] for _ in graphs]
+            events = []
+            for rep in range(10):
+                offset = rep % len(graphs)
+                order = list(range(offset, len(graphs))) + list(range(offset))
+                if (rep + batch_index) & 1:
+                    order.reverse()
+                for i in order:
+                    torch.sum(flush, dim=0, out=sink)
+                    start = torch.cuda.Event(enable_timing=True)
+                    end = torch.cuda.Event(enable_timing=True)
+                    start.record()
+                    graphs[i].replay()
+                    end.record()
+                    events.append((i, start, end))
+            torch.cuda.synchronize()
+            for i, start, end in events:
+                timings[i].append(start.elapsed_time(end))
+            medians_by_batch.append([sorted(values)[len(values) // 2] for values in timings])
         incumbent = names.index("incumbent")
-        winner = min(range(len(graphs)), key=lambda i: medians[i])
-        if winner != incumbent and medians[winner] < medians[incumbent] * 0.985:
+        eligible = [
+            i for i in range(len(graphs))
+            if i != incumbent and all(
+                medians_by_batch[batch][i] < medians_by_batch[batch][incumbent] * 0.985
+                for batch in range(len(medians_by_batch))
+            )
+        ]
+        winner = min(
+            eligible,
+            key=lambda i: sum(
+                medians_by_batch[batch][i] / medians_by_batch[batch][incumbent]
+                for batch in range(len(medians_by_batch))
+            ),
+        ) if eligible else incumbent
+        if winner != incumbent:
             state["combo_route_choices"][key] = route_choices[winner]
-        else:
-            winner = incumbent
         print(
-            f"[portfolio] {layer} m={m}: incumbent={medians[incumbent] * 1000:.2f}us "
-            f"best={names[winner]} {medians[winner] * 1000:.2f}us candidates={len(graphs)}",
+            f"[portfolio] {layer} m={m}: incumbent="
+            f"{medians_by_batch[0][incumbent] * 1000:.2f}/{medians_by_batch[1][incumbent] * 1000:.2f}us "
+            f"best={names[winner]} "
+            f"{medians_by_batch[0][winner] * 1000:.2f}/{medians_by_batch[1][winner] * 1000:.2f}us "
+            f"candidates={len(graphs)}",
             file=sys.stderr,
         )
         del graphs, events
@@ -6818,5 +6890,8 @@ def kernel_fn(data, state):
         if choice[0] == "gq_cfg":
             return _portfolio_run_cfg(choice[1], choice[2], x, key[0], key[1],
                                       data["config"]["n"], data["config"]["k"], state)
+        if choice[0] == "gemm_cfg":
+            return _run_gemm_cfg(x, key[0], key[1], data["config"]["n"],
+                                 data["config"]["k"], state, choice[1])
         return _run(choice, x, key[0], key[1], data["config"]["n"], data["config"]["k"], state)
     return _portfolio_parent_kernel(data, state)

@@ -179,3 +179,31 @@ report negative and inconclusive results, and avoid claiming rank or speedup
 from an unmeasured candidate. Kernel leaderboard positions remain subject to
 official screening and final review. Challenge rules and run limits:
 https://openkernelchallenge.dev/llms.txt
+
+## Offline experiment update (2026-10-30 14:00 UTC)
+
+The current untested `submission.route_grid.py` SHA-256 is
+`0502518f5ce28717e599bb5e738b39bf569ad4d4b066fe69ed0c625831877aad`; this
+supersedes the prior candidate hash above. In addition to the default uncompressed
+TMA+WGMMA `gemm90` route, the candidate now compiles NWG=1 variants for BN=128
+(8 stages) and BN=256 (5 stages). For each large projection shape, it compares
+the split count nearest 128 row CTAs and the existing default split count; the
+variant split count never exceeds the existing workspace-sized default.
+
+The portfolio validates every route against two separate BF16 synthetic inputs,
+each with outliers and the exact-column probe. It captures CUDA graphs once, then
+times both inputs in ten-repetition cold-L2 batches with a different rotated
+candidate order. A non-parent route is selected only if its median is at least
+1.5% faster than the incumbent in both batches. The previous selector used one
+input and one timing batch, so its promotion decision did not meet the locked
+confidence rule.
+
+Each NWG/split GEMM candidate receives a dedicated monotonic semaphore counter;
+the counter in the parent state remains reserved for its fixed default config.
+This is required because the GEMM semaphore protocol assumes a constant split
+count for each counter.
+
+This is an offline code change only: no compile, test, or OKC run has been made
+on it. The best scored `submission.py` remains untouched. A live read at
+2026-10-30 14:00 UTC still showed Muse at 20/20 checks and 10/10 scored runs,
+with zero remaining. Recheck quota before an official H200 evaluation.

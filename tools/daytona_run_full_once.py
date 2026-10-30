@@ -134,6 +134,8 @@ def main() -> int:
         )
         if unpack.exit_code != 0:
             raise RuntimeError(f"bundle extraction failed: {unpack.result[-2000:]}")
+        install = sandbox.process.exec("python -m pip install --no-cache-dir flashinfer-python", timeout=180)
+        print(f"flashinfer_install_exit={install.exit_code} tail={(install.result or '')[-1000:]}", flush=True)
         print("bundle_uploaded; starting full correctness-gated 30-shape CUDA-graph benchmark", flush=True)
 
         command = (

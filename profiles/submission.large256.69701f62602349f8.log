@@ -1,0 +1,25 @@
+[okc] selftest qkv_gate m=200 gqx: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Requested dynamic shared memory size of 394384 bytes exceeds maximum dynamic shared memory size of 49152 bytes
+Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuLaunchKernelEx
+
+
+[okc] selftest qkv_gate m=200 gqx: rel err inf -> disabled
+[okc] selftest pooler m=200 gq: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Requested dynamic shared memory size of 362640 bytes exceeds maximum dynamic shared memory size of 49152 bytes
+Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuLaunchKernelEx
+
+
+[okc] selftest pooler m=200 gq: rel err inf -> disabled
+[okc] selftest unpooler m=200 gq: CUDA error: invalid argument
+Search for `cudaErrorInvalidValue' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Requested dynamic shared memory size of 362640 bytes exceeds maximum dynamic shared memory size of 49152 bytes
+Returning 1 (CUDA_ERROR_INVALID_VALUE) from cuLaunchKernelEx
+
+
+[okc] selftest unpooler m=200 gq: rel err inf -> disabled
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('torch',), ('o', 256): ('torchT',), ('pooler', 256): ('torch',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}

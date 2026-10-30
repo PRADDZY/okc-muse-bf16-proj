@@ -1,0 +1,132 @@
+# Locked plan: top five on muse_bf16_proj
+
+Research snapshot: 2026-10-30. Refresh volatile leaderboard, screening, and
+quota values before the next official run.
+
+## Goal and constraints
+
+Reach a verified provisional top-five position on muse_bf16_proj, then continue
+toward at least 1.70x and the best measured speedup. Use official OKC H200
+quota only. Do not rent or request additional GPUs. The next quota reset was
+listed as 2026-10-31 00:00 UTC / 05:30 IST; query okc problems before running.
+
+Our best scored job eeffc67036b44877 passed 9/9 tests at 1.577445x
+(3062.42 microseconds; 95% interval 1.55378–1.60111x). The leaderboard
+snapshot placed PRADDZY 25th, fifth at about 1.607x and first at about 1.650x.
+The gap to the fifth-place snapshot is approximately 1.84% less aggregate
+time. Aim for a margin around 1.64–1.65x; this is a target, not a prediction.
+
+## Archive and provenance
+
+Create the new private repository PRADDZY/okc-muse-bf16-proj. MuxKernel is an
+unrelated project. Use the local muse_bf16_proj folder as the checkout and the
+Instabox directory as a working mirror. Commit and push every logical source
+change, including regressions, then associate each frozen source hash with its
+OKC job and results. The current code contains notices for upstream
+contributions; preserve them and record source revisions and licenses.
+
+There are 29 remote JSON profile records, plus per-shape text profiles and
+logs. Preserve these with every local snapshot. Reconstruct the experiment
+timeline from available job data without fabricating missing source versions
+or explanations. Never store credentials in the repository or Obsidian.
+
+## Fix the experiment machinery before spending checks
+
+1. Keep the proven scored submission as the fallback. Repair the portfolio
+   incumbent so it calls the actual final dispatch. QKV M=128 and O M=128/256
+   use specialized routes that a generic-route comparison currently misses.
+2. The current GQ kernel writes output only for cluster size 2. Remove or
+   reject its proposed cluster-size 3/4 variants. Audit GQX separately because
+   its reduction path is different.
+3. Validate candidate output shape, dtype, finiteness, global error, per-row
+   error, outliers, and power-of-two probes before timing. Preserve exact BF16
+   weight values and activations and the router's FP32 contract.
+4. Compare CUDA-graph replays with a read-based cache flush, multiple rotating
+   candidate orders, and a second set of synthetic inputs. Promote only a
+   correctness-passing candidate at least 1.5% faster in both timing batches.
+   Keep incumbents if measurements are inconclusive. Abort on launch or memory
+   faults.
+5. Instrument prepare time and compilation. Leave margin under the 300-second
+   prepare allowance and 600-second total job limit; skip optional builds when
+   the incumbent already consumes the budget.
+
+## Optimization order
+
+1. Target pooler and unpooler at M=128/256 first. They contribute heavily to
+   the two largest verification loads. Evaluate whole-score time savings, not
+   just one attractive per-shape ratio.
+2. Improve cuBLASLt plan discovery. Keep algorithm 66 and every proven plan.
+   Enumerate only configurations accepted by capability and algorithm checks;
+   validate result state, alignment, and workspace before capture. Test both
+   weight orientations on active shapes. The earlier default top-eight
+   heuristic candidate already lost and is not a new experiment.
+3. Refine supported GQ/GQX cluster and stage settings against the repaired
+   incumbent. Check shared-memory and occupancy limits before compilation.
+4. Revisit pooler/unpooler M=1/8/16/32 using the existing kernel families.
+   Change one supported tile, split-K, or load-stage setting at a time.
+5. Run one isolated lossless ANS weight-decoding pilot for unpooler M=256,
+   using independently addressable compressed tiles and decoding into shared
+   memory as GEMM consumes them. Only expand to a second shape if the first
+   pilot is bit-exact, fits prepare time, and beats its actual parent route.
+6. Combine winners, then use fresh checks for boundary shapes and repairs.
+
+### Recent research that changes the search
+
+- The September 2026 Hopper study reports that BF16 GMMA uses 64-row M
+  fragments, so small decode batches can waste much of a fragment. First map
+  each active decode route to its generated instruction family. Test smaller
+  M tiles only where that route actually uses 64-row GMMA; our custom kernels
+  may use smaller MMA fragments already. The paper diagnoses utilization; it
+  does not offer a drop-in OKC kernel:
+  https://arxiv.org/abs/2609.12923
+- The June 2026 ANS paper shows independently addressable, tile-level lossless
+  weight streams, warp-cooperative decoding into shared memory, and
+  double-buffered overlap with GEMM. It reports BF16 redundancy and H200
+  results close to CUTLASS, up to roughly 1.2x for larger batches. Its batch,
+  layer, and serving workload differs from OKC's cold-graph projection cases;
+  treat it as an experiment, not an expected speedup:
+  https://arxiv.org/abs/2606.15789
+- DFloat11 is a related lossless decoder baseline, revised January 2026:
+  https://arxiv.org/abs/2504.11651
+- NVIDIA's H200 Matmul Heuristics API can produce CUTLASS candidate
+  configurations without a local GPU. Use it only to shortlist measured
+  official candidates; it does not predict cuBLASLt algorithm IDs:
+  https://docs.nvidia.com/cuda/nvidia-matmul-heuristics/
+- The public OKC experiment report found its own compressed WGMMA attempts
+  correct but slower, a useful warning about decode overhead at this scale:
+  https://thethings.ai/p/okc/muse-bf16-proj-report
+
+## Check and score budget
+
+Use at most 20 checks in the first quota window:
+
+| Checks | Use |
+| ---: | --- |
+| 2 | Repaired incumbent comparison and the first valid, small route grid |
+| 4 | Supported cuBLASLt searches |
+| 4 | GQ/GQX refinements |
+| 2 | Small-M experiments |
+| 2 | ANS pilot and confirmation, only if the pilot passes |
+| 4 | Combined winners and independent holdouts |
+| 2 | Repairs or exceptional candidates; otherwise leave unused |
+
+Stop an experiment family after two valid candidates fail to improve. Spend
+the first scored submissions only on materially improved, passing candidates;
+reserve at least seven of the ten scored runs until there is evidence worth
+submitting. Combine milestones when one candidate satisfies several goals.
+Never resubmit identical code as a purported new measurement.
+
+## Acceptance and publication record
+
+A promotion must pass all nine official checks and improve the six-load
+aggregate score. Read all 30 scored-shape profiles, plus nearby M boundaries
+and outlier checks. Refresh the official leaderboard and screening status.
+Record source hash, parent hash, job ID, correctness, prep and compile time,
+per-shape timings, aggregate score and interval, and the reason for promotion
+or rejection.
+
+The paper record will separate inherited code and ideas from our changes,
+report negative and inconclusive results, and avoid claiming rank or speedup
+from an unmeasured candidate. Kernel leaderboard positions remain subject to
+official screening and final review. Challenge rules and run limits:
+https://openkernelchallenge.dev/llms.txt

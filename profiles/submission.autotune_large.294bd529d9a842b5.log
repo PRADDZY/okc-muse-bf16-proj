@@ -1,0 +1,10 @@
+[okc] tune qkv_gate m=128: gqx=18.02 torch=20.1 -> gqx
+[okc] tune o m=128: torch=10.72 torchT=10.62 -> torchT
+[okc] tune pooler m=128: gq=25.34 torch=28.54 -> gq
+[okc] tune unpooler m=128: torch=23.9 torchT=22.46 -> torchT
+[okc] tune router m=128: rk=9.28 wide=12.03 gemm=13.25 torch=19.52 -> rk
+[okc] tune o m=256: torch=12.58 torchT=12.42 -> torchT
+[okc] tune pooler m=256: torch=34.11 cutlass=31.04 -> cutlass
+[okc] tune unpooler m=256: torch=28.06 torchT=28.19 -> torch
+[okc] tune router m=256: rk=10.4 wide=13.22 gemm=16.83 torch=20.9 -> rk
+[okc] disabled: []

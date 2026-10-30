@@ -47,6 +47,7 @@ def require_env(name: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
+    parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
     args = parser.parse_args()
     profile_dir = pathlib.Path(args.profile_dir)
     profile_dir.mkdir(parents=True, exist_ok=True)
@@ -62,17 +63,18 @@ def main() -> int:
         "Authorization": f"Bearer {jwt}",
         "X-Daytona-Organization-ID": organization_id,
     }
-    capacity = requests.get(
-        f"{api_url}/organizations/{organization_id}/gpu-capacity",
-        headers=headers,
-        timeout=30,
-    )
-    capacity.raise_for_status()
-    report = capacity.json()
-    h200 = next((item for item in report.get("capacity", []) if item.get("gpuType") == "H200"), {})
-    print(f"capacity observed={report.get('observedAt')} H200 on_demand={h200.get('availableOnDemand')} spot={h200.get('availableSpot')}", flush=True)
-    if int(h200.get("availableOnDemand", 0)) < 1:
-        raise RuntimeError("no on-demand H200 capacity; no sandbox was created")
+    if not args.sandbox_id:
+        capacity = requests.get(
+            f"{api_url}/organizations/{organization_id}/gpu-capacity",
+            headers=headers,
+            timeout=30,
+        )
+        capacity.raise_for_status()
+        report = capacity.json()
+        h200 = next((item for item in report.get("capacity", []) if item.get("gpuType") == "H200"), {})
+        print(f"capacity observed={report.get('observedAt')} H200 on_demand={h200.get('availableOnDemand')} spot={h200.get('availableSpot')}", flush=True)
+        if int(h200.get("availableOnDemand", 0)) < 1:
+            raise RuntimeError("no on-demand H200 capacity; no sandbox was created")
 
     with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for relative in FILES:
@@ -89,7 +91,10 @@ def main() -> int:
     )
     client = Daytona(config)
     existing = list(client.list())
-    if existing:
+    if args.sandbox_id:
+        if not any(item.id == args.sandbox_id for item in existing):
+            raise RuntimeError(f"requested sandbox {args.sandbox_id} is not present in the active organization")
+    elif existing:
         raise RuntimeError(f"refusing to create a second sandbox; {len(existing)} already exist")
 
     sandbox = None
@@ -97,20 +102,24 @@ def main() -> int:
     benchmark_logs = ""
     failure = None
     try:
-        print("creating one ephemeral H200 sandbox (4 CPU, 8 GiB RAM, 10 GiB disk, 30-minute TTL)", flush=True)
-        sandbox = client.create(
-            CreateSandboxFromImageParams(
-                name="okc-muse-full-benchmark",
-                image=IMAGE,
-                resources=Resources(cpu=4, memory=8, disk=10, gpu=1, gpu_type=GpuType.H200),
-                auto_delete_interval=0,
-                auto_stop_interval=0,
-                ttl_minutes=30,
-                ephemeral=True,
-            ),
-            timeout=900,
-        )
-        print(f"sandbox_created id={sandbox.id}", flush=True)
+        if args.sandbox_id:
+            sandbox = client.get(args.sandbox_id)
+            print(f"reattached existing H200 sandbox id={sandbox.id}", flush=True)
+        else:
+            print("creating one ephemeral H200 sandbox (4 CPU, 8 GiB RAM, 10 GiB disk, 30-minute TTL)", flush=True)
+            sandbox = client.create(
+                CreateSandboxFromImageParams(
+                    name="okc-muse-full-benchmark",
+                    image=IMAGE,
+                    resources=Resources(cpu=4, memory=8, disk=10, gpu=1, gpu_type=GpuType.H200),
+                    auto_delete_interval=0,
+                    auto_stop_interval=0,
+                    ttl_minutes=30,
+                    ephemeral=True,
+                ),
+                timeout=900,
+            )
+            print(f"sandbox_created id={sandbox.id}", flush=True)
 
         gpu = sandbox.process.exec("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", timeout=60)
         print(f"gpu={gpu.result.strip()} exit={gpu.exit_code}", flush=True)

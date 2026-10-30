@@ -320,3 +320,69 @@ On H200 (132 SMs), the safe ceilings are 3 for qkv_gate, 2 for pooler, and 1
 for o/unpooler. The proven `submission.py` is unchanged. This is a static
 liveness fix, not a measured speedup; no compilation, tests, or OKC runs were
 performed, and Muse quota remains exhausted until the next reset.
+
+## Full Daytona H200 comparison (2026-10-30 17:23-17:25 UTC)
+
+The user authorized one additional full comparison after the earlier preflight;
+that run is complete. The sandbox used the same CUDA 13.0 PyTorch image and an
+NVIDIA H200 (SM90, 143,771 MiB). Both the official-source incumbent and the
+route-grid candidate passed 39/39 correctness cases (9 extended plus 30 scored
+shapes). This was an off-board development comparison, not an OKC check or
+score.
+
+- Incumbent local score estimate: 1.5495587x, paired bootstrap 95% interval
+  [1.5432498, 1.5571869].
+- `submission.route_grid.py` estimate: 1.5628535x, interval
+  [1.5548003, 1.5683209]. The intervals overlap, so the apparent 0.86%
+  relative difference is inconclusive; do not promote this candidate on these
+  results.
+- The two-batch portfolio kept the incumbent on all eight large-M shapes.
+  The candidate passed correctness, but none of its tested routes beat the
+  incumbent by the required 1.5% in both batches.
+- Official best remains job `eeffc67036b44877` at 1.577445x. The Daytona run
+  did not change quota, score, or leaderboard position.
+
+Artifacts: `profiles/daytona_full_20261030T172326Z.json` and the adjacent
+`.log`. Incumbent and route-grid source hashes match the recorded values above.
+The sandbox was deleted after the run. On 2026-10-30 the user explicitly
+instructed us not to run any more Daytona tests; all future measurements must
+use the official OKC runner after quota is available.
+
+## Current OKC snapshot and research update (2026-10-30 17:41 UTC)
+
+`okc problems --json` still showed `muse_bf16_proj` at 20/20 checks and 10/10
+scored runs, with none left. The limit resets at 00:00 UTC on 2026-10-31. The
+live `okc leaderboard muse_bf16_proj` read placed PRADDZY 33rd at 1.577445x;
+fifth place was 1.607x and first place was 1.650x. Refresh both before the next
+official evaluation.
+
+New evidence reviewed after the route-grid comparison:
+
+- Bose et al., “When and Why to Use TMA” (submitted 2026-10-26,
+  https://arxiv.org/abs/2610.34907), found TMA won 319/324 CUTLASS GEMM cells
+  on H100, with a 1.24x median; its five losses were only at M=16/64, while
+  HBM-bound decode tied. This favors keeping TMA in the large-M search, but it
+  does not predict a win for our custom kernel or H200 shapes. Do not spend a
+  check on a cp.async replacement without a real implementation and a specific
+  reason to expect it to improve these large-M cases.
+- The Cloudflare Unweight technical report
+  (https://research.cloudflare.com/papers/unweight-2026.pdf) uses exact BF16
+  exponent reconstruction in shared memory before WGMMA, but warns that
+  decompression work can become additive. Its end-to-end serving results use a
+  different model and workload; treat it as design evidence, not an OKC
+  performance prediction.
+- The June ANS paper (https://arxiv.org/abs/2606.15789) describes independently
+  addressable weight tiles, warp-cooperative rANS decoding, and a fused
+  producer/consumer path that reconstructs directly into shared memory. Its
+  H200 results use larger serving GEMMs, and the reported throughput benefit
+  partly comes from fitting larger batches; the OKC M=256 projection result is
+  unknown. Keep the already planned single-shape unpooler M=256 ANS pilot as
+  the next distinct high-potential experiment, and require exact-weight
+  reconstruction plus measured cold-L2 improvement before expanding it.
+
+Static experiment-machinery audit: `GEMM_DIAG` currently claims to compare
+TMA A loads with a pre-swizzled A path, but the `AS` template parameter is not
+used inside `gemm90_kernel`; `_run_gemm_cfg` also passes `state["dummy"]` for
+`Wst`. Toggling the flag would compile a duplicate kernel, not a different
+load path. Do not count or run this as an experiment until a real alternate
+load implementation exists.

@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGE = "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-devel"
 FILES = (
     "submission.py",
-    "submission.router_owner.py",
+    "submission.router_cluster8.py",
     "baseline.py",
     "reference.py",
     "checks.py",

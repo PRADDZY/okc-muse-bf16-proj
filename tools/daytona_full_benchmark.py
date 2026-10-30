@@ -190,7 +190,7 @@ def main():
     baseline_path = ROOT / "baseline.py"
     source_paths = {
         "submission": ROOT / "submission.py",
-        "router_owner": ROOT / "submission.router_owner.py",
+        "router_cluster8": ROOT / "submission.router_cluster8.py",
         "baseline_contract": baseline_path,
         "benchmark_harness": pathlib.Path(__file__).resolve(),
     }
@@ -209,7 +209,7 @@ def main():
     print(f"weights_ready_seconds={time.monotonic() - start:.2f}", flush=True)
     arms = {"sglang_contract": make_sglang_contract_adapter()}
     arm_states = {"sglang_contract": arms["sglang_contract"].prepare(weights)}
-    for name, filename in (("incumbent", "submission.py"), ("router_owner", "submission.router_owner.py")):
+    for name, filename in (("incumbent", "submission.py"), ("router_cluster8", "submission.router_cluster8.py")):
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
@@ -227,7 +227,7 @@ def main():
             write_json(output, CURRENT_RESULT)
 
     enabled = ["sglang_contract"]
-    for name in ("incumbent", "router_owner"):
+    for name in ("incumbent", "router_cluster8"):
         if name not in arm_states:
             CURRENT_RESULT["correctness"][name] = {"passed": False, "results": []}
             continue
@@ -239,7 +239,7 @@ def main():
             enabled.append(name)
         else:
             print(f"timing_skipped {name}: correctness gate failed", flush=True)
-    enabled_candidates = [name for name in ("incumbent", "router_owner") if name in enabled]
+    enabled_candidates = [name for name in ("incumbent", "router_cluster8") if name in enabled]
     if not enabled_candidates:
         write_json(output, CURRENT_RESULT)
         return 2

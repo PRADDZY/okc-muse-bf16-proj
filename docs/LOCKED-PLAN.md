@@ -136,12 +136,14 @@ Never resubmit identical code as a purported new measurement.
 ## Offline preparation snapshot (2026-10-30)
 
 `submission.route_grid.py` was updated without invoking OKC or running local
-tests. Its candidate incumbent now calls the preserved parent `kernel_fn` on
-the exact tuning shape, so portfolio comparisons include the route that the
-current dispatch actually uses. The GQ grid now keeps only its supported CL=2
-low-stage variants; GQX CL=4 remains a separate unmeasured experiment. The
-candidate SHA-256 is
-`9efd169addd568d1bad2c3edca1786eab1756bf34683071033c952db58fb564b`. Treat
+tests. Its candidate incumbent calls the preserved parent `kernel_fn` on the
+exact tuning shape, so portfolio comparisons include the route the current
+dispatch uses. It avoids timing a duplicate of that parent route, keeps only
+supported GQ CL=2 low-stage variants, and requires output shape, dtype,
+finiteness, global/row error, and an exact-column power-of-two probe to pass
+before route selection. GQX CL=4 remains a separate unmeasured experiment.
+The candidate SHA-256 is
+`04b1360cf69dfb842305399b8b46f21a33e0c9a3108798a4caf73cdbb9f8b2c2`. Treat
 this as offline-prepared, not validated; run the correctness gate before any
 timing after quota resets.
 

@@ -37,8 +37,10 @@ or explanations. Never store credentials in the repository or Obsidian.
 1. Keep the proven scored submission as the fallback. Repair the portfolio
    incumbent so it calls the actual final dispatch. QKV M=128 and O M=128/256
    use specialized routes that a generic-route comparison currently misses.
-2. The current GQ kernel writes output only for cluster size 2. Remove or
-   reject its proposed cluster-size 3/4 variants. Audit GQX separately because
+2. GQ's output epilogue writes results only when CL<=2, so CL=1 and CL=2
+   configurations are valid; reject staged CL=3/4 variants. The GQ O configs
+   `(1,2,5)` and `(1,2,3)` are ordered `(NWG, CL, stages)` and therefore use
+   supported CL=2. Keep those as valid candidates. Audit GQX separately because
    its reduction path is different.
 3. Validate candidate output shape, dtype, finiteness, global error, per-row
    error, outliers, and power-of-two probes before timing. Preserve exact BF16
@@ -54,9 +56,14 @@ or explanations. Never store credentials in the repository or Obsidian.
 
 ## Optimization order
 
-1. Target pooler and unpooler at M=128/256 first. They contribute heavily to
-   the two largest verification loads. Evaluate whole-score time savings, not
-   just one attractive per-shape ratio.
+1. Target qkv_gate M=256 first, then pooler M=256/128, qkv_gate M=128, and
+   unpooler M=256/128. In the best profile, qkv_gate M=256 took 17.76 us
+   against a 9.77 us floor. Reaching that floor for this one shape would
+   yield about 1.74% more aggregate score under the six-load geometric mean;
+   this is an optimistic bound, not a prediction. Pooler M=256 and M=128 have
+   similarly large theoretical headroom (about 1.58% and 1.54%). Use the
+   aggregate score and per-shape evidence to select work, not speedup ratio
+   alone.
 2. Improve cuBLASLt plan discovery. Keep algorithm 66 and every proven plan.
    Enumerate only configurations accepted by capability and algorithm checks;
    validate result state, alignment, and workspace before capture. Test both
@@ -117,6 +124,23 @@ the first scored submissions only on materially improved, passing candidates;
 reserve at least seven of the ten scored runs until there is evidence worth
 submitting. Combine milestones when one candidate satisfies several goals.
 Never resubmit identical code as a purported new measurement.
+
+## Offline preparation snapshot (2026-10-30)
+
+`submission.route_grid.py` was updated without invoking OKC or running local
+tests. Its candidate incumbent now calls the preserved parent `kernel_fn` on
+the exact tuning shape, so portfolio comparisons include the route that the
+current dispatch actually uses. The GQ grid now keeps only its supported CL=2
+low-stage variants; GQX CL=4 remains a separate unmeasured experiment. The
+candidate SHA-256 is
+`e09bc8dccd434434fec690d15bbc71fe1af13e38e001bbff91e71b225a0a3b1b`. Treat
+this as offline-prepared, not validated; run the correctness gate before any
+timing after quota resets.
+
+The best-profile headroom estimate uses the official SGLang floors and the
+recorded 30-shape results in `profiles/submission.combo_autotune_v2.eeffc67036b44877.txt`.
+It assumes a single shape reaches its floor and does not include variance or
+implementation feasibility; it is only a prioritization aid.
 
 ## Acceptance and publication record
 

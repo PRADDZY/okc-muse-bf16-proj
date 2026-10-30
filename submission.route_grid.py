@@ -6592,6 +6592,8 @@ def prepare(weights):
 # backends at prepare time. A few layer/shape routes had historically been
 # pinned without a same-run comparison, even though their alternatives are
 # already present in the extension.
+# These tables use (NWG, CL, stages). The O tuples below use CL=2 and are
+# supported by the GQ epilogue's CL<=2 output path.
 GQ_CONFIGS.update({
     ("unpooler", 128): (1, 2, 8),
     ("o", 128): (1, 2, 5),
@@ -6606,13 +6608,13 @@ GQX_CONFIGS.update({
     ("o", 256): (1, 2, 3),
 })
 
-# Try two lower-stage cluster layouts for each large verify tile. They keep the
-# existing 64-row warpgroup tile while testing 2-, 3-, and 4-CTA K splits
-# within the H200 shared-memory budget. The extension dispatcher is generated from these tables
-# during prepare(), so register aliases compile the extra template instances
-# without changing the production defaults selected by the parent tuner.
+# Try a lower-stage CL=2 layout for each large verify tile. The GQ epilogue
+# only writes output for CL<=2; the former CL=3/4 grid candidates could never
+# be promoted. GQX has a separate reduction path and keeps its CL=4 candidates
+# for an independent correctness and resource audit. The extension dispatcher
+# is generated from these tables during prepare().
 _PORTFOLIO_GRID_CONFIGS = {
-    "gq": {128: ((1, 2, 2), (1, 4, 2)), 256: ((1, 2, 2), (1, 3, 2))},
+    "gq": {128: ((1, 2, 2),), 256: ((1, 2, 2),)},
     "gqx": {128: ((1, 2, 2), (1, 4, 2)), 256: ((1, 2, 2), (1, 4, 2))},
 }
 for _family, _by_bn in _PORTFOLIO_GRID_CONFIGS.items():
@@ -6658,10 +6660,6 @@ def _portfolio_run_cfg(route, cfg, x, layer, m, n, k, state):
 
 
 def _portfolio_route_tune(weights, state):
-    lt = state.get("klarge_lt")
-    plans = state.get("klarge_plans", {})
-    if lt is None or not plans:
-        return
     device = weights["o"].device
     flush = torch.ones((L2_FLUSH_ROWS, 1024), dtype=torch.float32, device=device)
     sink = torch.empty((1024,), dtype=torch.float32, device=device)
@@ -6678,28 +6676,30 @@ def _portfolio_route_tune(weights, state):
     }
     state["combo_route_choices"] = {}
     for key, routes in portfolios.items():
-        incumbent_plan = plans.get(key)
-        incumbent_route = state.get("choice", {}).get(key)
-        if incumbent_plan is None and incumbent_route is None:
-            continue
         layer, m = key
         n, k = state["raw"][layer].shape
         x = torch.randn((m, k), device=device, generator=generator).to(torch.bfloat16)
-        weight = state["klarge_rawT"][layer] if key in _KLARGE_TRANSPOSED else state["raw"][layer]
+        incumbent_data = {"x": x, "config": {"layer": layer, "m": m, "n": n, "k": k}}
         # Validate each route before timing it; the wide fallback was not part of
         # the parent's H200 self-test because WIDE_BF16 is disabled there.
         ref = (x.double() @ weights[layer].double().T).to(torch.bfloat16).double()
         ref_rows = ref.norm(dim=1)
         row_floor = ref_rows.mean() * 0.1
-        if incumbent_plan is not None:
-            incumbent_op = lambda p=incumbent_plan, x=x, w=weight, n=n: lt.run(x, w, n, p)
-        else:
-            incumbent_op = lambda r=incumbent_route, x=x, layer=layer, m=m, n=n, k=k: \
-                _run(r, x, layer, m, n, k, state)
+        # Call the preserved parent entry point so the baseline is exactly the
+        # route that kernel_fn would run, including any shape-specific wrappers.
+        incumbent_op = lambda d=incumbent_data: _portfolio_parent_kernel(d, state)
         ops = [("incumbent", incumbent_op, None)]
         for route in routes:
             if route == "cutlass" and (layer not in state.get("cut_layers", ()) or _cut_ext is None):
                 continue
+            if route == "gq":
+                bn = _gq_bn(m)
+                if (layer, bn) not in GQ_CONFIGS:
+                    continue
+            elif route == "gqx":
+                bn = _gqx_bn(m)
+                if (layer, bn) not in GQX_CONFIGS:
+                    continue
             disabled = _route_key(layer, m, route) in state.get("disabled", ())
             if not disabled:
                 ops.append((route, lambda r=route, x=x, layer=layer, m=m, n=n, k=k:

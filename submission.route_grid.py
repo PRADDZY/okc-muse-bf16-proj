@@ -6683,13 +6683,25 @@ def _portfolio_run_cfg(route, cfg, x, layer, m, n, k, state):
     return _run_gq_family(x, layer, m, n, k, state, {(layer, bn): cfg}, bn_fn, route)
 
 
-def _portfolio_gemm_variants(layer, m, n):
+def _portfolio_gemm_variants(layer, m, n, nsm):
+    """Return NWG=1 split counts whose whole grid can stay resident.
+
+    gemm90's split-K epilogue uses a per-output-block monotonic counter and
+    waits for the full split group. The base NWG=2 split count may exceed the
+    H200's resident-grid limit after changing to NWG=1, which can stall the
+    waiting CTAs. Keep this optional search within both the one-CTA-per-SM
+    liveness bound and the parent's already-allocated workspace bound.
+    """
     bn = 128 if m <= 128 else 256
     _, default_splits, _ = GEMM_CONFIGS[(layer, bn)]
     row_ctas = n // 64
-    target_splits = max(1, min(default_splits, (128 + row_ctas // 2) // row_ctas))
+    if row_ctas > nsm:
+        return ()
+    max_splits = min(default_splits, nsm // row_ctas)
+    if max_splits < 1:
+        return ()
     stages = 8 if bn == 128 else 5
-    return tuple((1, splits, stages) for splits in dict.fromkeys((target_splits, default_splits)))
+    return tuple((1, splits, stages) for splits in range(1, max_splits + 1))
 
 
 def _portfolio_route_tune(weights, state):
@@ -6763,7 +6775,7 @@ def _portfolio_route_tune(weights, state):
                     ops.append((route, lambda r=route, x=x, layer=layer, m=m, n=n, k=k:
                                 _run((r,), x, layer, m, n, k, state), (route,)))
                 if route == "gemm":
-                    for cfg in _portfolio_gemm_variants(layer, m, n):
+                    for cfg in _portfolio_gemm_variants(layer, m, n, state.get("nsm", 132)):
                         ops.append((f"gemm_{cfg[0]}_{cfg[1]}_{cfg[2]}",
                                     lambda cfg=cfg, x=x, layer=layer, m=m, n=n, k=k:
                                         _run_gemm_cfg(x, layer, m, n, k, state, cfg),

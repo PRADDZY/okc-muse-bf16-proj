@@ -207,3 +207,17 @@ This is an offline code change only: no compile, test, or OKC run has been made
 on it. The best scored `submission.py` remains untouched. A live read at
 2026-10-30 14:00 UTC still showed Muse at 20/20 checks and 10/10 scored runs,
 with zero remaining. Recheck quota before an official H200 evaluation.
+
+## Offline liveness audit (2026-10-30 14:27 UTC)
+
+Static inspection of the `gemm90_kernel` split-K epilogue found that NWG=1
+portfolio candidates were reusing split counts selected for NWG=2. The kernel
+waits on a monotonic counter until every split for an output block has arrived;
+an oversubscribed grid can leave resident CTAs waiting for unscheduled CTAs.
+The route-grid candidate now derives its NWG=1 split ceiling from the actual
+device SM count (`state["nsm"]`), also caps it at the parent's allocated
+workspace limit, and enumerates only split counts from 1 through that ceiling.
+On H200 (132 SMs), the safe ceilings are 3 for qkv_gate, 2 for pooler, and 1
+for o/unpooler. The proven `submission.py` is unchanged. This is a static
+liveness fix, not a measured speedup; no compilation, tests, or OKC runs were
+performed, and Muse quota remains exhausted until the next reset.

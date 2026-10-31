@@ -95,3 +95,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one full Daytona H200 30-shape run with all correctness, route, manifest, A/A, and paired-CI gates; reject on any invalid gate or unless paired aggregate gain is >=1.5%, its 95% CI is wholly above 1.0, and A/A calibration passes. No official OKC call.
 - **Result:** extension compilation and the `UInt32` binding succeeded. All prior cases passed, but the fused unpooler M=256 kernel raised `CUDA_ERROR_LAUNCH_FAILED`; the candidate and A/A timing gates stopped, so no performance score exists. Artifact: `profiles/daytona_full_20261031T214812Z.json` and `.log`. Sandbox deletion completed.
 - **Decision:** no performance conclusion. Debug the fused kernel's launch/synchronization/shared-memory path from the captured source and logs before spending another H200 run; do not run official OKC.
+
+## Iteration 6 — Fused ANS runtime-failure isolation
+
+- **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; isolated ANS candidate `submission.unpooler256_ans.py`.
+- **Mechanism:** validate every encoded tile/lane by decoding its rANS stream on CPU during preparation, then run only the scored unpooler M=256 case under Compute Sanitizer `synccheck`. This separates stream underflow/corruption from device synchronization faults without timing a broken candidate.
+- **Prediction:** either preparation reports the exact tile/lane/symbol that exhausts or mismatches its stream, or sanitizer gives device-side evidence for the launch failure. No performance claim.
+- **Budget/kill:** one targeted H200 diagnostic sandbox; stop this candidate family if host round-trip is exact and sanitizer reports no actionable source fault. No OKC call.

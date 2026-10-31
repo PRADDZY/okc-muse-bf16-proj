@@ -6708,6 +6708,38 @@ std::vector<at::Tensor> ans_pack(at::Tensor words) {
     }
   }
   offp[ntile] = cursor;
+  // Validate the exact byte stream against the decoder recurrence before it
+  // is moved to the GPU. This is preparation-only and catches entropy-stream
+  // corruption separately from a device-side address/barrier fault.
+  for (int tile = 0; tile < ntile; ++tile) {
+    const int tile_n = tile / tiles_k, tile_k = tile % tiles_k;
+    for (int lane = 0; lane < 32; ++lane) {
+      uint64_t state = (uint32_t)statep[tile * 32 + lane];
+      const int byte_len = (int)lenp[tile * 32 + lane];
+      int byte_pos = 0;
+      for (int j = 0; j < 128; ++j) {
+        const uint32_t slot = (uint32_t)state & 1023u;
+        const uint32_t entry = lut[slot];
+        const uint32_t sym = entry & 255u;
+        const uint32_t f = (entry >> 8) & 2047u;
+        const uint32_t c = entry >> 19;
+        state = f * (state >> 10) + slot - c;
+        if (state < rans_l) {
+          TORCH_CHECK(byte_pos < byte_len, "ANS host round-trip exhausted lane stream: tile=", tile,
+                      " lane=", lane, " symbol=", j);
+          state = (state << 8) | outp[offp[tile] + byte_pos * 32 + lane];
+          ++byte_pos;
+        }
+        const int q = lane + 32 * j;
+        const int row = q >> 6, col = q & 63;
+        const uint16_t original = (uint16_t)src[(tile_n * 64 + row) * k + tile_k * 64 + col];
+        TORCH_CHECK(sym == (original >> 8), "ANS host round-trip symbol mismatch: tile=", tile,
+                    " lane=", lane, " symbol=", j);
+      }
+      TORCH_CHECK(byte_pos == byte_len, "ANS host round-trip left lane bytes unused: tile=", tile,
+                  " lane=", lane, " consumed=", byte_pos, " length=", byte_len);
+    }
+  }
   auto streams = stream_buf.narrow(0, 0, cursor).contiguous();
   auto lookup = at::empty({1024}, at::TensorOptions().dtype(at::kUInt32));
   std::copy(lut.begin(), lut.end(), lookup.data_ptr<uint32_t>());

@@ -37,6 +37,7 @@ FILES = (
     "tools/daytona_benchmark_helpers.py",
     "tools/daytona_full_benchmark.py",
     "tools/daytona_ncu_cases.py",
+    "tools/daytona_ans_probe.py",
 )
 REMOTE_HOME = "/home/daytona"
 REMOTE_DIR = f"{REMOTE_HOME}/okc-full-benchmark"
@@ -117,6 +118,8 @@ def main() -> int:
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
                         help="profile selected candidate cases with Nsight Compute")
+    parser.add_argument("--ans-probe", action="store_true",
+                        help="run the deterministic unpooler M=256 probe under Compute Sanitizer synccheck")
     parser.add_argument("--profile-case", choices=(
         "qkv1", "o1", "pooler1", "unpooler1", "qkv8", "o8", "pooler8", "unpooler8",
         "qkv16", "o16", "pooler16", "unpooler16", "router16",
@@ -135,6 +138,8 @@ def main() -> int:
             require_unpooler256_ans=args.require_unpooler256_ans)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.ans_probe and (args.probe_ncu or args.profile_ncu or args.aa_control or args.control):
+        parser.error("--ans-probe cannot be combined with NCU profiling or multi-arm controls")
     extra_files = [ROOT / args.candidate]
     if args.control:
         extra_files.append(ROOT / args.control)
@@ -236,7 +241,16 @@ def main() -> int:
             setup_log = "flashinfer install:\n" + (install.result or "")
             if install.exit_code != 0:
                 raise RuntimeError(f"FlashInfer installation failed: {(install.result or '')[-2000:]}")
-        if args.probe_ncu:
+        if args.ans_probe:
+            command = (
+                f"bash -lc 'compute-sanitizer --tool synccheck --error-exitcode 1 "
+                f"python -u {REMOTE_DIR}/tools/daytona_ans_probe.py --candidate {args.candidate} "
+                f"> {REMOTE_LOG} 2>&1; status=$?; "
+                f"printf \"%s\\n\" \"{{\\\"diagnostic\\\":\\\"ans_probe\\\",\\\"exit_code\\\":$status}}\" > {REMOTE_JSON}; "
+                f"echo $status > {REMOTE_EXIT}' </dev/null >/dev/null 2>&1 & echo ans_probe_pid:$!"
+            )
+            print("bundle_uploaded; starting Compute Sanitizer synccheck for unpooler M=256", flush=True)
+        elif args.probe_ncu:
             command = (
                 f"bash -lc '{{ command -v ncu || true; ncu --version 2>&1 || true; "
                 f"cat /etc/os-release; "

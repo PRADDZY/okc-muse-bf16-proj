@@ -213,6 +213,8 @@ def main():
                         help="optional prior candidate to time in the same H200 session")
     parser.add_argument("--aa-control", action="store_true",
                         help="prepare and time the candidate source a second time as an A/A control")
+    parser.add_argument("--freeze-to-incumbent", action="store_true",
+                        help="reuse incumbent route choices and base cuBLASLt plans, preserving candidate's forced pooler256 route")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -265,11 +267,22 @@ def main():
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
+        if args.freeze_to_incumbent and hasattr(module, "_combo_klarge_tune"):
+            # The cuBLASLt plan objects are bound to each module's extension
+            # type. Keep each module's own plans, but skip noisy per-arm retuning
+            # so both sides use the identical base configs in _KLARGE_CONFIGS.
+            module._combo_klarge_tune = lambda weights, state: None
+            print(f"disabled per-arm combo cuBLASLt retuning for {name}", flush=True)
         prep_start = time.monotonic()
         try:
             arm_states[name] = module.prepare(weights)
             prep_seconds = time.monotonic() - prep_start
             CURRENT_RESULT.setdefault("prepare_seconds", {})[name] = prep_seconds
+            choice = arm_states[name].get("choice", {}) if isinstance(arm_states[name], dict) else {}
+            CURRENT_RESULT.setdefault("selected_choices", {})[name] = [
+                {"layer": layer, "m": m, "route": list(route)}
+                for (layer, m), route in sorted(choice.items(), key=lambda item: (item[0][1], item[0][0]))
+            ]
             print(f"prepare_done {name}: {prep_seconds:.2f}s", flush=True)
         except Exception as exc:
             CURRENT_RESULT["prepare_errors"] = CURRENT_RESULT.get("prepare_errors", {})
@@ -277,6 +290,23 @@ def main():
             CURRENT_RESULT["prepare_errors"][name] += "\n" + traceback.format_exc()
             print(f"prepare_failed {name}: {type(exc).__name__}: {exc}", flush=True)
             write_json(output, CURRENT_RESULT)
+
+    if args.freeze_to_incumbent and "incumbent" in arm_states:
+        incumbent_state = arm_states["incumbent"]
+        forced = ("cutlass",)
+        for name in ("candidate", "aa_control"):
+            target = arm_states.get(name)
+            if not isinstance(target, dict):
+                continue
+            for key in ("choice", "choice_alt"):
+                if key in incumbent_state:
+                    target[key] = dict(incumbent_state[key])
+            target.setdefault("choice", {})[("pooler", 256)] = forced
+            CURRENT_RESULT.setdefault("selected_choices", {})[name] = [
+                {"layer": layer, "m": m, "route": list(route)}
+                for (layer, m), route in sorted(target["choice"].items(), key=lambda item: (item[0][1], item[0][0]))
+            ]
+        print("frozen candidate and A/A route choices to incumbent; module-local base cuBLASLt plans retained; pooler m=256=cutlass", flush=True)
 
     enabled = ["sglang_contract"]
     for name, _ in arm_specs:
@@ -375,7 +405,7 @@ def main():
         }
     comparisons = {}
     for reference_arm in ("incumbent", "aa_control", "control"):
-        if reference_arm in enabled_candidates and reference_arm != "candidate":
+        if "candidate" in enabled_candidates and reference_arm in enabled_candidates and reference_arm != "candidate":
             comparisons[f"candidate_vs_{reference_arm}"] = direct_arm_comparison(
                 CURRENT_RESULT["shapes"], "candidate", reference_arm)
     CURRENT_RESULT["paired_comparisons"] = comparisons

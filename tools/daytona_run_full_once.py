@@ -88,6 +88,8 @@ def main() -> int:
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
     parser.add_argument("--aa-control", action="store_true",
                         help="time the candidate source a second time as an A/A arm")
+    parser.add_argument("--freeze-to-incumbent", action="store_true",
+                        help="hold non-tested candidate route/config choices equal to incumbent")
     parser.add_argument("--probe-ncu", action="store_true",
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
@@ -126,7 +128,7 @@ def main() -> int:
         h200 = next((item for item in report.get("capacity", []) if item.get("gpuType") == "H200"), {})
         print(f"capacity observed={report.get('observedAt')} H200 on_demand={h200.get('availableOnDemand')} spot={h200.get('availableSpot')}", flush=True)
         if int(h200.get("availableOnDemand", 0)) < 1:
-            raise RuntimeError("no on-demand H200 capacity; no sandbox was created")
+            print("no immediate H200 capacity; Daytona will queue this on-demand request until capacity frees or its create timeout expires", flush=True)
 
     with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for relative in dict.fromkeys((*FILES, *(str(path.relative_to(ROOT)) for path in extra_files))):
@@ -169,7 +171,7 @@ def main() -> int:
                     ttl_minutes=30,
                     ephemeral=True,
                 ),
-                timeout=900,
+                timeout=1200,
             )
             print(f"sandbox_created id={sandbox.id}", flush=True)
 
@@ -218,6 +220,7 @@ def main() -> int:
             f"--candidate {args.candidate} "
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{'--aa-control ' if args.aa_control else ''}"
+            f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )

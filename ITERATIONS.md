@@ -86,3 +86,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one full Daytona H200 30-shape run with 39-case correctness, explicit observed unpooler M=256 ANS dispatch, source/dispatch manifests, incumbent and A/A controls. Reject on any compile/correctness/manifest failure or unless the paired aggregate is >=1.5%, has a 95% CI above 1.0, and clears A/A calibration. No official OKC call.
 - **Result:** the H200 extension compiled, confirming the missing-specialization fix. Correctness then failed at fused unpooler M=256 because the LUT tensor was allocated as signed `Int32` while `data_ptr<uint32_t>()` requires `UInt32`; candidate/A-A timing was withheld. The run artifact is `profiles/daytona_full_20261031T214318Z.json` and `.log`. Sandbox deletion completed. No performance result and no official OKC call.
 - **Decision:** repair the host LUT dtype explicitly and repeat as a new iteration; do not infer a speedup from compilation or partial correctness.
+
+## Iteration 5 — Fused ANS unpooler M=256 LUT dtype repair
+
+- **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; isolated candidate `submission.unpooler256_ans.py`.
+- **Mechanism:** keep the compiled fused ANS decoder/WGMMA kernel; allocate the packed lookup table with `UInt32` so its tensor dtype matches the CUDA wrapper's `uint32_t*` pointer contract.
+- **Prediction:** candidate and same-source A/A pass all correctness cases, and the explicit `fused_ans_gqx` route is observed at unpooler M=256. Performance remains unknown.
+- **Budget/kill:** one full Daytona H200 30-shape run with all correctness, route, manifest, A/A, and paired-CI gates; reject on any invalid gate or unless paired aggregate gain is >=1.5%, its 95% CI is wholly above 1.0, and A/A calibration passes. No official OKC call.

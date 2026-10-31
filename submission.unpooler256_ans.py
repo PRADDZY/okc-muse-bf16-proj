@@ -6709,8 +6709,8 @@ std::vector<at::Tensor> ans_pack(at::Tensor words) {
   }
   offp[ntile] = cursor;
   auto streams = stream_buf.narrow(0, 0, cursor).contiguous();
-  auto lookup = at::empty({1024}, at::TensorOptions().dtype(at::kInt));
-  std::copy(lut.begin(), lut.end(), lookup.data_ptr<int32_t>());
+  auto lookup = at::empty({1024}, at::TensorOptions().dtype(at::kUInt32));
+  std::copy(lut.begin(), lut.end(), lookup.data_ptr<uint32_t>());
   return {low, offsets, states, lengths, stream_max, streams, lookup};
 }
 """

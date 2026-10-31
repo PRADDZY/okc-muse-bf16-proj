@@ -94,7 +94,9 @@ def main() -> int:
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
                         help="profile selected candidate cases with Nsight Compute")
-    parser.add_argument("--profile-case", choices=("pooler128", "pooler256", "unpooler256", "qkv256"),
+    parser.add_argument("--profile-case", choices=(
+        "qkv1", "o1", "pooler1", "unpooler1", "qkv8", "o8", "pooler8", "unpooler8",
+        "pooler128", "pooler256", "unpooler256", "qkv256"),
                         action="append", default=None)
     args = parser.parse_args()
     extra_files = [ROOT / args.candidate]

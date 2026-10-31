@@ -14,7 +14,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import reference
 
-CASES = {"pooler128": (128, "pooler"), "pooler256": (256, "pooler"),
+CASES = {"qkv1": (1, "qkv_gate"), "o1": (1, "o"), "pooler1": (1, "pooler"),
+         "unpooler1": (1, "unpooler"), "qkv8": (8, "qkv_gate"), "o8": (8, "o"),
+         "pooler8": (8, "pooler"), "unpooler8": (8, "unpooler"),
+         "pooler128": (128, "pooler"), "pooler256": (256, "pooler"),
          "unpooler256": (256, "unpooler"), "qkv256": (256, "qkv_gate")}
 
 

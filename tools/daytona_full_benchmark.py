@@ -37,9 +37,8 @@ EXTENDED_CASES = (
 LOADS = (("decode1", 1), ("decode16", 16), ("decode32", 32),
          ("verify1", 8), ("verify16", 128), ("verify32", 256))
 LAYERS = tuple(reference.LAYERS)
-GRAPH_FIXED_US = 4.0
 L2_FLUSH_BYTES = 128 * 1024 * 1024
-PAIRS_PER_DATASET = 10
+PAIRS_PER_DATASET = 24
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -53,6 +52,23 @@ def import_file(name: str, path: pathlib.Path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def instrument_klarge_plan_builds(module):
+    """Record each exact cuBLASLt config without changing submission.py."""
+    cls = getattr(module, "_KLargeLt", None)
+    if cls is None or not hasattr(cls, "plan"):
+        return {}
+    records = {}
+    original = cls.plan
+
+    def recording_plan(self, mode, m, n, k, cfg):
+        plan = original(self, mode, m, n, k, cfg)
+        records[id(plan[2])] = dict(cfg)
+        return plan
+
+    cls.plan = recording_plan
+    return records
 
 
 def make_sglang_contract_adapter():
@@ -125,8 +141,25 @@ def capture_graph(fn, data):
     return graph, output
 
 
+def calibrate_graph_overhead_us(repetitions=40):
+    """Estimate CUDA graph replay/event overhead as 2*T(single)-T(double)."""
+    singles, doubles = [], []
+    for _ in range(repetitions):
+        one = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(one):
+            torch.cuda._sleep(1)
+        two = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(two):
+            torch.cuda._sleep(1)
+            torch.cuda._sleep(1)
+        singles.append(event_time_us(one, None, None))
+        doubles.append(event_time_us(two, None, None))
+    return max(0.0, 2 * statistics.median(singles) - statistics.median(doubles)), singles, doubles
+
+
 def event_time_us(graph, flush, sink):
-    torch.sum(flush, dim=0, out=sink)
+    if flush is not None:
+        torch.sum(flush, dim=0, out=sink)
     start = torch.cuda.Event(enable_timing=True)
     end = torch.cuda.Event(enable_timing=True)
     start.record()
@@ -214,7 +247,7 @@ def main():
     parser.add_argument("--aa-control", action="store_true",
                         help="prepare and time the candidate source a second time as an A/A control")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
-                        help="reuse incumbent route choices and base cuBLASLt plans, preserving candidate's forced pooler256 route")
+                        help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -229,7 +262,7 @@ def main():
         "notes": [
             "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
             "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
-            "Per replay, a 128 MiB read reduction flushes L2; CUDA graph fixed cost is subtracted from both arms.",
+            "Per replay, a 128 MiB read reduction flushes L2; graph overhead is calibrated from one- and two-node graphs.",
         ],
     }
     baseline_path = ROOT / "baseline.py"
@@ -263,6 +296,7 @@ def main():
         arm_specs.append(("control", args.control))
     if args.aa_control:
         arm_specs.append(("aa_control", args.candidate))
+    plan_records = {}
     for name, filename in arm_specs:
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
@@ -273,6 +307,7 @@ def main():
             # so both sides use the identical base configs in _KLARGE_CONFIGS.
             module._combo_klarge_tune = lambda weights, state: None
             print(f"disabled per-arm combo cuBLASLt retuning for {name}", flush=True)
+        plan_records[name] = instrument_klarge_plan_builds(module)
         prep_start = time.monotonic()
         try:
             arm_states[name] = module.prepare(weights)
@@ -293,20 +328,46 @@ def main():
 
     if args.freeze_to_incumbent and "incumbent" in arm_states:
         incumbent_state = arm_states["incumbent"]
-        forced = ("cutlass",)
-        for name in ("candidate", "aa_control"):
+        selected = {
+            key: plan_records["incumbent"][id(plan[2])]
+            for key, plan in incumbent_state.get("klarge_plans", {}).items()
+            if id(plan[2]) in plan_records.get("incumbent", {})
+        }
+        CURRENT_RESULT["frozen_klarge_configs"] = {
+            f"{layer}:{m}": dict(cfg) for (layer, m), cfg in selected.items()
+        }
+        for name, _ in arm_specs:
+            if name == "incumbent" or name not in arm_states:
+                continue
+            module, target = arms[name], arm_states[name]
+            if not isinstance(target, dict) or "klarge_plans" not in target:
+                continue
+            for (layer, m), cfg in selected.items():
+                if (layer, m) not in target["klarge_plans"]:
+                    continue
+                mode, _ = module._KLARGE_CONFIGS[(layer, m)]
+                n, k = target["raw"][layer].shape
+                target["klarge_plans"][(layer, m)] = target["klarge_lt"].plan(
+                    mode, m, n, k, dict(cfg))
+            CURRENT_RESULT.setdefault("frozen_plan_rebuilds", []).append(name)
+        print("rebuilt candidate cuBLASLt plans from incumbent's selected configurations", flush=True)
+
+    if args.freeze_to_incumbent and "incumbent" in arm_states:
+        incumbent_state = arm_states["incumbent"]
+        for name, _ in arm_specs:
+            if name == "incumbent":
+                continue
             target = arm_states.get(name)
             if not isinstance(target, dict):
                 continue
             for key in ("choice", "choice_alt"):
                 if key in incumbent_state:
                     target[key] = dict(incumbent_state[key])
-            target.setdefault("choice", {})[("pooler", 256)] = forced
             CURRENT_RESULT.setdefault("selected_choices", {})[name] = [
                 {"layer": layer, "m": m, "route": list(route)}
                 for (layer, m), route in sorted(target["choice"].items(), key=lambda item: (item[0][1], item[0][0]))
             ]
-        print("frozen candidate and A/A route choices to incumbent; module-local base cuBLASLt plans retained; pooler m=256=cutlass", flush=True)
+        print("copied incumbent route choices; large cuBLASLt plans were rebuilt from incumbent selections", flush=True)
 
     enabled = ["sglang_contract"]
     for name, _ in arm_specs:
@@ -353,6 +414,14 @@ def main():
     flush = flush.view(-1, 1024)
     sink = torch.empty((1024,), dtype=torch.float32, device="cuda")
     torch.cuda.synchronize()
+    overhead_us, overhead_single, overhead_double = calibrate_graph_overhead_us()
+    CURRENT_RESULT["graph_overhead_calibration"] = {
+        "method": "2*median(single-node graph replay)-median(two-node graph replay)",
+        "overhead_us": overhead_us,
+        "single_samples_us": overhead_single,
+        "double_samples_us": overhead_double,
+    }
+    print(f"calibrated_graph_overhead_us={overhead_us:.4f}", flush=True)
     for _, m in LOADS:
         for layer in LAYERS:
             baseline_samples = []
@@ -377,11 +446,11 @@ def main():
                         for name in order:
                             t_candidates[name] = event_time_us(
                                 graphs[(name, m, layer, dataset_index)], flush, sink)
-                    baseline_samples.append(max(0.05, base_us - GRAPH_FIXED_US))
+                    baseline_samples.append(max(0.05, base_us - overhead_us))
                     for name, candidate_us in t_candidates.items():
-                        cand_adjusted = max(0.05, candidate_us - GRAPH_FIXED_US)
+                        cand_adjusted = max(0.05, candidate_us - overhead_us)
                         arm_samples[name].append(cand_adjusted)
-                        ratios[name].append(max(1e-6, base_us - GRAPH_FIXED_US) / cand_adjusted)
+                        ratios[name].append(max(1e-6, base_us - overhead_us) / cand_adjusted)
             baseline_median = statistics.median(baseline_samples)
             row = {"m": m, "layer": layer, "baseline_median_us": baseline_median,
                    "baseline_samples_us": baseline_samples,

@@ -20,7 +20,7 @@ from daytona import (
 )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-IMAGE = "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-devel"
+IMAGE = "lmsysorg/sglang:dev-muse-spark-open"
 FILES = (
     "submission.py",
     "submission.pilot_wide.py",
@@ -188,10 +188,6 @@ def main() -> int:
         )
         if unpack.exit_code != 0:
             raise RuntimeError(f"bundle extraction failed: {unpack.result[-2000:]}")
-        if not args.probe_ncu:
-            install = sandbox.process.exec("python -m pip install --no-deps --break-system-packages --no-cache-dir flashinfer-python", timeout=180)
-            print(f"flashinfer_install_exit={install.exit_code} tail={(install.result or '')[-1000:]}", flush=True)
-
         if args.probe_ncu:
             command = (
                 f"bash -lc '{{ command -v ncu || true; ncu --version 2>&1 || true; "

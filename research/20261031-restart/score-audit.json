@@ -1,0 +1,348 @@
+{
+  "warning": "Scenarios are score arithmetic on a historical official profile, not predictions or new GPU measurements. Published floors assume uncompressed weights and ideal bandwidth.",
+  "official_job": "eeffc67036b44877",
+  "reconstructed_score": 1.5774450946600214,
+  "reported_score": 1.5774450946600211,
+  "leaderboard_fifth": 1.6362658255265967,
+  "required_relative_speedup_pct": 3.7288607423292097,
+  "required_aggregate_time_reduction_pct": 3.5948150935466217,
+  "official_load_totals_us_weighted": {
+    "decode 1": [
+      3618.8159259036183,
+      2025.2551431869065
+    ],
+    "decode 16": [
+      4699.103981256485,
+      2854.9344116011393
+    ],
+    "decode 32": [
+      4789.376120083034,
+      3164.3204275770427
+    ],
+    "verify 1": [
+      4696.128045208752,
+      2211.122100557205
+    ],
+    "verify 16": [
+      5344.89584621042,
+      4108.650344480935
+    ],
+    "verify 32": [
+      6320.0319381430745,
+      5045.0466676440055
+    ]
+  },
+  "official_replay_overhead_us_range": [
+    3.840000368654728,
+    4.3840003199875355
+  ],
+  "scenarios": {
+    "pooler_m256_20pct_less_time": 1.5939650888406995,
+    "all_small_m_6pct_less_time": 1.6438758531813413,
+    "all_large_m_12pct_less_time": 1.64611445220647,
+    "all_shapes_5pct_less_time": 1.6604685206947594,
+    "small_4pct_large_5pct_less_time": 1.6489173769009546
+  },
+  "shape_sensitivity": [
+    {
+      "m": 1,
+      "layer": "qkv_gate",
+      "load": "decode 1",
+      "ours_us": 8.369278829124127,
+      "baseline_us": 13.791999779641628,
+      "published_uncompressed_floor_us": 7.868693333333334,
+      "load_time_share": 0.25621230448484195,
+      "aggregate_gain_if_one_us_saved_pct": 0.5195417325907448
+    },
+    {
+      "m": 1,
+      "layer": "o",
+      "load": "decode 1",
+      "ours_us": 4.685067973309497,
+      "baseline_us": 6.575999781489372,
+      "published_uncompressed_floor_us": 3.499093333333333,
+      "load_time_share": 0.14342598527517061,
+      "aggregate_gain_if_one_us_saved_pct": 0.5195417325907448
+    },
+    {
+      "m": 1,
+      "layer": "pooler",
+      "load": "decode 1",
+      "ours_us": 13.089306322493353,
+      "baseline_us": 21.071999799460173,
+      "published_uncompressed_floor_us": 13.986133333333333,
+      "load_time_share": 0.40070852046699035,
+      "aggregate_gain_if_one_us_saved_pct": 0.5195417325907448
+    },
+    {
+      "m": 1,
+      "layer": "unpooler",
+      "load": "decode 1",
+      "ours_us": 3.1937708021828333,
+      "baseline_us": 6.815999746322632,
+      "published_uncompressed_floor_us": 1.74976,
+      "load_time_share": 0.09777226854673955,
+      "aggregate_gain_if_one_us_saved_pct": 0.5195417325907448
+    },
+    {
+      "m": 1,
+      "layer": "router",
+      "load": "decode 1",
+      "ours_us": 3.3279816081628733,
+      "baseline_us": 10.111999697983265,
+      "published_uncompressed_floor_us": 1.7512533333333333,
+      "load_time_share": 0.10188092122625754,
+      "aggregate_gain_if_one_us_saved_pct": 0.5195417325907448
+    },
+    {
+      "m": 16,
+      "layer": "qkv_gate",
+      "load": "decode 16",
+      "ours_us": 9.089850099088588,
+      "baseline_us": 13.75999953597784,
+      "published_uncompressed_floor_us": 7.934293333333334,
+      "load_time_share": 0.19740233045403793,
+      "aggregate_gain_if_one_us_saved_pct": 0.36660479288366243
+    },
+    {
+      "m": 16,
+      "layer": "o",
+      "load": "decode 16",
+      "ours_us": 5.299458944773847,
+      "baseline_us": 6.752000655978918,
+      "published_uncompressed_floor_us": 3.556693333333333,
+      "load_time_share": 0.115087216449119,
+      "aggregate_gain_if_one_us_saved_pct": 0.36660479288366243
+    },
+    {
+      "m": 16,
+      "layer": "pooler",
+      "load": "decode 16",
+      "ours_us": 13.464616738247209,
+      "baseline_us": 21.40799956396222,
+      "published_uncompressed_floor_us": 14.062933333333334,
+      "load_time_share": 0.2924082018763929,
+      "aggregate_gain_if_one_us_saved_pct": 0.36660479288366243
+    },
+    {
+      "m": 16,
+      "layer": "unpooler",
+      "load": "decode 16",
+      "ours_us": 13.506384570401735,
+      "baseline_us": 18.6399994418025,
+      "published_uncompressed_floor_us": 14.062933333333334,
+      "load_time_share": 0.2933152649539395,
+      "aggregate_gain_if_one_us_saved_pct": 0.36660479288366243
+    },
+    {
+      "m": 16,
+      "layer": "router",
+      "load": "decode 16",
+      "ours_us": 4.687018866861836,
+      "baseline_us": 15.23200049996376,
+      "published_uncompressed_floor_us": 1.805653333333333,
+      "load_time_share": 0.10178698626651066,
+      "aggregate_gain_if_one_us_saved_pct": 0.36660479288366243
+    },
+    {
+      "m": 32,
+      "layer": "qkv_gate",
+      "load": "decode 32",
+      "ours_us": 9.979203620201002,
+      "baseline_us": 14.080000575631857,
+      "published_uncompressed_floor_us": 8.004266666666668,
+      "load_time_share": 0.19552717198309028,
+      "aggregate_gain_if_one_us_saved_pct": 0.3303437898392714
+    },
+    {
+      "m": 32,
+      "layer": "o",
+      "load": "decode 32",
+      "ours_us": 5.898735574058233,
+      "baseline_us": 6.783999968320131,
+      "published_uncompressed_floor_us": 3.6181333333333336,
+      "load_time_share": 0.11557666613164325,
+      "aggregate_gain_if_one_us_saved_pct": 0.3303437898392714
+    },
+    {
+      "m": 32,
+      "layer": "pooler",
+      "load": "decode 32",
+      "ours_us": 15.178998875190395,
+      "baseline_us": 22.17600028961897,
+      "published_uncompressed_floor_us": 14.144853333333334,
+      "load_time_share": 0.2974091757775663,
+      "aggregate_gain_if_one_us_saved_pct": 0.3303437898392714
+    },
+    {
+      "m": 32,
+      "layer": "unpooler",
+      "load": "decode 32",
+      "ours_us": 14.695716019249407,
+      "baseline_us": 18.912000581622124,
+      "published_uncompressed_floor_us": 14.144853333333334,
+      "load_time_share": 0.28793999029078404,
+      "aggregate_gain_if_one_us_saved_pct": 0.3303437898392714
+    },
+    {
+      "m": 32,
+      "layer": "router",
+      "load": "decode 32",
+      "ours_us": 5.284772162543584,
+      "baseline_us": 15.296000521630049,
+      "published_uncompressed_floor_us": 1.8636799999999998,
+      "load_time_share": 0.10354699581691611,
+      "aggregate_gain_if_one_us_saved_pct": 0.3303437898392714
+    },
+    {
+      "m": 8,
+      "layer": "qkv_gate",
+      "load": "verify 1",
+      "ours_us": 9.040189810184307,
+      "baseline_us": 14.207999221980572,
+      "published_uncompressed_floor_us": 7.899306666666666,
+      "load_time_share": 0.25348747954270934,
+      "aggregate_gain_if_one_us_saved_pct": 0.47513672932364415
+    },
+    {
+      "m": 8,
+      "layer": "o",
+      "load": "verify 1",
+      "ours_us": 5.148574343215303,
+      "baseline_us": 6.848000921308994,
+      "published_uncompressed_floor_us": 3.5259733333333334,
+      "load_time_share": 0.1443663419577359,
+      "aggregate_gain_if_one_us_saved_pct": 0.47513672932364415
+    },
+    {
+      "m": 8,
+      "layer": "pooler",
+      "load": "verify 1",
+      "ours_us": 13.7292270510418,
+      "baseline_us": 21.631999872624874,
+      "published_uncompressed_floor_us": 14.021973333333333,
+      "load_time_share": 0.38496837282305,
+      "aggregate_gain_if_one_us_saved_pct": 0.47513672932364415
+    },
+    {
+      "m": 8,
+      "layer": "unpooler",
+      "load": "verify 1",
+      "ours_us": 3.912738098612505,
+      "baseline_us": 6.912000011652708,
+      "published_uncompressed_floor_us": 1.7646933333333334,
+      "load_time_share": 0.10971341747832127,
+      "aggregate_gain_if_one_us_saved_pct": 0.47513672932364415
+    },
+    {
+      "m": 8,
+      "layer": "router",
+      "load": "verify 1",
+      "ours_us": 3.832530383352622,
+      "baseline_us": 26.144000701606274,
+      "published_uncompressed_floor_us": 1.7766399999999998,
+      "load_time_share": 0.10746438819818355,
+      "aggregate_gain_if_one_us_saved_pct": 0.47513672932364415
+    },
+    {
+      "m": 128,
+      "layer": "qkv_gate",
+      "load": "verify 16",
+      "ours_us": 13.939264919732047,
+      "baseline_us": 17.055999487638474,
+      "published_uncompressed_floor_us": 8.424106666666667,
+      "load_time_share": 0.21034508964343854,
+      "aggregate_gain_if_one_us_saved_pct": 0.25374017309236496
+    },
+    {
+      "m": 128,
+      "layer": "o",
+      "load": "verify 16",
+      "ours_us": 6.631449346471489,
+      "baseline_us": 7.4720000848174095,
+      "published_uncompressed_floor_us": 3.9867733333333333,
+      "load_time_share": 0.10006932325928425,
+      "aggregate_gain_if_one_us_saved_pct": 0.25374017309236496
+    },
+    {
+      "m": 128,
+      "layer": "pooler",
+      "load": "verify 16",
+      "ours_us": 20.46118762114671,
+      "baseline_us": 25.26399912312627,
+      "published_uncompressed_floor_us": 14.636373333333333,
+      "load_time_share": 0.30876164339834167,
+      "aggregate_gain_if_one_us_saved_pct": 0.25374017309236496
+    },
+    {
+      "m": 128,
+      "layer": "unpooler",
+      "load": "verify 16",
+      "ours_us": 19.1224869001224,
+      "baseline_us": 20.12800006195903,
+      "published_uncompressed_floor_us": 14.636373333333333,
+      "load_time_share": 0.28856049758533797,
+      "aggregate_gain_if_one_us_saved_pct": 0.25374017309236496
+    },
+    {
+      "m": 128,
+      "layer": "router",
+      "load": "verify 16",
+      "ours_us": 6.114165155768239,
+      "baseline_us": 16.287998761981726,
+      "published_uncompressed_floor_us": 2.21184,
+      "load_time_share": 0.09226344611359755,
+      "aggregate_gain_if_one_us_saved_pct": 0.25374017309236496
+    },
+    {
+      "m": 256,
+      "layer": "qkv_gate",
+      "load": "verify 32",
+      "ours_us": 17.75950908699638,
+      "baseline_us": 19.744000397622585,
+      "published_uncompressed_floor_us": 9.771159166835186,
+      "load_time_share": 0.2182516111209681,
+      "aggregate_gain_if_one_us_saved_pct": 0.20630283561495766
+    },
+    {
+      "m": 256,
+      "layer": "o",
+      "load": "verify 32",
+      "ours_us": 8.922981710305745,
+      "baseline_us": 9.52000031247735,
+      "published_uncompressed_floor_us": 4.478293333333333,
+      "load_time_share": 0.1096570363931455,
+      "aggregate_gain_if_one_us_saved_pct": 0.20630283561495766
+    },
+    {
+      "m": 256,
+      "layer": "pooler",
+      "load": "verify 32",
+      "ours_us": 24.65376174555456,
+      "baseline_us": 31.15199925377965,
+      "published_uncompressed_floor_us": 17.37094962992922,
+      "load_time_share": 0.3029770245788817,
+      "aggregate_gain_if_one_us_saved_pct": 0.20630283561495766
+    },
+    {
+      "m": 256,
+      "layer": "unpooler",
+      "load": "verify 32",
+      "ours_us": 22.99490169548449,
+      "baseline_us": 24.176000151783228,
+      "published_uncompressed_floor_us": 17.37094962992922,
+      "load_time_share": 0.2825908260202121,
+      "aggregate_gain_if_one_us_saved_pct": 0.20630283561495766
+    },
+    {
+      "m": 256,
+      "layer": "router",
+      "load": "verify 32",
+      "ours_us": 7.0405662075298885,
+      "baseline_us": 17.34399888664484,
+      "published_uncompressed_floor_us": 2.6760533333333334,
+      "load_time_share": 0.08652350188679266,
+      "aggregate_gain_if_one_us_saved_pct": 0.20630283561495766
+    }
+  ]
+}

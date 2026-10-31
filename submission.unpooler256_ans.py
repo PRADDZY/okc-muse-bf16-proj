@@ -6951,7 +6951,11 @@ def _ans_get_ext():
             raise RuntimeError("fused ANS prototype requires Hopper or newer")
         arch = f"{major}{minor}a"
         shared = CUDA_SRC.replace("@@MBAR@@", MBAR_HELPERS).replace("@@BODY@@", WG_HELPERS)
-        cuda_src = shared + MAP_SRC + GQX_SRC.replace("@@GQX_DISPATCH@@", "") + ANS_GQX_SRC
+        # The fused ANS kernel instantiates the existing SS-WGMMA path at
+        # BN=256.  Unlike the normal extension assembly, this standalone
+        # extension must inject that specialization explicitly.
+        cuda_src = (shared + MAP_SRC + wgmma_ss_defs([256])
+                    + GQX_SRC.replace("@@GQX_DISPATCH@@", "") + ANS_GQX_SRC)
         cpp = "#include <torch/extension.h>\nvoid ans_gqx(at::Tensor low, at::Tensor offsets, at::Tensor states, at::Tensor lengths, at::Tensor streams, at::Tensor lut, at::Tensor x, at::Tensor out);"
         _ANS_EXT = load_inline(
             name="okc_ans_fused_" + _hashlib.sha256(cuda_src.encode()).hexdigest()[:12],

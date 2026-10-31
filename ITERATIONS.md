@@ -77,3 +77,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Therefore the candidate's `1.005255` ratio is not evidence that the plan caused a gain; independent prepare/autotune and arm-order effects can produce that apparent shift. The existing candidate/A-A control alone did not calibrate this source-identical arm bias.
 - **Final decision:** reject the M=128 plan as unproven and below the +1.5% threshold. Restore `solution/submission.py` to the protected incumbent source. Keep its source, timings, and artifacts in history for audit; no official OKC check was run.
 - **Measurement implication:** future promotion requires a source-identical A/A calibration in the same run or a design that shares/fixes prepared dispatch across arms, in addition to the existing correctness, paired timing, and aggregate gates.
+
+## Iteration 4 — Fused ANS unpooler M=256 compile repair
+
+- **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; candidate is isolated in `submission.unpooler256_ans.py`.
+- **Mechanism:** preserve the prototype's warp-cooperative rANS decode directly into the shared-memory BF16 WGMMA operand, then inject the missing generated SS-WGMMA BN=256 specialization into its standalone CUDA extension. This repairs the previous compile failure without changing the fused data path or math.
+- **Prediction:** compile and pass all correctness gates; performance is unknown. A win large enough to affect the score is plausible only if fused decode overlaps with HBM reads and WGMMA; this experiment is a feasibility screen, not a top-five claim.
+- **Budget/kill:** one full Daytona H200 30-shape run with 39-case correctness, explicit observed unpooler M=256 ANS dispatch, source/dispatch manifests, incumbent and A/A controls. Reject on any compile/correctness/manifest failure or unless the paired aggregate is >=1.5%, has a 95% CI above 1.0, and clears A/A calibration. No official OKC call.

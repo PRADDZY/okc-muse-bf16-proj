@@ -386,3 +386,19 @@ used inside `gemm90_kernel`; `_run_gemm_cfg` also passes `state["dummy"]` for
 `Wst`. Toggling the flag would compile a duplicate kernel, not a different
 load path. Do not count or run this as an experiment until a real alternate
 load implementation exists.
+
+## Daytona screening update (2026-10-31 14:11 UTC)
+
+The top-five incumbent remains `submission.py`; no official check was used. Three full H200 artifacts and paired intervals are recorded in `research/20261031-restart/RESTART_FINDINGS.md`.
+
+- Reject all-small-M FlashInfer TinyGEMM: paired six-load ratio `0.84442` versus the incumbent (95% CI `[0.84186, 0.84648]`). It is not viable.
+- Do not promote `submission.route_portfolio.py`: with FlashInfer installed and CUTLASS available, the paired estimate is only `+0.12%`, with a CI spanning a regression. Retain the first no-FlashInfer run as an incomplete environment result.
+- Public leaderboard at 2026-10-31 14:10 UTC: PRADDZY rank 43, `1.577445x`; fifth place `1.636266x`, about `+3.73%` required. Before an official check, require 39/39 correctness, at least `+1.5%` paired aggregate gain, and a paired 95% interval wholly above 1.0. The check gate alone does not imply top-five readiness.
+- Alygg77 and Lee101 have measured same-task H200 results that disfavor repeating low-M c12 and M>=128 RS-WGMMA decoding. Lee101's M=128 RS-WGMMA variants were 1.6-1.7x slower than cuBLAS; its M=32 qkv gain was marginal and v26-v30 aggregate results remained in noise. Defer M=256 ANS until a materially different fused decode/compute design has a defensible path to the Daytona gate.
+- Continue screening isolated candidates on Daytona against the official per-shape timing and A/A band. Keep candidate code separate from `submission.py`. Notify the user before any `okc check` or `okc submit`; no candidate in this batch qualifies.
+
+Artifacts:
+
+- TinyGEMM: `profiles/daytona_full_20261031T135425Z.json` and `.log`.
+- Portfolio without FlashInfer: `profiles/daytona_full_20261031T140006Z.json` and `.log`.
+- Portfolio with FlashInfer: `profiles/daytona_full_20261031T140311Z.json` and `.log`.

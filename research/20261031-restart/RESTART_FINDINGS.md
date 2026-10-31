@@ -38,5 +38,19 @@ Snapshot: 2026-10-31. The leaderboard and API are volatile; refresh before an of
 
 ## Current implementation state
 
-- Branch `experiment/top5-restart-20261031` retains the incumbent path and adds a small-M FlashInfer candidate, calibrated graph-overhead measurement, plan-aware cuBLASLt matching, small-M NCU cases, and an offline scoring audit.
-- The tinygemm candidate and H200 validation remain unmeasured until a successful run on the challenge image. No new OKC quota has been used.
+- Branch `experiment/top5-restart-20261031` retains the incumbent path and adds calibrated graph-overhead measurement, plan-aware cuBLASLt matching, small-M NCU cases, and an offline scoring audit. `submission.py` remains the incumbent; experiment files are separate.
+
+## Daytona screening and public H200 evidence (2026-10-31 14:11 UTC)
+
+No OKC check or submission was run. Three off-board H200 full benchmarks passed all 39 correctness cases for every timed arm; each used the per-shape replay-overhead reference from official job `eeffc67036b44877`.
+
+- FlashInfer TinyGEMM on all four BF16 M=1/8 projections: candidate-vs-incumbent paired six-load ratio `0.84442`, 95% CI `[0.84186, 0.84648]`; candidate-vs-A/A ratio `1.00120`, CI `[0.99858, 1.00311]`. Reject this candidate; it regressed the M=1/8 projections, especially O and unpooler.
+- `submission.route_portfolio.py` without FlashInfer: optional CUTLASS route was unavailable. Paired ratio `1.00241`, CI `[0.99937, 1.00502]`; inconclusive and not a complete environment test. Artifact: `profiles/daytona_full_20261031T140006Z.json`.
+- Same route portfolio with FlashInfer installed: optional routes, including CUTLASS, were eligible. Paired ratio `1.00120`, CI `[0.99893, 1.00531]`; no measurable gain. Candidate local score estimate was `1.70526x` versus same-run incumbent `1.69866x`, but the paired interval includes 1 and the source-identical A/A arm scored `1.70985x`. Do not treat standalone local scores as evidence of a gain. Artifact: `profiles/daytona_full_20261031T140311Z.json`.
+- The correctly composed TinyGEMM artifact is `profiles/daytona_full_20261031T135425Z.json`; its candidate source hash is `5b90715a65c36cf62540cb8d0c045175fc70a57d5ef15e8ec54172d6a7f01c84`.
+
+The live public leaderboard GET at 2026-10-31 14:10 UTC placed PRADDZY 43rd at `1.5774451x`; fifth place was `1.6362658x`, a `3.7289%` speedup gap. No OKC check was consumed. Require 39/39 correctness, at least a 1.5% paired aggregate improvement, and a paired 95% interval wholly above 1.0 before asking to use an official check. This screening gate does not imply that +1.5% reaches the +3.73% top-five gap.
+
+New same-task public H200 results lower the priority of repeating compressed GEMM routes. Alygg77 reports large-M in-register decode losses and only about 0.5-1% realistic aggregate gain from low-M compression. Lee101 reports its RS-WGMMA 12-bit M=128 paths at 1.6-1.7x slower than cuBLAS, M=32 qkv only marginally faster, and v26-v30 aggregate results within noise of its incumbent. Do not repeat in-register c12 M>=128 or split-K RS-WGMMA attempts. Defer the M=256 ANS pilot unless it uses a materially different fused decode/compute design with a credible route to the Daytona check gate. Keep `submission.py` untouched while screening.
+
+Sources: [Alygg77 measured H200 facts](https://github.com/alygg77/okc-muse-spark-kernels/blob/main/docs/H200_MEASURED_FACTS.md), [Alygg77 negative results](https://github.com/alygg77/okc-muse-spark-kernels/blob/main/docs/NEGATIVE_RESULTS.md), [Lee101 BF16 gap analysis](https://github.com/lee101/openkernels/blob/main/docs/bf16_gap_analysis.md), [Nathen Fernandes's measured H200 solution](https://github.com/NathenFernandes/muse-bf16-proj).

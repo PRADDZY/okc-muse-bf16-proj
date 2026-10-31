@@ -22,6 +22,16 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import reference
+from tools.daytona_benchmark_helpers import (
+    compare_effective_manifests,
+    dispatch_state_snapshot,
+    effective_manifest,
+    freeze_dispatch_state,
+    jsonable,
+    project_overhead_samples,
+    confidence_interval_within_bounds,
+    validity_summary,
+)
 
 EXTENDED_CASES = (
     (1, "qkv_gate", "normal"),
@@ -71,6 +81,85 @@ def instrument_klarge_plan_builds(module):
     return records
 
 
+def current_plan_configs(state, records):
+    """Describe active plans using configs captured when each plan was built."""
+    result = {}
+    if not isinstance(state, dict):
+        return result
+    for (layer, m), plan in state.get("klarge_plans", {}).items():
+        try:
+            mode = plan[0]
+            config = records.get(id(plan[2]))
+        except (IndexError, TypeError):
+            mode, config = None, None
+        result[f"{layer}:{m}"] = {
+            "mode": mode,
+            "config": dict(config) if config is not None else None,
+            "introspectable": config is not None,
+        }
+    return result
+
+
+def freeze_arm_to_reference(reference_state, reference_records, target_state,
+                            target_records):
+    """Rebuild local plans, then copy the reference's complete dispatch state."""
+    rebuilt = []
+    reference_plans = reference_state.get("klarge_plans", {})
+    target_plans = target_state.get("klarge_plans", {})
+    target_lt = target_state.get("klarge_lt")
+    for key, reference_plan in reference_plans.items():
+        if key not in target_plans or target_lt is None:
+            continue
+        config = reference_records.get(id(reference_plan[2]))
+        if config is None:
+            continue
+        layer, m = key
+        if layer not in target_state.get("raw", {}):
+            continue
+        n, k = target_state["raw"][layer].shape
+        mode = reference_plan[0]
+        target_plans[key] = target_lt.plan(mode, m, n, k, dict(config))
+        target_records[id(target_plans[key][2])] = dict(config)
+        rebuilt.append(f"{layer}:{m}")
+    selection = freeze_dispatch_state(reference_state, target_state)
+    return {"plan_rebuilds": rebuilt, "selection": selection}
+
+
+def make_dispatch_manifest(name, module, state, plan_records, source_path,
+                           source_hash, dispatch_trace):
+    wrapper_code = getattr(module.kernel_fn, "__code__", None)
+    wrapper = {
+        "name": getattr(module.kernel_fn, "__name__", type(module.kernel_fn).__name__),
+        "first_line": getattr(wrapper_code, "co_firstlineno", None),
+        "code_sha256": (hashlib.sha256(wrapper_code.co_code).hexdigest()
+                        if wrapper_code is not None else None),
+    }
+    source = {"file": source_path.name, "sha256": source_hash}
+    return effective_manifest(
+        source,
+        wrapper,
+        dispatch_state_snapshot(state),
+        current_plan_configs(state, plan_records),
+        dispatch_trace,
+    )
+
+
+def comparison_projection_validity(shape_rows, first_arm, second_arm):
+    invalid_shapes = []
+    for row in shape_rows:
+        by_arm = row.get("arm_adjusted_validity", {})
+        bad = [name for name in (first_arm, second_arm)
+               if not by_arm.get(name, {}).get("valid", False)]
+        if bad:
+            invalid_shapes.append({
+                "m": row["m"],
+                "layer": row["layer"],
+                "invalid_arms": bad,
+                "reasons": {name: by_arm[name].get("reason") for name in bad},
+            })
+    return {"valid": not invalid_shapes, "invalid_shapes": invalid_shapes}
+
+
 def make_sglang_contract_adapter():
     """Implement baseline.py's documented H200 cuBLAS path without importing SGLang."""
 
@@ -100,7 +189,41 @@ def make_sglang_contract_adapter():
     return Baseline
 
 
-def run_correctness(name, module, state, weights, output):
+def trace_dispatch_call(module, fn, data, state):
+    """Record module-local route dispatch calls made by one kernel_fn call."""
+    calls = []
+    root_frame_id = None
+    code = getattr(fn, "__code__", None)
+
+    def profiler(frame, event, arg):
+        nonlocal root_frame_id
+        if event == "call":
+            if root_frame_id is None and frame.f_code is code:
+                root_frame_id = id(frame)
+            if root_frame_id is None or frame.f_globals is not module.__dict__:
+                return
+            function_name = frame.f_code.co_name
+            lowered = function_name.lower()
+            if function_name == "kernel_fn" or not any(
+                    token in lowered for token in ("run", "route", "choice", "dispatch")):
+                return
+            calls.append({
+                "function": function_name,
+                "code_sha256": hashlib.sha256(frame.f_code.co_code).hexdigest(),
+            })
+        elif event == "return" and root_frame_id == id(frame):
+            root_frame_id = None
+
+    previous = sys.getprofile()
+    sys.setprofile(profiler)
+    try:
+        result = fn(data, state)
+    finally:
+        sys.setprofile(previous)
+    return result, calls
+
+
+def run_correctness(name, module, state, weights, output, dispatch_trace=None):
     results = []
     cases = [(m, layer, dist, "extended") for m, layer, dist in EXTENDED_CASES]
     scored = [(m, layer, "normal", "scored")
@@ -109,7 +232,10 @@ def run_correctness(name, module, state, weights, output):
         seed = 20261030 + index * 31 + (0 if kind == "extended" else 17000)
         data = reference.generate_input(m, layer, seed=seed, dist=dist, device="cuda")
         try:
-            value = module.kernel_fn(data, state)
+            value, calls = trace_dispatch_call(module, module.kernel_fn, data, state)
+            if dispatch_trace is not None:
+                trace_key = f"{kind}:{m}:{layer}:{dist}"
+                dispatch_trace[trace_key] = calls
             passed, detail = reference.check_implementation(data, value, weights)
             item = {"m": m, "layer": layer, "kind": kind, "passed": bool(passed), "detail": detail}
         except Exception as exc:
@@ -199,14 +325,15 @@ def bootstrap_ci(shape_rows, candidate_name, samples=1000):
             "high_95": estimates[int(0.975 * (samples - 1))], "resamples": samples}
 
 
-def direct_arm_comparison(shape_rows, faster_arm, reference_arm, samples=2000):
-    """Paired bootstrap of the six-load score ratio faster_arm/reference_arm."""
+def direct_arm_comparison(shape_rows, faster_arm, reference_arm, samples=2000,
+                          sample_key="arm_raw_samples_us"):
+    """Paired bootstrap of the six-load ratio using the requested sample set."""
     def score(draws=None):
         per_shape = {}
         for row in shape_rows:
             key = (row["m"], row["layer"])
-            fast = row["adjusted_samples_us"][faster_arm]
-            ref = row["adjusted_samples_us"][reference_arm]
+            fast = row[sample_key][faster_arm]
+            ref = row[sample_key][reference_arm]
             if draws is not None:
                 indices = draws[key]
                 fast = [fast[i] for i in indices]
@@ -226,7 +353,7 @@ def direct_arm_comparison(shape_rows, faster_arm, reference_arm, samples=2000):
         draws = {}
         for row in shape_rows:
             key = (row["m"], row["layer"])
-            count = len(row["adjusted_samples_us"][faster_arm])
+            count = len(row[sample_key][faster_arm])
             draws[key] = [rng.randrange(count) for _ in range(count)]
         estimates.append(score(draws))
     estimates.sort()
@@ -261,10 +388,17 @@ def main():
         "correctness": {},
         "shapes": [],
         "scores": {},
+        "timing_policy": {
+            "primary_measurement": "raw CUDA graph replay timing",
+            "overhead_adjustment": "separate projection using archived per-shape values",
+            "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
+            "clamp_adjusted_timing": False,
+        },
         "notes": [
             "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
             "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
             "Per replay, a 128 MiB read reduction flushes L2; replay overhead uses the archived official per-shape reference.",
+            "Raw replay timings are primary; overhead-subtracted values are a separate projection and are never clamped.",
         ],
     }
     baseline_path = ROOT / "baseline.py"
@@ -311,12 +445,6 @@ def main():
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
-        if args.freeze_to_incumbent and hasattr(module, "_combo_klarge_tune"):
-            # The cuBLASLt plan objects are bound to each module's extension
-            # type. Keep each module's own plans, but skip noisy per-arm retuning
-            # so both sides use the identical base configs in _KLARGE_CONFIGS.
-            module._combo_klarge_tune = lambda weights, state: None
-            print(f"disabled per-arm combo cuBLASLt retuning for {name}", flush=True)
         plan_records[name] = instrument_klarge_plan_builds(module)
         prep_start = time.monotonic()
         try:
@@ -336,62 +464,116 @@ def main():
             print(f"prepare_failed {name}: {type(exc).__name__}: {exc}", flush=True)
             write_json(output, CURRENT_RESULT)
 
+    freeze_records = {}
     if args.freeze_to_incumbent and "incumbent" in arm_states:
-        incumbent_state = arm_states["incumbent"]
-        selected = {
-            key: plan_records["incumbent"][id(plan[2])]
-            for key, plan in incumbent_state.get("klarge_plans", {}).items()
-            if id(plan[2]) in plan_records.get("incumbent", {})
-        }
-        CURRENT_RESULT["frozen_klarge_configs"] = {
-            f"{layer}:{m}": dict(cfg) for (layer, m), cfg in selected.items()
-        }
         for name, _ in arm_specs:
             if name == "incumbent" or name not in arm_states:
                 continue
-            module, target = arms[name], arm_states[name]
-            if not isinstance(target, dict) or "klarge_plans" not in target:
-                continue
-            for (layer, m), cfg in selected.items():
-                if (layer, m) not in target["klarge_plans"]:
-                    continue
-                mode, _ = module._KLARGE_CONFIGS[(layer, m)]
-                n, k = target["raw"][layer].shape
-                target["klarge_plans"][(layer, m)] = target["klarge_lt"].plan(
-                    mode, m, n, k, dict(cfg))
-            CURRENT_RESULT.setdefault("frozen_plan_rebuilds", []).append(name)
-        print("rebuilt candidate cuBLASLt plans from incumbent's selected configurations", flush=True)
+            freeze_records[name] = freeze_arm_to_reference(
+                arm_states["incumbent"], plan_records["incumbent"],
+                arm_states[name], plan_records[name])
+        print("freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds", flush=True)
 
-    if args.freeze_to_incumbent and "incumbent" in arm_states:
-        incumbent_state = arm_states["incumbent"]
-        for name, _ in arm_specs:
-            if name == "incumbent":
-                continue
-            target = arm_states.get(name)
-            if not isinstance(target, dict):
-                continue
-            for key in ("choice", "choice_alt"):
-                if key in incumbent_state:
-                    target[key] = dict(incumbent_state[key])
-            CURRENT_RESULT.setdefault("selected_choices", {})[name] = [
-                {"layer": layer, "m": m, "route": list(route)}
-                for (layer, m), route in sorted(target["choice"].items(), key=lambda item: (item[0][1], item[0][0]))
-            ]
-        print("copied incumbent route choices; large cuBLASLt plans were rebuilt from incumbent selections", flush=True)
+    if args.aa_control and "candidate" in arm_states and "aa_control" in arm_states:
+        # The A/A arm must use the candidate's exact effective choices even
+        # when independent preparation happened to tune differently.
+        freeze_records["aa_control_from_candidate"] = freeze_arm_to_reference(
+            arm_states["candidate"], plan_records["candidate"],
+            arm_states["aa_control"], plan_records["aa_control"])
+        print("froze A/A control to candidate dispatch after local plan rebuilds", flush=True)
+    CURRENT_RESULT["dispatch_freeze"] = {
+        "requested_to_incumbent": bool(args.freeze_to_incumbent),
+        "aa_control_frozen_to_candidate": bool(args.aa_control),
+        "accounting": freeze_records,
+    }
+    CURRENT_RESULT["dispatch_selection_state"] = {}
+    for name, _ in arm_specs:
+        state = arm_states.get(name)
+        if not isinstance(state, dict):
+            continue
+        snapshot = dispatch_state_snapshot(state)
+        CURRENT_RESULT["dispatch_selection_state"][name] = jsonable(snapshot)
+        choice = state.get("choice", {})
+        CURRENT_RESULT.setdefault("selected_choices", {})[name] = [
+            {"layer": layer, "m": m, "route": list(route)}
+            for (layer, m), route in sorted(
+                choice.items(), key=lambda item: (item[0][1], item[0][0]))
+        ]
 
     enabled = ["sglang_contract"]
+    dispatch_traces = {name: {} for name, _ in arm_specs}
     for name, _ in arm_specs:
         if name not in arm_states:
             CURRENT_RESULT["correctness"][name] = {"passed": False, "results": []}
             continue
         print(f"correctness_start {name}", flush=True)
-        results = run_correctness(name, arms[name], arm_states[name], weights, output)
+        results = run_correctness(name, arms[name], arm_states[name], weights, output,
+                                  dispatch_traces[name])
         passed = len(results) == len(EXTENDED_CASES) + len(LOADS) * len(LAYERS) and all(x["passed"] for x in results)
         CURRENT_RESULT["correctness"][name] = {"passed": passed, "results": results}
         if passed:
             enabled.append(name)
         else:
             print(f"timing_skipped {name}: correctness gate failed", flush=True)
+
+    source_name_for_arm = {"incumbent": "submission"}
+    source_name_for_arm.update({name: name for name, _ in arm_specs if name != "incumbent"})
+    CURRENT_RESULT["dispatch_manifests"] = {}
+    for name, _ in arm_specs:
+        if name not in arm_states:
+            continue
+        source_name = source_name_for_arm[name]
+        CURRENT_RESULT["dispatch_manifests"][name] = make_dispatch_manifest(
+            name, arms[name], arm_states[name], plan_records[name],
+            source_paths[source_name], CURRENT_RESULT["source_hashes"][source_name],
+            dispatch_traces.get(name, {}))
+
+    manifest_comparisons = {}
+    manifest_gate_failures = []
+
+    def compare_arms(left_name, right_name, label, required,
+                     allow_declared_treatments=False):
+        if left_name not in CURRENT_RESULT["dispatch_manifests"] or right_name not in CURRENT_RESULT["dispatch_manifests"]:
+            return
+        result = compare_effective_manifests(
+            CURRENT_RESULT["dispatch_manifests"][left_name],
+            CURRENT_RESULT["dispatch_manifests"][right_name],
+            allow_declared_treatments=allow_declared_treatments)
+        result.update({"arms": [left_name, right_name], "required_equal": required})
+        manifest_comparisons[label] = result
+        state_text = "equal" if result["equal"] else (
+            "declared differences only" if result["undeclared_equal"] else "undeclared differences")
+        print(f"dispatch_manifest {label}: {state_text}; "
+              f"effective_differences={len(result['differences'])}; "
+              f"undeclared_differences={len(result['undeclared_differences'])}",
+              flush=True)
+        if not result["equal"]:
+            for difference in result["differences"]:
+                print(f"dispatch_manifest_difference {label}: {json.dumps(difference, sort_keys=True)}",
+                      flush=True)
+        if result["declared_differences"]:
+            print(f"dispatch_manifest_declared_treatment {label}: "
+                  f"{json.dumps(result['declared_differences'], sort_keys=True)}", flush=True)
+        if required and not result["undeclared_equal"]:
+            manifest_gate_failures.append(label)
+
+    if args.aa_control:
+        compare_arms("candidate", "aa_control", "candidate_vs_aa_control", required=True)
+    if args.freeze_to_incumbent:
+        compare_arms("incumbent", "candidate", "candidate_vs_incumbent", required=True,
+                     allow_declared_treatments=True)
+    CURRENT_RESULT["dispatch_manifest_comparisons"] = manifest_comparisons
+    CURRENT_RESULT["dispatch_manifest_gate"] = {
+        "passed": not manifest_gate_failures,
+        "timing_allowed": not manifest_gate_failures,
+        "failures": manifest_gate_failures,
+    }
+    if manifest_gate_failures:
+        print("timing_skipped: required effective dispatch manifests differ", flush=True)
+        CURRENT_RESULT["timing_skipped_reason"] = "required effective dispatch manifests differ"
+        write_json(output, CURRENT_RESULT)
+        return 3
+
     # Time the official incumbent as a peer arm. It was correctness-checked in
     # prior versions but accidentally omitted from the timing list.
     enabled_candidates = [name for name, _ in arm_specs if name in enabled]
@@ -446,10 +628,8 @@ def main():
     for _, m in LOADS:
         for layer in LAYERS:
             overhead_us = overhead_by_shape[(m, layer)]
-            baseline_samples = []
             baseline_raw_samples = []
-            ratios = {name: [] for name in enabled_candidates}
-            arm_samples = {name: [] for name in enabled_candidates}
+            raw_ratios = {name: [] for name in enabled_candidates}
             arm_raw_samples = {name: [] for name in enabled_candidates}
             for dataset_index in range(2):
                 for repetition in range(PAIRS_PER_DATASET):
@@ -470,42 +650,204 @@ def main():
                         for name in order:
                             t_candidates[name] = event_time_us(
                                 graphs[(name, m, layer, dataset_index)], flush, sink)
-                    base_adjusted = max(0.05, base_us - overhead_us)
                     baseline_raw_samples.append(base_us)
-                    baseline_samples.append(base_adjusted)
                     for name, candidate_us in t_candidates.items():
-                        cand_adjusted = max(0.05, candidate_us - overhead_us)
                         arm_raw_samples[name].append(candidate_us)
-                        arm_samples[name].append(cand_adjusted)
-                        ratios[name].append(base_adjusted / cand_adjusted)
-            baseline_median = statistics.median(baseline_samples)
-            row = {"m": m, "layer": layer, "baseline_median_us": baseline_median,
-                   "baseline_samples_us": baseline_samples,
-                   "baseline_raw_samples_us": baseline_raw_samples,
-                   "arm_raw_samples_us": arm_raw_samples,
-                   "adjusted_samples_us": arm_samples,
-                   "paired_ratios": ratios,
-                   "candidate_median_us": {name: baseline_median / statistics.median(values)
-                                            for name, values in ratios.items()},
-                   "candidate_speedup": {name: statistics.median(values) for name, values in ratios.items()}}
+                        raw_ratios[name].append(base_us / candidate_us)
+
+            baseline_projection = project_overhead_samples(baseline_raw_samples, overhead_us)
+            arm_projections = {
+                name: project_overhead_samples(values, overhead_us)
+                for name, values in arm_raw_samples.items()
+            }
+            adjusted_ratios = {}
+            for name in enabled_candidates:
+                adjusted_ratios[name] = [
+                    base / candidate if base is not None and candidate is not None else None
+                    for base, candidate in zip(
+                        baseline_projection["samples_us"],
+                        arm_projections[name]["samples_us"],
+                    )
+                ]
+            raw_baseline_median = statistics.median(baseline_raw_samples)
+            candidate_medians = {
+                name: raw_baseline_median / statistics.median(raw_ratios[name])
+                for name in enabled_candidates
+            }
+            arm_adjusted_validity = {
+                "sglang_contract": baseline_projection,
+                **arm_projections,
+            }
+            adjusted_validity = validity_summary(arm_adjusted_validity)
+            adjusted_baseline_median = (
+                statistics.median(baseline_projection["samples_us"])
+                if baseline_projection["valid"] else None
+            )
+            adjusted_candidate_medians = {}
+            for name in enabled_candidates:
+                if baseline_projection["valid"] and arm_projections[name]["valid"]:
+                    adjusted_candidate_medians[name] = (
+                        adjusted_baseline_median / statistics.median(adjusted_ratios[name]))
+                else:
+                    adjusted_candidate_medians[name] = None
+            row = {
+                "m": m,
+                "layer": layer,
+                "baseline_median_us": raw_baseline_median,
+                "baseline_raw_samples_us": baseline_raw_samples,
+                "baseline_samples_us": baseline_raw_samples,
+                "arm_raw_samples_us": arm_raw_samples,
+                "paired_ratios": raw_ratios,
+                "candidate_median_us": candidate_medians,
+                "candidate_speedup": {
+                    name: statistics.median(values) for name, values in raw_ratios.items()
+                },
+                "baseline_adjusted_samples_us": baseline_projection["samples_us"],
+                "baseline_adjusted_median_us": adjusted_baseline_median,
+                "adjusted_samples_us": {
+                    name: arm_projections[name]["samples_us"] for name in enabled_candidates
+                },
+                "adjusted_paired_ratios": adjusted_ratios,
+                "adjusted_candidate_median_us": adjusted_candidate_medians,
+                "arm_adjusted_validity": arm_adjusted_validity,
+                "adjusted_validity": adjusted_validity,
+                "raw_sample_validity": {"valid": True, "reason": None},
+                "overhead_us": overhead_us,
+            }
             CURRENT_RESULT["shapes"].append(row)
-            print(f"timed m={m} {layer}: baseline={baseline_median:.2f}us " +
-                  " ".join(f"{name}={statistics.median(ratios[name]):.4f}x/{row['candidate_median_us'][name]:.2f}us"
-                           for name in enabled_candidates), flush=True)
+            print(f"timed m={m} {layer}: raw_baseline={raw_baseline_median:.2f}us " +
+                  " ".join(
+                      f"{name}={row['candidate_speedup'][name]:.4f}x/"
+                      f"{candidate_medians[name]:.2f}us"
+                      for name in enabled_candidates
+                  ) + f" overhead_projection_valid={adjusted_validity['valid']}", flush=True)
+            if not adjusted_validity["valid"]:
+                print(f"timing_projection_invalid m={m} {layer}: "
+                      f"{json.dumps(adjusted_validity['reason'], sort_keys=True)}", flush=True)
             write_json(output, CURRENT_RESULT)
 
     for name in enabled_candidates:
-        score, load_speeds = aggregate_score(CURRENT_RESULT["shapes"], name)
+        raw_score, raw_load_speeds = aggregate_score(CURRENT_RESULT["shapes"], name)
+        raw_bootstrap = bootstrap_ci(CURRENT_RESULT["shapes"], name)
+        projection_validity = comparison_projection_validity(
+            CURRENT_RESULT["shapes"], "sglang_contract", name)
+        if projection_validity["valid"]:
+            projection_rows = [{
+                "m": row["m"],
+                "layer": row["layer"],
+                "baseline_median_us": row["baseline_adjusted_median_us"],
+                "candidate_median_us": {
+                    name: row["adjusted_candidate_median_us"][name],
+                },
+            } for row in CURRENT_RESULT["shapes"]]
+            adjusted_score, adjusted_load_speeds = aggregate_score(projection_rows, name)
+        else:
+            adjusted_score, adjusted_load_speeds = None, None
         CURRENT_RESULT["scores"][name] = {
-            "six_load_geomean_speedup": score,
-            "load_speedups": load_speeds,
-            "bootstrap_95": bootstrap_ci(CURRENT_RESULT["shapes"], name),
+            "valid": projection_validity["valid"],
+            "raw_measurement_valid": True,
+            "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+            "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
+            "six_load_geomean_speedup": raw_score,
+            "load_speedups": raw_load_speeds,
+            "bootstrap_95": raw_bootstrap,
+            "raw_primary_diagnostic": {
+                "six_load_geomean_speedup": raw_score,
+                "load_speedups": raw_load_speeds,
+                "bootstrap_95": raw_bootstrap,
+            },
+            "overhead_adjusted_projection": {
+                "valid": projection_validity["valid"],
+                "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                "six_load_geomean_speedup": adjusted_score,
+                "load_speedups": adjusted_load_speeds,
+            },
         }
     comparisons = {}
     for reference_arm in ("incumbent", "aa_control", "control"):
         if "candidate" in enabled_candidates and reference_arm in enabled_candidates and reference_arm != "candidate":
-            comparisons[f"candidate_vs_{reference_arm}"] = direct_arm_comparison(
+            raw_comparison = direct_arm_comparison(
                 CURRENT_RESULT["shapes"], "candidate", reference_arm)
+            projection_validity = comparison_projection_validity(
+                CURRENT_RESULT["shapes"], "candidate", reference_arm)
+            adjusted_comparison = None
+            if projection_validity["valid"]:
+                adjusted_comparison = direct_arm_comparison(
+                    CURRENT_RESULT["shapes"], "candidate", reference_arm,
+                    sample_key="adjusted_samples_us")
+            comparisons[f"candidate_vs_{reference_arm}"] = {
+                "valid": projection_validity["valid"],
+                "raw_measurement_valid": True,
+                "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
+                "six_load_geomean_ratio": raw_comparison["six_load_geomean_ratio"],
+                "bootstrap_95": raw_comparison["bootstrap_95"],
+                "raw_primary_diagnostic": raw_comparison,
+                "overhead_adjusted_projection": {
+                    "valid": projection_validity["valid"],
+                    "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                    "six_load_geomean_ratio": (
+                        adjusted_comparison["six_load_geomean_ratio"]
+                        if adjusted_comparison is not None else None
+                    ),
+                    "bootstrap_95": (
+                        adjusted_comparison["bootstrap_95"]
+                        if adjusted_comparison is not None else None
+                    ),
+                },
+            }
+    aa_comparison = comparisons.get("candidate_vs_aa_control")
+    if args.aa_control:
+        aa_interval = aa_comparison["bootstrap_95"] if aa_comparison else None
+        aa_equivalent = confidence_interval_within_bounds(aa_interval, 0.995, 1.005)
+        CURRENT_RESULT["aa_noise_gate"] = {
+            "required": True,
+            "candidate_vs_aa_control_ratio": (
+                aa_comparison["six_load_geomean_ratio"] if aa_comparison else None
+            ),
+            "bootstrap_95": aa_interval,
+            "required_interval": {"low": 0.995, "high": 1.005},
+            "passed": aa_equivalent,
+            "reason": None if aa_equivalent else (
+                "candidate/A-A 95% confidence interval is not fully inside [0.995, 1.005]"
+            ),
+        }
+    else:
+        aa_equivalent = True
+        CURRENT_RESULT["aa_noise_gate"] = {"required": False, "passed": True}
+
+    for reference_arm in ("incumbent", "control"):
+        comparison = comparisons.get(f"candidate_vs_{reference_arm}")
+        if comparison is None:
+            continue
+        interval = comparison["bootstrap_95"]
+        low, high = interval["low_95"], interval["high_95"]
+        if not comparison["valid"]:
+            classification = "inconclusive_invalid_overhead_projection"
+        elif not aa_equivalent:
+            classification = "inconclusive_a_a_noise_gate_failed"
+        elif low > 1.0:
+            classification = "candidate_gain"
+        elif high < 1.0:
+            classification = "candidate_regression"
+        else:
+            classification = "inconclusive_candidate_interval_overlaps_one"
+        comparison["conclusive"] = classification in ("candidate_gain", "candidate_regression")
+        comparison["classification"] = classification
+        comparison["a_a_noise_gate_passed"] = aa_equivalent
+        if not comparison["valid"]:
+            comparison["gain"] = None
+            comparison["conclusion_reason"] = "overhead-adjusted projection is invalid for one or more scored samples"
+        elif not aa_equivalent:
+            comparison["gain"] = None
+            comparison["conclusion_reason"] = CURRENT_RESULT["aa_noise_gate"]["reason"]
+        elif classification == "candidate_gain":
+            comparison["gain"] = True
+        elif classification == "candidate_regression":
+            comparison["gain"] = False
+        else:
+            comparison["gain"] = None
+            comparison["conclusion_reason"] = "candidate/reference 95% interval overlaps 1.0"
     CURRENT_RESULT["paired_comparisons"] = comparisons
     CURRENT_RESULT["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     CURRENT_RESULT["elapsed_seconds"] = time.monotonic() - start

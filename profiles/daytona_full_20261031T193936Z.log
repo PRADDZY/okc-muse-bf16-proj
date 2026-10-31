@@ -1,0 +1,174 @@
+{"python": "3.12.3", "torch": "2.14.1+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "0ce5654fc62de521bec190311e4099187fc2e3f17458668c8e25b0826beef35f", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "836508f60c4ab80e64a42e500450ccebfef8386610b30e3cb52dfc2180ac5ca4", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "c734cb4e0581964ca94e0a6e3f26270634987e6502f26db4bf4cdf8734a4838f", "aa_control": "0ce5654fc62de521bec190311e4099187fc2e3f17458668c8e25b0826beef35f"}}
+weights_ready_seconds=0.15
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.90us best=red7 22.98us configs=46
+[combo-tune] qkv_gate m=256: incumbent=20.74us best=swz3 20.32us configs=38
+[combo-tune] pooler m=256: incumbent=27.81us best=red2 26.98us configs=47
+[combo-tune] unpooler m=256: incumbent=26.69us best=incumbent 26.69us configs=51
+prepare_done incumbent: 166.79s
+prepare_start candidate
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.23us best=red6 22.69us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.09us best=red7 20.13us configs=38
+[combo-tune] pooler m=256: incumbent=27.62us best=red2 27.07us configs=47
+[combo-tune] unpooler m=256: incumbent=26.88us best=incumbent 26.88us configs=51
+prepare_done candidate: 18.23s
+prepare_start aa_control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.22us best=red4 22.78us configs=46
+[combo-tune] qkv_gate m=256: incumbent=20.45us best=incumbent 20.45us configs=38
+[combo-tune] pooler m=256: incumbent=27.87us best=red4 27.04us configs=47
+[combo-tune] unpooler m=256: incumbent=26.88us best=swz6 26.40us configs=51
+prepare_done aa_control: 1.16s
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+froze A/A control to candidate dispatch after local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.281e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.819e-06); 30 probe rows exact to 2.9e-06
+correctness_start candidate
+correctness candidate: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness candidate: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness candidate: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness candidate: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness candidate: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness candidate: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness candidate: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness candidate: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness candidate: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness candidate: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness candidate: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness candidate: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.284e-06); 20 probe rows exact to 2.6e-06
+correctness candidate: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 unpooler: False RuntimeError: Error building extension 'okc_ans_fused_86cb4cdf9618': [1/3] ccache /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=okc_ans_fused_86cb4cdf9618 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a -c /root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu -o cuda.cuda.o 
+FAILED: [code=1] cuda.cuda.o 
+ccache /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=okc_ans_fused_86cb4cdf9618 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a -c /root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu -o cuda.cuda.o 
+/root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu(401): warning #177-D: variable "JM" was declared but never referenced
+    constexpr int NB = BN / 8, JM = (NB + CL - 1) / CL, LUT_BYTES = 4096;
+                               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu(501): error: identifier "wgmma_ss" is undefined
+        wgmma_ss<BN>(acc, make_desc_sw128(a_st + j * 32), make_desc_sw128(b_st + j * 32));
+        ^
+          detected during instantiation of "void ans_gqx_kernel<BN,NWG,NSTAGE,CL>(CUtensorMap, const uint8_t *, const int32_t *, const int32_t *, const int16_t *, const uint8_t *, const uint32_t *, __nv_bfloat16 *, int, int, int) [with BN=256, NWG=1, NSTAGE=3, CL=2]" 
+
+/root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu(167): warning #177-D: function "make_map_x3d" was declared but never referenced
+  static CUtensorMap make_map_x3d(const void* ptr, uint64_t m, uint64_t k, uint32_t box_rows, uint32_t units) {
+                     ^
+
+1 error detected in the compilation of "/root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/cuda.cu".
+[2/3] ccache c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=okc_ans_fused_86cb4cdf9618 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++20 -c /root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/main.cpp -o main.o 
+ninja: build stopped: subcommand failed.
+
+timing_skipped candidate: correctness gate failed
+correctness_start aa_control
+correctness aa_control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness aa_control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness aa_control: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness aa_control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness aa_control: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness aa_control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness aa_control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness aa_control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness aa_control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness aa_control: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness aa_control: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness aa_control: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.287e-06); 20 probe rows exact to 2.6e-06
+correctness aa_control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 unpooler: False ImportError: /root/.cache/torch_extensions/py312_cu130/okc_ans_fused_86cb4cdf9618/okc_ans_fused_86cb4cdf9618.so: cannot open shared object file: No such file or directory
+timing_skipped aa_control: correctness gate failed
+dispatch_manifest candidate_vs_aa_control: equal; effective_differences=0; undeclared_differences=0
+dispatch_manifest candidate_vs_incumbent: undeclared differences; effective_differences=4; undeclared_differences=1
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"unpooler:256": {"backend": "fused_ans_gqx", "config": {"ans_prob_bits": 10, "cluster_k": 2, "decoder_warps": 1, "pipeline_stages": 3, "tile_k": 64, "tile_m": 64}}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"unpooler:256": {"backend": "fused_ans_gqx", "config": {"ans_prob_bits": 10, "cluster_k": 2, "decoder_warps": 1, "pipeline_stages": 3, "tile_k": 64, "tile_m": 64}}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 256, "n": 256}, "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7", "function": "_run"}, {"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 256, "n": 256}, "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:256:router:normal", "right": null}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {"n": 8192}, "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:unpooler:normal", "right": null}
+dispatch_manifest_declared_treatment candidate_vs_incumbent: [{"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"unpooler:256": {"backend": "fused_ans_gqx", "config": {"ans_prob_bits": 10, "cluster_k": 2, "decoder_warps": 1, "pipeline_stages": 3, "tile_k": 64, "tile_m": 64}}}}, {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"unpooler:256": {"backend": "fused_ans_gqx", "config": {"ans_prob_bits": 10, "cluster_k": 2, "decoder_warps": 1, "pipeline_stages": 3, "tile_k": 64, "tile_m": 64}}}}, {"left": [{"arguments": {"n": 8192}, "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:unpooler:normal", "right": null}]
+timing_skipped: required effective dispatch manifests are missing or differ; required correctness arms did not all pass: candidate, aa_control; required fused ANS unpooler M=256 treatment was not registered and observed

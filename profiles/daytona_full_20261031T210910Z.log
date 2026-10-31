@@ -1,0 +1,15 @@
+==PROF== Connected to process 163 (/usr/bin/python3.12)
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=22.46us best=incumbent 22.46us configs=46
+[combo-tune] qkv_gate m=256: incumbent=34.37us best=mixed 22.11us configs=38
+[combo-tune] pooler m=256: incumbent=27.87us best=swz2 26.72us configs=47
+[combo-tune] unpooler m=256: incumbent=33.50us best=swz3 26.21us configs=51
+{"event": "profile_start", "m": 1, "layer": "qkv_gate", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)"}
+{"event": "profile_start", "m": 1, "layer": "o", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)"}
+{"event": "profile_start", "m": 1, "layer": "pooler", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)"}
+{"event": "profile_start", "m": 1, "layer": "unpooler", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)"}
+{"event": "profile_start", "m": 8, "layer": "unpooler", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00); 1 probe rows exact to 0.0e+00"}
+{"event": "profile_start", "m": 16, "layer": "router", "correctness": "pass", "detail": "relative L2 error 2.380e-06 (worst row 2.675e-06); 3 probe rows exact to 2.5e-06"}
+{"profiled_cases": [{"m": 1, "layer": "qkv_gate", "correctness": "pass"}, {"m": 1, "layer": "o", "correctness": "pass"}, {"m": 1, "layer": "pooler", "correctness": "pass"}, {"m": 1, "layer": "unpooler", "correctness": "pass"}, {"m": 8, "layer": "unpooler", "correctness": "pass"}, {"m": 16, "layer": "router", "correctness": "pass"}]}
+==PROF== Disconnected from process 163
+==PROF== Report: /home/daytona/okc-full-benchmark/daytona_ncu.ncu-rep

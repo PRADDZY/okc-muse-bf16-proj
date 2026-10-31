@@ -170,6 +170,8 @@ def main():
     global CURRENT_RESULT
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="daytona_full_benchmark.json")
+    parser.add_argument("--candidate", default="submission.router_cluster8.py",
+                        help="candidate Python file in the project root")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -190,7 +192,7 @@ def main():
     baseline_path = ROOT / "baseline.py"
     source_paths = {
         "submission": ROOT / "submission.py",
-        "router_cluster8": ROOT / "submission.router_cluster8.py",
+        "candidate": ROOT / args.candidate,
         "baseline_contract": baseline_path,
         "benchmark_harness": pathlib.Path(__file__).resolve(),
     }
@@ -209,7 +211,7 @@ def main():
     print(f"weights_ready_seconds={time.monotonic() - start:.2f}", flush=True)
     arms = {"sglang_contract": make_sglang_contract_adapter()}
     arm_states = {"sglang_contract": arms["sglang_contract"].prepare(weights)}
-    for name, filename in (("incumbent", "submission.py"), ("router_cluster8", "submission.router_cluster8.py")):
+    for name, filename in (("incumbent", "submission.py"), ("candidate", args.candidate)):
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
@@ -227,7 +229,7 @@ def main():
             write_json(output, CURRENT_RESULT)
 
     enabled = ["sglang_contract"]
-    for name in ("incumbent", "router_cluster8"):
+    for name in ("incumbent", "candidate"):
         if name not in arm_states:
             CURRENT_RESULT["correctness"][name] = {"passed": False, "results": []}
             continue
@@ -239,7 +241,7 @@ def main():
             enabled.append(name)
         else:
             print(f"timing_skipped {name}: correctness gate failed", flush=True)
-    enabled_candidates = [name for name in ("incumbent", "router_cluster8") if name in enabled]
+    enabled_candidates = [name for name in ("incumbent", "candidate") if name in enabled]
     if not enabled_candidates:
         write_json(output, CURRENT_RESULT)
         return 2

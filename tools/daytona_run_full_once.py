@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMAGE = "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-devel"
 FILES = (
     "submission.py",
-    "submission.router_cluster8.py",
+    "submission.pilot_wide.py",
     "baseline.py",
     "reference.py",
     "checks.py",
@@ -140,7 +140,7 @@ def main() -> int:
 
         command = (
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
-            f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
+            f"--candidate submission.pilot_wide.py --output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
         )
         launch = sandbox.process.exec(command, cwd=REMOTE_DIR, timeout=60)

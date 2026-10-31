@@ -464,3 +464,7 @@ was `19.880 us` against the `9.8 us` floor in this profile. Any new treatment
 must offer a credible path to at least a 1.5% paired aggregate gain and pass
 the same correctness, route, A/A, freeze, and paired-confidence gates. Keep
 `submission.py` unchanged and ask before any OKC check.
+
+## QKV M=256 occupancy candidate (2026-11-01)
+
+Prepared `submission.qkv256_nwg2_cl8.py` (SHA-256 `ded561ff6d1f08fbfe4424c6e8817a41b092e80657df157ca5fe3a1ecc4be7c7`). It changes only `qkv_gate M=256`: bypass the incumbent cuBLASLt plan and run the existing direct BF16 GQX kernel with `(NWG=2, CL=8, stages=2)`. Compared with the default GQX configuration `(1,3,3)`, the candidate geometry is 18 output-row tiles × 8 cluster CTAs = 144 CTAs versus 36 × 3 = 108, aiming to fill more H200 SMs and shorten each CTA's K partition. Estimated dynamic shared memory is 230,448 B per CTA, close to the H200 opt-in limit; compilation, correctness, and speed are unverified. The candidate keeps all other shapes on the parent dispatch. Screen with full 39-case correctness, trace-confirmed QKV route, same-source A/A, and paired six-load comparison. Do not use an OKC check without notifying the user and waiting.

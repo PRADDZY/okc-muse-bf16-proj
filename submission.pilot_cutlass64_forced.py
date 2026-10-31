@@ -2794,9 +2794,8 @@ def _get_ext():
 # ---------------------------------------------------------------------------------------------- CUTLASS route (m 129..256)
 # CUTLASS 3.x sm90 TMA warp-specialized PINGPONG GEMM, persistent tile scheduler, swap-AB (D^T = W x^T: A = W [N, K]
 # row-major, B = x [M, K] as a K x M column-major matrix, D column-major [N, M] = out [M, N] row-major), BF16 in/out,
-# FP32 accumulate, tile 128 (W rows) x 64 (tokens) x 64, cluster 1x1. Headers: CUTLASS bundled with flashinfer (in the
-# SGLang image). Sweep (pod/cutsweep.py, 54 configs x 8 shapes): it beats cuBLAS only for pooler m=256 (31.3 vs 34.5 us
-# raw); a missing header or a failed build just leaves the route out.
+# FP32 accumulate, tile 64 (W rows) x 64 (tokens) x 64, cluster 1x1. Headers: CUTLASS bundled with flashinfer (in the
+# SGLang image). The prior tile-128 sweep result does not predict this tile-64 pilot; this exact variant is unmeasured.
 CUTLASS_LAYERS = {"pooler"}   # layers that get the CUTLASS candidate (scored m=256 only)
 CUTLASS_BUILD_TIMEOUT = 170   # seconds prepare waits for the CUTLASS build (main build ~25 s; prepare's limit is 300 s)
 CUTLASS_SRC = r"""
@@ -2902,7 +2901,7 @@ def _build_cutlass():
         if not all(os.path.isdir(d) for d in inc):
             raise RuntimeError("CUTLASS headers missing under " + root)
         _cut_ext = load_inline(
-            name=f"okc_bf16proj_v141_cutlass_{major}{minor}a",
+            name=f"okc_bf16proj_v141_cutlass64_{major}{minor}a",
             cpp_sources="#include <torch/extension.h>\nint64_t cut_ws(at::Tensor W, at::Tensor x, at::Tensor out);\n"
                         "void cut_gemm(at::Tensor W, at::Tensor x, at::Tensor out, at::Tensor ws);",
             cuda_sources=CUTLASS_SRC, functions=["cut_ws", "cut_gemm"], extra_include_paths=inc,
@@ -3665,7 +3664,7 @@ def _run(choice, x, layer, m, n, k, state):
         out = torch.empty((m, n), dtype=torch.float32, device=x.device)
         _get_ext().rgemv(state["router_f32"], x, out, m)
         return out
-    if kind == "cutlass":   # m 129..256: CUTLASS pingpong 128x64 (see CUTLASS_SRC)
+    if kind == "cutlass":   # m 129..256: CUTLASS pingpong 64x64 (see CUTLASS_SRC)
         out = torch.empty((m, n), dtype=torch.bfloat16, device=x.device)
         _cut_ext.cut_gemm(state["raw"][layer], x, out, state["cut_ws"])
         return out
@@ -4260,9 +4259,9 @@ _RS_RUN = _run
 _RS_CANDIDATES = _candidates
 _RS_KERNEL = kernel_fn
 
-def _run(choice,x,layer,m,n,k,state):
-    if choice[0] != 'rsmall':
-        return _RS_RUN(choice,x,layer,m,n,k,state)
+def _run(routes,x,layer,m,n,k,state):
+    if routes[0] != 'rsmall':
+        return _RS_RUN(routes,x,layer,m,n,k,state)
     assert x.is_contiguous() and x.data_ptr()%16 == 0 and k==8192
     out=torch.empty((m,256),dtype=torch.float32,device=x.device)
     rc=_get_small_router_ext().rr_small(state['router_small'].data_ptr(),x.data_ptr(),out.data_ptr(),m,torch.cuda.current_stream().cuda_stream)
@@ -6596,6 +6595,9 @@ def prepare(weights):
     if _cut_ext is None or "pooler" not in state.get("cut_layers", set()):
         raise RuntimeError("CUTLASS pooler route was not built")
     state["choice"][("pooler", 256)] = ("cutlass",)
+    state["dispatch_treatments"] = {
+        "pooler:256": {"backend": "cutlass"},
+    }
     return state
 
 

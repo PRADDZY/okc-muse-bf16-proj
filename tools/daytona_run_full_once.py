@@ -22,7 +22,7 @@ from daytona import (
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tools.daytona_benchmark_helpers import validate_rs128_runner_options
+from tools.daytona_benchmark_helpers import validate_screening_runner_options
 
 
 IMAGE = "lmsysorg/sglang:dev-muse-spark-open"
@@ -103,6 +103,8 @@ def main() -> int:
                         help="hold non-tested candidate route/config choices equal to incumbent")
     parser.add_argument("--require-rs128-routes", action="store_true",
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
+    parser.add_argument("--require-cutlass-pooler256", action="store_true",
+                        help="block timing unless CUTLASS runs for the scored pooler M=256 case")
     parser.add_argument("--probe-ncu", action="store_true",
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
@@ -115,8 +117,10 @@ def main() -> int:
                         action="append", default=None)
     args = parser.parse_args()
     try:
-        validate_rs128_runner_options(
-            args.require_rs128_routes, args.aa_control, args.freeze_to_incumbent)
+        validate_screening_runner_options(
+            args.require_rs128_routes, args.require_cutlass_pooler256,
+            args.aa_control, args.freeze_to_incumbent,
+            diagnostic_mode=args.probe_ncu or args.profile_ncu)
     except ValueError as exc:
         parser.error(str(exc))
     extra_files = [ROOT / args.candidate]
@@ -250,6 +254,7 @@ def main() -> int:
             f"{'--aa-control ' if args.aa_control else ''}"
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
             f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
+            f"{'--require-cutlass-pooler256 ' if args.require_cutlass_pooler256 else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )

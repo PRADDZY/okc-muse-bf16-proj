@@ -34,10 +34,11 @@ from tools.daytona_benchmark_helpers import (
     primitive_call_arguments,
     project_overhead_samples,
     confidence_interval_within_bounds,
+    cutlass_pooler256_activation_gate,
     required_enabled_arm,
     required_enabled_arms,
     rs128_activation_gate,
-    validate_rs128_runner_options,
+    validate_screening_runner_options,
     validity_summary,
 )
 
@@ -403,10 +404,13 @@ def main():
                         help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
     parser.add_argument("--require-rs128-routes", action="store_true",
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
+    parser.add_argument("--require-cutlass-pooler256", action="store_true",
+                        help="block timing unless CUTLASS runs for the scored pooler M=256 case")
     args = parser.parse_args()
     try:
-        validate_rs128_runner_options(
-            args.require_rs128_routes, args.aa_control, args.freeze_to_incumbent)
+        validate_screening_runner_options(
+            args.require_rs128_routes, args.require_cutlass_pooler256,
+            args.aa_control, args.freeze_to_incumbent)
     except ValueError as exc:
         parser.error(str(exc))
     output = pathlib.Path(args.output)
@@ -624,11 +628,15 @@ def main():
     candidate_manifest = CURRENT_RESULT["dispatch_manifests"].get("candidate")
     CURRENT_RESULT["rs128_activation_gate"] = rs128_activation_gate(
         candidate_manifest, required=bool(args.require_rs128_routes))
+    CURRENT_RESULT["cutlass_pooler256_activation_gate"] = cutlass_pooler256_activation_gate(
+        candidate_manifest, required=bool(args.require_cutlass_pooler256))
     timing_gate_failures = list(manifest_gate_failures)
     if not required_correctness_gate["passed"]:
         timing_gate_failures.append("required_correctness_arms_not_enabled")
     if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
         timing_gate_failures.append("rs128_activation_gate_failed")
+    if not CURRENT_RESULT["cutlass_pooler256_activation_gate"]["passed"]:
+        timing_gate_failures.append("cutlass_pooler256_activation_gate_failed")
     CURRENT_RESULT["timing_gate"] = {
         "passed": not timing_gate_failures,
         "timing_allowed": not timing_gate_failures,
@@ -643,6 +651,8 @@ def main():
                            + ", ".join(required_correctness_gate["failures"]))
         if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
             reasons.append(CURRENT_RESULT["rs128_activation_gate"]["reason"])
+        if not CURRENT_RESULT["cutlass_pooler256_activation_gate"]["passed"]:
+            reasons.append(CURRENT_RESULT["cutlass_pooler256_activation_gate"]["reason"])
         reason = "; ".join(reasons)
         print(f"timing_skipped: {reason}", flush=True)
         CURRENT_RESULT["timing_skipped_reason"] = reason

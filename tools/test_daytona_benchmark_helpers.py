@@ -9,6 +9,7 @@ from tools.daytona_benchmark_helpers import (
     compare_effective_manifests,
     compare_manifest_arms,
     confidence_interval_within_bounds,
+    cutlass_pooler256_activation_gate,
     dispatch_state_snapshot,
     ensure_workspace_capacity,
     effective_manifest,
@@ -22,6 +23,7 @@ from tools.daytona_benchmark_helpers import (
     rs128_activation_gate,
     scored_samples_valid,
     validate_rs128_runner_options,
+    validate_screening_runner_options,
     validity_summary,
 )
 
@@ -218,6 +220,93 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         self.assertFalse(result["required"])
         self.assertTrue(result["passed"])
         self.assertEqual(result["routes"], [])
+
+    def test_screening_options_require_controls_and_reject_diagnostic_modes(self):
+        validate_screening_runner_options(False, False, False, False)
+        validate_screening_runner_options(False, True, True, True)
+        with self.assertRaisesRegex(ValueError, "requires --aa-control and --freeze-to-incumbent"):
+            validate_screening_runner_options(False, True, False, False)
+        with self.assertRaisesRegex(ValueError, "select only one"):
+            validate_screening_runner_options(True, True, True, True)
+        with self.assertRaisesRegex(ValueError, "full benchmark mode"):
+            validate_screening_runner_options(False, True, True, True, diagnostic_mode=True)
+        with self.assertRaisesRegex(ValueError, "full benchmark mode"):
+            validate_screening_runner_options(True, False, True, True, diagnostic_mode=True)
+
+    @staticmethod
+    def _cutlass_manifest():
+        return effective_manifest(
+            {"file": "submission.pilot_cutlass64_forced.py", "sha256": "candidate"},
+            {},
+            {"dispatch_treatments": {"pooler:256": {"backend": "cutlass"}}},
+            {},
+            {"scored:256:pooler:normal": [{
+                "function": "_run",
+                "arguments": {"routes": ["cutlass"], "layer": "pooler", "m": 256},
+            }]},
+        )
+
+    def test_cutlass_activation_gate_requires_exact_registered_treatment_and_hit(self):
+        result = cutlass_pooler256_activation_gate(self._cutlass_manifest())
+        self.assertTrue(result["required"])
+        self.assertTrue(result["passed"])
+        self.assertTrue(result["registered"])
+        self.assertEqual(result["kernel_call_hits"], 1)
+        self.assertEqual(result["unexpected_route_keys"], [])
+
+    def test_cutlass_activation_gate_rejects_wrong_backend_and_extra_treatment(self):
+        manifest = self._cutlass_manifest()
+        manifest["effective"]["declared_treatments"]["dispatch_treatments"]["pooler:256"]["backend"] = "gq"
+        manifest["effective"]["declared_treatments"]["dispatch_treatments"]["router:128"] = {
+            "backend": "cutlass",
+        }
+        result = cutlass_pooler256_activation_gate(manifest)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["registered"])
+        self.assertEqual(result["unexpected_route_keys"], ["router:128"])
+
+    def test_cutlass_activation_gate_rejects_missing_treatment_registration(self):
+        manifest = self._cutlass_manifest()
+        del manifest["effective"]["declared_treatments"]["dispatch_treatments"]
+
+        result = cutlass_pooler256_activation_gate(manifest)
+
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["registered"])
+        self.assertIn("cutlass_treatment_not_registered", result["failures"])
+
+    def test_cutlass_activation_gate_rejects_missing_or_wrong_trace_hit(self):
+        manifest = self._cutlass_manifest()
+        manifest["effective"]["per_shape_dispatch"]["scored:256:pooler:normal"][0]["arguments"]["routes"] = ["gq"]
+        result = cutlass_pooler256_activation_gate(manifest)
+        self.assertFalse(result["passed"])
+        self.assertIn("cutlass_kernel_call_not_observed", result["failures"])
+
+    def test_cutlass_declared_difference_is_scoped_to_pooler256(self):
+        candidate = self._cutlass_manifest()
+        incumbent = effective_manifest(
+            {"file": "submission.py", "sha256": "incumbent"}, {}, {}, {},
+            {"scored:256:pooler:normal": [{
+                "function": "_run",
+                "arguments": {"choice": ["gq"], "layer": "pooler", "m": 256},
+            }]},
+        )
+        result = compare_effective_manifests(
+            incumbent, candidate, allow_declared_treatments=True)
+        self.assertFalse(result["equal"])
+        self.assertTrue(result["undeclared_equal"])
+        self.assertTrue(result["declared_differences"])
+
+        other_shape = effective_manifest(
+            {"file": "candidate.py", "sha256": "candidate"}, {},
+            {"dispatch_treatments": {"pooler:256": {"backend": "cutlass"}}}, {},
+            {"scored:128:pooler:normal": [{
+                "function": "_run", "arguments": {"routes": ["cutlass"]},
+            }]},
+        )
+        result = compare_effective_manifests(
+            incumbent, other_shape, allow_declared_treatments=True)
+        self.assertFalse(result["undeclared_equal"])
 
     def test_workspace_capacity_replaces_small_workspace_and_preserves_attributes(self):
         class FakeWorkspace:

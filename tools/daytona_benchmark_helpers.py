@@ -72,10 +72,11 @@ MODULE_ROUTE_SELECTOR_KEYS = frozenset({
     "dd_DECODEDIET_ROUTES",
     "ROUTER_CONFIGS",
 })
-DECLARED_TREATMENT_STATE_KEYS = frozenset({"rs128_dispatch"})
+DECLARED_TREATMENT_STATE_KEYS = frozenset({"rs128_dispatch", "dispatch_treatments"})
 PRESERVED_ROUTE_STATE_KEYS = frozenset({
     "rs128_routes",
     "rs128_dispatch",
+    "dispatch_treatments",
     # This tuple includes a module-local compressed route object after its index.
     "iv_router24",
 })
@@ -281,15 +282,20 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
             "right": right_unknown,
         })
     declared_routes = {}
+    declared_dispatch_treatments = {}
     if allow_declared_treatments:
-        declared_routes = (
-            right.get("effective", {}).get("declared_treatments", {}).get("rs128_dispatch", {})
-            or left.get("effective", {}).get("declared_treatments", {}).get("rs128_dispatch", {})
+        right_treatments = right.get("effective", {}).get("declared_treatments", {})
+        left_treatments = left.get("effective", {}).get("declared_treatments", {})
+        declared_routes = (right_treatments.get("rs128_dispatch", {})
+                           or left_treatments.get("rs128_dispatch", {}))
+        declared_dispatch_treatments = (
+            right_treatments.get("dispatch_treatments", {})
+            or left_treatments.get("dispatch_treatments", {})
         )
 
     def is_declared_difference(difference):
         path = difference["path"]
-        if not declared_routes:
+        if not declared_routes and not declared_dispatch_treatments:
             return False
         route_keys = set(declared_routes)
         if path in {
@@ -309,6 +315,27 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
         if path.startswith(prefix):
             shape = path[len(prefix):].split(":", 1)[0]
             return f"{shape}:128" in route_keys
+        if isinstance(declared_dispatch_treatments, Mapping):
+            treatment_keys = set(declared_dispatch_treatments)
+            if treatment_keys == {"pooler:256"}:
+                if path in {
+                    "effective.dispatch_state.dispatch_treatments",
+                    "effective.declared_treatments.dispatch_treatments",
+                }:
+                    return True
+                state_prefixes = (
+                    "effective.dispatch_state.dispatch_treatments.",
+                    "effective.declared_treatments.dispatch_treatments.",
+                )
+                for treatment_prefix in state_prefixes:
+                    if path.startswith(treatment_prefix):
+                        suffix = path.removeprefix(treatment_prefix)
+                        return (suffix == "pooler:256"
+                                or suffix.startswith("pooler:256.")
+                                or suffix.startswith("pooler:256["))
+                trace_prefix = "effective.per_shape_dispatch.scored:256:pooler:normal"
+                return (path == trace_prefix or path.startswith(trace_prefix + "[")
+                        or path.startswith(trace_prefix + "."))
         return False
 
     declared = [item for item in differences if is_declared_difference(item)]
@@ -399,6 +426,28 @@ def validate_rs128_runner_options(require_rs128_routes, aa_control,
             "--require-rs128-routes requires " + " and ".join(missing))
 
 
+def validate_screening_runner_options(require_rs128_routes,
+                                      require_cutlass_pooler256,
+                                      aa_control, freeze_to_incumbent,
+                                      diagnostic_mode=False):
+    """Validate opt-in route gates before the Daytona client can allocate."""
+    if require_rs128_routes and require_cutlass_pooler256:
+        raise ValueError("select only one specialized route screening gate")
+    if diagnostic_mode and (require_rs128_routes or require_cutlass_pooler256):
+        raise ValueError("specialized route screening gates require the full benchmark mode")
+    validate_rs128_runner_options(
+        require_rs128_routes, aa_control, freeze_to_incumbent)
+    if require_cutlass_pooler256:
+        missing = []
+        if not aa_control:
+            missing.append("--aa-control")
+        if not freeze_to_incumbent:
+            missing.append("--freeze-to-incumbent")
+        if missing:
+            raise ValueError(
+                "--require-cutlass-pooler256 requires " + " and ".join(missing))
+
+
 RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
 
 
@@ -478,6 +527,75 @@ def rs128_activation_gate(manifest, required=True,
         "failures": failures,
         "reason": None if passed else (
             "required RS128 M=128 routes were not all registered and observed"
+        ),
+    }
+
+
+def cutlass_pooler256_activation_gate(manifest, required=True,
+                                      route_key="pooler:256",
+                                      kernel_call="_run"):
+    """Require the declared CUTLASS treatment and its scored per-shape call."""
+    if not required:
+        return {
+            "required": False,
+            "passed": True,
+            "route": route_key,
+            "registered": False,
+            "kernel_call_hits": 0,
+            "unexpected_route_keys": [],
+            "failures": [],
+            "reason": None,
+        }
+    effective = manifest.get("effective", {}) if isinstance(manifest, Mapping) else {}
+    if not isinstance(effective, Mapping):
+        effective = {}
+    declared = effective.get("declared_treatments", {})
+    treatments = (declared.get("dispatch_treatments", {})
+                  if isinstance(declared, Mapping) else {})
+    if not isinstance(treatments, Mapping):
+        treatments = {}
+    normalized = {_manifest_key(key): value for key, value in treatments.items()}
+    treatment = normalized.get(route_key)
+    registered = isinstance(treatment, Mapping) and treatment.get("backend") == "cutlass"
+    unexpected = sorted(set(normalized) - {route_key})
+
+    trace_key = "scored:256:pooler:normal"
+    traces = effective.get("per_shape_dispatch", {})
+    calls = traces.get(trace_key, []) if isinstance(traces, Mapping) else []
+    if not isinstance(calls, list):
+        calls = []
+    hit_count = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == kernel_call
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("routes") == ["cutlass"]
+        and call["arguments"].get("layer") == "pooler"
+        and call["arguments"].get("m") == 256
+        for call in calls
+    )
+    failures = []
+    if not registered:
+        failures.append("cutlass_treatment_not_registered")
+    if unexpected:
+        failures.extend(f"unexpected:{key}" for key in unexpected)
+    if hit_count == 0:
+        failures.append("cutlass_kernel_call_not_observed")
+    passed = not failures
+    return {
+        "required": True,
+        "passed": passed,
+        "route": route_key,
+        "registered": registered,
+        "backend": treatment.get("backend") if isinstance(treatment, Mapping) else None,
+        "trace_key": trace_key,
+        "kernel_call": kernel_call,
+        "kernel_call_hits": hit_count,
+        "expected_route_keys": [route_key],
+        "registered_route_keys": sorted(normalized),
+        "unexpected_route_keys": unexpected,
+        "failures": failures,
+        "reason": None if passed else (
+            "required CUTLASS pooler M=256 treatment was not registered and observed"
         ),
     }
 

@@ -336,6 +336,23 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                 trace_prefix = "effective.per_shape_dispatch.scored:256:pooler:normal"
                 return (path == trace_prefix or path.startswith(trace_prefix + "[")
                         or path.startswith(trace_prefix + "."))
+            if treatment_keys == {"qkv_gate:256"}:
+                if path in {
+                    "effective.dispatch_state.dispatch_treatments",
+                    "effective.declared_treatments.dispatch_treatments",
+                }:
+                    return True
+                treatment_prefixes = (
+                    "effective.dispatch_state.dispatch_treatments.qkv_gate:256",
+                    "effective.declared_treatments.dispatch_treatments.qkv_gate:256",
+                    "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.qkv_gate:256",
+                )
+                if any(path == prefix or path.startswith(prefix + ".")
+                       or path.startswith(prefix + "[") for prefix in treatment_prefixes):
+                    return True
+                trace_prefix = "effective.per_shape_dispatch.scored:256:qkv_gate:normal"
+                return (path == trace_prefix or path.startswith(trace_prefix + "[")
+                        or path.startswith(trace_prefix + "."))
         return False
 
     declared = [item for item in differences if is_declared_difference(item)]
@@ -429,11 +446,14 @@ def validate_rs128_runner_options(require_rs128_routes, aa_control,
 def validate_screening_runner_options(require_rs128_routes,
                                       require_cutlass_pooler256,
                                       aa_control, freeze_to_incumbent,
-                                      diagnostic_mode=False):
+                                      diagnostic_mode=False,
+                                      require_qkv256_gqx=False):
     """Validate opt-in route gates before the Daytona client can allocate."""
-    if require_rs128_routes and require_cutlass_pooler256:
+    if sum(bool(value) for value in (
+            require_rs128_routes, require_cutlass_pooler256, require_qkv256_gqx)) > 1:
         raise ValueError("select only one specialized route screening gate")
-    if diagnostic_mode and (require_rs128_routes or require_cutlass_pooler256):
+    if diagnostic_mode and (require_rs128_routes or require_cutlass_pooler256
+                            or require_qkv256_gqx):
         raise ValueError("specialized route screening gates require the full benchmark mode")
     validate_rs128_runner_options(
         require_rs128_routes, aa_control, freeze_to_incumbent)
@@ -446,6 +466,15 @@ def validate_screening_runner_options(require_rs128_routes,
         if missing:
             raise ValueError(
                 "--require-cutlass-pooler256 requires " + " and ".join(missing))
+    if require_qkv256_gqx:
+        missing = []
+        if not aa_control:
+            missing.append("--aa-control")
+        if not freeze_to_incumbent:
+            missing.append("--freeze-to-incumbent")
+        if missing:
+            raise ValueError(
+                "--require-qkv256-gqx requires " + " and ".join(missing))
 
 
 RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
@@ -596,6 +625,95 @@ def cutlass_pooler256_activation_gate(manifest, required=True,
         "failures": failures,
         "reason": None if passed else (
             "required CUTLASS pooler M=256 treatment was not registered and observed"
+        ),
+    }
+
+
+def qkv256_gqx_activation_gate(manifest, required=True,
+                               route_key="qkv_gate:256",
+                               config=(2, 8, 2)):
+    """Require the declared GQX config and Python route for scored QKV M=256."""
+    if not required:
+        return {
+            "required": False,
+            "passed": True,
+            "route": route_key,
+            "registered": False,
+            "kernel_call_hits": 0,
+            "unexpected_route_keys": [],
+            "failures": [],
+            "reason": None,
+        }
+    effective = manifest.get("effective", {}) if isinstance(manifest, Mapping) else {}
+    if not isinstance(effective, Mapping):
+        effective = {}
+    declared = effective.get("declared_treatments", {})
+    treatments = (declared.get("dispatch_treatments", {})
+                  if isinstance(declared, Mapping) else {})
+    if not isinstance(treatments, Mapping):
+        treatments = {}
+    normalized = {_manifest_key(key): value for key, value in treatments.items()}
+    treatment = normalized.get(route_key)
+    expected_config = {"nwg": config[0], "cl": config[1], "stages": config[2]}
+    registered = (isinstance(treatment, Mapping)
+                  and treatment.get("backend") == "gqx"
+                  and treatment.get("config") == expected_config)
+    unexpected = sorted(set(normalized) - {route_key})
+
+    selectors = (effective.get("dispatch_state", {}) or {}).get(
+        "__module_route_selectors__", {})
+    gqx_configs = selectors.get("GQX_CONFIGS", {}) if isinstance(selectors, Mapping) else {}
+    config_registered = (isinstance(gqx_configs, Mapping)
+                         and gqx_configs.get(route_key) == list(config))
+    trace_key = "scored:256:qkv_gate:normal"
+    traces = effective.get("per_shape_dispatch", {})
+    calls = traces.get(trace_key, []) if isinstance(traces, Mapping) else []
+    if not isinstance(calls, list):
+        calls = []
+    gqx_hits = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == "_run_gqx"
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("layer") == "qkv_gate"
+        and call["arguments"].get("m") == 256
+        for call in calls
+    )
+    family_hits = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == "_run_gq_family"
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("layer") == "qkv_gate"
+        and call["arguments"].get("m") == 256
+        and call["arguments"].get("method") == "gqx"
+        for call in calls
+    )
+    failures = []
+    if not registered:
+        failures.append("gqx_treatment_not_registered")
+    if not config_registered:
+        failures.append("gqx_config_mismatch")
+    if unexpected:
+        failures.extend(f"unexpected:{key}" for key in unexpected)
+    if not gqx_hits or not family_hits:
+        failures.append("gqx_qkv256_kernel_call_not_observed")
+    passed = not failures
+    return {
+        "required": True,
+        "passed": passed,
+        "route": route_key,
+        "registered": registered,
+        "backend": treatment.get("backend") if isinstance(treatment, Mapping) else None,
+        "config": treatment.get("config") if isinstance(treatment, Mapping) else None,
+        "module_config_registered": config_registered,
+        "trace_key": trace_key,
+        "gqx_call_hits": gqx_hits,
+        "gqx_family_call_hits": family_hits,
+        "expected_route_keys": [route_key],
+        "registered_route_keys": sorted(normalized),
+        "unexpected_route_keys": unexpected,
+        "failures": failures,
+        "reason": None if passed else (
+            "required GQX qkv_gate M=256 treatment was not registered and observed"
         ),
     }
 

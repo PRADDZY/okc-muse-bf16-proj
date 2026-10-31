@@ -6592,7 +6592,17 @@ def prepare(weights):
 # shared memory per CTA on H200. Bypass the incumbent cuBLASLt plan only for
 # this shape; every other route remains the frozen parent.
 GQX_CONFIGS[("qkv_gate", 256)] = (2, 8, 2)
-_KLARGE_CONFIGS.pop(("qkv_gate", 256), None)
+_qkv256_parent_prepare = prepare
+def prepare(weights):
+    state = _qkv256_parent_prepare(weights)
+    state["dispatch_treatments"] = {
+        "qkv_gate:256": {
+            "backend": "gqx",
+            "config": {"nwg": 2, "cl": 8, "stages": 2},
+        },
+    }
+    return state
+
 _qkv256_parent_kernel = kernel_fn
 
 def kernel_fn(data, state):

@@ -105,6 +105,8 @@ def main() -> int:
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
     parser.add_argument("--require-cutlass-pooler256", action="store_true",
                         help="block timing unless CUTLASS runs for the scored pooler M=256 case")
+    parser.add_argument("--require-qkv256-gqx", action="store_true",
+                        help="block timing unless the declared GQX route runs for scored qkv_gate M=256")
     parser.add_argument("--probe-ncu", action="store_true",
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
@@ -120,7 +122,8 @@ def main() -> int:
         validate_screening_runner_options(
             args.require_rs128_routes, args.require_cutlass_pooler256,
             args.aa_control, args.freeze_to_incumbent,
-            diagnostic_mode=args.probe_ncu or args.profile_ncu)
+            diagnostic_mode=args.probe_ncu or args.profile_ncu,
+            require_qkv256_gqx=args.require_qkv256_gqx)
     except ValueError as exc:
         parser.error(str(exc))
     extra_files = [ROOT / args.candidate]
@@ -255,6 +258,7 @@ def main() -> int:
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
             f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
             f"{'--require-cutlass-pooler256 ' if args.require_cutlass_pooler256 else ''}"
+            f"{'--require-qkv256-gqx ' if args.require_qkv256_gqx else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )

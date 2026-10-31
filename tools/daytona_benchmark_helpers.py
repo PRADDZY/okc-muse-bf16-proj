@@ -15,16 +15,84 @@ DISPATCH_STATE_KEYS = frozenset({
     "iv_cg_choice",
     "iv_router24",
 })
+FREEZABLE_ROUTE_STATE_KEYS = frozenset({
+    # Static fallback dispatch in submission.router_cluster8.py.
+    "sm90",
+    "old_paths",
+    "nsm",
+    "cut_layers",
+})
+ROUTE_SELECTOR_SCALAR_KEYS = frozenset({"sm90", "old_paths", "nsm"})
+ROUTE_SELECTOR_MEMBERSHIP_KEYS = frozenset({
+    "cut_layers",
+    "sk2",
+    "cg",
+    "rawT",
+    "routes",
+    "klarge_plans",
+})
+ROUTE_SELECTOR_PRESENCE_KEYS = frozenset({
+    "router_f32",
+    "rk_zc",
+    "router_small",
+    "u32",
+    "klarge_lt",
+    "nathen_pooler8",
+    "nathen_pool16",
+    "v18o",
+})
+ROUTE_SELECTOR_VALUE_KEYS = frozenset({"iv_router24"})
+MODULE_ROUTE_SELECTOR_KEYS = frozenset({
+    "ROUTE_BF16",
+    "ROUTE_ROUTER",
+    "WIDE_SM80_TEST",
+    "WGM_SM80_TEST",
+    "WIDE_CONFIGS",
+    "GEMM_CONFIGS",
+    "SK2_CONFIGS",
+    "CG_CONFIGS",
+    "USE_WGM",
+    "USE_SK2",
+    "USE_GQ",
+    "USE_GQX",
+    "USE_RK",
+    "WIDE_BF16",
+    "TORCHT_LAYERS",
+    "CUTLASS_LAYERS",
+    "TMA_CONFIGS",
+    "TMA_ALT",
+    "GQ_CONFIGS",
+    "GQX_CONFIGS",
+    "_KLARGE_CONFIGS",
+    "_IV_CG_CONFIGS",
+    "_IV_R24_CONFIGS",
+    "_NP_SMALLM2_ROUTES",
+    "_NU_SMTRACE_ROUTES",
+    "_NDD_tt_mw_CONFIGS",
+    "dd_DECODEDIET_ROUTES",
+    "ROUTER_CONFIGS",
+})
 DECLARED_TREATMENT_STATE_KEYS = frozenset({"rs128_dispatch"})
-PRESERVED_TREATMENT_STATE_KEYS = frozenset({"rs128_routes", "rs128_dispatch"})
+PRESERVED_ROUTE_STATE_KEYS = frozenset({
+    "rs128_routes",
+    "rs128_dispatch",
+    # This tuple includes a module-local compressed route object after its index.
+    "iv_router24",
+})
 
 
 def _is_dispatch_key(key):
-    return isinstance(key, str) and (
+    if not isinstance(key, str):
+        return False
+    lowered = key.lower()
+    return (
         key in DISPATCH_STATE_KEYS
-        or "choice" in key.lower()
-        or "route" in key.lower()
-        or "dispatch" in key.lower()
+        or "choice" in lowered
+        or "dispatch" in lowered
+        or lowered == "route"
+        or lowered == "routes"
+        or lowered.endswith("_routes")
+        or "_route_" in lowered
     )
 
 def _copy_selection(value):
@@ -43,7 +111,7 @@ def _copy_selection(value):
 
 
 def freeze_dispatch_state(reference_state, target_state,
-                          preserve_keys=PRESERVED_TREATMENT_STATE_KEYS):
+                          preserve_keys=PRESERVED_ROUTE_STATE_KEYS):
     """Make target use reference route selections while retaining its own resources.
 
     Only dispatch-selection fields are copied. cuBLASLt handles, plans, CUDA
@@ -53,9 +121,10 @@ def freeze_dispatch_state(reference_state, target_state,
     """
     keys = {key for key in reference_state if _is_dispatch_key(key)}
     keys.update(key for key in target_state if _is_dispatch_key(key))
+    keys.update(key for key in reference_state if key in FREEZABLE_ROUTE_STATE_KEYS)
+    keys.update(key for key in target_state if key in FREEZABLE_ROUTE_STATE_KEYS)
     keys.difference_update(preserve_keys)
-    # Disabled-route masks determine static fallback selection even though the
-    # key itself does not contain "route" or "choice".
+    # Some route selectors do not include "route" or "choice" in their names.
     if "disabled" in reference_state or "disabled" in target_state:
         keys.add("disabled")
 
@@ -83,17 +152,61 @@ def jsonable(value):
         return sorted((jsonable(item) for item in value), key=repr)
     if isinstance(value, (tuple, list)):
         return [jsonable(item) for item in value]
+    if isinstance(value, float) and not math.isfinite(value):
+        return {"nonfinite_float": repr(value)}
     if value is None or isinstance(value, (str, int, float, bool)):
         return value
     return {"type": f"{type(value).__module__}.{type(value).__qualname__}"}
 
 
+def _selector_members(value):
+    if isinstance(value, Mapping):
+        members = value.keys()
+    elif isinstance(value, (set, frozenset, tuple, list)):
+        members = value
+    else:
+        return []
+    return sorted((_manifest_key(member) for member in members))
+
+
+def _route_selector_snapshot(state):
+    """Summarize top-level route selectors without retaining device objects."""
+    result = {}
+    for key in sorted(ROUTE_SELECTOR_SCALAR_KEYS):
+        if key in state:
+            result[key] = jsonable(state[key])
+    for key in sorted(ROUTE_SELECTOR_MEMBERSHIP_KEYS):
+        if key in state:
+            result[key] = {"members": _selector_members(state[key])}
+    for key in sorted(ROUTE_SELECTOR_PRESENCE_KEYS):
+        if key in state:
+            result[key] = {
+                "present": True,
+                "non_null": state[key] is not None,
+            }
+    for key in sorted(ROUTE_SELECTOR_VALUE_KEYS):
+        if key in state:
+            result[key] = jsonable(state[key])
+    return result
+
+
 def dispatch_state_snapshot(state):
     """Return only state entries that can affect final route selection."""
-    return {
+    snapshot = {
         key: _copy_selection(value)
         for key, value in state.items()
         if (key != "rs128_routes" and (_is_dispatch_key(key) or key == "disabled"))
+    }
+    snapshot.update(_route_selector_snapshot(state))
+    return snapshot
+
+
+def module_route_selector_snapshot(module):
+    """Capture module-level routing ranges, flags, and config tables."""
+    return {
+        key: jsonable(getattr(module, key))
+        for key in sorted(MODULE_ROUTE_SELECTOR_KEYS)
+        if hasattr(module, key)
     }
 
 
@@ -206,6 +319,155 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
         "differences": differences,
         "declared_differences": declared,
         "undeclared_differences": undeclared,
+    }
+
+
+def compare_manifest_arms(manifests, left_name, right_name, required,
+                          allow_declared_treatments=False):
+    """Compare two arms, explicitly representing missing required manifests."""
+    missing = [
+        name for name in (left_name, right_name)
+        if (name not in manifests
+            or not isinstance(manifests[name], Mapping)
+            or not isinstance(manifests[name].get("effective"), Mapping))
+    ]
+    if missing:
+        return {
+            "arms": [left_name, right_name],
+            "required_equal": bool(required),
+            "manifest_missing": missing,
+            "blocked": bool(required),
+            "equal": False if required else None,
+            "undeclared_equal": False if required else None,
+            "differences": [],
+            "declared_differences": [],
+            "undeclared_differences": [],
+        }
+    result = compare_effective_manifests(
+        manifests[left_name], manifests[right_name],
+        allow_declared_treatments=allow_declared_treatments)
+    result.update({
+        "arms": [left_name, right_name],
+        "required_equal": bool(required),
+        "manifest_missing": [],
+        "blocked": bool(required and not result["undeclared_equal"]),
+    })
+    return result
+
+
+def required_enabled_arm(arm_name, enabled_arms, required):
+    """Fail a required-arm gate when correctness did not enable that arm."""
+    enabled = arm_name in enabled_arms
+    passed = not required or enabled
+    return {
+        "arm": arm_name,
+        "required": bool(required),
+        "enabled_after_correctness": enabled,
+        "passed": passed,
+        "reason": None if passed else f"required arm {arm_name} did not pass correctness",
+    }
+
+
+def ensure_workspace_capacity(plan, allocate_workspace):
+    """Replace an undersized plan workspace through a caller-provided allocator."""
+    required = int(plan.required_workspace)
+    if required < 0:
+        raise ValueError("required workspace size must be nonnegative")
+    workspace = getattr(plan, "workspace", None)
+    current = int(workspace.numel()) if workspace is not None else 0
+    if current >= required:
+        return {
+            "required_numel": required,
+            "previous_numel": current,
+            "allocated_numel": current,
+            "replaced": False,
+        }
+    replacement = allocate_workspace(required, workspace)
+    allocated = int(replacement.numel())
+    if allocated < required:
+        raise ValueError(
+            f"allocated workspace has {allocated} elements; {required} required")
+    plan.workspace = replacement
+    return {
+        "required_numel": required,
+        "previous_numel": current,
+        "allocated_numel": allocated,
+        "replaced": True,
+    }
+
+
+def _safe_primitive(value, depth=0):
+    """Return bounded JSON primitives, or None when a value is not safe to record."""
+    if depth > 4:
+        return None
+    if value is None or type(value) in (str, bool, int):
+        if isinstance(value, str) and len(value) > 128:
+            return None
+        return value
+    if type(value) is float:
+        return value if math.isfinite(value) else {"nonfinite_float": repr(value)}
+    if isinstance(value, Mapping) and len(value) <= 16:
+        if any(type(key) is not str for key in value):
+            return None
+        converted = {}
+        for key in sorted(value):
+            item = value[key]
+            safe_item = _safe_primitive(item, depth + 1)
+            if safe_item is None and item is not None:
+                return None
+            converted[key] = safe_item
+        return converted
+    if isinstance(value, (tuple, list)) and len(value) <= 16:
+        converted = []
+        for item in value:
+            safe_item = _safe_primitive(item, depth + 1)
+            if safe_item is None and item is not None:
+                return None
+            converted.append(safe_item)
+        return converted
+    return None
+
+
+def primitive_call_arguments(local_values):
+    """Keep only small primitive-only call arguments from a profiled frame."""
+    result = {}
+    for name, value in sorted(local_values.items()):
+        if name in {"self", "cls", "state"}:
+            continue
+        safe = _safe_primitive(value)
+        if safe is not None or value is None:
+            result[name] = safe
+    return result
+
+
+def classify_raw_comparison(interval, aa_noise_gate_passed=True):
+    """Classify a raw ratio interval; projection validity is intentionally separate."""
+    low = interval.get("low_95") if isinstance(interval, Mapping) else None
+    high = interval.get("high_95") if isinstance(interval, Mapping) else None
+    if not all(isinstance(value, (int, float)) and math.isfinite(value)
+               for value in (low, high)) or low > high:
+        classification = "inconclusive_invalid_raw_interval"
+    elif not aa_noise_gate_passed:
+        classification = "inconclusive_a_a_noise_gate_failed"
+    elif low > 1.0:
+        classification = "candidate_gain"
+    elif high < 1.0:
+        classification = "candidate_regression"
+    else:
+        classification = "inconclusive_candidate_interval_overlaps_one"
+    conclusive = classification in ("candidate_gain", "candidate_regression")
+    gain = True if classification == "candidate_gain" else (
+        False if classification == "candidate_regression" else None)
+    reasons = {
+        "inconclusive_invalid_raw_interval": "candidate/reference raw 95% interval is invalid",
+        "inconclusive_a_a_noise_gate_failed": "A/A 95% confidence interval did not pass the noise gate",
+        "inconclusive_candidate_interval_overlaps_one": "candidate/reference raw 95% interval overlaps 1.0",
+    }
+    return {
+        "classification": classification,
+        "conclusive": conclusive,
+        "gain": gain,
+        "conclusion_reason": reasons.get(classification),
     }
 
 

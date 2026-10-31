@@ -23,13 +23,18 @@ sys.path.insert(0, str(ROOT))
 
 import reference
 from tools.daytona_benchmark_helpers import (
-    compare_effective_manifests,
+    classify_raw_comparison,
+    compare_manifest_arms,
     dispatch_state_snapshot,
+    ensure_workspace_capacity,
     effective_manifest,
     freeze_dispatch_state,
     jsonable,
+    module_route_selector_snapshot,
+    primitive_call_arguments,
     project_overhead_samples,
     confidence_interval_within_bounds,
+    required_enabled_arm,
     validity_summary,
 )
 
@@ -121,8 +126,18 @@ def freeze_arm_to_reference(reference_state, reference_records, target_state,
         target_plans[key] = target_lt.plan(mode, m, n, k, dict(config))
         target_records[id(target_plans[key][2])] = dict(config)
         rebuilt.append(f"{layer}:{m}")
+
+    def allocate_workspace(required, existing):
+        raw_weights = target_state.get("raw", {})
+        exemplar = next(iter(raw_weights.values()), None)
+        device = (existing.device if existing is not None
+                  else exemplar.device if exemplar is not None else "cuda")
+        return torch.empty((required,), device=device, dtype=torch.uint8)
+
+    workspace = (ensure_workspace_capacity(target_lt, allocate_workspace)
+                 if target_lt is not None else {"available": False})
     selection = freeze_dispatch_state(reference_state, target_state)
-    return {"plan_rebuilds": rebuilt, "selection": selection}
+    return {"plan_rebuilds": rebuilt, "workspace": workspace, "selection": selection}
 
 
 def make_dispatch_manifest(name, module, state, plan_records, source_path,
@@ -135,10 +150,12 @@ def make_dispatch_manifest(name, module, state, plan_records, source_path,
                         if wrapper_code is not None else None),
     }
     source = {"file": source_path.name, "sha256": source_hash}
+    selection = dispatch_state_snapshot(state)
+    selection["__module_route_selectors__"] = module_route_selector_snapshot(module)
     return effective_manifest(
         source,
         wrapper,
-        dispatch_state_snapshot(state),
+        selection,
         current_plan_configs(state, plan_records),
         dispatch_trace,
     )
@@ -207,9 +224,15 @@ def trace_dispatch_call(module, fn, data, state):
             if function_name == "kernel_fn" or not any(
                     token in lowered for token in ("run", "route", "choice", "dispatch")):
                 return
+            argument_count = frame.f_code.co_argcount + frame.f_code.co_kwonlyargcount
+            argument_names = frame.f_code.co_varnames[:argument_count]
             calls.append({
                 "function": function_name,
                 "code_sha256": hashlib.sha256(frame.f_code.co_code).hexdigest(),
+                "arguments": primitive_call_arguments({
+                    name: frame.f_locals[name]
+                    for name in argument_names if name in frame.f_locals
+                }),
             })
         elif event == "return" and root_frame_id == id(frame):
             root_frame_id = None
@@ -533,14 +556,16 @@ def main():
 
     def compare_arms(left_name, right_name, label, required,
                      allow_declared_treatments=False):
-        if left_name not in CURRENT_RESULT["dispatch_manifests"] or right_name not in CURRENT_RESULT["dispatch_manifests"]:
-            return
-        result = compare_effective_manifests(
-            CURRENT_RESULT["dispatch_manifests"][left_name],
-            CURRENT_RESULT["dispatch_manifests"][right_name],
+        result = compare_manifest_arms(
+            CURRENT_RESULT["dispatch_manifests"], left_name, right_name, required,
             allow_declared_treatments=allow_declared_treatments)
-        result.update({"arms": [left_name, right_name], "required_equal": required})
         manifest_comparisons[label] = result
+        if result["manifest_missing"]:
+            print(f"dispatch_manifest {label}: missing arms="
+                  f"{json.dumps(result['manifest_missing'], sort_keys=True)}", flush=True)
+            if result["blocked"]:
+                manifest_gate_failures.append(label)
+            return
         state_text = "equal" if result["equal"] else (
             "declared differences only" if result["undeclared_equal"] else "undeclared differences")
         print(f"dispatch_manifest {label}: {state_text}; "
@@ -554,7 +579,7 @@ def main():
         if result["declared_differences"]:
             print(f"dispatch_manifest_declared_treatment {label}: "
                   f"{json.dumps(result['declared_differences'], sort_keys=True)}", flush=True)
-        if required and not result["undeclared_equal"]:
+        if result["blocked"]:
             manifest_gate_failures.append(label)
 
     if args.aa_control:
@@ -567,10 +592,32 @@ def main():
         "passed": not manifest_gate_failures,
         "timing_allowed": not manifest_gate_failures,
         "failures": manifest_gate_failures,
+        "missing_arms": {
+            label: result["manifest_missing"]
+            for label, result in manifest_comparisons.items()
+            if result["manifest_missing"]
+        },
     }
-    if manifest_gate_failures:
-        print("timing_skipped: required effective dispatch manifests differ", flush=True)
-        CURRENT_RESULT["timing_skipped_reason"] = "required effective dispatch manifests differ"
+    aa_control_arm_gate = required_enabled_arm(
+        "aa_control", enabled, required=bool(args.aa_control))
+    CURRENT_RESULT["aa_control_arm_gate"] = aa_control_arm_gate
+    timing_gate_failures = list(manifest_gate_failures)
+    if not aa_control_arm_gate["passed"]:
+        timing_gate_failures.append("aa_control_not_enabled_after_correctness")
+    CURRENT_RESULT["timing_gate"] = {
+        "passed": not timing_gate_failures,
+        "timing_allowed": not timing_gate_failures,
+        "failures": timing_gate_failures,
+    }
+    if timing_gate_failures:
+        reasons = []
+        if manifest_gate_failures:
+            reasons.append("required effective dispatch manifests are missing or differ")
+        if not aa_control_arm_gate["passed"]:
+            reasons.append(aa_control_arm_gate["reason"])
+        reason = "; ".join(reasons)
+        print(f"timing_skipped: {reason}", flush=True)
+        CURRENT_RESULT["timing_skipped_reason"] = reason
         write_json(output, CURRENT_RESULT)
         return 3
 
@@ -744,9 +791,9 @@ def main():
         else:
             adjusted_score, adjusted_load_speeds = None, None
         CURRENT_RESULT["scores"][name] = {
-            "valid": projection_validity["valid"],
+            "valid": True,
             "raw_measurement_valid": True,
-            "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+            "validity_reason": None,
             "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
             "six_load_geomean_speedup": raw_score,
             "load_speedups": raw_load_speeds,
@@ -776,9 +823,9 @@ def main():
                     CURRENT_RESULT["shapes"], "candidate", reference_arm,
                     sample_key="adjusted_samples_us")
             comparisons[f"candidate_vs_{reference_arm}"] = {
-                "valid": projection_validity["valid"],
+                "valid": True,
                 "raw_measurement_valid": True,
-                "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                "validity_reason": None,
                 "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
                 "six_load_geomean_ratio": raw_comparison["six_load_geomean_ratio"],
                 "bootstrap_95": raw_comparison["bootstrap_95"],
@@ -821,33 +868,11 @@ def main():
         if comparison is None:
             continue
         interval = comparison["bootstrap_95"]
-        low, high = interval["low_95"], interval["high_95"]
-        if not comparison["valid"]:
-            classification = "inconclusive_invalid_overhead_projection"
-        elif not aa_equivalent:
-            classification = "inconclusive_a_a_noise_gate_failed"
-        elif low > 1.0:
-            classification = "candidate_gain"
-        elif high < 1.0:
-            classification = "candidate_regression"
-        else:
-            classification = "inconclusive_candidate_interval_overlaps_one"
-        comparison["conclusive"] = classification in ("candidate_gain", "candidate_regression")
-        comparison["classification"] = classification
+        decision = classify_raw_comparison(interval, aa_equivalent)
+        comparison.update(decision)
         comparison["a_a_noise_gate_passed"] = aa_equivalent
-        if not comparison["valid"]:
-            comparison["gain"] = None
-            comparison["conclusion_reason"] = "overhead-adjusted projection is invalid for one or more scored samples"
-        elif not aa_equivalent:
-            comparison["gain"] = None
+        if not aa_equivalent:
             comparison["conclusion_reason"] = CURRENT_RESULT["aa_noise_gate"]["reason"]
-        elif classification == "candidate_gain":
-            comparison["gain"] = True
-        elif classification == "candidate_regression":
-            comparison["gain"] = False
-        else:
-            comparison["gain"] = None
-            comparison["conclusion_reason"] = "candidate/reference 95% interval overlaps 1.0"
     CURRENT_RESULT["paired_comparisons"] = comparisons
     CURRENT_RESULT["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     CURRENT_RESULT["elapsed_seconds"] = time.monotonic() - start

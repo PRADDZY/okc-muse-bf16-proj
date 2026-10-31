@@ -1,14 +1,23 @@
 """CPU-only tests for Daytona benchmark dispatch and timing helpers."""
 
+import json
+from types import SimpleNamespace
 import unittest
 
 from tools.daytona_benchmark_helpers import (
+    classify_raw_comparison,
     compare_effective_manifests,
+    compare_manifest_arms,
     confidence_interval_within_bounds,
     dispatch_state_snapshot,
+    ensure_workspace_capacity,
     effective_manifest,
     freeze_dispatch_state,
+    jsonable,
+    module_route_selector_snapshot,
+    primitive_call_arguments,
     project_overhead_samples,
+    required_enabled_arm,
     scored_samples_valid,
     validity_summary,
 )
@@ -57,6 +66,132 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         self.assertEqual(accounting["removed"], ["routes"])
         self.assertEqual(accounting["preserved"], ["rs128_dispatch", "rs128_routes"])
 
+    def test_static_fallback_state_is_frozen_and_snapshotted_safely(self):
+        reference = {
+            "sm90": True,
+            "old_paths": False,
+            "nsm": 132,
+            "cut_layers": {"pooler", "unpooler"},
+            "sk2": {"pooler:16": object(), "unpooler:16": object()},
+            "router_f32": object(),
+        }
+        candidate = {
+            "sm90": False,
+            "old_paths": True,
+            "nsm": 1,
+            "cut_layers": set(),
+            "sk2": {"pooler:16": object(), "unpooler:16": object()},
+            "router_f32": object(),
+            "klarge_lt": object(),
+        }
+        candidate_router_f32 = candidate["router_f32"]
+
+        accounting = freeze_dispatch_state(reference, candidate)
+        self.assertEqual(candidate["sm90"], True)
+        self.assertEqual(candidate["old_paths"], False)
+        self.assertEqual(candidate["nsm"], 132)
+        self.assertEqual(candidate["cut_layers"], {"pooler", "unpooler"})
+        self.assertIsNot(candidate["sk2"], reference["sk2"])
+        self.assertIsNot(candidate["sk2"]["pooler:16"], reference["sk2"]["pooler:16"])
+        self.assertIs(candidate["router_f32"], candidate_router_f32)
+        self.assertIsNot(candidate["router_f32"], reference["router_f32"])
+        self.assertIsNotNone(candidate["klarge_lt"])
+        self.assertTrue({"sm90", "old_paths", "nsm", "cut_layers"}.issubset(
+            accounting["copied"]))
+
+        snapshot = dispatch_state_snapshot(candidate)
+        manifest = effective_manifest({}, {}, snapshot, {}, {})
+        effective_json = json.dumps(manifest["effective"], sort_keys=True)
+        self.assertIn('"sm90": true', effective_json)
+        self.assertIn('"old_paths": false', effective_json)
+        self.assertIn('"nsm": 132', effective_json)
+        self.assertEqual(snapshot["sk2"]["members"], ["pooler:16", "unpooler:16"])
+        self.assertEqual(snapshot["router_f32"], {"present": True, "non_null": True})
+        self.assertEqual(snapshot["klarge_lt"], {"present": True, "non_null": True})
+
+        module_snapshot = module_route_selector_snapshot(SimpleNamespace(
+            USE_SK2=True,
+            ROUTE_ROUTER=[(32, "skinny"), (256, "wide")],
+            TMA_CONFIGS={("pooler", 0): (1, 2, 8, 4)},
+        ))
+        self.assertEqual(module_snapshot, {
+            "ROUTE_ROUTER": [[32, "skinny"], [256, "wide"]],
+            "TMA_CONFIGS": {"pooler:0": [1, 2, 8, 4]},
+            "USE_SK2": True,
+        })
+        self.assertEqual(json.dumps(jsonable(float("inf")), allow_nan=False),
+                         '{"nonfinite_float": "inf"}')
+
+    def test_required_manifest_comparison_fails_closed_when_arm_is_missing(self):
+        result = compare_manifest_arms(
+            {"candidate": {"effective": {}}}, "candidate", "aa_control", True)
+        self.assertEqual(result["manifest_missing"], ["aa_control"])
+        self.assertTrue(result["blocked"])
+        self.assertFalse(result["undeclared_equal"])
+
+    def test_required_aa_arm_must_remain_enabled_after_correctness(self):
+        result = required_enabled_arm("aa_control", ["candidate"], required=True)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["enabled_after_correctness"])
+        self.assertIn("did not pass correctness", result["reason"])
+        optional = required_enabled_arm("aa_control", ["candidate"], required=False)
+        self.assertTrue(optional["passed"])
+
+    def test_workspace_capacity_replaces_small_workspace_and_preserves_attributes(self):
+        class FakeWorkspace:
+            def __init__(self, size, device="cuda:0", dtype="uint8"):
+                self.size = size
+                self.device = device
+                self.dtype = dtype
+
+            def numel(self):
+                return self.size
+
+        class FakePlan:
+            def __init__(self, required, workspace):
+                self.required_workspace = required
+                self.workspace = workspace
+
+        original = FakeWorkspace(3)
+        plan = FakePlan(7, original)
+        allocated = []
+
+        def allocate(size, previous):
+            allocated.append((size, previous.device, previous.dtype))
+            return FakeWorkspace(size, previous.device, previous.dtype)
+
+        accounting = ensure_workspace_capacity(plan, allocate)
+        self.assertIsNot(plan.workspace, original)
+        self.assertEqual(plan.workspace.numel(), 7)
+        self.assertEqual((plan.workspace.device, plan.workspace.dtype), ("cuda:0", "uint8"))
+        self.assertEqual(allocated, [(7, "cuda:0", "uint8")])
+        self.assertEqual(accounting, {
+            "required_numel": 7, "previous_numel": 3,
+            "allocated_numel": 7, "replaced": True,
+        })
+
+        no_change = ensure_workspace_capacity(plan, allocate)
+        self.assertFalse(no_change["replaced"])
+        self.assertEqual(no_change["allocated_numel"], 7)
+
+    def test_primitive_call_arguments_are_bounded_and_stable(self):
+        class TensorLike:
+            pass
+
+        values = {
+            "layer": "pooler",
+            "m": 128,
+            "cfg": {"tile": 15, "stages": 4},
+            "state": {"huge": "ignored"},
+            "x": TensorLike(),
+            "long": "x" * 129,
+        }
+        self.assertEqual(primitive_call_arguments(values), {
+            "cfg": {"stages": 4, "tile": 15},
+            "layer": "pooler",
+            "m": 128,
+        })
+
     def test_candidate_rs128_treatment_is_declared_and_scoped(self):
         reference_state = {"choice": {("pooler", 128): ("torch",)}}
         route_objects = {("pooler", 128): object()}
@@ -100,6 +235,20 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
             ref_manifest, outside_scope, allow_declared_treatments=True)
         self.assertFalse(result["undeclared_equal"])
 
+    def test_iv_router_variant_keeps_target_local_resource_and_is_snapshotted(self):
+        reference_resource = object()
+        target_resource = object()
+        reference = {"iv_router24": (2, reference_resource)}
+        target = {"iv_router24": (1, target_resource)}
+
+        accounting = freeze_dispatch_state(reference, target)
+
+        self.assertEqual(target["iv_router24"][0], 1)
+        self.assertIs(target["iv_router24"][1], target_resource)
+        self.assertIn("iv_router24", accounting["preserved"])
+        self.assertEqual(dispatch_state_snapshot(target)["iv_router24"][0], 1)
+        self.assertEqual(dispatch_state_snapshot(reference)["iv_router24"][0], 2)
+
     def test_manifest_equality_uses_effective_dispatch_and_reports_differences(self):
         dispatch = {"choice": {"pooler:16": ["torch"]}}
         plan_configs = {"pooler:128": {"mode": "nn", "tile": 15}}
@@ -131,6 +280,29 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         self.assertFalse(result["equal"])
         self.assertEqual(result["differences"][0]["path"], "effective.plan_configs.pooler:128.tile")
 
+        different_call = effective_manifest(
+            {"file": "aa.py", "sha256": "aa-hash"},
+            {"name": "kernel_fn", "sha256": "other-wrapper-hash"},
+            dispatch,
+            plan_configs,
+            {"scored:16:pooler": [{
+                "function": "run_skinny",
+                "arguments": {"m": 16, "cfg": [8, 16, 1, 4]},
+            }]},
+        )
+        different_args = effective_manifest(
+            {"file": "aa.py", "sha256": "aa-hash"},
+            {"name": "kernel_fn", "sha256": "other-wrapper-hash"},
+            dispatch,
+            plan_configs,
+            {"scored:16:pooler": [{
+                "function": "run_skinny",
+                "arguments": {"m": 16, "cfg": [4, 16, 1, 4]},
+            }]},
+        )
+        self.assertFalse(compare_effective_manifests(
+            different_call, different_args)["equal"])
+
     def test_overhead_projection_marks_nonpositive_samples_invalid_without_clamping(self):
         result = project_overhead_samples([4.1, 3.9, 5.0], 4.0)
         self.assertFalse(result["valid"])
@@ -152,6 +324,12 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         }])
         self.assertFalse(scored["valid"])
         self.assertEqual(scored["invalid_shapes"][0]["m"], 16)
+
+        raw_result = classify_raw_comparison(
+            {"low_95": 1.02, "high_95": 1.08}, aa_noise_gate_passed=True)
+        self.assertEqual(raw_result["classification"], "candidate_gain")
+        self.assertTrue(raw_result["conclusive"])
+        self.assertTrue(raw_result["gain"])
 
     def test_aa_gate_requires_the_full_interval_inside_the_equivalence_band(self):
         self.assertTrue(confidence_interval_within_bounds(

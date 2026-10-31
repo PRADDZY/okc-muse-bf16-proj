@@ -406,19 +406,58 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
             ref_manifest, outside_scope, allow_declared_treatments=True)
         self.assertFalse(result["undeclared_equal"])
 
-    def test_iv_router_variant_keeps_target_local_resource_and_is_snapshotted(self):
-        reference_resource = object()
-        target_resource = object()
-        reference = {"iv_router24": (2, reference_resource)}
-        target = {"iv_router24": (1, target_resource)}
+    def test_iv_router24_is_removed_when_absent_from_reference(self):
+        reference = {"choice": {("pooler", 24): ("torch",)}}
+        target = {
+            "choice": {("pooler", 24): ("torch",)},
+            "iv_router24": (1, {"base4": 909522486, "pmax": 50}),
+        }
 
         accounting = freeze_dispatch_state(reference, target)
 
-        self.assertEqual(target["iv_router24"][0], 1)
-        self.assertIs(target["iv_router24"][1], target_resource)
-        self.assertIn("iv_router24", accounting["preserved"])
-        self.assertEqual(dispatch_state_snapshot(target)["iv_router24"][0], 1)
-        self.assertEqual(dispatch_state_snapshot(reference)["iv_router24"][0], 2)
+        self.assertNotIn("iv_router24", target)
+        self.assertIn("iv_router24", accounting["removed"])
+        reference_manifest = effective_manifest(
+            {}, {}, dispatch_state_snapshot(reference), {}, {})
+        target_manifest = effective_manifest(
+            {}, {}, dispatch_state_snapshot(target), {}, {})
+        self.assertTrue(compare_effective_manifests(
+            reference_manifest, target_manifest)["equal"])
+
+    def test_iv_router24_selector_is_copied_with_opaque_tensors_shared(self):
+        # Opaque objects stand in for tensors so this check remains Torch-free.
+        tensor_c = object()
+        tensor_l = object()
+        tensor_tab = object()
+        reference_selection = (0, {
+            "C": tensor_c,
+            "L": tensor_l,
+            "base4": 909522486,
+            "pmax": 50,
+            "tab": tensor_tab,
+        })
+        target = {"iv_router24": (1, {"base4": 123, "pmax": 7})}
+        reference = {"iv_router24": reference_selection}
+
+        accounting = freeze_dispatch_state(reference, target)
+
+        self.assertEqual(target["iv_router24"][0], 0)
+        target_config = target["iv_router24"][1]
+        self.assertEqual(target_config["base4"], 909522486)
+        self.assertEqual(target_config["pmax"], 50)
+        self.assertIsNot(target["iv_router24"], reference_selection)
+        self.assertIsNot(target_config, reference_selection[1])
+        self.assertIs(target_config["C"], tensor_c)
+        self.assertIs(target_config["L"], tensor_l)
+        self.assertIs(target_config["tab"], tensor_tab)
+        self.assertIn("iv_router24", accounting["copied"])
+        self.assertNotIn("iv_router24", accounting["preserved"])
+        reference_manifest = effective_manifest(
+            {}, {}, dispatch_state_snapshot(reference), {}, {})
+        target_manifest = effective_manifest(
+            {}, {}, dispatch_state_snapshot(target), {}, {})
+        self.assertTrue(compare_effective_manifests(
+            reference_manifest, target_manifest)["equal"])
 
     def test_manifest_equality_uses_effective_dispatch_and_reports_differences(self):
         dispatch = {"choice": {"pooler:16": ["torch"]}}

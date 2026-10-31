@@ -77,8 +77,6 @@ PRESERVED_ROUTE_STATE_KEYS = frozenset({
     "rs128_routes",
     "rs128_dispatch",
     "dispatch_treatments",
-    # This tuple includes a module-local compressed route object after its index.
-    "iv_router24",
 })
 
 
@@ -97,7 +95,7 @@ def _is_dispatch_key(key):
     )
 
 def _copy_selection(value):
-    """Copy containers of selection values without cloning module-owned objects."""
+    """Copy selector containers while sharing immutable module-owned objects."""
     if isinstance(value, dict):
         return {key: _copy_selection(item) for key, item in value.items()}
     if isinstance(value, list):
@@ -117,6 +115,8 @@ def freeze_dispatch_state(reference_state, target_state,
 
     Only dispatch-selection fields are copied. cuBLASLt handles, plans, CUDA
     extensions, packed weights, and other module-local state remain untouched.
+    Container-valued selectors such as ``iv_router24`` are copied to match the
+    reference, while opaque compressed tensor objects inside them remain shared.
     Candidate-only selection fields are removed so wrappers fall back to the
     reference route state instead of silently retaining candidate choices.
     """

@@ -59,3 +59,21 @@ Sources: [Alygg77 measured H200 facts](https://github.com/alygg77/okc-muse-spark
 
 - `submission.rs128.py` (SHA-256 `fe0cc12e6a0fceda9880055df799a6c21e5ced481b9bd6afa713d5ff6ff75587`) was assembled as a fixed `d2s5hzwP` M=128 register-A c12 WGMMA split-K candidate. Independent review matched it to the architecture family explicitly rejected above. It was rejected before GPU execution; this is not a measured regression. The incumbent `submission.py` was not changed, and no Daytona or OKC quota was used. Provenance and rationale: `research/20261031-rs128/README.md`.
 - The next eligible off-board candidate is `submission.pilot_cutlass64_forced.py`, built on the direct-dispatch fix from commit `cdc844a`. Its frozen screening source SHA-256 is `1a2b8dc48605a2d06d8faa48048a75b6cd970d49b9231ebdc2a71bb3bebe5244`. It is a conventional uncompressed CUTLASS tile64 route forced directly for pooler M=256, bypassing the KLargeLt plan that intercepted earlier route-selection attempts; this design is materially different from compressed RS-WGMMA. It requires FlashInfer headers and must prove actual `_run(... choice=['cutlass'] ...)` dispatch, all 39 correctness cases, a passing A/A interval, and a paired aggregate gain before any official check is considered.
+
+## CUTLASS pre-timing control failure (2026-10-31 15:54 UTC)
+
+The first H200 screening of the CUTLASS candidate passed all 39 correctness
+cases for incumbent, candidate, and same-source A/A. The trace gate confirmed
+the scored pooler M=256 route invoked `_run(choice=['cutlass'])` twice, and the
+candidate/incumbent manifest had only the declared CUTLASS treatment change.
+The harness correctly withheld timing because the A/A effective dispatch
+manifest had a different `iv_router24` selector. Therefore this attempt has no
+timing rows and no performance score; correctness and route activation do not
+establish a speedup. The H200 sandbox was deleted and no OKC check was used.
+
+Commit `fc435cc` fixes the route freeze so A/A copies/removes the selector to
+match the reference while preserving shared read-only compressed tensor
+identity. The raw, untimed profile and runner log are archived at
+`profiles/daytona_full_20261031T155413Z.json` and
+`profiles/daytona_full_20261031T155413Z.log`. The next run must repeat all
+correctness, route, manifest, A/A, and frozen-incumbent gates before timing.

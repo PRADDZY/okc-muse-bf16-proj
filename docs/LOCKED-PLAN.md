@@ -424,3 +424,18 @@ other routes, and the A/A 95% interval wholly inside `[0.995, 1.005]`. Compare
 the paired raw aggregate and its confidence interval; only consider an OKC
 check if the result clears the existing 1.5% paired-gain gate, and ask the user
 before any official check. Keep `submission.py` unchanged.
+
+## CUTLASS pre-timing run (2026-10-31 15:54 UTC)
+
+The first Daytona attempt used the H200, PyTorch 2.14.1+cu130, the frozen
+candidate SHA above, and FlashInfer. Incumbent, candidate, and A/A arms each
+passed all 39 correctness cases. The activation gate confirmed the scored
+pooler M=256 path called `_run(choice=['cutlass'])` twice, and the candidate vs
+incumbent manifest differed only in the declared CUTLASS treatment. The runner
+then correctly skipped all timing because the independently prepared A/A arm
+had an extra `iv_router24` route selector. No timing rows or scores were
+produced. The H200 sandbox was deleted; a subsequent Daytona CLI list showed
+no active sandboxes. No OKC check or scored run was used. Fix commit `fc435cc`
+now freezes/removes `iv_router24` to match the A/A reference while sharing its
+read-only compressed tensors. Full profile and log:
+`profiles/daytona_full_20261031T155413Z.json` and `.log`.

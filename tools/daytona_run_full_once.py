@@ -45,11 +45,51 @@ def require_env(name: str) -> str:
     return value
 
 
+def load_cli_login_if_needed() -> None:
+    """Use the active Daytona CLI profile when this shell has no exported JWT."""
+    if all(os.environ.get(name) for name in
+           ("DAYTONA_API_URL", "DAYTONA_JWT_TOKEN", "DAYTONA_ORGANIZATION_ID")):
+        return
+    configured = os.environ.get("DAYTONA_CONFIG_DIR")
+    candidates = []
+    if configured:
+        candidates.append(pathlib.Path(configured) / "config.json")
+    if os.environ.get("APPDATA"):
+        candidates.append(pathlib.Path(os.environ["APPDATA"]) / "daytona" / "config.json")
+    candidates.append(pathlib.Path.home() / ".config" / "daytona" / "config.json")
+    config_path = next((path for path in candidates if path.is_file()), None)
+    if config_path is None:
+        return
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        active = config.get("activeProfile")
+        profile = next((item for item in config.get("profiles", []) if item.get("id") == active), None)
+        api = profile.get("api", {}) if profile else {}
+        token = api.get("token", {}) or {}
+        values = {
+            "DAYTONA_API_URL": api.get("url"),
+            "DAYTONA_JWT_TOKEN": token.get("accessToken"),
+            "DAYTONA_ORGANIZATION_ID": profile.get("activeOrganizationId") if profile else None,
+        }
+    except (OSError, ValueError, TypeError):
+        return
+    for name, value in values.items():
+        if value:
+            os.environ.setdefault(name, value)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
+    parser.add_argument("--candidate", default="submission.pilot_shared.py")
+    parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
     args = parser.parse_args()
+    extra_files = [ROOT / args.candidate]
+    if args.control:
+        extra_files.append(ROOT / args.control)
+    if any(not path.resolve().is_relative_to(ROOT.resolve()) or not path.is_file() for path in extra_files):
+        raise RuntimeError("candidate/control must be existing files inside the repository root")
     profile_dir = pathlib.Path(args.profile_dir)
     profile_dir.mkdir(parents=True, exist_ok=True)
     run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
@@ -57,6 +97,7 @@ def main() -> int:
     log_path = profile_dir / f"daytona_full_{run_id}.log"
     result_path = profile_dir / f"daytona_full_{run_id}.json"
 
+    load_cli_login_if_needed()
     api_url = require_env("DAYTONA_API_URL").rstrip("/")
     jwt = require_env("DAYTONA_JWT_TOKEN")
     organization_id = require_env("DAYTONA_ORGANIZATION_ID")
@@ -78,7 +119,7 @@ def main() -> int:
             raise RuntimeError("no on-demand H200 capacity; no sandbox was created")
 
     with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        for relative in FILES:
+        for relative in dict.fromkeys((*FILES, *(str(path.relative_to(ROOT)) for path in extra_files))):
             source = ROOT / relative
             archive.write(source, arcname=relative)
     print(f"bundle_bytes={bundle_path.stat().st_size}", flush=True)
@@ -141,7 +182,9 @@ def main() -> int:
 
         command = (
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
-            f"--candidate submission.pilot_shared.py --output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
+            f"--candidate {args.candidate} "
+            f"{('--control ' + args.control + ' ') if args.control else ''}"
+            f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
         )
         launch = sandbox.process.exec(command, cwd=REMOTE_DIR, timeout=60)

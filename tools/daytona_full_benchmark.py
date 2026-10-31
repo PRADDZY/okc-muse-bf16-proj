@@ -172,6 +172,8 @@ def main():
     parser.add_argument("--output", default="daytona_full_benchmark.json")
     parser.add_argument("--candidate", default="submission.router_cluster8.py",
                         help="candidate Python file in the project root")
+    parser.add_argument("--control", default=None,
+                        help="optional prior candidate to time in the same H200 session")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -196,6 +198,8 @@ def main():
         "baseline_contract": baseline_path,
         "benchmark_harness": pathlib.Path(__file__).resolve(),
     }
+    if args.control:
+        source_paths["control"] = ROOT / args.control
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     print(json.dumps({"python": sys.version.split()[0], "torch": torch.__version__,
                       "torch_cuda": torch.version.cuda,
@@ -211,7 +215,10 @@ def main():
     print(f"weights_ready_seconds={time.monotonic() - start:.2f}", flush=True)
     arms = {"sglang_contract": make_sglang_contract_adapter()}
     arm_states = {"sglang_contract": arms["sglang_contract"].prepare(weights)}
-    for name, filename in (("incumbent", "submission.py"), ("candidate", args.candidate)):
+    arm_specs = [("incumbent", "submission.py"), ("candidate", args.candidate)]
+    if args.control:
+        arm_specs.append(("control", args.control))
+    for name, filename in arm_specs:
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
@@ -229,7 +236,7 @@ def main():
             write_json(output, CURRENT_RESULT)
 
     enabled = ["sglang_contract"]
-    for name in ("incumbent", "candidate"):
+    for name, _ in arm_specs:
         if name not in arm_states:
             CURRENT_RESULT["correctness"][name] = {"passed": False, "results": []}
             continue
@@ -241,7 +248,7 @@ def main():
             enabled.append(name)
         else:
             print(f"timing_skipped {name}: correctness gate failed", flush=True)
-    enabled_candidates = [name for name in ("incumbent", "candidate") if name in enabled]
+    enabled_candidates = [name for name, _ in arm_specs if name != "incumbent" and name in enabled]
     if not enabled_candidates:
         write_json(output, CURRENT_RESULT)
         return 2

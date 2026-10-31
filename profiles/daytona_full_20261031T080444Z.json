@@ -1,0 +1,3327 @@
+{
+  "correctness": {
+    "candidate": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 1.626e-07 (worst row 1.626e-07)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.812e-06 (worst row 3.281e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.818e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "control": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.812e-06 (worst row 3.288e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.822e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "incumbent": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.812e-06 (worst row 3.290e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.817e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 158.92326198611408,
+  "finished_utc": "2026-10-31T08:07:59.964426+00:00",
+  "kind": "offboard_daytona_h200_full_benchmark",
+  "notes": [
+    "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Per replay, a 128 MiB read reduction flushes L2; CUDA graph fixed cost is subtracted from both arms."
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "prepare_seconds": {
+    "candidate": 19.94304024009034,
+    "control": 1.0584319368936121,
+    "incumbent": 136.19711656402797
+  },
+  "scores": {
+    "candidate": {
+      "bootstrap_95": {
+        "high_95": 1.5648138530985254,
+        "low_95": 1.5517051055481506,
+        "resamples": 1000
+      },
+      "load_speedups": {
+        "decode1": 1.7309285146416005,
+        "decode16": 1.5922812036222476,
+        "decode32": 1.5106268771240545,
+        "verify1": 2.073167432642776,
+        "verify16": 1.3242531872827297,
+        "verify32": 1.2498767811202676
+      },
+      "six_load_geomean_speedup": 1.5577154193770748
+    },
+    "control": {
+      "bootstrap_95": {
+        "high_95": 1.5759954858106302,
+        "low_95": 1.5624881473127554,
+        "resamples": 1000
+      },
+      "load_speedups": {
+        "decode1": 1.748770512312718,
+        "decode16": 1.606559225993244,
+        "decode32": 1.520255415604739,
+        "verify1": 2.1001249789555643,
+        "verify16": 1.3333757359491574,
+        "verify32": 1.2556256562920074
+      },
+      "six_load_geomean_speedup": 1.5707268408861512
+    }
+  },
+  "shapes": [
+    {
+      "baseline_median_us": 14.991999328136444,
+      "baseline_samples_us": [
+        18.08000048995018,
+        15.007999449968338,
+        15.29599978029728,
+        15.007999449968338,
+        14.464000895619392,
+        15.263999536633492,
+        14.65600049495697,
+        15.807999953627586,
+        15.071999937295914,
+        14.81599985063076,
+        15.168000668287277,
+        14.81599985063076,
+        14.65600049495697,
+        14.783999606966972,
+        14.880000337958336,
+        14.97599920630455,
+        15.711999222636223,
+        15.071999937295914,
+        14.527999520301819,
+        14.880000337958336
+      ],
+      "candidate_median_us": {
+        "candidate": 9.152896906581924,
+        "control": 8.917607202478854
+      },
+      "candidate_speedup": {
+        "candidate": 1.6379512935795848,
+        "control": 1.681168388305898
+      },
+      "layer": "qkv_gate",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.9894366721034726,
+          1.6456139295521628,
+          1.6597221893232166,
+          1.6398601580662242,
+          1.5859649668987992,
+          1.6855123603773727,
+          1.612676109563224,
+          1.7333332806128523,
+          1.6185567203736801,
+          1.6302816724539606,
+          1.7299270116410423,
+          1.6360424290929456,
+          1.6241134488622087,
+          1.4951456549311462,
+          1.5924657736345889,
+          1.6834530710508313,
+          1.7661868820452535,
+          1.6468532186413654,
+          1.598591495285393,
+          1.4808917730835511
+        ],
+        "control": [
+          1.9686412097780552,
+          1.669039046259817,
+          1.6950353519380894,
+          1.7179486312632049,
+          1.4819673753365876,
+          1.6975088061311727,
+          1.5847750896497044,
+          1.7642857162695265,
+          1.7003609723018593,
+          1.6836364085276527,
+          1.7299270116410423,
+          1.6654675327929362,
+          1.601398731949547,
+          1.6739130140810077,
+          1.6787003680841432,
+          1.642105131001247,
+          1.7725630564062325,
+          1.7003609723018593,
+          1.6272401406771806,
+          1.6431096208995168
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.975999757647514,
+      "baseline_samples_us": [
+        8.06399966031313,
+        7.359999887645245,
+        6.944000445306301,
+        7.264000087976456,
+        7.2960003316402435,
+        7.136000044643879,
+        6.975999757647514,
+        6.944000445306301,
+        7.264000087976456,
+        6.944000445306301,
+        7.4559996873140335,
+        6.975999757647514,
+        6.879999957978725,
+        6.912000201642513,
+        6.719999670982361,
+        7.42400037497282,
+        6.816000401973724,
+        6.975999757647514,
+        6.7840001583099365,
+        6.719999670982361
+      ],
+      "candidate_median_us": {
+        "candidate": 5.545383048960927,
+        "control": 5.308162870006744
+      },
+      "candidate_speedup": {
+        "candidate": 1.2579833883530644,
+        "control": 1.3142022821237682
+      },
+      "layer": "o",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.347593603894327,
+          1.352941113791614,
+          1.299401191134722,
+          1.384146453619647,
+          1.3103448371836648,
+          1.2528089403740146,
+          1.2178771445160714,
+          1.2259887765922142,
+          1.343195301089587,
+          1.3151516288857594,
+          1.4746834710895473,
+          1.2386363715587394,
+          1.2427745659216487,
+          1.2631578363321143,
+          1.242603506617184,
+          1.1658292440383153,
+          1.2678572927072311,
+          1.2386363715587394,
+          1.2183907865717067,
+          1.1731843885850186
+        ],
+        "control": [
+          1.3548385746873401,
+          1.3450291178049074,
+          1.3151516288857594,
+          1.254143649621179,
+          1.357142999197276,
+          1.3433734706049665,
+          1.313252935361777,
+          1.261628050921873,
+          1.3511905725680475,
+          1.3478262156012724,
+          1.456250054124034,
+          1.274853660743445,
+          1.2874250528666338,
+          1.3090909765412426,
+          1.3043478030742592,
+          1.3567251124140642,
+          1.3229814859154672,
+          1.2823528567934919,
+          1.239766017311627,
+          1.2500000128195452
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 21.82399919629097,
+      "baseline_samples_us": [
+        23.583999559283257,
+        22.91200003027916,
+        21.919999927282333,
+        22.528000831604004,
+        21.439999997615814,
+        21.855999439954758,
+        21.536000728607178,
+        21.855999439954758,
+        22.1439997702837,
+        21.82399919629097,
+        22.048000901937485,
+        21.37599951028824,
+        21.728000327944756,
+        21.536000728607178,
+        21.599999353289604,
+        21.567999109625816,
+        21.312000885605812,
+        21.66399984061718,
+        22.43200010061264,
+        21.82399919629097
+      ],
+      "candidate_median_us": {
+        "candidate": 14.028353846739428,
+        "control": 14.02410183362574
+      },
+      "candidate_speedup": {
+        "candidate": 1.5557063526283565,
+        "control": 1.556178032304595
+      },
+      "layer": "pooler",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.6305308420179905,
+          1.5982142966375028,
+          1.5711008308839844,
+          1.6000000778924344,
+          1.5056180630061293,
+          1.5810185068685025,
+          1.4411134595340298,
+          1.5279642011345158,
+          1.4881719937730893,
+          1.4541577822577154,
+          1.5949075017677963,
+          1.5462962891001844,
+          1.5327313389888801,
+          1.565116416156529,
+          1.4240505275326183,
+          1.5674418800183583,
+          1.5240276210089823,
+          1.5351473725150706,
+          1.6077980891139356,
+          1.5823665879634599
+        ],
+        "control": [
+          1.6826484487800106,
+          1.6384440431535525,
+          1.4699570193349525,
+          1.6146788750959773,
+          1.529680436397026,
+          1.4688171333034787,
+          1.5123596877569905,
+          1.5593607632892237,
+          1.5727272749208838,
+          1.5678159803085188,
+          1.609813075255678,
+          1.5427251388361332,
+          1.525842806454973,
+          1.4630436152590447,
+          1.5340908812137686,
+          1.5529953013199667,
+          1.5381063004467985,
+          1.559907796234079,
+          1.582392720520679,
+          1.578703674385287
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.680000461637974,
+      "baseline_samples_us": [
+        8.128000147640705,
+        7.648000217974186,
+        7.711999773979187,
+        8.000000104308128,
+        7.487999930977821,
+        8.032000347971916,
+        8.000000104308128,
+        7.680000461637974,
+        7.680000461637974,
+        8.000000104308128,
+        8.000000104308128,
+        7.648000217974186,
+        7.680000461637974,
+        7.487999930977821,
+        7.327999643981457,
+        7.359999887645245,
+        7.648000217974186,
+        7.520000174641609,
+        7.4559996873140335,
+        7.680000461637974
+      ],
+      "candidate_median_us": {
+        "candidate": 3.735877125788624,
+        "control": 3.848223079553974
+      },
+      "candidate_speedup": {
+        "candidate": 2.0557422535723164,
+        "control": 1.9957264178479277
+      },
+      "layer": "unpooler",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          2.08196743812391,
+          2.0084034980571204,
+          2.077586118218116,
+          2.192982467910875,
+          2.1081079531711446,
+          2.2017544644619464,
+          2.212389541337111,
+          2.086956757210588,
+          2.086956757210588,
+          2.155172413066373,
+          2.192982467910875,
+          1.838461707683963,
+          2.033898388926517,
+          1.7462687306267954,
+          1.9243697305531855,
+          1.9327731562175818,
+          2.0084034980571204,
+          1.958333331393078,
+          1.909836157194921,
+          1.9199999330192867
+        ],
+        "control": [
+          1.814285621842452,
+          2.042735194987479,
+          2.0423727829246223,
+          2.1008404466554373,
+          1.8281249029682882,
+          2.1092438723198335,
+          1.9999998360872424,
+          2.0512822690090733,
+          2.0689656139311547,
+          2.1186440554059534,
+          2.192982467910875,
+          1.94308953926852,
+          1.6666666391797178,
+          1.9830507917247544,
+          1.940677835163723,
+          1.7692308546479338,
+          2.0254237482857858,
+          1.974790039969549,
+          1.9914529996086128,
+          1.9512196826975194
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 11.440000221133232,
+      "baseline_samples_us": [
+        11.680000185966492,
+        11.424000099301338,
+        10.944000169634819,
+        11.424000099301338,
+        11.231999568641186,
+        11.424000099301338,
+        11.296000055968761,
+        12.16000011563301,
+        10.911999925971031,
+        11.263999812304974,
+        11.807999297976494,
+        11.104000456631184,
+        11.776000916957855,
+        11.615999698638916,
+        11.615999698638916,
+        11.072000212967396,
+        11.584000386297703,
+        11.456000342965126,
+        11.615999698638916,
+        11.776000916957855
+      ],
+      "candidate_median_us": {
+        "candidate": 3.883299099717823,
+        "control": 3.876893454439461
+      },
+      "candidate_speedup": {
+        "candidate": 2.9459487738053736,
+        "control": 2.950816254192696
+      },
+      "layer": "router",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          3.1465517321492706,
+          2.9262297967321693,
+          2.849999975164732,
+          2.8333335741713985,
+          2.924999816839898,
+          2.9262297967321693,
+          2.8699187916790407,
+          3.0399997401237733,
+          2.8655463124351637,
+          2.9579832610334806,
+          3.2086956305721577,
+          2.9406780314912537,
+          3.0413222864425955,
+          2.9512195161194934,
+          2.975410026394161,
+          2.932203390850522,
+          2.9917353768437147,
+          2.339869469625752,
+          2.999999661337275,
+          3.0924373379537786
+        ],
+        "control": [
+          3.0932203298112895,
+          3.000000144785448,
+          2.590908994297207,
+          2.9749999538219236,
+          3.0000000228850645,
+          2.950412992265898,
+          2.99152538205039,
+          3.220338952851757,
+          2.7950821995588457,
+          2.7499998335624767,
+          3.1538461115202656,
+          2.3605442381590174,
+          3.0924373379537786,
+          2.9512195161194934,
+          2.975410026394161,
+          2.8130082609090725,
+          2.721804899215236,
+          2.9344265811945043,
+          2.8809525260535755,
+          2.9439999495744753
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 14.5120003297925,
+      "baseline_samples_us": [
+        15.13600042462349,
+        14.65600049495697,
+        13.920000478625298,
+        14.783999606966972,
+        14.559999763965607,
+        14.400000408291817,
+        14.464000895619392,
+        14.464000895619392,
+        14.239999189972878,
+        14.624000251293182,
+        15.039999693632126,
+        14.97599920630455,
+        14.368000164628029,
+        15.360000267624855,
+        14.335999920964241,
+        15.200000911951065,
+        14.400000408291817,
+        15.45599913597107,
+        14.176000565290451,
+        14.303999677300453
+      ],
+      "candidate_median_us": {
+        "candidate": 9.873679260367744,
+        "control": 9.922458932668071
+      },
+      "candidate_speedup": {
+        "candidate": 1.4697662286886966,
+        "control": 1.4625407299005404
+      },
+      "layer": "qkv_gate",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.4689441472928075,
+          1.491856724367735,
+          1.367924587483475,
+          1.485530497183903,
+          1.404320905251138,
+          1.4705883100845856,
+          1.439490554147046,
+          1.47712430771202,
+          1.2824206235932665,
+          1.4837662190719658,
+          1.5309445905896606,
+          1.4999998738834053,
+          1.4483871392167251,
+          1.5737705940460334,
+          1.4688525207524958,
+          1.5625000578247144,
+          1.4423076883755181,
+          1.5732898105969968,
+          1.4668875157383496,
+          1.4145568806432496
+        ],
+        "control": [
+          1.4420732726968346,
+          1.4726688501629093,
+          1.3853503845379427,
+          1.5247524378613277,
+          1.4869281139320532,
+          1.465798083685951,
+          1.4258676431283535,
+          1.4533762860499713,
+          1.4590163798144271,
+          1.4934641115594876,
+          1.4826498608905165,
+          1.3644313631912326,
+          1.4673203112708684,
+          1.5686275136116279,
+          1.4592833761151298,
+          1.5224359414599842,
+          1.4195584466146507,
+          1.578431319831661,
+          1.4477125086096836,
+          1.4512986292459835
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.928000323474407,
+      "baseline_samples_us": [
+        7.935999616980553,
+        7.231999844312668,
+        6.751999914646149,
+        6.975999757647514,
+        6.912000201642513,
+        6.944000445306301,
+        6.7840001583099365,
+        7.2960003316402435,
+        6.560000315308571,
+        7.19999960064888,
+        7.231999844312668,
+        6.944000445306301,
+        6.591999627649784,
+        7.04000024497509,
+        6.528000071644783,
+        7.9040003046393394,
+        6.560000315308571,
+        6.847999714314938,
+        6.463999584317207,
+        6.816000401973724
+      ],
+      "candidate_median_us": {
+        "candidate": 5.9289782909883115,
+        "control": 5.8169060573024955
+      },
+      "candidate_speedup": {
+        "candidate": 1.1684981768282992,
+        "control": 1.1910112102940107
+      },
+      "layer": "o",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.298429320865173,
+          1.1832461062946324,
+          0.9859813370803575,
+          1.184782596715767,
+          1.1612902896710087,
+          1.1666666743859617,
+          1.1712707343790243,
+          1.2258064368338517,
+          1.1647728311731056,
+          1.1904760964991983,
+          1.2282608733751235,
+          1.136125783448184,
+          1.1381214718053774,
+          1.1640211772006257,
+          1.062500021752082,
+          1.3208557421116245,
+          1.1388889808713685,
+          1.1758240664098052,
+          1.0918918034808767,
+          1.1703296792706366
+        ],
+        "control": [
+          1.319148894800349,
+          1.2696628370313507,
+          1.1853931902400126,
+          1.245714141005776,
+          1.1550803142628183,
+          1.2191011470593427,
+          1.1521739683077474,
+          1.3103448371836648,
+          1.1021505272231187,
+          1.2096772826889928,
+          1.2840909342711353,
+          1.1729730286482383,
+          1.0673574206374488,
+          1.2359550437166786,
+          1.1270718248105895,
+          1.379888425413949,
+          1.1263736226903982,
+          1.1382978440929772,
+          1.1542855460698644,
+          1.1966292303480086
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 22.19200013577938,
+      "baseline_samples_us": [
+        23.295999228954315,
+        22.208000257611275,
+        22.016000658273697,
+        22.016000658273697,
+        21.728000327944756,
+        22.016000658273697,
+        22.176000013947487,
+        23.008000761270523,
+        21.79200081527233,
+        22.016000658273697,
+        22.847999542951584,
+        22.016000658273697,
+        22.399999856948853,
+        22.27200074493885,
+        22.944000273942947,
+        22.464000344276428,
+        23.23200060427189,
+        22.079999282956123,
+        23.07199938595295,
+        22.11199952661991
+      ],
+      "candidate_median_us": {
+        "candidate": 14.52458671913972,
+        "control": 14.42976297790656
+      },
+      "candidate_speedup": {
+        "candidate": 1.527892019573676,
+        "control": 1.5379324088522868
+      },
+      "layer": "pooler",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.5860565126266375,
+          1.563062992199102,
+          1.4303534256074737,
+          1.532294014895264,
+          1.3885480251570292,
+          1.518763918107737,
+          1.5164113534521098,
+          1.6157304824477554,
+          1.5234900242520883,
+          1.4956523080833604,
+          1.522388085042193,
+          1.5087719741476617,
+          1.535087708692233,
+          1.4967742096163663,
+          1.5933333071804165,
+          1.5327510634300359,
+          1.6425339420241218,
+          1.5436241457692208,
+          1.605790584743514,
+          1.508733541202356
+        ],
+        "control": [
+          1.5358648604005385,
+          1.5772727641311655,
+          1.5426010042002765,
+          1.535714340098357,
+          1.4728851183382605,
+          1.498910644822112,
+          1.5399999573040353,
+          1.6013363375310188,
+          1.5337837538366739,
+          1.5221238450656847,
+          1.5623631804116773,
+          1.5221238450656847,
+          1.5695067787177652,
+          1.509761503945173,
+          1.5933333071804165,
+          1.5669643183679298,
+          1.5921053037366426,
+          1.523178834489912,
+          1.5572353954208975,
+          1.5220264493896771
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.471999913454056,
+      "baseline_samples_us": [
+        20.25600029528141,
+        19.391999304294586,
+        19.19999970495701,
+        19.072000592947006,
+        18.71999977529049,
+        19.360000923275948,
+        19.552000522613525,
+        19.64799939095974,
+        19.360000923275948,
+        20.383999407291412,
+        19.552000522613525,
+        20.25600029528141,
+        18.911999374628067,
+        20.09599907696247,
+        18.87999913096428,
+        20.480000138282776,
+        19.072000592947006,
+        20.25600029528141,
+        18.816000506281853,
+        20.159999564290047
+      ],
+      "candidate_median_us": {
+        "candidate": 14.63213834015832,
+        "control": 14.492271440550567
+      },
+      "candidate_speedup": {
+        "candidate": 1.3307692601574574,
+        "control": 1.3436126968316229
+      },
+      "layer": "unpooler",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.2584493003191175,
+          1.3318681056772848,
+          1.229508149933053,
+          1.3041575673701518,
+          1.211180177392935,
+          1.3066955398525963,
+          1.3668904476865529,
+          1.3232758126469588,
+          1.3296704146376304,
+          1.4092919071558525,
+          1.3730338226691126,
+          1.4288938690421382,
+          1.316258293286126,
+          1.3802197391992994,
+          1.3258427110205642,
+          1.4479637777558694,
+          1.3363229645313437,
+          1.3760870588814025,
+          1.2923077480295968,
+          1.3636363704169492
+        ],
+        "control": [
+          1.3298320138860906,
+          1.3436806006287756,
+          1.3043478840525475,
+          1.3156733957405564,
+          1.274509724530988,
+          1.35955070397113,
+          1.3458150583837116,
+          1.3435447930344702,
+          1.2683439145036712,
+          1.3969297832122864,
+          1.3638393296878908,
+          1.3973510834762721,
+          1.2960525880441318,
+          1.4080717400814655,
+          1.2742980103472734,
+          1.4035087806726187,
+          1.3156733957405564,
+          1.4192825882224656,
+          1.2838427859467056,
+          1.4416476585386417
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 16.415999926626682,
+      "baseline_samples_us": [
+        16.864000543951988,
+        16.287999883294106,
+        16.35200037062168,
+        16.128000527620316,
+        16.160000771284103,
+        16.608000457286835,
+        16.38400061428547,
+        16.191999152302742,
+        16.128000527620316,
+        16.35200037062168,
+        17.27999998629093,
+        16.8320003002882,
+        16.38400061428547,
+        16.8320003002882,
+        16.640000700950623,
+        16.608000457286835,
+        16.447999238967896,
+        16.8320003002882,
+        16.864000543951988,
+        16.22399939596653
+      ],
+      "candidate_median_us": {
+        "candidate": 4.981545190433185,
+        "control": 4.835686875437342
+      },
+      "candidate_speedup": {
+        "candidate": 3.2953630448144504,
+        "control": 3.394760733994384
+      },
+      "layer": "router",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          3.174698822489063,
+          3.370860766281575,
+          3.3618418775922168,
+          3.092024447793133,
+          3.2792209386267146,
+          3.0174420943188918,
+          3.3246754522629045,
+          3.085365904767706,
+          3.169811248366411,
+          3.3398695259312046,
+          3.176470487046616,
+          3.4155844795352848,
+          3.303225770923742,
+          3.287500318705159,
+          3.2098766274561714,
+          3.4144734696000287,
+          3.3161287188258766,
+          3.3291139577758213,
+          3.399999945622781,
+          3.110429137660214
+        ],
+        "control": [
+          3.422078035479287,
+          3.4161075668138667,
+          3.4295304886339824,
+          3.3600001432995015,
+          3.300653919504809,
+          3.4144734696000287,
+          3.240506425626161,
+          3.3959731840836938,
+          3.210191318608642,
+          3.4295304886339824,
+          3.7241381966995264,
+          3.393548283905075,
+          3.346405523742645,
+          3.267080905945451,
+          3.421052466469143,
+          3.370129965899095,
+          3.0963853256622054,
+          3.4379087322183177,
+          3.399999945622781,
+          2.999999929737497
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 15.007999449968338,
+      "baseline_samples_us": [
+        15.42400075495243,
+        15.039999693632126,
+        14.624000251293182,
+        15.007999449968338,
+        14.624000251293182,
+        14.880000337958336,
+        14.751999363303185,
+        15.007999449968338,
+        14.688000738620758,
+        15.648000597953796,
+        15.42400075495243,
+        14.719999119639397,
+        14.81599985063076,
+        15.231999292969704,
+        15.007999449968338,
+        15.200000911951065,
+        14.912000581622124,
+        15.328000023961067,
+        15.071999937295914,
+        14.719999119639397
+      ],
+      "candidate_median_us": {
+        "candidate": 11.393869834713227,
+        "control": 11.288379986609158
+      },
+      "candidate_speedup": {
+        "candidate": 1.3171994825010283,
+        "control": 1.329508704328839
+      },
+      "layer": "qkv_gate",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.3539326676974603,
+          1.3428570847730261,
+          1.190104261920453,
+          1.3137254306296957,
+          1.2765362965682394,
+          1.2952646922378015,
+          1.2985915376048216,
+          1.2087628226029186,
+          1.2785516346909298,
+          1.389204621688618,
+          1.4093567722840323,
+          1.3142856056060743,
+          1.3116147111562775,
+          1.391812779319243,
+          1.1873417243815123,
+          1.3970589481421483,
+          1.3201133593959822,
+          1.404692093836966,
+          1.3495701934314555,
+          1.3411077410132504
+        ],
+        "control": [
+          1.3930636252055002,
+          1.3623188166168838,
+          1.2765362965682394,
+          1.2955800198108385,
+          1.2982954984887065,
+          1.2670299288891862,
+          1.3323698590635698,
+          1.2849314392991564,
+          1.3227665827273314,
+          1.3735955755134672,
+          1.4093567722840323,
+          1.2707181136709176,
+          1.326647549594108,
+          1.3877549853692148,
+          1.339999920225571,
+          1.3610315987421937,
+          1.2493297789054365,
+          1.408823572751297,
+          1.338068198547999,
+          1.201044231625822
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.183999944478273,
+      "baseline_samples_us": [
+        8.032000347971916,
+        7.392000131309032,
+        6.912000201642513,
+        7.711999773979187,
+        7.071999557316303,
+        7.19999960064888,
+        7.4559996873140335,
+        7.615999974310398,
+        6.879999957978725,
+        7.168000288307667,
+        7.9679998606443405,
+        7.392000131309032,
+        6.751999914646149,
+        7.19999960064888,
+        7.136000044643879,
+        7.071999557316303,
+        6.65600011497736,
+        7.071999557316303,
+        7.264000087976456,
+        7.136000044643879
+      ],
+      "candidate_median_us": {
+        "candidate": 6.179184325284134,
+        "control": 6.171489557700689
+      },
+      "candidate_speedup": {
+        "candidate": 1.1626129868116428,
+        "control": 1.1640625617707137
+      },
+      "layer": "o",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.3072917357187894,
+          1.1785714523296575,
+          1.1134020174003376,
+          1.2552083084674952,
+          1.1693120686672298,
+          1.1718749461313862,
+          1.1534653723375217,
+          1.2659574639361613,
+          1.1559139049560556,
+          1.1978610798777016,
+          1.324468084329051,
+          1.1435644502891549,
+          1.0710659374609728,
+          1.1538461376811855,
+          1.205405392860783,
+          1.1218273002566428,
+          1.0558375433957894,
+          1.151041605547359,
+          1.1947367807953475,
+          1.1262627149014797
+        ],
+        "control": [
+          1.3072917357187894,
+          1.1666667719108288,
+          1.0285715089376015,
+          1.229591803642875,
+          1.0886699114206,
+          1.1029411031907022,
+          1.1767677126686396,
+          1.2460733557993136,
+          1.0591133220699422,
+          1.137055842057001,
+          1.324468084329051,
+          1.1725888107874873,
+          1.0876287770749031,
+          1.2295082101325912,
+          1.1614583516305985,
+          1.1450776141711476,
+          1.0048309547532406,
+          1.1945944999112683,
+          1.1182266441398845,
+          1.167539332012483
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 22.928000152111053,
+      "baseline_samples_us": [
+        23.2000003606081,
+        22.944000273942947,
+        23.2000003606081,
+        22.87999978661537,
+        22.335999369621277,
+        23.168000116944313,
+        23.03999914228916,
+        23.96800062060356,
+        22.208000257611275,
+        23.135999873280525,
+        23.2000003606081,
+        23.424000203609467,
+        22.559999212622643,
+        22.847999542951584,
+        22.72000043094158,
+        22.815999299287796,
+        22.91200003027916,
+        23.456000447273254,
+        22.43200010061264,
+        22.623999699950218
+      ],
+      "candidate_median_us": {
+        "candidate": 15.700325157235616,
+        "control": 15.569163708566084
+      },
+      "candidate_speedup": {
+        "candidate": 1.4603519304531414,
+        "control": 1.4726545742142958
+      },
+      "layer": "pooler",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.455823230998527,
+          1.5000000394545656,
+          1.5199162123222203,
+          1.4895832934873605,
+          1.439175252046427,
+          1.4626262517917152,
+          1.5157893263133864,
+          1.5131313334643814,
+          1.442827411636565,
+          1.4665314590915148,
+          1.3653484481132216,
+          1.5092784002678277,
+          1.4358452347757584,
+          1.3599999682108563,
+          1.4087301393642697,
+          1.4580776091145675,
+          1.4702258641962032,
+          1.486815471507579,
+          1.4247968026566742,
+          1.3835615941274642
+        ],
+        "control": [
+          1.383587823198563,
+          1.4753086722102895,
+          1.4917695832735016,
+          1.4130435390593197,
+          1.3686274017073055,
+          1.492783548922545,
+          1.4723925269597686,
+          1.5507247645234616,
+          1.4368530990614596,
+          1.4316830921439427,
+          1.504149327350033,
+          1.5030800845308905,
+          1.3905325476177788,
+          1.4844074054048166,
+          1.337099864109861,
+          1.470103083316857,
+          1.4732510433562818,
+          1.5113402716879627,
+          1.3853755728132235,
+          1.472916621468823
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.423999547958374,
+      "baseline_samples_us": [
+        20.12799932062626,
+        19.711999878287315,
+        19.423999547958374,
+        19.264000192284584,
+        20.000000208616257,
+        19.80800060927868,
+        20.12799932062626,
+        19.423999547958374,
+        18.911999374628067,
+        19.32800067961216,
+        19.871999233961105,
+        19.296000435948372,
+        19.104000836610794,
+        19.552000522613525,
+        19.16799946129322,
+        19.584000766277313,
+        19.04000034928322,
+        19.48800003528595,
+        18.943999618291855,
+        19.19999970495701
+      ],
+      "candidate_median_us": {
+        "candidate": 15.202809118934637,
+        "control": 15.169311896834754
+      },
+      "candidate_speedup": {
+        "candidate": 1.2776585824370033,
+        "control": 1.2804799373932978
+      },
+      "layer": "unpooler",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.3022774615574315,
+          1.3449781122121331,
+          1.2593360086371623,
+          1.278131652894683,
+          1.3412016784162881,
+          1.3226496834308035,
+          1.3022774615574315,
+          1.2832980313847704,
+          1.2547770337916477,
+          1.2031872902846394,
+          1.3269230960960157,
+          1.2407407793861565,
+          1.2568420848968629,
+          1.2729166785123296,
+          1.2771855119793236,
+          1.2857143957009154,
+          1.2552742293248564,
+          1.309677391980481,
+          1.228215682770192,
+          1.2658227095875394
+        ],
+        "control": [
+          1.3411513898122327,
+          1.2860125161451645,
+          1.286016903816283,
+          1.2754237262635253,
+          1.2939959450482783,
+          1.3398269166582053,
+          1.3411513898122327,
+          1.2832980313847704,
+          1.2737068463445889,
+          1.293361858419355,
+          1.3240938141161132,
+          1.1777343574513714,
+          1.2756411491106683,
+          1.2244489834881485,
+          1.219959292874579,
+          1.277661843401825,
+          1.1829025853249446,
+          1.2713987477049764,
+          1.1816367177272051,
+          1.2847964831793743
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 17.183999255299568,
+      "baseline_samples_us": [
+        17.407999098300934,
+        17.60000056028366,
+        16.864000543951988,
+        17.056000143289566,
+        16.767999812960625,
+        16.864000543951988,
+        17.183999255299568,
+        16.927999168634415,
+        17.27999998629093,
+        17.568000316619873,
+        17.376000717282295,
+        17.023999899625778,
+        17.183999255299568,
+        17.15200087428093,
+        17.023999899625778,
+        17.183999255299568,
+        17.344000473618507,
+        17.503999829292297,
+        17.183999255299568,
+        17.247999742627144
+      ],
+      "candidate_median_us": {
+        "candidate": 5.625853297268329,
+        "control": 5.561041273724753
+      },
+      "candidate_speedup": {
+        "candidate": 3.0544698461375406,
+        "control": 3.0900686417293617
+      },
+      "layer": "router",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          3.2380952621174486,
+          3.23529412014455,
+          2.944134395227066,
+          3.0988373901742197,
+          3.064327220118345,
+          2.994318401577667,
+          3.0511363569241423,
+          3.057803335350939,
+          3.0681819419633007,
+          3.101694964593911,
+          3.0852275270024587,
+          2.9230767557852606,
+          2.8263154877226095,
+          2.821052596441516,
+          2.955555634775466,
+          2.934426297106886,
+          3.1149424950214857,
+          3.1257140007219983,
+          3.016853666442777,
+          3.045197688231647
+        ],
+        "control": [
+          3.073446161984359,
+          3.2163741288504264,
+          2.994318401577667,
+          2.9776538808797337,
+          3.0114941044513395,
+          3.08187121203208,
+          3.1040461258341323,
+          3.130177404291887,
+          3.139535038101884,
+          3.210526131545848,
+          3.17543848811403,
+          3.0574711297573183,
+          2.5450236185614834,
+          3.098266071426644,
+          2.8449199335088435,
+          3.1040461258341323,
+          2.9780219064661324,
+          3.1079546429959772,
+          2.887096483034121,
+          3.170588089497023
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 14.991999328136444,
+      "baseline_samples_us": [
+        15.775999709963799,
+        15.13600042462349,
+        14.912000581622124,
+        15.071999937295914,
+        14.719999119639397,
+        15.13600042462349,
+        15.071999937295914,
+        14.97599920630455,
+        14.97599920630455,
+        14.719999119639397,
+        15.13600042462349,
+        15.039999693632126,
+        15.13600042462349,
+        14.65600049495697,
+        14.880000337958336,
+        15.104000180959702,
+        14.97599920630455,
+        15.007999449968338,
+        14.912000581622124,
+        14.97599920630455
+      ],
+      "candidate_median_us": {
+        "candidate": 9.464312429157104,
+        "control": 9.301900934094569
+      },
+      "candidate_speedup": {
+        "candidate": 1.5840558350493548,
+        "control": 1.6117135018268973
+      },
+      "layer": "qkv_gate",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.688356116424229,
+          1.545751712136726,
+          1.629370770726812,
+          1.6297577268810401,
+          1.5916953559395048,
+          1.6366781945814255,
+          1.5805369570635426,
+          1.575757429136754,
+          1.5972694824596059,
+          1.5488213941607072,
+          1.677304927771653,
+          1.593220324535645,
+          1.6088436424629757,
+          1.491856724367735,
+          1.587030695674981,
+          1.562913968655419,
+          1.5810809744237289,
+          1.4748427263400228,
+          1.569023567381779,
+          1.4670845397135457
+        ],
+        "control": [
+          1.742049483468371,
+          1.587248417779582,
+          1.447205031995475,
+          1.5912161865862213,
+          1.5488213941607072,
+          1.6088436424629757,
+          1.62413799317895,
+          1.4311925518791768,
+          1.5652173187161693,
+          1.575342355749794,
+          1.665493003191986,
+          1.6319444022932952,
+          1.6892857685316907,
+          1.5847750896497044,
+          1.6145833611908191,
+          1.65614032520491,
+          1.6774193185506165,
+          1.6006824776081314,
+          1.623693477305682,
+          1.6478872353446972
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.735999792814255,
+      "baseline_samples_us": [
+        7.615999974310398,
+        6.719999670982361,
+        6.623999871313572,
+        6.719999670982361,
+        6.591999627649784,
+        6.65600011497736,
+        6.623999871313572,
+        6.65600011497736,
+        6.400000028312206,
+        6.847999714314938,
+        7.2960003316402435,
+        6.847999714314938,
+        6.623999871313572,
+        6.751999914646149,
+        6.912000201642513,
+        7.103999800980091,
+        6.688000358641148,
+        6.879999957978725,
+        6.847999714314938,
+        6.912000201642513
+      ],
+      "candidate_median_us": {
+        "candidate": 5.546044294228457,
+        "control": 5.386160295916911
+      },
+      "candidate_speedup": {
+        "candidate": 1.214559321104618,
+        "control": 1.2506125742155534
+      },
+      "layer": "o",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.3296090343437037,
+          1.147541003587904,
+          1.189655103939623,
+          1.2068964466135184,
+          1.1444444172233794,
+          1.2307692690267926,
+          1.1965317754384552,
+          1.2307692690267926,
+          1.1111111523595043,
+          1.312883298762294,
+          1.4074074490337358,
+          1.2441860567743095,
+          1.1629212735286785,
+          1.2559524394487738,
+          1.0964466927263952,
+          1.2982454797639327,
+          1.2222221955957178,
+          1.2011174016897377,
+          1.222856992271798,
+          1.0384615508177504
+        ],
+        "control": [
+          1.3005465300220764,
+          1.2352940187947437,
+          1.2248520641255884,
+          1.257484881470835,
+          1.0299999372637834,
+          1.260606110558818,
+          1.246987898086181,
+          1.175141260751861,
+          1.2121212445763936,
+          1.2738095460993635,
+          1.416149177044952,
+          1.2814369837325896,
+          1.189655103939623,
+          1.1853931902400126,
+          1.255814052872685,
+          1.2542372503449257,
+          1.229411792444148,
+          1.2797619727285923,
+          1.2159090902025413,
+          1.278106563812392
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 21.90399980545044,
+      "baseline_samples_us": [
+        22.91200003027916,
+        21.79200081527233,
+        21.919999927282333,
+        21.50400048494339,
+        22.335999369621277,
+        21.887999683618546,
+        22.59199945628643,
+        22.43200010061264,
+        21.599999353289604,
+        22.75200067460537,
+        22.496000587940216,
+        22.847999542951584,
+        21.472000241279602,
+        22.43200010061264,
+        21.599999353289604,
+        22.399999856948853,
+        21.439999997615814,
+        21.855999439954758,
+        21.472000241279602,
+        21.50400048494339
+      ],
+      "candidate_median_us": {
+        "candidate": 13.958086673708229,
+        "control": 13.754926148927604
+      },
+      "candidate_speedup": {
+        "candidate": 1.5692695078838645,
+        "control": 1.59244764881258
+      },
+      "layer": "pooler",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.5299146130185248,
+          1.5727483277250884,
+          1.5603645049857973,
+          1.5203619906641994,
+          1.6009173031318937,
+          1.5724137163090204,
+          1.6082004637405276,
+          1.6041191031903497,
+          1.5661252994587085,
+          1.6534885100058363,
+          1.6619386492570605,
+          1.6413792210737044,
+          1.5044843815417877,
+          1.615207353189882,
+          1.5340908812137686,
+          1.5801353670791067,
+          1.554524417684624,
+          1.4783549797752362,
+          1.5532407865498314,
+          1.534246681424813
+        ],
+        "control": [
+          1.6309795485438934,
+          1.594847789092181,
+          1.5256124496188588,
+          1.5448275679274308,
+          1.572071938195877,
+          1.5475112546590544,
+          1.6690307645406564,
+          1.6264501817996293,
+          1.551724038117473,
+          1.6232877949956153,
+          1.6738094991880803,
+          1.6839622725432906,
+          1.54252869992718,
+          1.6004567027508891,
+          1.569767479246848,
+          1.666666587947738,
+          1.5654204879232687,
+          1.6032863264519688,
+          1.5900475085329788,
+          1.4389721157240347
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.487999930977821,
+      "baseline_samples_us": [
+        8.28800043463707,
+        7.487999930977821,
+        7.327999643981457,
+        7.839999817311764,
+        7.2960003316402435,
+        7.487999930977821,
+        7.327999643981457,
+        7.487999930977821,
+        7.2960003316402435,
+        7.487999930977821,
+        7.9679998606443405,
+        7.839999817311764,
+        7.487999930977821,
+        7.327999643981457,
+        7.615999974310398,
+        7.487999930977821,
+        7.327999643981457,
+        7.4559996873140335,
+        7.4559996873140335,
+        7.487999930977821
+      ],
+      "candidate_median_us": {
+        "candidate": 4.334040054019242,
+        "control": 4.343726992354676
+      },
+      "candidate_speedup": {
+        "candidate": 1.72771821156422,
+        "control": 1.7238652300564308
+      },
+      "layer": "unpooler",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.8905112297433773,
+          1.7727271628061998,
+          1.7348483089827857,
+          1.8148147630107954,
+          2.00000007556784,
+          1.7205881141456543,
+          1.7348483089827857,
+          1.7462687306267954,
+          1.6642338122393312,
+          1.7080293454944904,
+          1.7913668485714391,
+          1.842105421357443,
+          1.7205881141456543,
+          1.7089552289376229,
+          1.749999887008665,
+          1.6478873574757096,
+          1.3550295386799784,
+          1.7132351174302165,
+          1.7007300191397174,
+          1.581080934201353
+        ],
+        "control": [
+          1.9770993500784932,
+          1.7593986721173271,
+          1.6594202760030912,
+          1.8283582605887543,
+          1.617021485570663,
+          1.6714284404969808,
+          1.7218046156169775,
+          1.7593986721173271,
+          1.480519549123821,
+          1.8000000977888766,
+          1.9302323264422172,
+          1.842105421357443,
+          1.7080293454944904,
+          1.7218046156169775,
+          1.699999876766075,
+          1.7462687306267954,
+          1.6594202760030912,
+          1.725925844495884,
+          1.7786258883828765,
+          1.6249998605441565
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 27.183999963104725,
+      "baseline_samples_us": [
+        27.520001590251923,
+        27.328000128269196,
+        26.94400092959404,
+        27.007999554276466,
+        26.97599931061268,
+        26.97599931061268,
+        26.912000685930252,
+        27.168000772595406,
+        26.97599931061268,
+        27.42400085926056,
+        27.615998595952988,
+        27.87200054526329,
+        27.199999153614044,
+        27.199999153614044,
+        27.87200054526329,
+        27.231999397277832,
+        27.679999083280563,
+        27.007999554276466,
+        27.168000772595406,
+        27.007999554276466
+      ],
+      "candidate_median_us": {
+        "candidate": 4.467740790093305,
+        "control": 4.498685119276505
+      },
+      "candidate_speedup": {
+        "candidate": 6.08450696678332,
+        "control": 6.042654518455507
+      },
+      "layer": "router",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          6.1870506254532,
+          6.519084032228574,
+          6.101449731365139,
+          6.298507683380361,
+          6.064747956485253,
+          6.1985288740488125,
+          5.881118890523649,
+          6.288889034757766,
+          6.064747956485253,
+          6.1214283401303495,
+          6.077464659430786,
+          6.133803118251057,
+          5.902777141939975,
+          6.204379965282841,
+          5.806666837947238,
+          5.909721638730888,
+          6.091549274135854,
+          5.985816005538714,
+          5.775510180905239,
+          6.028570912400182
+        ],
+        "control": [
+          6.142857073245537,
+          6.05673812451083,
+          5.80689717091527,
+          5.90209766369955,
+          4.958823248653466,
+          5.93661974211946,
+          5.760274231637212,
+          5.855173002630426,
+          5.93661974211946,
+          5.910345439080915,
+          6.58778595711043,
+          6.500000462186227,
+          6.204379965282841,
+          6.249999423059396,
+          6.311594580325304,
+          6.211679291637613,
+          6.313869010857477,
+          6.028570912400182,
+          5.937062964070335,
+          6.160584432027681
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 17.824000403285027,
+      "baseline_samples_us": [
+        18.911999374628067,
+        17.60000056028366,
+        17.91999927163124,
+        17.60000056028366,
+        17.568000316619873,
+        17.727999672293663,
+        17.407999098300934,
+        17.856000646948814,
+        17.79200015962124,
+        18.495999932289124,
+        18.592000663280487,
+        17.79200015962124,
+        17.63200080394745,
+        17.856000646948814,
+        17.344000473618507,
+        17.888000890612602,
+        18.08000048995018,
+        17.824000403285027,
+        18.304000332951546,
+        17.824000403285027
+      ],
+      "candidate_median_us": {
+        "candidate": 14.076632096382589,
+        "control": 14.022762429799771
+      },
+      "candidate_speedup": {
+        "candidate": 1.2662119945484287,
+        "control": 1.2710762585128907
+      },
+      "layer": "qkv_gate",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.2764578540288611,
+          1.2415349787285408,
+          1.2095032027736106,
+          1.2820512407482334,
+          1.196078392781287,
+          1.2764976506599832,
+          1.1826087051238483,
+          1.265306161302573,
+          1.2665148546474738,
+          1.3441861138499307,
+          1.3543123158836174,
+          1.2781608870589873,
+          1.2579909835510417,
+          1.2710706981264444,
+          1.2290249700822127,
+          1.2533633408402216,
+          1.2958715276631536,
+          1.2659091344493838,
+          1.321016191140834,
+          1.2545044614617347
+        ],
+        "control": [
+          1.3524027879946512,
+          1.2359551658315215,
+          1.2698412112124977,
+          1.2731482119200714,
+          1.2281879693061784,
+          1.2619590111685033,
+          1.2307691390308797,
+          1.2400000097685386,
+          1.2870370720794069,
+          1.3196347598493305,
+          1.3543123158836174,
+          1.2723113058132838,
+          1.2666666808684435,
+          1.259593674866855,
+          1.2234762825902263,
+          1.2850574910597399,
+          1.2929062964308689,
+          1.2804597550592383,
+          1.3089245928671422,
+          1.2659091344493838
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.58399973064661,
+      "baseline_samples_us": [
+        8.480000033974648,
+        7.648000217974186,
+        7.680000461637974,
+        7.680000461637974,
+        7.359999887645245,
+        7.711999773979187,
+        7.552000418305397,
+        7.58399973064661,
+        7.711999773979187,
+        7.58399973064661,
+        8.128000147640705,
+        7.711999773979187,
+        7.4559996873140335,
+        7.520000174641609,
+        7.392000131309032,
+        7.4559996873140335,
+        7.4559996873140335,
+        7.487999930977821,
+        7.2960003316402435,
+        7.648000217974186
+      ],
+      "candidate_median_us": {
+        "candidate": 7.2903112283945966,
+        "control": 7.054449638996326
+      },
+      "candidate_speedup": {
+        "candidate": 1.040284768791234,
+        "control": 1.0750661098667402
+      },
+      "layer": "o",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.0642570509895697,
+          1.086363629523034,
+          1.0810811763505983,
+          1.038961082956304,
+          0.9387755177485316,
+          1.0168776434439117,
+          1.0350877295817777,
+          1.0394736000432199,
+          1.0758927823369209,
+          0.9080459457787404,
+          1.099567100007794,
+          1.090497773858141,
+          1.0309734302853342,
+          1.063348507546473,
+          1.0176211511264222,
+          1.068807331757762,
+          1.021929735252331,
+          1.0308369824185624,
+          1.0410959375392483,
+          1.1220656935054665
+        ],
+        "control": [
+          1.188340804501472,
+          0.9637097513979035,
+          1.0434783395214304,
+          1.0714285927367322,
+          1.01769912141705,
+          1.090497773858141,
+          1.048889005163944,
+          1.048672551702384,
+          1.1004565885468258,
+          1.092165789789502,
+          1.2153109616896214,
+          1.080717450354788,
+          1.0639268958217614,
+          1.0829492644581622,
+          1.0176211511264222,
+          1.078703626996748,
+          1.0401784859685548,
+          1.103773548973983,
+          1.0555555727423849,
+          1.1380953262541107
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 25.872000217437744,
+      "baseline_samples_us": [
+        27.231999397277832,
+        25.823999851942062,
+        25.888000339269638,
+        26.208000913262367,
+        26.30399978160858,
+        25.85600009560585,
+        25.632000252604485,
+        25.184000566601753,
+        25.184000566601753,
+        26.62400035560131,
+        26.14400042593479,
+        26.527999624609947,
+        25.600000008940697,
+        26.848000198602676,
+        25.823999851942062,
+        26.688000842928886,
+        25.664000496268272,
+        25.632000252604485,
+        26.047999694943428,
+        25.503999277949333
+      ],
+      "candidate_median_us": {
+        "candidate": 20.738221308233044,
+        "control": 20.481984550146453
+      },
+      "candidate_speedup": {
+        "candidate": 1.2475515538628472,
+        "control": 1.2631588581709359
+      },
+      "layer": "pooler",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.2570162295801617,
+          1.200892823176015,
+          1.2465331160983057,
+          1.2938388887843502,
+          1.296529923247733,
+          1.2886761961104267,
+          1.241860507802318,
+          1.2126348227247143,
+          1.140579772846354,
+          1.2839506205044018,
+          1.2322775374908974,
+          1.3117088388500127,
+          1.2519561884229806,
+          1.3150470541542423,
+          1.2062780338539016,
+          1.2466368250028659,
+          1.2376543314940438,
+          1.2574568778409525,
+          1.2484662827228286,
+          1.1895522052605152
+        ],
+        "control": [
+          1.3032159238044738,
+          1.26291079738991,
+          1.2128936107934856,
+          1.295886117799239,
+          1.2924528725717601,
+          1.2392638476461808,
+          1.2476635257035273,
+          1.1852409683050673,
+          1.229687519363142,
+          1.3269537197027539,
+          1.260802475999223,
+          1.2137628250536256,
+          1.2480498991932687,
+          1.331746070379846,
+          1.2911999791288378,
+          1.315457419852594,
+          1.2005988531163758,
+          1.2634069189519614,
+          1.2920635048565654,
+          1.2691083026166363
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 20.560000747442245,
+      "baseline_samples_us": [
+        21.407999753952026,
+        21.37599951028824,
+        20.159999564290047,
+        20.351999163627625,
+        20.57600086927414,
+        21.855999439954758,
+        20.159999564290047,
+        19.80800060927868,
+        20.224000051617622,
+        20.57600086927414,
+        21.18399991095066,
+        20.383999407291412,
+        21.119999423623085,
+        21.631999596953392,
+        20.191999807953835,
+        20.607999250292778,
+        20.54400062561035,
+        20.480000138282776,
+        20.320000782608986,
+        21.18399991095066
+      ],
+      "candidate_median_us": {
+        "candidate": 19.49436695267545,
+        "control": 19.51143067265994
+      },
+      "candidate_speedup": {
+        "candidate": 1.0546636778385126,
+        "control": 1.053741321811506
+      },
+      "layer": "unpooler",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.0652866608903062,
+          1.1114808427306178,
+          1.0294117021790856,
+          1.0671140169298219,
+          1.0015576442119019,
+          1.144053521923536,
+          1.0396039752242245,
+          0.9856688654004794,
+          1.036065561608986,
+          1.0916808176237727,
+          1.007610319227928,
+          1.0599001384020506,
+          1.116751275486886,
+          1.1118420964554196,
+          1.0516666728250372,
+          1.0173775152981888,
+          1.0576606828519877,
+          1.042345316221144,
+          0.995297860991993,
+          1.078175924654072
+        ],
+        "control": [
+          1.0686900594351456,
+          1.1023102453161842,
+          0.9905660570347943,
+          1.0653265427326182,
+          1.0575658454794112,
+          1.0963081734303899,
+          1.0378912702563892,
+          1.0265340050664826,
+          1.027642298124692,
+          1.0255183490615516,
+          1.0491283732384975,
+          1.0391517278436122,
+          1.0784313009214483,
+          1.1063829285363498,
+          1.0499167981436004,
+          1.0805368398485578,
+          0.9861751881615385,
+          1.0457516001300577,
+          1.0636515856755961,
+          1.0834696882525956
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 18.255999967455864,
+      "baseline_samples_us": [
+        18.5600004196167,
+        18.112000733613968,
+        18.112000733613968,
+        17.856000646948814,
+        17.888000890612602,
+        18.71999977529049,
+        17.91999927163124,
+        18.112000733613968,
+        17.856000646948814,
+        17.824000403285027,
+        18.52800017595291,
+        18.943999618291855,
+        18.207999601960182,
+        18.463999688625336,
+        18.304000332951546,
+        18.39999920129776,
+        18.655999287962914,
+        18.816000506281853,
+        18.016000002622604,
+        18.304000332951546
+      ],
+      "candidate_median_us": {
+        "candidate": 6.435797255876611,
+        "control": 6.499224654243128
+      },
+      "candidate_speedup": {
+        "candidate": 2.836633790908511,
+        "control": 2.8089504423480927
+      },
+      "layer": "router",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          2.9000000527361407,
+          2.7745098858509207,
+          2.7745098858509207,
+          2.6074768387654785,
+          2.7673270484131867,
+          2.939698556589074,
+          2.7860694206914243,
+          2.8159203929961474,
+          2.7219511873009568,
+          2.7438424992731036,
+          3.015625057279219,
+          2.97487441252132,
+          2.8168318027333994,
+          2.856435779083623,
+          2.963730534932019,
+          2.963917192308712,
+          2.9593906426582683,
+          2.9400000661006196,
+          2.9020616555592436,
+          2.7902438190798406
+        ],
+        "control": [
+          2.9292932077347387,
+          2.8159203929961474,
+          2.6448600305506673,
+          2.8324873095366807,
+          2.740196184787353,
+          2.969543003858507,
+          2.679425584730708,
+          2.8019804917000375,
+          2.6956523239496804,
+          2.8564104394540317,
+          2.8663368452103675,
+          2.916256176099652,
+          2.7095238829525794,
+          2.8849999385850973,
+          2.6981131936635343,
+          2.7644229091724326,
+          2.7894734281613283,
+          2.868292622238507,
+          2.7198068165194487,
+          2.8316834019235166
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 20.27199948579073,
+      "baseline_samples_us": [
+        21.18399991095066,
+        20.09599907696247,
+        19.871999233961105,
+        20.383999407291412,
+        20.064000695943832,
+        20.351999163627625,
+        20.960000067949295,
+        20.671999737620354,
+        19.871999233961105,
+        20.671999737620354,
+        20.639999493956566,
+        20.4159996509552,
+        20.191999807953835,
+        19.93599972128868,
+        19.840000852942467,
+        20.09599907696247,
+        20.86399933695793,
+        20.960000067949295,
+        20.09599907696247,
+        20.000000208616257
+      ],
+      "candidate_median_us": {
+        "candidate": 18.473882391560565,
+        "control": 18.01070777571822
+      },
+      "candidate_speedup": {
+        "candidate": 1.0973329295985774,
+        "control": 1.1255526289267295
+      },
+      "layer": "qkv_gate",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.096026446920414,
+          1.115452879331543,
+          1.095238106462148,
+          1.1214788802238365,
+          1.0312500468150436,
+          1.0671140169298219,
+          1.1511423839054151,
+          1.098639412276741,
+          1.0670102161856905,
+          1.1137930641300746,
+          1.0732112910304341,
+          1.135231312532957,
+          1.0731292126194723,
+          1.1065719204255429,
+          1.0367893846203995,
+          1.1194295688255096,
+          1.1519433796309728,
+          1.129310322956456,
+          1.0959859535885779,
+          1.0557432755279805
+        ],
+        "control": [
+          1.1355060419957694,
+          1.0771869556153266,
+          1.0743944261845422,
+          1.125441617803209,
+          1.0961538642361073,
+          1.12566364005025,
+          1.1696429084754827,
+          1.1353251422190778,
+          1.095238106462148,
+          1.093062628024061,
+          1.0714285344651877,
+          1.129203489917132,
+          1.1148409336401808,
+          1.1144900899323436,
+          1.1397059903845528,
+          1.1356238543074149,
+          1.1499118361470666,
+          1.1844485050128721,
+          1.1480803972205575,
+          1.102292834245502
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 9.520000036805868,
+      "baseline_samples_us": [
+        10.655999839305878,
+        9.311999849975109,
+        9.21600005030632,
+        9.376000337302685,
+        9.120000250637531,
+        10.015999622642994,
+        9.120000250637531,
+        9.344000093638897,
+        9.311999849975109,
+        9.60000018030405,
+        10.431999996304512,
+        9.919999822974205,
+        9.311999849975109,
+        9.663999736309052,
+        9.663999736309052,
+        9.75999953597784,
+        9.311999849975109,
+        9.663999736309052,
+        9.791999779641628,
+        9.439999893307686
+      ],
+      "candidate_median_us": {
+        "candidate": 9.041839938201472,
+        "control": 9.006086115953197
+      },
+      "candidate_speedup": {
+        "candidate": 1.0528830527716142,
+        "control": 1.05706295878543
+      },
+      "layer": "o",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.1026490200811718,
+          0.9931740097029489,
+          1.0069930605751412,
+          1.0244756102513441,
+          1.0288808756689405,
+          1.1099289807291353,
+          1.0106382751408753,
+          1.0,
+          0.9667773505079532,
+          1.060070718994284,
+          1.1164383445807424,
+          1.107142841878195,
+          1.024647870029652,
+          1.0981818285695288,
+          1.05594407755453,
+          1.062717741883956,
+          0.9765100828215895,
+          1.0824372804005349,
+          1.0774647636584138,
+          1.0498220279886987
+        ],
+        "control": [
+          1.1643357023760192,
+          1.0581818400163303,
+          1.032258102527099,
+          1.065454622934429,
+          1.0251798373130794,
+          1.1060070543754255,
+          1.01785717496045,
+          1.0428571575397283,
+          1.0543478186138557,
+          1.0948904860209303,
+          1.1398601938863249,
+          1.0915492754579688,
+          1.0543478186138557,
+          1.0824372804005349,
+          0.9934210026874721,
+          1.0701753583061109,
+          1.0282685615454992,
+          1.05594407755453,
+          1.1086956372277115,
+          1.0243055383874395
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 30.800000488758087,
+      "baseline_samples_us": [
+        30.304000437259674,
+        31.328000783920288,
+        28.48000144958496,
+        31.90400144457817,
+        28.03200176358223,
+        29.59999880194664,
+        27.775999814271927,
+        30.84800085425377,
+        28.543998211622238,
+        29.76000002026558,
+        30.272000193595886,
+        30.880001097917557,
+        31.551998764276505,
+        30.752000123262405,
+        30.20799970626831,
+        32.51199862360954,
+        31.42400151491165,
+        31.2960005402565,
+        32.607999354600906,
+        31.00799834728241
+      ],
+      "candidate_median_us": {
+        "candidate": 25.039547349914653,
+        "control": 25.019584161187733
+      },
+      "candidate_speedup": {
+        "candidate": 1.230054204189241,
+        "control": 1.2310356675127068
+      },
+      "layer": "pooler",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.183750016667036,
+          1.2268170962881222,
+          1.138107504448097,
+          1.296489010343015,
+          1.1406250874346533,
+          1.1966363902081907,
+          1.0716049070060805,
+          1.2535761123277098,
+          1.1149999297520845,
+          1.2140992584022163,
+          1.1869511076942725,
+          1.2697369094068645,
+          1.278858554691065,
+          1.2529335418716407,
+          1.1741293819335326,
+          1.3143595353406299,
+          1.2819844391567272,
+          1.2332913120903597,
+          1.3216601343559384,
+          1.2834436285182267
+        ],
+        "control": [
+          1.1822721652080377,
+          1.2648579504953594,
+          1.1603651452168493,
+          1.276568605457483,
+          1.131783050681155,
+          1.1738577827891072,
+          1.130208341307202,
+          1.2584857168963877,
+          1.124842292913251,
+          1.2000000247551554,
+          1.1438936358998295,
+          1.2664042412322385,
+          1.2706185197838007,
+          1.2057716826337301,
+          1.23237600860954,
+          1.2975734017037348,
+          1.233668357741702,
+          1.2684824919503306,
+          1.3233765891482805,
+          1.2296953264158732
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 25.280000366270542,
+      "baseline_samples_us": [
+        25.37600016593933,
+        26.01599945127964,
+        24.831999748945236,
+        25.759999364614487,
+        25.023999348282814,
+        26.33600002527237,
+        25.184000566601753,
+        25.56799976527691,
+        26.400000512599945,
+        24.736000880599022,
+        25.759999364614487,
+        25.120000079274178,
+        24.704000636935234,
+        25.56799976527691,
+        24.511999174952507,
+        25.120000079274178,
+        25.472000896930695,
+        24.9280004799366,
+        25.120000079274178,
+        25.85600009560585
+      ],
+      "candidate_median_us": {
+        "candidate": 23.945082708608577,
+        "control": 24.13457649433129
+      },
+      "candidate_speedup": {
+        "candidate": 1.0557491353822739,
+        "control": 1.0474598703734572
+      },
+      "layer": "unpooler",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.0025284642912529,
+          1.0927419398701403,
+          1.0346666189465274,
+          1.0719041350530774,
+          1.044058690768369,
+          1.1061828245318739,
+          1.0592194422025119,
+          1.07248322755836,
+          1.0956175633114718,
+          1.0157687690608597,
+          1.0215735460369861,
+          1.00641023041007,
+          1.0348525783834759,
+          1.079729706581874,
+          1.0365358223375638,
+          1.0651289242153295,
+          1.0641711437083166,
+          1.0317880899422165,
+          1.0522788285620361,
+          1.0645586629933732
+        ],
+        "control": [
+          1.0298701303515776,
+          1.0868983556811673,
+          1.025099035003499,
+          1.0648147681448874,
+          1.0235601597287418,
+          1.0973332948701262,
+          1.0521390445357912,
+          1.0499342951306825,
+          1.0927152430574052,
+          1.0157687690608597,
+          1.0454545133200683,
+          1.0494652274268463,
+          1.0025974223595366,
+          1.07248322755836,
+          1.032344944920772,
+          1.0261437608081656,
+          1.0641711437083166,
+          1.0428380330049922,
+          1.0248042152735937,
+          1.0845637785066016
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.264000192284584,
+      "baseline_samples_us": [
+        19.80800060927868,
+        19.744000121951103,
+        18.655999287962914,
+        19.840000852942467,
+        19.264000192284584,
+        19.552000522613525,
+        18.84800074994564,
+        19.552000522613525,
+        18.84800074994564,
+        19.264000192284584,
+        19.135999217629433,
+        19.296000435948372,
+        19.48800003528595,
+        19.104000836610794,
+        18.624000906944275,
+        19.16799946129322,
+        18.655999287962914,
+        18.816000506281853,
+        19.264000192284584,
+        19.48800003528595
+      ],
+      "candidate_median_us": {
+        "candidate": 7.6167399187469105,
+        "control": 7.561008114664772
+      },
+      "candidate_speedup": {
+        "candidate": 2.5291660733840384,
+        "control": 2.547808427148961
+      },
+      "layer": "router",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          2.61181451909016,
+          2.410156352076573,
+          2.4291664279384695,
+          2.6609444319987188,
+          2.4876033249478127,
+          2.5352698516127177,
+          2.464435174262865,
+          2.545833248354196,
+          2.52789720230467,
+          2.508333207596709,
+          2.6228067910911665,
+          2.502074818655259,
+          2.647826132171441,
+          2.60698714038572,
+          2.5304349444634067,
+          2.50627600875912,
+          2.470338751934174,
+          2.4810128131000875,
+          2.5617020937373414,
+          2.6137340199254155
+        ],
+        "control": [
+          2.7149122408037996,
+          2.7061402445841685,
+          2.3508064753487288,
+          2.572614293880555,
+          2.5294117984853157,
+          2.6450216687362404,
+          2.3560000630244606,
+          2.545833248354196,
+          2.549783605943726,
+          2.5617020937373414,
+          2.588744436918818,
+          2.481481454156441,
+          2.4655869539690243,
+          2.518987541549133,
+          2.455696409334708,
+          2.3307392490395245,
+          2.48085091152967,
+          2.6017700375199793,
+          2.550847341797057,
+          2.659388780305359
+        ]
+      }
+    }
+  ],
+  "source_hashes": {
+    "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40",
+    "benchmark_harness": "ac2d2741ff50cfb85a50e5d7dc77df8a49cccd7cbcafd986e44bc7bc3a480f2d",
+    "candidate": "dfc9c423e02407f98308c9a6211022722c58a20b110afa61b81b86dae3683390",
+    "control": "9e3b38f57679f3499df3ee18b6d72b43f5d1fe3ac94566cc09a97f1b8865b383",
+    "submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965"
+  },
+  "started_utc": "2026-10-31T08:05:20.508685+00:00"
+}

@@ -6587,8 +6587,9 @@ def prepare(weights):
     _combo_klarge_tune(weights, state)
     return state
 
-# Diagnostic: force the changed CUTLASS tile for pooler M=256 so the H200
-# comparison measures this candidate instead of silently selecting GQ.
+# Diagnostic: mark the CUTLASS route for pooler M=256. The final dispatcher
+# override below is also required: the earlier cuBLASLt wrapper owns a plan for
+# this shape and returns before the ordinary route selected in state["choice"].
 _tile64_prepare = prepare
 def prepare(weights):
     state = _tile64_prepare(weights)
@@ -6596,3 +6597,15 @@ def prepare(weights):
         raise RuntimeError("CUTLASS pooler route was not built")
     state["choice"][("pooler", 256)] = ("cutlass",)
     return state
+
+
+# Make the forced backend real instead of merely changing the metadata route.
+# This outermost entry point bypasses the module-local cuBLASLt plan only for
+# the measured pooler M=256 case; every other shape retains its normal path.
+_tile64_parent_kernel_fn = kernel_fn
+def kernel_fn(data, state):
+    x = data["x"]
+    layer = data["config"]["layer"]
+    if layer == "pooler" and x.shape[0] == 256:
+        return _run(("cutlass",), x, layer, 256, data["config"]["n"], data["config"]["k"], state)
+    return _tile64_parent_kernel_fn(data, state)

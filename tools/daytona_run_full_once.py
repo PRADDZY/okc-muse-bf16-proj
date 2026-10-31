@@ -177,9 +177,6 @@ def main() -> int:
                     ephemeral=True,
                 ),
                 timeout=1200,
-                on_snapshot_create_logs=lambda line: print(
-                    "snapshot_build: " + line.rstrip(), flush=True
-                ),
             )
             print(f"sandbox_created id={sandbox.id}", flush=True)
 

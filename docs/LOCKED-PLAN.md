@@ -402,3 +402,25 @@ Artifacts:
 - TinyGEMM: `profiles/daytona_full_20261031T135425Z.json` and `.log`.
 - Portfolio without FlashInfer: `profiles/daytona_full_20261031T140006Z.json` and `.log`.
 - Portfolio with FlashInfer: `profiles/daytona_full_20261031T140311Z.json` and `.log`.
+
+## Candidate correction after research review (2026-10-31)
+
+Do not benchmark the archived `submission.rs128.py` candidate. Its fixed M=128
+register-A c12 WGMMA split-K path matches the approach that same-task H200
+findings explicitly reject; no material architectural difference was found.
+It was not executed on Daytona and has no measured performance result. Details
+and provenance are in `research/20261031-rs128/README.md`.
+
+The next eligible candidate is `submission.pilot_cutlass64_forced.py` from
+commit `cdc844a`. It is a conventional BF16 CUTLASS tile64 route forced only
+for pooler M=256, with direct dispatch around the cuBLASLt plan interceptor;
+earlier tests labeled CUTLASS did not prove this route was invoked. Before
+timing, require FlashInfer-backed build success, trace-confirmed
+`_run(choice=['cutlass'])` for scored pooler M=256. The frozen test source has
+SHA-256 `1a2b8dc48605a2d06d8faa48048a75b6cd970d49b9231ebdc2a71bb3bebe5244`.
+Require all 39 correctness cases,
+candidate/incumbent plus same-source A/A arms, frozen incumbent plans for all
+other routes, and the A/A 95% interval wholly inside `[0.995, 1.005]`. Compare
+the paired raw aggregate and its confidence interval; only consider an OKC
+check if the result clears the existing 1.5% paired-gain gate, and ask the user
+before any official check. Keep `submission.py` unchanged.

@@ -4,3 +4,4 @@
 - Use the existing Daytona H200 full evaluator and report each run's score and gain/regression.
 - Never run `okc check` or `okc submit` without asking the user first.
 - Require correctness, actual route evidence, and repeated paired timing before promoting a kernel.
+- Start with boring foundations and contract details before complex kernel rewrites; use bounded reproducible measurements instead of skipping basic checks. Source: user prompt, 2026-11-01.

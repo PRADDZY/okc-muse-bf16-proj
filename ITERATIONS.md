@@ -40,3 +40,12 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one full Daytona H200 30-shape run with 39-case correctness, dispatch/timing gates, incumbent and A/A arms; reject unless aggregate signal exceeds A/A noise and O-1 is not regressed.
 - **Result:** the full run completed and all required correctness/dispatch gates passed. The raw local six-load score was candidate `1.4331x`, incumbent `1.4395x`, and A/A `1.4381x`. O-1 raw latency was candidate `8.77 us` versus incumbent `7.40 us` (SGLang `8.94 us`), so the target route regressed materially. Raw timings and confidence intervals are preserved in `profiles/daytona_full_20261031T211832Z.json` and `.log`; these are local Daytona diagnostics, not official OKC results.
 - **Decision:** `REJECT`; do not promote. This change does not support the warp-reuse hypothesis for O-1. Restore the protected code in the candidate before the next independent mechanism.
+
+## Iteration 2 — Unpooler M=128 cuBLASLt plan search (2026-10-31)
+
+- **Parent:** protected incumbent, SHA-256 `de35de7bc19593a043665f6e96084f39d834927252286b3b5ce743e291a7965`.
+- **Mechanism:** add an exact-BF16 cuBLASLt row-major plan for unpooler M=128 using the existing contiguous transposed weight copy; run the bounded mixed tile/config search during untimed preparation, selecting a plan only when its cold-L2 graph replay beats the seed by at least 1.5%.
+- **Prediction:** improve the current generic `torchT` M=128 route through a better library schedule without changing math or weight representation.
+- **Budget/kill:** one complete Daytona H200 benchmark with incumbent and A/A controls; preserve only if the route runs, all 39 correctness cases pass, and paired aggregate confidence supports a meaningful gain.
+- **Result:** full H200 benchmark completed. Raw local six-load scores were candidate `1.4419x`, incumbent `1.4411x`, and A/A `1.4440x`; the small candidate/incumbent difference is not an actionable gain by itself. Exact route and paired confidence evidence are in `profiles/daytona_full_20261031T212403Z.json` and `.log`. These are local development measurements, not official OKC results.
+- **Decision:** `KEEP VARIANT` pending extraction of the M=128 per-shape paired comparison; do not promote based on the small aggregate point estimate.

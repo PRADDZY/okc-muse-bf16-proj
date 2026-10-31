@@ -4011,9 +4011,10 @@ _KLARGE_CONFIGS = {
     ("pooler", 256): ("rownn", _kplan(18, 0, 2)),
     ("pooler", 128): ("nn", _kplan(15, 4, 2)),
     ("o", 256): ("tn", _kplan(20, 6, 2)),
+    ("unpooler", 128): ("rownn", _kplan(20, 4, 2)),
     ("unpooler", 256): ("rownn", _kplan(20, 4, 2)),
 }
-_KLARGE_TRANSPOSED = {("unpooler", 256), ("pooler", 256), ("pooler", 128)}
+_KLARGE_TRANSPOSED = {("unpooler", 128), ("unpooler", 256), ("pooler", 256), ("pooler", 128)}
 _klarge_base_prepare = prepare
 _klarge_base_kernel = kernel_fn
 
@@ -6503,7 +6504,7 @@ def _combo_klarge_tune(weights, state):
     flush = torch.ones((L2_FLUSH_ROWS, 1024), dtype=torch.float32, device=device)
     sink = torch.empty((1024,), dtype=torch.float32, device=device)
     generator = torch.Generator(device=device).manual_seed(AUTOTUNE_SEED + 8841)
-    tuned = (("pooler", 128), ("qkv_gate", 256), ("pooler", 256), ("unpooler", 256))
+    tuned = (("pooler", 128), ("qkv_gate", 256), ("pooler", 256), ("unpooler", 128), ("unpooler", 256))
     for key in tuned:
         if key not in state["klarge_plans"] or key not in _KLARGE_CONFIGS:
             continue

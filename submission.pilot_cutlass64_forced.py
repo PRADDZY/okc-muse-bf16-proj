@@ -4259,9 +4259,9 @@ _RS_RUN = _run
 _RS_CANDIDATES = _candidates
 _RS_KERNEL = kernel_fn
 
-def _run(routes,x,layer,m,n,k,state):
-    if routes[0] != 'rsmall':
-        return _RS_RUN(routes,x,layer,m,n,k,state)
+def _run(choice,x,layer,m,n,k,state):
+    if choice[0] != 'rsmall':
+        return _RS_RUN(choice,x,layer,m,n,k,state)
     assert x.is_contiguous() and x.data_ptr()%16 == 0 and k==8192
     out=torch.empty((m,256),dtype=torch.float32,device=x.device)
     rc=_get_small_router_ext().rr_small(state['router_small'].data_ptr(),x.data_ptr(),out.data_ptr(),m,torch.cuda.current_stream().cuda_stream)

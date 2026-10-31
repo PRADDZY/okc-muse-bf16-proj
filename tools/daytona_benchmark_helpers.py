@@ -568,7 +568,7 @@ def cutlass_pooler256_activation_gate(manifest, required=True,
         isinstance(call, Mapping)
         and call.get("function") == kernel_call
         and isinstance(call.get("arguments"), Mapping)
-        and call["arguments"].get("routes") == ["cutlass"]
+        and call["arguments"].get("choice") == ["cutlass"]
         and call["arguments"].get("layer") == "pooler"
         and call["arguments"].get("m") == 256
         for call in calls

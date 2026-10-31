@@ -242,7 +242,7 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
             {},
             {"scored:256:pooler:normal": [{
                 "function": "_run",
-                "arguments": {"routes": ["cutlass"], "layer": "pooler", "m": 256},
+                "arguments": {"choice": ["cutlass"], "layer": "pooler", "m": 256},
             }]},
         )
 
@@ -277,7 +277,7 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
 
     def test_cutlass_activation_gate_rejects_missing_or_wrong_trace_hit(self):
         manifest = self._cutlass_manifest()
-        manifest["effective"]["per_shape_dispatch"]["scored:256:pooler:normal"][0]["arguments"]["routes"] = ["gq"]
+        manifest["effective"]["per_shape_dispatch"]["scored:256:pooler:normal"][0]["arguments"]["choice"] = ["gq"]
         result = cutlass_pooler256_activation_gate(manifest)
         self.assertFalse(result["passed"])
         self.assertIn("cutlass_kernel_call_not_observed", result["failures"])
@@ -301,7 +301,7 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
             {"file": "candidate.py", "sha256": "candidate"}, {},
             {"dispatch_treatments": {"pooler:256": {"backend": "cutlass"}}}, {},
             {"scored:128:pooler:normal": [{
-                "function": "_run", "arguments": {"routes": ["cutlass"]},
+                "function": "_run", "arguments": {"choice": ["cutlass"]},
             }]},
         )
         result = compare_effective_manifests(

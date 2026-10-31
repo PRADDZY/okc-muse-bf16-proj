@@ -28,6 +28,7 @@ FILES = (
     "baseline.py",
     "reference.py",
     "checks.py",
+    "profiles/daytona_overhead_reference.json",
     "tools/daytona_full_benchmark.py",
     "tools/daytona_ncu_cases.py",
 )

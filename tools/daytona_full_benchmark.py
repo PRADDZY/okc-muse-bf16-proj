@@ -256,13 +256,15 @@ def main():
         "official_score": None,
         "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "source_hashes": {},
+        "source_files": {},
+        "environment": {},
         "correctness": {},
         "shapes": [],
         "scores": {},
         "notes": [
             "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
             "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
-            "Per replay, a 128 MiB read reduction flushes L2; graph overhead is calibrated from one- and two-node graphs.",
+            "Per replay, a 128 MiB read reduction flushes L2; replay overhead uses the archived official per-shape reference.",
         ],
     }
     baseline_path = ROOT / "baseline.py"
@@ -277,6 +279,14 @@ def main():
     if args.aa_control:
         source_paths["aa_control"] = ROOT / args.candidate
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
+    CURRENT_RESULT["source_files"] = {name: path.name for name, path in source_paths.items()}
+    CURRENT_RESULT["environment"] = {
+        "python": sys.version.split()[0],
+        "torch": torch.__version__,
+        "torch_cuda": torch.version.cuda,
+        "gpu": torch.cuda.get_device_name(0),
+        "capability": torch.cuda.get_device_capability(0),
+    }
     print(json.dumps({"python": sys.version.split()[0], "torch": torch.__version__,
                       "torch_cuda": torch.version.cuda,
                       "gpu": torch.cuda.get_device_name(0),
@@ -414,19 +424,33 @@ def main():
     flush = flush.view(-1, 1024)
     sink = torch.empty((1024,), dtype=torch.float32, device="cuda")
     torch.cuda.synchronize()
-    overhead_us, overhead_single, overhead_double = calibrate_graph_overhead_us()
-    CURRENT_RESULT["graph_overhead_calibration"] = {
-        "method": "2*median(single-node graph replay)-median(two-node graph replay)",
-        "overhead_us": overhead_us,
-        "single_samples_us": overhead_single,
-        "double_samples_us": overhead_double,
+    overhead_reference_path = ROOT / "profiles/daytona_overhead_reference.json"
+    overhead_reference = json.loads(overhead_reference_path.read_text(encoding="utf-8"))
+    overhead_by_shape = {
+        (int(item["m"]), item["layer"]): float(item["overhead_us"])
+        for item in overhead_reference["shapes"]
     }
-    print(f"calibrated_graph_overhead_us={overhead_us:.4f}", flush=True)
+    if len(overhead_by_shape) != len(LOADS) * len(LAYERS):
+        raise RuntimeError("official replay-overhead reference does not cover all scored shapes")
+    CURRENT_RESULT["graph_overhead_calibration"] = {
+        "method": "archived official per-shape replay overhead",
+        "official_job": overhead_reference["official_job"],
+        "source_profile": overhead_reference["source_profile"],
+        "overhead_us_by_shape": {
+            f"{layer}:{m}": overhead
+            for (m, layer), overhead in sorted(overhead_by_shape.items())
+        },
+    }
+    print(f"replay_overhead_reference_job={overhead_reference['official_job']} "
+          f"range_us={min(overhead_by_shape.values()):.3f}..{max(overhead_by_shape.values()):.3f}", flush=True)
     for _, m in LOADS:
         for layer in LAYERS:
+            overhead_us = overhead_by_shape[(m, layer)]
             baseline_samples = []
+            baseline_raw_samples = []
             ratios = {name: [] for name in enabled_candidates}
             arm_samples = {name: [] for name in enabled_candidates}
+            arm_raw_samples = {name: [] for name in enabled_candidates}
             for dataset_index in range(2):
                 for repetition in range(PAIRS_PER_DATASET):
                     order = enabled_candidates.copy()
@@ -446,14 +470,19 @@ def main():
                         for name in order:
                             t_candidates[name] = event_time_us(
                                 graphs[(name, m, layer, dataset_index)], flush, sink)
-                    baseline_samples.append(max(0.05, base_us - overhead_us))
+                    base_adjusted = max(0.05, base_us - overhead_us)
+                    baseline_raw_samples.append(base_us)
+                    baseline_samples.append(base_adjusted)
                     for name, candidate_us in t_candidates.items():
                         cand_adjusted = max(0.05, candidate_us - overhead_us)
+                        arm_raw_samples[name].append(candidate_us)
                         arm_samples[name].append(cand_adjusted)
-                        ratios[name].append(max(1e-6, base_us - overhead_us) / cand_adjusted)
+                        ratios[name].append(base_adjusted / cand_adjusted)
             baseline_median = statistics.median(baseline_samples)
             row = {"m": m, "layer": layer, "baseline_median_us": baseline_median,
                    "baseline_samples_us": baseline_samples,
+                   "baseline_raw_samples_us": baseline_raw_samples,
+                   "arm_raw_samples_us": arm_raw_samples,
                    "adjusted_samples_us": arm_samples,
                    "paired_ratios": ratios,
                    "candidate_median_us": {name: baseline_median / statistics.median(values)

@@ -64,3 +64,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one full Daytona H200 run with 39-case correctness, incumbent, A/A, dispatch-manifest, and timing gates; no OKC run.
 - **Result:** source hashes now confirm the intended protected/candidate pairing. Full 30-shape run completed. Standalone raw local six-load estimates: candidate `1.44050x`, incumbent `1.43427x`, A/A `1.44382x`. The point estimate is small and below the A/A arm; decide from the paired interval and M=128 shape comparison in `profiles/daytona_full_20261031T212833Z.json`, with raw log in `.log`. No local score is an official OKC result.
 - **Decision:** hold promotion until the paired candidate/incumbent confidence interval and the unpooler M=128 change are extracted; the baseline standalone score varies across arms, so do not select on standalone rank.
+
+### Iteration 3 results and decision
+
+- The source manifest confirms the protected incumbent and intended candidate hashes. All three timed arms passed correctness; the dispatch/timing gates passed, and the candidate/A-A gate passed with ratio `0.998302`, 95% CI `[0.996651, 0.999739]`.
+- Candidate/incumbent paired raw six-load ratio was `1.005255`, 95% CI `[1.003594, 1.007008]` (about `+0.53%`); the local paired interval is conclusive but the gain is below the predeclared `+1.5%` threshold for considering an official OKC check. The M=128 unpooler raw medians were `21.504 us` candidate and `21.604 us` incumbent; A/A was `21.080 us`.
+- **Decision:** `KEEP VARIANT` for local composition; not ready for an official check. Require independent confirmation and a stronger aggregate bundle before asking the user about OKC. Do not describe this as a top-five-level gain.

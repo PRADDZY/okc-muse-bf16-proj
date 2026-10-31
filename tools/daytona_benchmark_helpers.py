@@ -387,6 +387,22 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                 trace_prefix = "effective.per_shape_dispatch.scored:128:qkv_gate:normal"
                 return (path == trace_prefix or path.startswith(trace_prefix + "[")
                         or path.startswith(trace_prefix + "."))
+            if treatment_keys == {"unpooler:256"}:
+                if path in {
+                    "effective.dispatch_state.dispatch_treatments",
+                    "effective.declared_treatments.dispatch_treatments",
+                }:
+                    return True
+                treatment_prefixes = (
+                    "effective.dispatch_state.dispatch_treatments.unpooler:256",
+                    "effective.declared_treatments.dispatch_treatments.unpooler:256",
+                )
+                if any(path == prefix or path.startswith(prefix + ".")
+                       or path.startswith(prefix + "[") for prefix in treatment_prefixes):
+                    return True
+                trace_prefix = "effective.per_shape_dispatch.scored:256:unpooler:normal"
+                return (path == trace_prefix or path.startswith(trace_prefix + "[")
+                        or path.startswith(trace_prefix + "."))
         return False
 
     declared = [item for item in differences if is_declared_difference(item)]
@@ -483,15 +499,16 @@ def validate_screening_runner_options(require_rs128_routes,
                                       diagnostic_mode=False,
                                       require_qkv256_gqx=False,
                                       require_pooler128_gq=False,
-                                      require_qkv128_gqx=False):
+                                      require_qkv128_gqx=False,
+                                      require_unpooler256_ans=False):
     """Validate opt-in route gates before the Daytona client can allocate."""
     if sum(bool(value) for value in (
             require_rs128_routes, require_cutlass_pooler256, require_qkv256_gqx,
-            require_pooler128_gq, require_qkv128_gqx)) > 1:
+            require_pooler128_gq, require_qkv128_gqx, require_unpooler256_ans)) > 1:
         raise ValueError("select only one specialized route screening gate")
     if diagnostic_mode and (require_rs128_routes or require_cutlass_pooler256
                             or require_qkv256_gqx or require_pooler128_gq
-                            or require_qkv128_gqx):
+                            or require_qkv128_gqx or require_unpooler256_ans):
         raise ValueError("specialized route screening gates require the full benchmark mode")
     validate_rs128_runner_options(
         require_rs128_routes, aa_control, freeze_to_incumbent)
@@ -531,6 +548,15 @@ def validate_screening_runner_options(require_rs128_routes,
         if missing:
             raise ValueError(
                 "--require-qkv128-gqx requires " + " and ".join(missing))
+    if require_unpooler256_ans:
+        missing = []
+        if not aa_control:
+            missing.append("--aa-control")
+        if not freeze_to_incumbent:
+            missing.append("--freeze-to-incumbent")
+        if missing:
+            raise ValueError(
+                "--require-unpooler256-ans requires " + " and ".join(missing))
 
 
 RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
@@ -947,6 +973,68 @@ def qkv128_gqx_activation_gate(manifest, required=True,
         "reason": None if passed else (
             "required GQX qkv_gate M=128 treatment was not registered and observed"
         ),
+    }
+
+
+def unpooler256_ans_activation_gate(manifest, required=True,
+                                    route_key="unpooler:256",
+                                    config=None,
+                                    kernel_call="_ans_run_gqx"):
+    """Require the declared fused ANS route and its scored per-shape call."""
+    if config is None:
+        config = {
+            "tile_m": 64, "tile_k": 64, "ans_prob_bits": 10,
+            "decoder_warps": 1, "pipeline_stages": 3, "cluster_k": 2,
+        }
+    if not required:
+        return {
+            "required": False, "passed": True, "route": route_key,
+            "registered": False, "kernel_call_hits": 0, "failures": [],
+            "reason": None,
+        }
+    effective = manifest.get("effective", {}) if isinstance(manifest, Mapping) else {}
+    if not isinstance(effective, Mapping):
+        effective = {}
+    declared = effective.get("declared_treatments", {})
+    treatments = declared.get("dispatch_treatments", {}) if isinstance(declared, Mapping) else {}
+    if not isinstance(treatments, Mapping):
+        treatments = {}
+    normalized = {_manifest_key(key): value for key, value in treatments.items()}
+    treatment = normalized.get(route_key)
+    registered = (isinstance(treatment, Mapping)
+                  and treatment.get("backend") == "fused_ans_gqx"
+                  and treatment.get("config") == config)
+    unexpected = sorted(set(normalized) - {route_key})
+    trace_key = "scored:256:unpooler:normal"
+    traces = effective.get("per_shape_dispatch", {})
+    calls = traces.get(trace_key, []) if isinstance(traces, Mapping) else []
+    if not isinstance(calls, list):
+        calls = []
+    hits = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == kernel_call
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("layer") == "unpooler"
+        and call["arguments"].get("m") == 256
+        for call in calls
+    )
+    failures = []
+    if not registered:
+        failures.append("ans_treatment_not_registered")
+    if unexpected:
+        failures.extend(f"unexpected:{key}" for key in unexpected)
+    if not hits:
+        failures.append("ans_unpooler256_kernel_call_not_observed")
+    return {
+        "required": True, "passed": not failures, "route": route_key,
+        "registered": registered,
+        "backend": treatment.get("backend") if isinstance(treatment, Mapping) else None,
+        "config": treatment.get("config") if isinstance(treatment, Mapping) else None,
+        "trace_key": trace_key, "kernel_call": kernel_call,
+        "kernel_call_hits": hits, "unexpected_route_keys": unexpected,
+        "failures": failures,
+        "reason": None if not failures else
+            "required fused ANS unpooler M=256 treatment was not registered and observed",
     }
 
 

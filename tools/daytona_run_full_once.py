@@ -111,6 +111,8 @@ def main() -> int:
                         help="block timing unless the declared GQ route runs for scored pooler M=128")
     parser.add_argument("--require-qkv128-gqx", action="store_true",
                         help="block timing unless the declared GQX route runs for scored qkv_gate M=128")
+    parser.add_argument("--require-unpooler256-ans", action="store_true",
+                        help="block timing unless the declared fused ANS route runs for unpooler M=256")
     parser.add_argument("--probe-ncu", action="store_true",
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
@@ -129,7 +131,8 @@ def main() -> int:
             diagnostic_mode=args.probe_ncu or args.profile_ncu,
             require_qkv256_gqx=args.require_qkv256_gqx,
             require_pooler128_gq=args.require_pooler128_gq,
-            require_qkv128_gqx=args.require_qkv128_gqx)
+            require_qkv128_gqx=args.require_qkv128_gqx,
+            require_unpooler256_ans=args.require_unpooler256_ans)
     except ValueError as exc:
         parser.error(str(exc))
     extra_files = [ROOT / args.candidate]
@@ -267,6 +270,7 @@ def main() -> int:
             f"{'--require-qkv256-gqx ' if args.require_qkv256_gqx else ''}"
             f"{'--require-pooler128-gq ' if args.require_pooler128_gq else ''}"
             f"{'--require-qkv128-gqx ' if args.require_qkv128_gqx else ''}"
+            f"{'--require-unpooler256-ans ' if args.require_unpooler256_ans else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )

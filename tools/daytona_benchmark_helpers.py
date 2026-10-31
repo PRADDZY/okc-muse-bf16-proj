@@ -312,7 +312,7 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
             return any(suffix == key or suffix.startswith(key + ".") or suffix.startswith(key + "[")
                        for key in route_keys if key.endswith(":128"))
         prefix = "effective.per_shape_dispatch.scored:128:"
-        if path.startswith(prefix):
+        if path.startswith(prefix) and route_keys:
             shape = path[len(prefix):].split(":", 1)[0]
             return f"{shape}:128" in route_keys
         if isinstance(declared_dispatch_treatments, Mapping):

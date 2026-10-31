@@ -202,7 +202,7 @@ def main() -> int:
         if args.install_flashinfer:
             print("installing flashinfer-python in the development sandbox", flush=True)
             install = sandbox.process.exec(
-                "python -m pip install -U flashinfer-python", timeout=600
+                "python -m pip install -U flashinfer-python --break-system-packages", timeout=600
             )
             setup_log = "flashinfer install:\n" + (install.result or "")
             if install.exit_code != 0:

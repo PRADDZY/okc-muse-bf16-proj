@@ -86,6 +86,10 @@ def main() -> int:
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
+    parser.add_argument("--image", default=IMAGE,
+                        help="Daytona image; defaults to the OKC SGLang development image")
+    parser.add_argument("--install-flashinfer", action="store_true",
+                        help="install flashinfer-python before benchmarking")
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
     parser.add_argument("--aa-control", action="store_true",
                         help="time the candidate source a second time as an A/A arm")
@@ -140,6 +144,7 @@ def main() -> int:
             source = ROOT / relative
             archive.write(source, arcname=relative)
     print(f"bundle_bytes={bundle_path.stat().st_size}", flush=True)
+    print(f"daytona_image={args.image}", flush=True)
 
     config = DaytonaConfig(
         jwt_token=jwt,
@@ -159,6 +164,7 @@ def main() -> int:
     sandbox = None
     benchmark_result = None
     benchmark_logs = ""
+    setup_log = ""
     failure = None
     try:
         if args.sandbox_id:
@@ -169,7 +175,7 @@ def main() -> int:
             sandbox = client.create(
                 CreateSandboxFromImageParams(
                     name="okc-muse-full-benchmark",
-                    image=IMAGE,
+                    image=args.image,
                     resources=Resources(cpu=4, memory=8, disk=10, gpu=1, gpu_type=GpuType.H200),
                     auto_delete_interval=0,
                     auto_stop_interval=0,
@@ -193,6 +199,14 @@ def main() -> int:
         )
         if unpack.exit_code != 0:
             raise RuntimeError(f"bundle extraction failed: {unpack.result[-2000:]}")
+        if args.install_flashinfer:
+            print("installing flashinfer-python in the development sandbox", flush=True)
+            install = sandbox.process.exec(
+                "python -m pip install -U flashinfer-python", timeout=600
+            )
+            setup_log = "flashinfer install:\n" + (install.result or "")
+            if install.exit_code != 0:
+                raise RuntimeError(f"FlashInfer installation failed: {(install.result or '')[-2000:]}")
         if args.probe_ncu:
             command = (
                 f"bash -lc '{{ command -v ncu || true; ncu --version 2>&1 || true; "
@@ -281,13 +295,17 @@ def main() -> int:
                 if downloaded:
                     result_path.write_bytes(downloaded)
                     benchmark_result = json.loads(downloaded.decode("utf-8"))
+            if benchmark_result:
+                benchmark_result["daytona_image"] = args.image
+                benchmark_result["flashinfer_installed_by_runner"] = bool(args.install_flashinfer)
+                result_path.write_text(json.dumps(benchmark_result, indent=2) + "\n", encoding="utf-8")
         except Exception as exc:
             failure = failure or f"result download failed: {type(exc).__name__}: {exc}"
     except Exception as exc:
         failure = f"{type(exc).__name__}: {exc}"
         print(f"run_error={failure}", flush=True)
     finally:
-        log_path.write_text(benchmark_logs, encoding="utf-8")
+        log_path.write_text((setup_log + "\n" + benchmark_logs).strip() + "\n", encoding="utf-8")
         if sandbox is not None:
             try:
                 print("deleting H200 sandbox", flush=True)

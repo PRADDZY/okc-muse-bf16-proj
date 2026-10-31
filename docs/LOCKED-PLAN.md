@@ -439,3 +439,28 @@ no active sandboxes. No OKC check or scored run was used. Fix commit `fc435cc`
 now freezes/removes `iv_router24` to match the A/A reference while sharing its
 read-only compressed tensors. Full profile and log:
 `profiles/daytona_full_20261031T155413Z.json` and `.log`.
+
+## CUTLASS tile64 H200 result (2026-10-31 16:04 UTC)
+
+The corrected full run completed on H200 / PyTorch 2.14.1+cu130 with
+FlashInfer. Incumbent, candidate, and same-source A/A each passed all 39
+correctness cases. The route gate observed the scored `pooler:256` CUTLASS
+call twice; the frozen-dispatch, manifest, timing, and A/A gates passed. The
+A/A candidate/incumbent ratio was `0.999472`, 95% CI `[0.996822, 1.002197]`,
+inside the required `[0.995, 1.005]` band.
+
+Reject this CUTLASS tile64 treatment. Its paired raw six-load candidate /
+incumbent ratio was `0.987744`, 95% CI `[0.984881, 0.989833]`, a conclusive
+regression. The raw local six-load estimates were `1.418118x` candidate and
+`1.438008x` incumbent; neither is an OKC score. At the targeted pooler M=256
+shape, raw graph-replay median latency was `37.385 us` for CUTLASS versus
+`26.869 us` for the incumbent route. No OKC check or submission was run. The
+H200 sandbox was deleted; an authenticated Daytona CLI listing showed no
+remaining sandboxes. Full result and log:
+`profiles/daytona_full_20261031T160401Z.json` and `.log`.
+
+Continue the locked optimization order at QKV M=256, whose incumbent median
+was `19.880 us` against the `9.8 us` floor in this profile. Any new treatment
+must offer a credible path to at least a 1.5% paired aggregate gain and pass
+the same correctness, route, A/A, freeze, and paired-confidence gates. Keep
+`submission.py` unchanged and ask before any OKC check.

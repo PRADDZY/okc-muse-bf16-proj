@@ -1,0 +1,505 @@
+flashinfer install:
+Requirement already satisfied: flashinfer-python in /opt/sglang/lib/python3.12/site-packages (0.7.0.post1)
+Collecting flashinfer-python
+  Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: apache-tvm-ffi<0.2,>=0.1.11 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (0.1.11)
+Requirement already satisfied: click in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (8.5.0)
+Requirement already satisfied: cuda-python>=12.0 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (13.4.1)
+Requirement already satisfied: cuda-tile>=1.4.0 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (1.6.0rc5)
+Requirement already satisfied: einops in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (0.8.2)
+Requirement already satisfied: nccl-extensions>=0.1.0 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (0.1.0)
+Requirement already satisfied: nccl4py>=0.4.1 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (0.6.0)
+Requirement already satisfied: ninja in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (1.13.2)
+Requirement already satisfied: numpy in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (2.3.5)
+Collecting nvidia-cudnn-frontend>=1.31.0 (from flashinfer-python)
+  Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Requirement already satisfied: nvidia-cutlass-dsl>=4.6.2a0 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (4.8.0)
+Requirement already satisfied: nvidia-ml-py in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (13.615.71)
+Requirement already satisfied: packaging>=24.2 in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (26.3)
+Requirement already satisfied: requests in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (2.34.2)
+Requirement already satisfied: tabulate in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (0.10.0)
+Requirement already satisfied: torch in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (2.14.1)
+Requirement already satisfied: tqdm in /opt/sglang/lib/python3.12/site-packages (from flashinfer-python) (4.70.1)
+Requirement already satisfied: typing-extensions>=4.5 in /opt/sglang/lib/python3.12/site-packages (from apache-tvm-ffi<0.2,>=0.1.11->flashinfer-python) (4.16.0)
+Requirement already satisfied: cuda-bindings~=13.4.1 in /opt/sglang/lib/python3.12/site-packages (from cuda-python>=12.0->flashinfer-python) (13.4.3)
+Requirement already satisfied: cuda-core~=1.2.0 in /opt/sglang/lib/python3.12/site-packages (from cuda-python>=12.0->flashinfer-python) (1.2.1)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /opt/sglang/lib/python3.12/site-packages (from cuda-python>=12.0->flashinfer-python) (1.8.2)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-base==4.8.0 in /opt/sglang/lib/python3.12/site-packages (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu12==4.8.0 in /opt/sglang/lib/python3.12/site-packages (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (4.8.0)
+Requirement already satisfied: protobuf>=4.21.12 in /opt/sglang/lib/python3.12/site-packages (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (7.36.2)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-core==4.8.0 in /opt/sglang/lib/python3.12/site-packages (from nvidia-cutlass-dsl-libs-base==4.8.0->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (4.8.0)
+Requirement already satisfied: nvidia-cutlass-dsl-libs-cu13==4.8.0 in /opt/sglang/lib/python3.12/site-packages (from nvidia-cutlass-dsl[cu13]>=4.8.0; sys_platform != "win32" or platform_machine != "ARM64"->nvidia-cudnn-frontend>=1.31.0->flashinfer-python) (4.8.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /opt/sglang/lib/python3.12/site-packages (from requests->flashinfer-python) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/sglang/lib/python3.12/site-packages (from requests->flashinfer-python) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /opt/sglang/lib/python3.12/site-packages (from requests->flashinfer-python) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /opt/sglang/lib/python3.12/site-packages (from requests->flashinfer-python) (2026.7.22)
+Requirement already satisfied: filelock in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (4.0.8)
+Requirement already satisfied: setuptools>=77.0.3 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (84.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (3.7)
+Requirement already satisfied: jinja2 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (2026.6.0)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.0.3.0)
+Requirement already satisfied: nvidia-cudnn-cu13==9.24.0.43 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (9.24.0.43)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (2.30.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (3.4.5)
+Requirement already satisfied: triton~=3.8.0 in /opt/sglang/lib/python3.12/site-packages (from torch->flashinfer-python) (3.8.0)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.1.1.3)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.0.88)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (12.0.0.61)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.4.92)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /opt/sglang/lib/python3.12/site-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/sglang/lib/python3.12/site-packages (from sympy>=1.13.3->torch->flashinfer-python) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/sglang/lib/python3.12/site-packages (from jinja2->torch->flashinfer-python) (3.0.3)
+Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl (62.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 MB 260.1 MB/s  0:00:00
+Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 407.2 MB/s  0:00:00
+Installing collected packages: nvidia-cudnn-frontend, flashinfer-python
+  Attempting uninstall: nvidia-cudnn-frontend
+    Found existing installation: nvidia-cudnn-frontend 1.30.0
+    Uninstalling nvidia-cudnn-frontend-1.30.0:
+      Successfully uninstalled nvidia-cudnn-frontend-1.30.0
+  Attempting uninstall: flashinfer-python
+    Found existing installation: flashinfer-python 0.7.0.post1
+    Uninstalling flashinfer-python-0.7.0.post1:
+      Successfully uninstalled flashinfer-python-0.7.0.post1
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+sglang 0.0.0.dev0 requires flashinfer_python[cu13]==0.7.0.post1, but you have flashinfer-python 0.7.2.post1 which is incompatible.
+sglang 0.0.0.dev0 requires torchcodec==0.17.0; sys_platform != "linux" or (sys_platform == "linux" and platform_machine != "aarch64" and platform_machine != "arm64" and platform_machine != "armv7l"), but you have torchcodec 0.15.0+cu130 which is incompatible.
+Successfully installed flashinfer-python-0.7.2.post1 nvidia-cudnn-frontend-1.32.1
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: pip install --upgrade pip
+
+{"python": "3.12.3", "torch": "2.14.1+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "1a2b8dc48605a2d06d8faa48048a75b6cd970d49b9231ebdc2a71bb3bebe5244", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "c8582f7ce5ab1e2346535a460c7fdaa25201a0e45a81b13f515ee540f300fb94", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "3d556cb4e1735479c8b9667022d2b4a36b9d9b1e4b8804954e0b7fa0a5f026eb", "aa_control": "1a2b8dc48605a2d06d8faa48048a75b6cd970d49b9231ebdc2a71bb3bebe5244"}}
+weights_ready_seconds=0.15
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.32us best=red2 22.91us configs=46
+[combo-tune] qkv_gate m=256: incumbent=20.80us best=red2 20.29us configs=38
+[combo-tune] pooler m=256: incumbent=27.55us best=incumbent 27.55us configs=47
+[combo-tune] unpooler m=256: incumbent=27.01us best=red2 26.53us configs=51
+prepare_done incumbent: 160.51s
+prepare_start candidate
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=22.98us best=incumbent 22.98us configs=46
+[combo-tune] qkv_gate m=256: incumbent=20.96us best=red7 20.10us configs=38
+[combo-tune] pooler m=256: incumbent=28.16us best=swz3 27.23us configs=47
+[combo-tune] unpooler m=256: incumbent=27.07us best=red3 26.43us configs=51
+prepare_done candidate: 59.25s
+prepare_start aa_control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.42us best=swz3 22.53us configs=46
+[combo-tune] qkv_gate m=256: incumbent=20.64us best=swz5 20.10us configs=38
+[combo-tune] pooler m=256: incumbent=27.78us best=swz5 27.14us configs=47
+[combo-tune] unpooler m=256: incumbent=27.01us best=red2 26.50us configs=51
+prepare_done aa_control: 0.71s
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+froze A/A control to candidate dispatch after local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.291e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.821e-06); 30 probe rows exact to 2.9e-06
+correctness_start candidate
+correctness candidate: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness candidate: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness candidate: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness candidate: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness candidate: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness candidate: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness candidate: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness candidate: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness candidate: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness candidate: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness candidate: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness candidate: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.291e-06); 20 probe rows exact to 2.6e-06
+correctness candidate: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 router: True relative L2 error 3.241e-06 (worst row 3.815e-06); 30 probe rows exact to 2.9e-06
+correctness_start aa_control
+correctness aa_control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness aa_control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness aa_control: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness aa_control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness aa_control: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness aa_control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness aa_control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness aa_control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness aa_control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness aa_control: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness aa_control: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness aa_control: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.281e-06); 20 probe rows exact to 2.6e-06
+correctness aa_control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.825e-06); 30 probe rows exact to 2.9e-06
+dispatch_manifest candidate_vs_aa_control: equal; effective_differences=0; undeclared_differences=0
+dispatch_manifest candidate_vs_incumbent: declared differences only; effective_differences=3; undeclared_differences=0
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"pooler:256": {"backend": "cutlass"}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"pooler:256": {"backend": "cutlass"}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {"n": 4096}, "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:pooler:normal", "right": [{"arguments": {"choice": ["cutlass"], "k": 8192, "layer": "pooler", "m": 256, "n": 4096}, "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7", "function": "_run"}, {"arguments": {"choice": ["cutlass"], "k": 8192, "layer": "pooler", "m": 256, "n": 4096}, "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606", "function": "_run"}]}
+dispatch_manifest_declared_treatment candidate_vs_incumbent: [{"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"pooler:256": {"backend": "cutlass"}}}, {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"pooler:256": {"backend": "cutlass"}}}, {"left": [{"arguments": {"n": 4096}, "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:pooler:normal", "right": [{"arguments": {"choice": ["cutlass"], "k": 8192, "layer": "pooler", "m": 256, "n": 4096}, "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7", "function": "_run"}, {"arguments": {"choice": ["cutlass"], "k": 8192, "layer": "pooler", "m": 256, "n": 4096}, "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606", "function": "_run"}]}]
+capture sglang_contract m=1 qkv_gate set=0
+capture incumbent m=1 qkv_gate set=0
+capture candidate m=1 qkv_gate set=0
+capture aa_control m=1 qkv_gate set=0
+capture sglang_contract m=1 qkv_gate set=1
+capture incumbent m=1 qkv_gate set=1
+capture candidate m=1 qkv_gate set=1
+capture aa_control m=1 qkv_gate set=1
+capture sglang_contract m=1 o set=0
+capture incumbent m=1 o set=0
+capture candidate m=1 o set=0
+capture aa_control m=1 o set=0
+capture sglang_contract m=1 o set=1
+capture incumbent m=1 o set=1
+capture candidate m=1 o set=1
+capture aa_control m=1 o set=1
+capture sglang_contract m=1 pooler set=0
+capture incumbent m=1 pooler set=0
+capture candidate m=1 pooler set=0
+capture aa_control m=1 pooler set=0
+capture sglang_contract m=1 pooler set=1
+capture incumbent m=1 pooler set=1
+capture candidate m=1 pooler set=1
+capture aa_control m=1 pooler set=1
+capture sglang_contract m=1 unpooler set=0
+capture incumbent m=1 unpooler set=0
+capture candidate m=1 unpooler set=0
+capture aa_control m=1 unpooler set=0
+capture sglang_contract m=1 unpooler set=1
+capture incumbent m=1 unpooler set=1
+capture candidate m=1 unpooler set=1
+capture aa_control m=1 unpooler set=1
+capture sglang_contract m=1 router set=0
+capture incumbent m=1 router set=0
+capture candidate m=1 router set=0
+capture aa_control m=1 router set=0
+capture sglang_contract m=1 router set=1
+capture incumbent m=1 router set=1
+capture candidate m=1 router set=1
+capture aa_control m=1 router set=1
+capture sglang_contract m=16 qkv_gate set=0
+capture incumbent m=16 qkv_gate set=0
+capture candidate m=16 qkv_gate set=0
+capture aa_control m=16 qkv_gate set=0
+capture sglang_contract m=16 qkv_gate set=1
+capture incumbent m=16 qkv_gate set=1
+capture candidate m=16 qkv_gate set=1
+capture aa_control m=16 qkv_gate set=1
+capture sglang_contract m=16 o set=0
+capture incumbent m=16 o set=0
+capture candidate m=16 o set=0
+capture aa_control m=16 o set=0
+capture sglang_contract m=16 o set=1
+capture incumbent m=16 o set=1
+capture candidate m=16 o set=1
+capture aa_control m=16 o set=1
+capture sglang_contract m=16 pooler set=0
+capture incumbent m=16 pooler set=0
+capture candidate m=16 pooler set=0
+capture aa_control m=16 pooler set=0
+capture sglang_contract m=16 pooler set=1
+capture incumbent m=16 pooler set=1
+capture candidate m=16 pooler set=1
+capture aa_control m=16 pooler set=1
+capture sglang_contract m=16 unpooler set=0
+capture incumbent m=16 unpooler set=0
+capture candidate m=16 unpooler set=0
+capture aa_control m=16 unpooler set=0
+capture sglang_contract m=16 unpooler set=1
+capture incumbent m=16 unpooler set=1
+capture candidate m=16 unpooler set=1
+capture aa_control m=16 unpooler set=1
+capture sglang_contract m=16 router set=0
+capture incumbent m=16 router set=0
+capture candidate m=16 router set=0
+capture aa_control m=16 router set=0
+capture sglang_contract m=16 router set=1
+capture incumbent m=16 router set=1
+capture candidate m=16 router set=1
+capture aa_control m=16 router set=1
+capture sglang_contract m=32 qkv_gate set=0
+capture incumbent m=32 qkv_gate set=0
+capture candidate m=32 qkv_gate set=0
+capture aa_control m=32 qkv_gate set=0
+capture sglang_contract m=32 qkv_gate set=1
+capture incumbent m=32 qkv_gate set=1
+capture candidate m=32 qkv_gate set=1
+capture aa_control m=32 qkv_gate set=1
+capture sglang_contract m=32 o set=0
+capture incumbent m=32 o set=0
+capture candidate m=32 o set=0
+capture aa_control m=32 o set=0
+capture sglang_contract m=32 o set=1
+capture incumbent m=32 o set=1
+capture candidate m=32 o set=1
+capture aa_control m=32 o set=1
+capture sglang_contract m=32 pooler set=0
+capture incumbent m=32 pooler set=0
+capture candidate m=32 pooler set=0
+capture aa_control m=32 pooler set=0
+capture sglang_contract m=32 pooler set=1
+capture incumbent m=32 pooler set=1
+capture candidate m=32 pooler set=1
+capture aa_control m=32 pooler set=1
+capture sglang_contract m=32 unpooler set=0
+capture incumbent m=32 unpooler set=0
+capture candidate m=32 unpooler set=0
+capture aa_control m=32 unpooler set=0
+capture sglang_contract m=32 unpooler set=1
+capture incumbent m=32 unpooler set=1
+capture candidate m=32 unpooler set=1
+capture aa_control m=32 unpooler set=1
+capture sglang_contract m=32 router set=0
+capture incumbent m=32 router set=0
+capture candidate m=32 router set=0
+capture aa_control m=32 router set=0
+capture sglang_contract m=32 router set=1
+capture incumbent m=32 router set=1
+capture candidate m=32 router set=1
+capture aa_control m=32 router set=1
+capture sglang_contract m=8 qkv_gate set=0
+capture incumbent m=8 qkv_gate set=0
+capture candidate m=8 qkv_gate set=0
+capture aa_control m=8 qkv_gate set=0
+capture sglang_contract m=8 qkv_gate set=1
+capture incumbent m=8 qkv_gate set=1
+capture candidate m=8 qkv_gate set=1
+capture aa_control m=8 qkv_gate set=1
+capture sglang_contract m=8 o set=0
+capture incumbent m=8 o set=0
+capture candidate m=8 o set=0
+capture aa_control m=8 o set=0
+capture sglang_contract m=8 o set=1
+capture incumbent m=8 o set=1
+capture candidate m=8 o set=1
+capture aa_control m=8 o set=1
+capture sglang_contract m=8 pooler set=0
+capture incumbent m=8 pooler set=0
+capture candidate m=8 pooler set=0
+capture aa_control m=8 pooler set=0
+capture sglang_contract m=8 pooler set=1
+capture incumbent m=8 pooler set=1
+capture candidate m=8 pooler set=1
+capture aa_control m=8 pooler set=1
+capture sglang_contract m=8 unpooler set=0
+capture incumbent m=8 unpooler set=0
+capture candidate m=8 unpooler set=0
+capture aa_control m=8 unpooler set=0
+capture sglang_contract m=8 unpooler set=1
+capture incumbent m=8 unpooler set=1
+capture candidate m=8 unpooler set=1
+capture aa_control m=8 unpooler set=1
+capture sglang_contract m=8 router set=0
+capture incumbent m=8 router set=0
+capture candidate m=8 router set=0
+capture aa_control m=8 router set=0
+capture sglang_contract m=8 router set=1
+capture incumbent m=8 router set=1
+capture candidate m=8 router set=1
+capture aa_control m=8 router set=1
+capture sglang_contract m=128 qkv_gate set=0
+capture incumbent m=128 qkv_gate set=0
+capture candidate m=128 qkv_gate set=0
+capture aa_control m=128 qkv_gate set=0
+capture sglang_contract m=128 qkv_gate set=1
+capture incumbent m=128 qkv_gate set=1
+capture candidate m=128 qkv_gate set=1
+capture aa_control m=128 qkv_gate set=1
+capture sglang_contract m=128 o set=0
+capture incumbent m=128 o set=0
+capture candidate m=128 o set=0
+capture aa_control m=128 o set=0
+capture sglang_contract m=128 o set=1
+capture incumbent m=128 o set=1
+capture candidate m=128 o set=1
+capture aa_control m=128 o set=1
+capture sglang_contract m=128 pooler set=0
+capture incumbent m=128 pooler set=0
+capture candidate m=128 pooler set=0
+capture aa_control m=128 pooler set=0
+capture sglang_contract m=128 pooler set=1
+capture incumbent m=128 pooler set=1
+capture candidate m=128 pooler set=1
+capture aa_control m=128 pooler set=1
+capture sglang_contract m=128 unpooler set=0
+capture incumbent m=128 unpooler set=0
+capture candidate m=128 unpooler set=0
+capture aa_control m=128 unpooler set=0
+capture sglang_contract m=128 unpooler set=1
+capture incumbent m=128 unpooler set=1
+capture candidate m=128 unpooler set=1
+capture aa_control m=128 unpooler set=1
+capture sglang_contract m=128 router set=0
+capture incumbent m=128 router set=0
+capture candidate m=128 router set=0
+capture aa_control m=128 router set=0
+capture sglang_contract m=128 router set=1
+capture incumbent m=128 router set=1
+capture candidate m=128 router set=1
+capture aa_control m=128 router set=1
+capture sglang_contract m=256 qkv_gate set=0
+capture incumbent m=256 qkv_gate set=0
+capture candidate m=256 qkv_gate set=0
+capture aa_control m=256 qkv_gate set=0
+capture sglang_contract m=256 qkv_gate set=1
+capture incumbent m=256 qkv_gate set=1
+capture candidate m=256 qkv_gate set=1
+capture aa_control m=256 qkv_gate set=1
+capture sglang_contract m=256 o set=0
+capture incumbent m=256 o set=0
+capture candidate m=256 o set=0
+capture aa_control m=256 o set=0
+capture sglang_contract m=256 o set=1
+capture incumbent m=256 o set=1
+capture candidate m=256 o set=1
+capture aa_control m=256 o set=1
+capture sglang_contract m=256 pooler set=0
+capture incumbent m=256 pooler set=0
+capture candidate m=256 pooler set=0
+capture aa_control m=256 pooler set=0
+capture sglang_contract m=256 pooler set=1
+capture incumbent m=256 pooler set=1
+capture candidate m=256 pooler set=1
+capture aa_control m=256 pooler set=1
+capture sglang_contract m=256 unpooler set=0
+capture incumbent m=256 unpooler set=0
+capture candidate m=256 unpooler set=0
+capture aa_control m=256 unpooler set=0
+capture sglang_contract m=256 unpooler set=1
+capture incumbent m=256 unpooler set=1
+capture candidate m=256 unpooler set=1
+capture aa_control m=256 unpooler set=1
+capture sglang_contract m=256 router set=0
+capture incumbent m=256 router set=0
+capture candidate m=256 router set=0
+capture aa_control m=256 router set=0
+capture sglang_contract m=256 router set=1
+capture incumbent m=256 router set=1
+capture candidate m=256 router set=1
+capture aa_control m=256 router set=1
+replay_overhead_reference_job=eeffc67036b44877 range_us=3.840..4.384
+timed m=1 qkv_gate: raw_baseline=16.35us incumbent=1.4712x/11.11us candidate=1.4692x/11.13us aa_control=1.4949x/10.94us overhead_projection_valid=True
+timed m=1 o: raw_baseline=8.99us incumbent=1.2047x/7.46us candidate=1.2171x/7.39us aa_control=1.2227x/7.35us overhead_projection_valid=True
+timed m=1 pooler: raw_baseline=23.95us incumbent=1.5005x/15.96us candidate=1.4990x/15.98us aa_control=1.4965x/16.01us overhead_projection_valid=True
+timed m=1 unpooler: raw_baseline=9.25us incumbent=1.5966x/5.79us candidate=1.5967x/5.79us aa_control=1.5879x/5.82us overhead_projection_valid=True
+timed m=1 router: raw_baseline=12.74us incumbent=2.1397x/5.95us candidate=2.1294x/5.98us aa_control=2.1196x/6.01us overhead_projection_valid=True
+timed m=16 qkv_gate: raw_baseline=16.53us incumbent=1.3918x/11.88us candidate=1.4011x/11.80us aa_control=1.3978x/11.82us overhead_projection_valid=True
+timed m=16 o: raw_baseline=8.90us incumbent=1.1374x/7.82us candidate=1.1356x/7.83us aa_control=1.1455x/7.77us overhead_projection_valid=True
+timed m=16 pooler: raw_baseline=23.76us incumbent=1.4435x/16.46us candidate=1.4626x/16.25us aa_control=1.4651x/16.22us overhead_projection_valid=True
+timed m=16 unpooler: raw_baseline=21.14us incumbent=1.2877x/16.41us candidate=1.2937x/16.34us aa_control=1.2904x/16.38us overhead_projection_valid=True
+timed m=16 router: raw_baseline=17.04us incumbent=2.4792x/6.87us candidate=2.4826x/6.86us aa_control=2.4812x/6.87us overhead_projection_valid=True
+timed m=32 qkv_gate: raw_baseline=16.70us incumbent=1.2748x/13.10us candidate=1.2791x/13.06us aa_control=1.2821x/13.03us overhead_projection_valid=True
+timed m=32 o: raw_baseline=9.06us incumbent=1.1131x/8.14us candidate=1.1225x/8.07us aa_control=1.1189x/8.09us overhead_projection_valid=True
+timed m=32 pooler: raw_baseline=24.35us incumbent=1.3891x/17.53us candidate=1.3981x/17.42us aa_control=1.3906x/17.51us overhead_projection_valid=True
+timed m=32 unpooler: raw_baseline=21.23us incumbent=1.2481x/17.01us candidate=1.2491x/17.00us aa_control=1.2420x/17.09us overhead_projection_valid=True
+timed m=32 router: raw_baseline=17.47us incumbent=2.3136x/7.55us candidate=2.3326x/7.49us aa_control=2.3319x/7.49us overhead_projection_valid=True
+timed m=8 qkv_gate: raw_baseline=16.59us incumbent=1.4736x/11.26us candidate=1.4759x/11.24us aa_control=1.4666x/11.31us overhead_projection_valid=True
+timed m=8 o: raw_baseline=8.64us incumbent=1.1721x/7.37us candidate=1.1747x/7.36us aa_control=1.1751x/7.35us overhead_projection_valid=True
+timed m=8 pooler: raw_baseline=23.42us incumbent=1.4888x/15.73us candidate=1.4801x/15.83us aa_control=1.4878x/15.74us overhead_projection_valid=True
+timed m=8 unpooler: raw_baseline=9.09us incumbent=1.4439x/6.29us candidate=1.4767x/6.15us aa_control=1.4639x/6.21us overhead_projection_valid=True
+timed m=8 router: raw_baseline=28.42us incumbent=4.3765x/6.49us candidate=4.4364x/6.41us aa_control=4.4020x/6.46us overhead_projection_valid=True
+timed m=128 qkv_gate: raw_baseline=19.39us incumbent=1.2174x/15.93us candidate=1.2152x/15.96us aa_control=1.2135x/15.98us overhead_projection_valid=True
+timed m=128 o: raw_baseline=9.49us incumbent=1.0515x/9.02us candidate=1.0610x/8.94us aa_control=1.0538x/9.00us overhead_projection_valid=True
+timed m=128 pooler: raw_baseline=27.97us incumbent=1.2205x/22.92us candidate=1.2427x/22.51us aa_control=1.2365x/22.62us overhead_projection_valid=True
+timed m=128 unpooler: raw_baseline=22.69us incumbent=1.0631x/21.34us candidate=1.0558x/21.49us aa_control=1.0599x/21.41us overhead_projection_valid=True
+timed m=128 router: raw_baseline=18.69us incumbent=2.2264x/8.39us candidate=2.2637x/8.26us aa_control=2.2267x/8.39us overhead_projection_valid=True
+timed m=256 qkv_gate: raw_baseline=22.10us incumbent=1.1115x/19.88us candidate=1.1189x/19.75us aa_control=1.1236x/19.67us overhead_projection_valid=True
+timed m=256 o: raw_baseline=11.26us incumbent=1.0188x/11.06us candidate=1.0248x/10.99us aa_control=1.0312x/10.92us overhead_projection_valid=True
+timed m=256 pooler: raw_baseline=31.97us incumbent=1.1898x/26.87us candidate=0.8551x/37.39us aa_control=0.8799x/36.33us overhead_projection_valid=True
+timed m=256 unpooler: raw_baseline=26.99us incumbent=1.0495x/25.72us candidate=1.0491x/25.73us aa_control=1.0477x/25.76us overhead_projection_valid=True
+timed m=256 router: raw_baseline=19.49us incumbent=2.0972x/9.29us candidate=2.1254x/9.17us aa_control=2.1138x/9.22us overhead_projection_valid=True
+summary: {"aa_control": {"bootstrap_95": {"high_95": 1.422642290973644, "low_95": 1.4151495029196512, "resamples": 1000}, "load_speedups": {"decode1": 1.5451569370064857, "decode16": 1.4793203803912174, "decode32": 1.4048289858573972, "verify1": 1.8303172661937261, "verify16": 1.2690035220976204, "verify32": 1.0971811478154123}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.029652173356946, "decode16": 1.7373042759216506, "decode32": 1.59406009890441, "verify1": 2.4771800283022003, "verify16": 1.3677451509023133, "verify32": 1.121528846257378}, "six_load_geomean_speedup": 1.6656966026660829, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.422642290973644, "low_95": 1.4151495029196512, "resamples": 1000}, "load_speedups": {"decode1": 1.5451569370064857, "decode16": 1.4793203803912174, "decode32": 1.4048289858573972, "verify1": 1.8303172661937261, "verify16": 1.2690035220976204, "verify32": 1.0971811478154123}, "six_load_geomean_speedup": 1.419561806695594}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.419561806695594, "valid": true, "validity_reason": null}, "candidate": {"bootstrap_95": {"high_95": 1.421217332044455, "low_95": 1.41437986813962, "resamples": 1000}, "load_speedups": {"decode1": 1.5405247446404078, "decode16": 1.4787326188702579, "decode32": 1.4090341614140074, "verify1": 1.833871470983803, "verify16": 1.273157973965781, "verify32": 1.0852841157199522}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.017978101679165, "decode16": 1.735540179128292, "decode32": 1.6005816106092188, "verify1": 2.4790461962933756, "verify16": 1.373956497474623, "verify32": 1.1058028609179908}, "six_load_geomean_speedup": 1.6624963836247764, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.421217332044455, "low_95": 1.41437986813962, "resamples": 1000}, "load_speedups": {"decode1": 1.5405247446404078, "decode16": 1.4787326188702579, "decode32": 1.4090341614140074, "verify1": 1.833871470983803, "verify16": 1.273157973965781, "verify32": 1.0852841157199522}, "six_load_geomean_speedup": 1.4181181482883294}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4181181482883294, "valid": true, "validity_reason": null}, "incumbent": {"bootstrap_95": {"high_95": 1.4407873263986752, "low_95": 1.4347056347395442, "resamples": 1000}, "load_speedups": {"decode1": 1.5399976615788615, "decode16": 1.469596808963503, "decode32": 1.4023606722252346, "verify1": 1.8272958989901462, "verify16": 1.2657053428791858, "verify32": 1.2046161322448894}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.016813696292593, "decode16": 1.718912038152109, "decode32": 1.5892366552645654, "verify1": 2.466490678039038, "verify16": 1.3621057631896774, "verify32": 1.2625627477512422}, "six_load_geomean_speedup": 1.6908634953275479, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4407873263986752, "low_95": 1.4347056347395442, "resamples": 1000}, "load_speedups": {"decode1": 1.5399976615788615, "decode16": 1.469596808963503, "decode32": 1.4023606722252346, "verify1": 1.8272958989901462, "verify16": 1.2657053428791858, "verify32": 1.2046161322448894}, "six_load_geomean_speedup": 1.4380081879526283}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4380081879526283, "valid": true, "validity_reason": null}}

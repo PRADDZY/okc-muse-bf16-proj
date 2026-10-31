@@ -77,3 +77,28 @@ identity. The raw, untimed profile and runner log are archived at
 `profiles/daytona_full_20261031T155413Z.json` and
 `profiles/daytona_full_20261031T155413Z.log`. The next run must repeat all
 correctness, route, manifest, A/A, and frozen-incumbent gates before timing.
+
+## CUTLASS tile64 H200 result (2026-10-31 16:04 UTC)
+
+The corrected H200 run completed under PyTorch 2.14.1+cu130 with FlashInfer.
+Incumbent, candidate, and same-source A/A passed 39/39 correctness cases. The
+trace gate observed the scored `pooler:256` route invoke CUTLASS twice; the
+manifest, incumbent freeze, timing, and A/A gates passed. A/A ratio was
+`0.999472`, 95% CI `[0.996822, 1.002197]`, within `[0.995, 1.005]`.
+
+The candidate is a conclusive aggregate regression: paired raw six-load
+candidate/incumbent ratio `0.987744`, 95% CI `[0.984881, 0.989833]`. At the
+modified pooler M=256 shape, candidate raw graph-replay median was `37.385 us`
+versus `26.869 us` incumbent. Local raw estimates were `1.418118x` candidate
+and `1.438008x` incumbent; these are off-board measurements, not OKC scores.
+Reject the tile64 pooler treatment. No OKC check or submission was run. The
+sandbox was deleted and Daytona CLI confirmed no active sandboxes. Result and
+log: `profiles/daytona_full_20261031T160401Z.json` and
+`profiles/daytona_full_20261031T160401Z.log`.
+
+Next, follow the measured optimization order at QKV M=256. The incumbent raw
+median was `19.880 us` against the TASK.md floor of `9.8 us`, leaving enough
+theoretical headroom to warrant a distinct, route-proven candidate if its
+design plausibly clears the 1.5% paired aggregate gate. Preserve all 39
+correctness cases, A/A, frozen-route, trace, and paired-CI requirements; do
+not spend an OKC check without user approval.

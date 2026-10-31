@@ -70,3 +70,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - The source manifest confirms the protected incumbent and intended candidate hashes. All three timed arms passed correctness; the dispatch/timing gates passed, and the candidate/A-A gate passed with ratio `0.998302`, 95% CI `[0.996651, 0.999739]`.
 - Candidate/incumbent paired raw six-load ratio was `1.005255`, 95% CI `[1.003594, 1.007008]` (about `+0.53%`); the local paired interval is conclusive but the gain is below the predeclared `+1.5%` threshold for considering an official OKC check. The M=128 unpooler raw medians were `21.504 us` candidate and `21.604 us` incumbent; A/A was `21.080 us`.
 - **Decision:** `KEEP VARIANT` for local composition; not ready for an official check. Require independent confirmation and a stronger aggregate bundle before asking the user about OKC. Do not describe this as a top-five-level gain.
+
+### Iteration 3 calibration correction — M=128 gain is not attributable
+
+- A prior baseline A/A Daytona run used byte-identical source hashes (`de35de7...`) for both arms and produced a candidate/incumbent paired raw ratio of `1.005305`, 95% CI `[1.003388, 1.006956]` (`profiles/daytona_full_20261031T211310Z.json`). This is effectively the same +0.53% point shift as the correctly wired M=128 candidate run.
+- Therefore the candidate's `1.005255` ratio is not evidence that the plan caused a gain; independent prepare/autotune and arm-order effects can produce that apparent shift. The existing candidate/A-A control alone did not calibrate this source-identical arm bias.
+- **Final decision:** reject the M=128 plan as unproven and below the +1.5% threshold. Restore `solution/submission.py` to the protected incumbent source. Keep its source, timings, and artifacts in history for audit; no official OKC check was run.
+- **Measurement implication:** future promotion requires a source-identical A/A calibration in the same run or a design that shares/fixes prepared dispatch across arms, in addition to the existing correctness, paired timing, and aggregate gates.

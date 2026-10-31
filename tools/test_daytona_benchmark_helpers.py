@@ -18,8 +18,10 @@ from tools.daytona_benchmark_helpers import (
     primitive_call_arguments,
     project_overhead_samples,
     required_enabled_arm,
+    required_enabled_arms,
     rs128_activation_gate,
     scored_samples_valid,
+    validate_rs128_runner_options,
     validity_summary,
 )
 
@@ -138,6 +140,26 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         optional = required_enabled_arm("aa_control", ["candidate"], required=False)
         self.assertTrue(optional["passed"])
 
+    def test_required_comparison_arms_fail_closed_after_correctness(self):
+        required = ["incumbent", "candidate", "control", "aa_control"]
+        passed = required_enabled_arms(required, required)
+        self.assertTrue(passed["passed"])
+        self.assertEqual(passed["failures"], [])
+
+        missing = required_enabled_arms(required, ["incumbent", "aa_control"])
+        self.assertFalse(missing["passed"])
+        self.assertEqual(missing["failures"], ["candidate", "control"])
+
+    def test_rs128_runner_requires_aa_and_incumbent_controls(self):
+        validate_rs128_runner_options(False, False, False)
+        validate_rs128_runner_options(True, True, True)
+        with self.assertRaisesRegex(ValueError, "requires --aa-control and --freeze-to-incumbent"):
+            validate_rs128_runner_options(True, False, False)
+        with self.assertRaisesRegex(ValueError, "requires --freeze-to-incumbent"):
+            validate_rs128_runner_options(True, True, False)
+        with self.assertRaisesRegex(ValueError, "requires --aa-control"):
+            validate_rs128_runner_options(True, False, True)
+
     @staticmethod
     def _rs128_manifest():
         routes = {key: {"variant": "d2s5hzwP"} for key in (
@@ -178,6 +200,18 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertEqual(result["failures"], ["unpooler:128"])
         self.assertIn("kernel_call_not_observed", result["routes"][2]["reasons"])
+
+    def test_rs128_activation_gate_rejects_extra_declared_routes(self):
+        manifest = self._rs128_manifest()
+        manifest["effective"]["declared_treatments"]["rs128_dispatch"]["router:128"] = {
+            "variant": "unexpected",
+        }
+
+        result = rs128_activation_gate(manifest)
+
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["unexpected_route_keys"], ["router:128"])
+        self.assertEqual(result["failures"], ["unexpected:router:128"])
 
     def test_rs128_activation_gate_is_opt_in_for_other_candidates(self):
         result = rs128_activation_gate({}, required=False)

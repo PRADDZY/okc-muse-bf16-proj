@@ -20,6 +20,11 @@ from daytona import (
 )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from tools.daytona_benchmark_helpers import validate_rs128_runner_options
+
+
 IMAGE = "lmsysorg/sglang:dev-muse-spark-open"
 FILES = (
     "submission.py",
@@ -109,6 +114,11 @@ def main() -> int:
         "pooler128", "pooler256", "unpooler256", "qkv256"),
                         action="append", default=None)
     args = parser.parse_args()
+    try:
+        validate_rs128_runner_options(
+            args.require_rs128_routes, args.aa_control, args.freeze_to_incumbent)
+    except ValueError as exc:
+        parser.error(str(exc))
     extra_files = [ROOT / args.candidate]
     if args.control:
         extra_files.append(ROOT / args.control)

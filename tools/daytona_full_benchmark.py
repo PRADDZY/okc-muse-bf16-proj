@@ -35,7 +35,9 @@ from tools.daytona_benchmark_helpers import (
     project_overhead_samples,
     confidence_interval_within_bounds,
     required_enabled_arm,
+    required_enabled_arms,
     rs128_activation_gate,
+    validate_rs128_runner_options,
     validity_summary,
 )
 
@@ -402,6 +404,11 @@ def main():
     parser.add_argument("--require-rs128-routes", action="store_true",
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
     args = parser.parse_args()
+    try:
+        validate_rs128_runner_options(
+            args.require_rs128_routes, args.aa_control, args.freeze_to_incumbent)
+    except ValueError as exc:
+        parser.error(str(exc))
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
         "kind": "offboard_daytona_h200_full_benchmark",
@@ -604,15 +611,22 @@ def main():
             if result["manifest_missing"]
         },
     }
-    aa_control_arm_gate = required_enabled_arm(
-        "aa_control", enabled, required=bool(args.aa_control))
+    required_arm_names = ["incumbent", "candidate"]
+    if args.control:
+        required_arm_names.append("control")
+    if args.aa_control:
+        required_arm_names.append("aa_control")
+    required_correctness_gate = required_enabled_arms(required_arm_names, enabled)
+    CURRENT_RESULT["required_correctness_arms_gate"] = required_correctness_gate
+    aa_control_arm_gate = required_correctness_gate["arms"].get(
+        "aa_control", required_enabled_arm("aa_control", enabled, required=False))
     CURRENT_RESULT["aa_control_arm_gate"] = aa_control_arm_gate
     candidate_manifest = CURRENT_RESULT["dispatch_manifests"].get("candidate")
     CURRENT_RESULT["rs128_activation_gate"] = rs128_activation_gate(
         candidate_manifest, required=bool(args.require_rs128_routes))
     timing_gate_failures = list(manifest_gate_failures)
-    if not aa_control_arm_gate["passed"]:
-        timing_gate_failures.append("aa_control_not_enabled_after_correctness")
+    if not required_correctness_gate["passed"]:
+        timing_gate_failures.append("required_correctness_arms_not_enabled")
     if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
         timing_gate_failures.append("rs128_activation_gate_failed")
     CURRENT_RESULT["timing_gate"] = {
@@ -624,8 +638,9 @@ def main():
         reasons = []
         if manifest_gate_failures:
             reasons.append("required effective dispatch manifests are missing or differ")
-        if not aa_control_arm_gate["passed"]:
-            reasons.append(aa_control_arm_gate["reason"])
+        if not required_correctness_gate["passed"]:
+            reasons.append("required correctness arms did not all pass: "
+                           + ", ".join(required_correctness_gate["failures"]))
         if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
             reasons.append(CURRENT_RESULT["rs128_activation_gate"]["reason"])
         reason = "; ".join(reasons)

@@ -368,6 +368,37 @@ def required_enabled_arm(arm_name, enabled_arms, required):
     }
 
 
+def required_enabled_arms(required_arm_names, enabled_arms):
+    """Fail closed if any arm required by the requested comparisons failed correctness."""
+    required = list(dict.fromkeys(required_arm_names))
+    gates = {
+        name: required_enabled_arm(name, enabled_arms, required=True)
+        for name in required
+    }
+    failures = [name for name in required if not gates[name]["passed"]]
+    return {
+        "required_arms": required,
+        "arms": gates,
+        "failures": failures,
+        "passed": not failures,
+    }
+
+
+def validate_rs128_runner_options(require_rs128_routes, aa_control,
+                                  freeze_to_incumbent):
+    """Require the planned A/A and incumbent controls for RS128 measurements."""
+    if not require_rs128_routes:
+        return
+    missing = []
+    if not aa_control:
+        missing.append("--aa-control")
+    if not freeze_to_incumbent:
+        missing.append("--freeze-to-incumbent")
+    if missing:
+        raise ValueError(
+            "--require-rs128-routes requires " + " and ".join(missing))
+
+
 RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
 
 
@@ -399,12 +430,18 @@ def rs128_activation_gate(manifest, required=True,
     if not isinstance(traces, Mapping):
         traces = {}
 
+    normalized_routes = {_manifest_key(key): value for key, value in routes.items()}
+    expected_route_keys = set(required_routes)
+    registered_route_keys = set(normalized_routes)
+    missing_route_keys = sorted(expected_route_keys - registered_route_keys)
+    unexpected_route_keys = sorted(registered_route_keys - expected_route_keys)
+
     results = []
     for route_key in required_routes:
         layer, m_text = route_key.rsplit(":", 1)
         m = int(m_text)
         trace_key = f"scored:{m}:{layer}:normal"
-        registered = isinstance(routes.get(route_key), Mapping)
+        registered = isinstance(normalized_routes.get(route_key), Mapping)
         calls = traces.get(trace_key, [])
         if not isinstance(calls, list):
             calls = []
@@ -428,10 +465,15 @@ def rs128_activation_gate(manifest, required=True,
         })
 
     failures = [item["route"] for item in results if not item["passed"]]
+    failures.extend(f"unexpected:{key}" for key in unexpected_route_keys)
     passed = not failures
     return {
         "required": bool(required),
         "passed": passed,
+        "expected_route_keys": sorted(expected_route_keys),
+        "registered_route_keys": sorted(registered_route_keys),
+        "missing_route_keys": missing_route_keys,
+        "unexpected_route_keys": unexpected_route_keys,
         "routes": results,
         "failures": failures,
         "reason": None if passed else (

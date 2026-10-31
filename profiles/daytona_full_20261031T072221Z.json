@@ -1,0 +1,3047 @@
+{
+  "correctness": {
+    "candidate": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 1.626e-07 (worst row 1.626e-07)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.812e-06 (worst row 3.292e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.821e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "incumbent": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.811e-06 (worst row 3.284e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.816e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 178.16904840338975,
+  "finished_utc": "2026-10-31T07:33:38.370614+00:00",
+  "kind": "offboard_daytona_h200_full_benchmark",
+  "notes": [
+    "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Per replay, a 128 MiB read reduction flushes L2; CUDA graph fixed cost is subtracted from both arms."
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "prepare_seconds": {
+    "candidate": 22.123364582657814,
+    "incumbent": 154.37167311180383
+  },
+  "scores": {
+    "candidate": {
+      "bootstrap_95": {
+        "high_95": 1.5770146487360792,
+        "low_95": 1.566780341426217,
+        "resamples": 1000
+      },
+      "load_speedups": {
+        "decode1": 1.7392337837045102,
+        "decode16": 1.6371481576992186,
+        "decode32": 1.5101857014441855,
+        "verify1": 2.1096729609041955,
+        "verify16": 1.3422427635052474,
+        "verify32": 1.2402148005293088
+      },
+      "six_load_geomean_speedup": 1.5721835083719764
+    },
+    "incumbent": {
+      "bootstrap_95": {
+        "high_95": 1.5763882763450223,
+        "low_95": 1.5653230510603555,
+        "resamples": 1000
+      },
+      "load_speedups": {
+        "decode1": 1.750411135689685,
+        "decode16": 1.6241181713430983,
+        "decode32": 1.5150768615816623,
+        "verify1": 2.1012181608726066,
+        "verify16": 1.333942334741835,
+        "verify32": 1.246368845612086
+      },
+      "six_load_geomean_speedup": 1.5712351670215403
+    }
+  },
+  "shapes": [
+    {
+      "baseline_median_us": 14.640000373125076,
+      "baseline_samples_us": [
+        17.376000717282295,
+        14.751999363303185,
+        14.368000164628029,
+        14.400000408291817,
+        14.400000408291817,
+        14.495999276638031,
+        14.624000251293182,
+        14.592000007629395,
+        14.368000164628029,
+        14.559999763965607,
+        14.97599920630455,
+        14.783999606966972,
+        14.880000337958336,
+        14.848000094294548,
+        14.719999119639397,
+        15.007999449968338,
+        14.464000895619392,
+        14.559999763965607,
+        14.81599985063076,
+        14.65600049495697
+      ],
+      "candidate_median_us": {
+        "candidate": 8.940350914482233,
+        "incumbent": 8.76144034398334
+      },
+      "candidate_speedup": {
+        "candidate": 1.6375196581389369,
+        "incumbent": 1.6709581756358889
+      },
+      "layer": "qkv_gate",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.932384376856032,
+          1.6347516207980166,
+          1.4299363411425976,
+          1.5254237893053826,
+          1.6483516723254348,
+          1.6236558838819901,
+          1.5758621628978744,
+          1.640287695479857,
+          1.5978647501537755,
+          1.6545454885194875,
+          1.70181815415867,
+          1.6985293906165935,
+          1.50485446713541,
+          1.675090232358531,
+          1.6312054946827024,
+          1.7116786982661547,
+          1.6258993067495542,
+          1.6545454885194875,
+          1.6188811798641003,
+          1.7026022726920904
+        ],
+        "incumbent": [
+          2.0036902043370617,
+          1.7011070095800656,
+          1.650735336363519,
+          1.6853933870947337,
+          1.642335744751712,
+          1.6715867031351983,
+          1.6678831710398445,
+          1.6703296481365795,
+          1.6446886408210988,
+          1.6789668334435215,
+          1.733333177078107,
+          1.7047970747342271,
+          1.7158672701967121,
+          1.66308249999947,
+          1.6428570512691698,
+          1.681003575345807,
+          1.5859649668987992,
+          1.6545454885194875,
+          1.6836364085276527,
+          1.6298932559021377
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.816000401973724,
+      "baseline_samples_us": [
+        6.944000445306301,
+        7.359999887645245,
+        6.623999871313572,
+        6.7840001583099365,
+        7.071999557316303,
+        7.168000288307667,
+        6.591999627649784,
+        7.168000288307667,
+        6.7840001583099365,
+        7.04000024497509,
+        7.487999930977821,
+        6.7840001583099365,
+        6.688000358641148,
+        7.008000001311302,
+        6.688000358641148,
+        7.071999557316303,
+        6.816000401973724,
+        6.751999914646149,
+        6.495999827980995,
+        6.816000401973724
+      ],
+      "candidate_median_us": {
+        "candidate": 5.096391821811386,
+        "incumbent": 5.2442993559223225
+      },
+      "candidate_speedup": {
+        "candidate": 1.3374168706579446,
+        "incumbent": 1.2996970499551097
+      },
+      "layer": "o",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.3478262156012724,
+          1.4110428350606983,
+          1.2034884088466455,
+          1.3086419850675852,
+          1.347560984127951,
+          1.357575842523667,
+          1.2560975765923004,
+          1.3742330982243447,
+          1.2848485435500303,
+          1.3496932141497435,
+          1.529411828083085,
+          1.350318557861527,
+          1.2366864739279968,
+          1.327272757187938,
+          1.2901235054872497,
+          1.4166667052230266,
+          1.1899442940025964,
+          1.3270439346626408,
+          1.2929936490115395,
+          1.3921570153695761
+        ],
+        "incumbent": [
+          1.1015228733265146,
+          1.2707182005106816,
+          1.269938546269516,
+          1.3006134460005414,
+          1.1755318611786696,
+          1.426751707869936,
+          1.346405220910616,
+          1.3413173265241871,
+          1.1521739683077474,
+          1.3836477700262684,
+          1.4716980178870682,
+          1.358974512740567,
+          1.2366864739279968,
+          1.4129031579003437,
+          1.259036182313167,
+          1.381250022801034,
+          1.298780653909678,
+          1.3187500876480114,
+          1.2530863666733074,
+          1.298780653909678
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 21.74400044977665,
+      "baseline_samples_us": [
+        22.655999943614006,
+        21.95200017094612,
+        21.407999753952026,
+        22.079999282956123,
+        21.696000084280968,
+        21.760000571608543,
+        22.335999369621277,
+        22.335999369621277,
+        21.728000327944756,
+        22.048000901937485,
+        22.016000658273697,
+        21.79200081527233,
+        21.21600015461445,
+        21.34399926662445,
+        21.21600015461445,
+        21.760000571608543,
+        21.472000241279602,
+        21.567999109625816,
+        21.21600015461445,
+        21.280000641942024
+      ],
+      "candidate_median_us": {
+        "candidate": 14.064890967998208,
+        "incumbent": 13.769748685435532
+      },
+      "candidate_speedup": {
+        "candidate": 1.5459771781559266,
+        "incumbent": 1.5791138201945256
+      },
+      "layer": "pooler",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          1.620137399626623,
+          1.5697941632271468,
+          1.5239180223370068,
+          1.5753424879922693,
+          1.5409091150291914,
+          1.5525115286417523,
+          1.5043102928187646,
+          1.497853976558226,
+          1.575406112920042,
+          1.6173709405873875,
+          1.618823589165937,
+          1.5442177363152407,
+          1.5347222614240645,
+          1.5475638075886238,
+          1.5171625797370147,
+          1.5740741441588137,
+          1.5460829405248862,
+          1.545871415786967,
+          1.5102506244915819,
+          1.5252293248484468
+        ],
+        "incumbent": [
+          1.620137399626623,
+          1.5916474014247932,
+          1.5379309639266783,
+          1.6046511969408728,
+          1.5841120821686199,
+          1.588785014729758,
+          1.5173913522739704,
+          1.5340659156396699,
+          1.5827505052630881,
+          1.5912240845687615,
+          1.6342042282487046,
+          1.551252950619343,
+          1.4999999768222894,
+          1.5768321649997548,
+          1.5490653599584867,
+          1.5813954753892967,
+          1.571428544009239,
+          1.5858822985931866,
+          1.5382831291798726,
+          1.5079365450948805
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.359999887645245,
+      "baseline_samples_us": [
+        8.000000104308128,
+        7.487999930977821,
+        7.136000044643879,
+        7.359999887645245,
+        7.4559996873140335,
+        7.2960003316402435,
+        7.2960003316402435,
+        8.06399966031313,
+        7.136000044643879,
+        7.327999643981457,
+        7.680000461637974,
+        7.487999930977821,
+        7.168000288307667,
+        7.487999930977821,
+        7.071999557316303,
+        7.359999887645245,
+        7.168000288307667,
+        7.168000288307667,
+        7.42400037497282,
+        7.359999887645245
+      ],
+      "candidate_median_us": {
+        "candidate": 3.6232319881447417,
+        "incumbent": 3.7277919130652593
+      },
+      "candidate_speedup": {
+        "candidate": 2.031335534607569,
+        "incumbent": 1.9743591003161232
+      },
+      "layer": "unpooler",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          2.173913186433643,
+          2.0526315442807563,
+          2.0272727487951303,
+          1.7037036687631382,
+          2.099098876142182,
+          2.0357143746591553,
+          1.965517304431841,
+          2.3119263711454,
+          1.9910714375178866,
+          1.9083331944110526,
+          2.2018348642862193,
+          2.0526315442807563,
+          2.000000076917266,
+          2.0526315442807563,
+          1.9217391114562232,
+          2.0353983204200077,
+          1.9649123446603103,
+          1.9478262679922598,
+          1.8861790084985515,
+          2.0535713936022852
+        ],
+        "incumbent": [
+          2.1186440554059534,
+          2.1081079531711446,
+          2.064814849847204,
+          1.965812026294529,
+          2.177569884491995,
+          1.8536586713990677,
+          1.915966549458803,
+          2.0655738691992402,
+          1.8583332999609419,
+          2.0265486949851432,
+          2.222222379598492,
+          1.8571429817415785,
+          1.9310345345987365,
+          1.9024390587400364,
+          1.8728812033231235,
+          2.0720719072519485,
+          1.8512395829270023,
+          1.9145300796663616,
+          1.9829061743377174,
+          2.0720719072519485
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 11.24799969047308,
+      "baseline_samples_us": [
+        11.519999898970127,
+        11.135999768972397,
+        11.135999768972397,
+        11.104000456631184,
+        11.168000012636185,
+        10.976000413298607,
+        11.135999768972397,
+        10.976000413298607,
+        11.231999568641186,
+        11.263999812304974,
+        11.231999568641186,
+        11.135999768972397,
+        11.48799965530634,
+        11.263999812304974,
+        11.263999812304974,
+        11.456000342965126,
+        11.296000055968761,
+        11.456000342965126,
+        11.32800029963255,
+        11.519999898970127
+      ],
+      "candidate_median_us": {
+        "candidate": 3.8126229316314264,
+        "incumbent": 3.807281627743889
+      },
+      "candidate_speedup": {
+        "candidate": 2.950199873466125,
+        "incumbent": 2.954338761941915
+      },
+      "layer": "router",
+      "m": 1,
+      "paired_ratios": {
+        "candidate": [
+          2.571428371146715,
+          2.9491524254893586,
+          2.761904915365334,
+          3.0438597509459027,
+          2.6641221535633877,
+          2.8583333717503887,
+          3.026087053280702,
+          2.882353163763956,
+          2.9495798353690845,
+          3.0877192231077477,
+          2.5434782655276456,
+          3.135134868573261,
+          3.0948274519520704,
+          2.8852461129765037,
+          3.171170914492458,
+          3.0862069476651093,
+          2.917355132709145,
+          3.1403509471174202,
+          3.051724177832005,
+          2.9508199115631655
+        ],
+        "incumbent": [
+          3.1034482071341185,
+          2.9491524254893586,
+          2.8524592136831726,
+          2.732283619965399,
+          2.8842972731523924,
+          2.906779715570954,
+          2.829268311150557,
+          2.9826089652075747,
+          2.8079996254146455,
+          2.9830507414096585,
+          3.1061947562454173,
+          2.8999998696148426,
+          2.991666504461322,
+          3.060869675585284,
+          2.7936509602810515,
+          2.958677517286962,
+          3.0695653944306294,
+          2.9833333504075803,
+          2.950000006596868,
+          3.130434920194448
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 14.848000094294548,
+      "baseline_samples_us": [
+        15.90400068461895,
+        14.848000094294548,
+        15.231999292969704,
+        14.880000337958336,
+        14.112000077962875,
+        14.624000251293182,
+        14.368000164628029,
+        14.880000337958336,
+        14.239999189972878,
+        14.848000094294548,
+        15.200000911951065,
+        14.688000738620758,
+        14.559999763965607,
+        14.527999520301819,
+        14.432000651955605,
+        15.29599978029728,
+        15.168000668287277,
+        15.13600042462349,
+        14.208000808954239,
+        15.104000180959702
+      ],
+      "candidate_median_us": {
+        "candidate": 9.790565993428967,
+        "incumbent": 9.876971217258863
+      },
+      "candidate_speedup": {
+        "candidate": 1.5165619744823666,
+        "incumbent": 1.5032948631407763
+      },
+      "layer": "qkv_gate",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.474777527605816,
+          1.3892215549243356,
+          1.5813952058252696,
+          1.5448504654268504,
+          1.4602649485742472,
+          1.518272384509398,
+          1.4577921850083613,
+          1.5196079118481067,
+          1.473509890161848,
+          1.5364238927396132,
+          1.5780731149188971,
+          1.5148515644553355,
+          1.4724919481621794,
+          1.518394608748631,
+          1.4006211876770291,
+          1.4058823737992578,
+          1.5192307889490442,
+          1.545751712136726,
+          1.4701987993204009,
+          1.573333322633472
+        ],
+        "incumbent": [
+          1.4119319024885961,
+          1.4824281802814705,
+          1.5761589102430196,
+          1.5097402531355704,
+          1.4506578694019985,
+          1.5082508541150128,
+          1.4625407299005404,
+          1.4808917730835511,
+          1.4448050734836055,
+          1.5518394850144952,
+          1.6047298028028778,
+          1.4951140781531456,
+          1.4967104676445648,
+          1.5083055316475065,
+          1.4983388721665398,
+          1.5222929920200565,
+          1.5540985030146948,
+          1.5979729946945496,
+          1.480000056469191,
+          1.562913968655419
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.008000001311302,
+      "baseline_samples_us": [
+        7.680000461637974,
+        7.071999557316303,
+        6.7840001583099365,
+        6.879999957978725,
+        6.528000071644783,
+        6.975999757647514,
+        6.560000315308571,
+        7.136000044643879,
+        6.560000315308571,
+        6.975999757647514,
+        7.359999887645245,
+        7.071999557316303,
+        7.4559996873140335,
+        6.944000445306301,
+        6.65600011497736,
+        7.04000024497509,
+        7.19999960064888,
+        7.103999800980091,
+        6.367999784648418,
+        7.103999800980091
+      ],
+      "candidate_median_us": {
+        "candidate": 5.713143634834313,
+        "incumbent": 5.753986231459301
+      },
+      "candidate_speedup": {
+        "candidate": 1.2266451623204362,
+        "incumbent": 1.2179382639109937
+      },
+      "layer": "o",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.3333334570785127,
+          1.2999998782432731,
+          1.1336899314553768,
+          1.2285713210321898,
+          1.1027026964303914,
+          1.2247190036086826,
+          1.1388889808713685,
+          1.3195266536967873,
+          1.0677083947937016,
+          1.2178771445160714,
+          1.3772453927796082,
+          1.1945944999112683,
+          1.3163841228006796,
+          1.2471264692037904,
+          1.175141260751861,
+          1.2222223047190086,
+          1.2640448169773526,
+          1.2685712897397539,
+          1.1775147693399892,
+          1.2402235224815978
+        ],
+        "incumbent": [
+          1.3114755757146137,
+          1.2346368873424054,
+          1.1397849072833943,
+          1.2215909518822607,
+          1.1860465839074072,
+          1.2386363715587394,
+          1.1516853969253404,
+          1.1039604739389313,
+          1.191860581956595,
+          1.1413612732915117,
+          1.329479756020078,
+          1.2142855759397266,
+          1.2802196608100842,
+          1.2259887765922142,
+          1.149171279594807,
+          1.2359550437166786,
+          1.159793669962439,
+          1.2402235224815978,
+          1.1179774401060103,
+          1.2471909203200167
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 21.855999439954758,
+      "baseline_samples_us": [
+        22.688000187277794,
+        21.728000327944756,
+        21.50400048494339,
+        22.048000901937485,
+        21.760000571608543,
+        21.855999439954758,
+        22.1439997702837,
+        21.95200017094612,
+        21.696000084280968,
+        21.855999439954758,
+        23.103999629616737,
+        23.264000847935677,
+        22.048000901937485,
+        22.079999282956123,
+        21.439999997615814,
+        22.048000901937485,
+        21.631999596953392,
+        21.50400048494339,
+        21.280000641942024,
+        21.536000728607178
+      ],
+      "candidate_median_us": {
+        "candidate": 14.153179172816571,
+        "incumbent": 14.288479939051497
+      },
+      "candidate_speedup": {
+        "candidate": 1.5442466440284086,
+        "incumbent": 1.5296238321489088
+      },
+      "layer": "pooler",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.6643192444590167,
+          1.5502284061278586,
+          1.480176293707411,
+          1.5659091733956012,
+          1.570438841316032,
+          1.5522727057647558,
+          1.601851864477485,
+          1.5733944262113317,
+          1.5100222602790214,
+          1.5382881612858974,
+          1.536170219431512,
+          1.5369978987374646,
+          1.5623583319254206,
+          1.5401785299027135,
+          1.529680436397026,
+          1.5483147581541035,
+          1.5576036312627082,
+          1.5203619906641994,
+          1.471238891335173,
+          1.529545524293627
+        ],
+        "incumbent": [
+          1.5379610335203828,
+          1.4923077390234003,
+          1.4867256051855025,
+          1.5483147581541035,
+          1.5315314845628982,
+          1.5144123096331183,
+          1.5412026389586961,
+          1.5555555590752932,
+          1.533936622661627,
+          1.5487527862251655,
+          1.5493561379075194,
+          1.5337552625887756,
+          1.5176212575672936,
+          1.5646257908853032,
+          1.5158370694345444,
+          1.5277161797349195,
+          1.5225224074677954,
+          1.4608696855323036,
+          1.4777777804567673,
+          1.5123596877569905
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.10399990528822,
+      "baseline_samples_us": [
+        20.000000208616257,
+        19.552000522613525,
+        18.84800074994564,
+        19.135999217629433,
+        18.943999618291855,
+        19.679999634623528,
+        18.975999861955643,
+        18.943999618291855,
+        18.975999861955643,
+        18.975999861955643,
+        19.711999878287315,
+        19.16799946129322,
+        19.072000592947006,
+        19.64799939095974,
+        19.16799946129322,
+        18.943999618291855,
+        18.87999913096428,
+        19.296000435948372,
+        18.87999913096428,
+        19.32800067961216
+      ],
+      "candidate_median_us": {
+        "candidate": 14.123941689335686,
+        "incumbent": 14.288328963022224
+      },
+      "candidate_speedup": {
+        "candidate": 1.3525969113645335,
+        "incumbent": 1.3370352792638531
+      },
+      "layer": "unpooler",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          1.3858092644907247,
+          1.3823529466920221,
+          1.3325792082404295,
+          1.3621867721569343,
+          1.3273542860185437,
+          1.4073227185754391,
+          1.291938923454707,
+          1.2897602577374834,
+          1.3446711846032604,
+          1.3569794821759626,
+          1.396825380483758,
+          1.3644646938964196,
+          1.3796296977082412,
+          1.3986332548057248,
+          1.3281595479068846,
+          1.342403593653218,
+          1.3228699467621436,
+          1.3798628198842038,
+          1.3378684117531328,
+          1.3482143405531044
+        ],
+        "incumbent": [
+          1.3354701701771403,
+          1.3608018025186113,
+          1.308888903856737,
+          1.3438202462191209,
+          1.3393664583933746,
+          1.3576159365805232,
+          1.3386003883505662,
+          1.342403593653218,
+          1.30043858635102,
+          1.3446711846032604,
+          1.3905191233239371,
+          1.3222958345606883,
+          1.2956522916839837,
+          1.389140196844967,
+          1.3311110359591303,
+          1.3126384951849939,
+          1.2660943129409747,
+          1.355056287470556,
+          1.2826087133235367,
+          1.3274725956690487
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 16.576000213623047,
+      "baseline_samples_us": [
+        17.12000063061714,
+        17.43999934196472,
+        16.927999168634415,
+        17.12000063061714,
+        16.479999482631683,
+        16.479999482631683,
+        16.479999482631683,
+        16.767999812960625,
+        16.479999482631683,
+        16.287999883294106,
+        16.67199908196926,
+        16.06400004029274,
+        16.608000457286835,
+        16.38400061428547,
+        16.640000700950623,
+        16.576000213623047,
+        16.255999639630318,
+        16.576000213623047,
+        16.735999569296837,
+        16.06400004029274
+      ],
+      "candidate_median_us": {
+        "candidate": 4.713253127554721,
+        "incumbent": 4.675375932393704
+      },
+      "candidate_speedup": {
+        "candidate": 3.5168915746782368,
+        "incumbent": 3.5453833987498085
+      },
+      "layer": "router",
+      "m": 16,
+      "paired_ratios": {
+        "candidate": [
+          3.794326698785607,
+          3.6824319853410845,
+          3.699300429249495,
+          3.664383768008512,
+          3.3441557421230863,
+          3.433333259655369,
+          3.5273972182539173,
+          3.589041125775223,
+          3.6013984023044383,
+          3.584507122550305,
+          3.5202697818510615,
+          3.3245031847591817,
+          3.579310701554058,
+          3.43624194954404,
+          3.513513367505412,
+          3.499999752224167,
+          3.38666662523316,
+          3.407894472730914,
+          3.486666611573762,
+          3.438356239991262
+        ],
+        "incumbent": [
+          3.7152776300354273,
+          3.7847217895048875,
+          3.2256098199840224,
+          3.7676058839768336,
+          3.576388502656835,
+          3.5034011368720823,
+          3.5273972182539173,
+          3.6137933237985487,
+          3.626760556752391,
+          3.462584896840815,
+          3.8029198641221305,
+          3.5352113809956847,
+          3.5067565598647894,
+          3.555555416503932,
+          3.4666668471362874,
+          3.572414096818725,
+          3.320261532496883,
+          3.622377582526909,
+          3.5337833971323067,
+          3.4861108528146354
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 14.89600045979023,
+      "baseline_samples_us": [
+        16.35200037062168,
+        15.13600042462349,
+        14.495999276638031,
+        14.848000094294548,
+        14.495999276638031,
+        14.527999520301819,
+        14.335999920964241,
+        14.97599920630455,
+        14.944000825285912,
+        15.071999937295914,
+        15.13600042462349,
+        14.97599920630455,
+        14.271999433636665,
+        14.592000007629395,
+        14.719999119639397,
+        15.168000668287277,
+        14.65600049495697,
+        14.944000825285912,
+        14.464000895619392,
+        15.45599913597107
+      ],
+      "candidate_median_us": {
+        "candidate": 10.970800619512287,
+        "incumbent": 11.011666828640655
+      },
+      "candidate_speedup": {
+        "candidate": 1.3577860884005784,
+        "incumbent": 1.3527471082803437
+      },
+      "layer": "qkv_gate",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.4726224512046424,
+          1.3790087331159895,
+          1.3245613168810593,
+          1.3488372514863534,
+          1.3323529135953034,
+          1.351190476945295,
+          1.2947976558177887,
+          1.3565216710094992,
+          1.3695015511976447,
+          1.3652173894205764,
+          1.4333333681638567,
+          1.3724339541701265,
+          1.277936910591728,
+          1.3372434115308052,
+          1.3450291384754771,
+          1.3859649518621495,
+          1.3590505057916578,
+          1.3857567681676992,
+          1.2590530405298568,
+          1.4081631335622455
+        ],
+        "incumbent": [
+          1.4897958960359978,
+          1.310249328058994,
+          1.3054753854932692,
+          1.337175746010303,
+          1.3092484643976512,
+          1.3352941125473425,
+          1.2947976558177887,
+          1.3604650780852101,
+          1.3654971302677315,
+          1.3731777851460867,
+          1.407738181998943,
+          1.3724339541701265,
+          1.2965116087706963,
+          1.3217391348009073,
+          1.3450291384754771,
+          1.3699422305395816,
+          1.387878829540293,
+          1.4024025009988506,
+          1.3412463884486407,
+          1.433234356841401
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.912000201642513,
+      "baseline_samples_us": [
+        7.103999800980091,
+        6.847999714314938,
+        6.912000201642513,
+        7.4559996873140335,
+        6.528000071644783,
+        6.912000201642513,
+        6.591999627649784,
+        6.847999714314938,
+        6.495999827980995,
+        7.04000024497509,
+        7.392000131309032,
+        7.008000001311302,
+        6.591999627649784,
+        6.847999714314938,
+        7.935999616980553,
+        6.975999757647514,
+        6.719999670982361,
+        6.975999757647514,
+        6.65600011497736,
+        7.04000024497509
+      ],
+      "candidate_median_us": {
+        "candidate": 6.008426625987735,
+        "incumbent": 6.040371231900412
+      },
+      "candidate_speedup": {
+        "candidate": 1.1503843904403575,
+        "incumbent": 1.1443005630413663
+      },
+      "layer": "o",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.1746031141223512,
+          1.163043458386089,
+          1.130890141228773,
+          1.2072537991575156,
+          1.046153901004523,
+          1.1489362231503815,
+          1.0456851821955506,
+          1.169398935935643,
+          1.030456788130367,
+          1.1518325577303334,
+          1.2622951881728672,
+          1.1902174208414356,
+          1.0729166162528696,
+          1.1758240664098052,
+          1.2588831423136435,
+          1.1473683084167838,
+          1.093749956836897,
+          1.153439086290383,
+          1.0947367915790818,
+          1.1282052142346004
+        ],
+        "incumbent": [
+          1.2197801229900436,
+          1.1145832974209242,
+          1.1489362231503815,
+          1.273224074828069,
+          1.1396649029323511,
+          1.167567582173481,
+          1.125683071240165,
+          1.1145832974209242,
+          1.1092896617386947,
+          1.1764706970702599,
+          1.2905029135518433,
+          1.17741928734367,
+          1.107526755465874,
+          1.097435897148112,
+          1.3262032210868855,
+          1.1295336056238168,
+          1.1351350606429362,
+          1.1657754278488062,
+          1.1304348299780693,
+          1.1702128264575788
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 22.592000387609005,
+      "baseline_samples_us": [
+        23.615999802947044,
+        23.103999629616737,
+        22.367999613285065,
+        22.528000831604004,
+        22.528000831604004,
+        22.655999943614006,
+        23.264000847935677,
+        23.03999914228916,
+        22.528000831604004,
+        22.75200067460537,
+        23.07199938595295,
+        22.367999613285065,
+        21.887999683618546,
+        22.27200074493885,
+        22.208000257611275,
+        23.775999158620834,
+        22.208000257611275,
+        22.784000918269157,
+        21.82399919629097,
+        22.87999978661537
+      ],
+      "candidate_median_us": {
+        "candidate": 15.699524554602643,
+        "incumbent": 15.408047853128997
+      },
+      "candidate_speedup": {
+        "candidate": 1.439024494597557,
+        "incumbent": 1.466246769412851
+      },
+      "layer": "pooler",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.5216495087728399,
+          1.5296609741002214,
+          1.406438546932255,
+          1.4136545883115494,
+          1.4515464805672378,
+          1.4688795924973927,
+          1.4171539736896612,
+          1.4257424531334575,
+          1.4308944102688221,
+          1.4629630188550933,
+          1.5020832671847744,
+          1.4684874377330732,
+          1.3846153686631137,
+          1.4175153924938881,
+          1.355468714902743,
+          1.4830338984672524,
+          1.4163264710207915,
+          1.447154578926292,
+          1.403292141395418,
+          1.4651638875206483
+        ],
+        "incumbent": [
+          1.5000000383318755,
+          1.4795081394365899,
+          1.4207317309152423,
+          1.445585258706646,
+          1.4338086778382721,
+          1.4811715657055067,
+          1.436759020866623,
+          1.493775804885859,
+          1.4728034228022309,
+          1.459958965162707,
+          1.5020832671847744,
+          1.4999999155614223,
+          1.4016392922023404,
+          1.4652631189928018,
+          1.3769840979096286,
+          1.4511717692374941,
+          1.4672304198329,
+          1.4989473389014827,
+          1.426778210627486,
+          1.5212766125455888
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.1520002707839,
+      "baseline_samples_us": [
+        20.159999564290047,
+        19.48800003528595,
+        19.840000852942467,
+        19.104000836610794,
+        18.87999913096428,
+        19.520000278949738,
+        18.816000506281853,
+        19.231999948620796,
+        19.04000034928322,
+        19.04000034928322,
+        21.05600079894066,
+        19.64799939095974,
+        19.32800067961216,
+        19.231999948620796,
+        18.84800074994564,
+        18.87999913096428,
+        18.752000018954277,
+        19.19999970495701,
+        18.975999861955643,
+        19.04000034928322
+      ],
+      "candidate_median_us": {
+        "candidate": 15.027267257633197,
+        "incumbent": 15.080029518318522
+      },
+      "candidate_speedup": {
+        "candidate": 1.2744832405276827,
+        "incumbent": 1.2700240571491546
+      },
+      "layer": "unpooler",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          1.331923823911463,
+          1.2957447095917887,
+          1.3304721083094457,
+          1.2568420848968629,
+          1.2633831697210887,
+          1.2577320072641165,
+          1.2352942082242833,
+          1.2869378269893696,
+          1.2526315267726686,
+          1.2795698868845369,
+          1.3483606763082698,
+          1.2607802394432999,
+          1.313043602959512,
+          1.2896995170669947,
+          1.2693965941708285,
+          1.2854029263030362,
+          1.2629310277388717,
+          1.3043478840525475,
+          1.2590233506436805,
+          1.2526315267726686
+        ],
+        "incumbent": [
+          1.331923823911463,
+          1.282105188557155,
+          1.3025211248597928,
+          1.267515984347746,
+          1.25799572380742,
+          1.26294004724162,
+          1.2591006067427637,
+          1.2924730854716897,
+          1.2659574958199418,
+          1.2659574958199418,
+          1.345603271621426,
+          1.2404039865049705,
+          1.279661046613154,
+          1.2896995170669947,
+          1.2585471253237692,
+          1.2882095041864088,
+          1.2389006007457704,
+          1.3157894527767497,
+          1.2725321299505634,
+          1.260593228361139
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 17.023999899625778,
+      "baseline_samples_us": [
+        17.503999829292297,
+        16.864000543951988,
+        16.864000543951988,
+        16.640000700950623,
+        16.735999569296837,
+        16.416000857949257,
+        16.896000787615776,
+        17.12000063061714,
+        16.896000787615776,
+        16.864000543951988,
+        17.183999255299568,
+        17.727999672293663,
+        17.79200015962124,
+        17.43999934196472,
+        16.800000056624413,
+        17.023999899625778,
+        17.12000063061714,
+        17.247999742627144,
+        17.023999899625778,
+        17.215999498963356
+      ],
+      "candidate_median_us": {
+        "candidate": 5.649009494313639,
+        "incumbent": 5.642665760600035
+      },
+      "candidate_speedup": {
+        "candidate": 3.0136256483127424,
+        "incumbent": 3.0170136991802723
+      },
+      "layer": "router",
+      "m": 32,
+      "paired_ratios": {
+        "candidate": [
+          3.1988301369366914,
+          2.9774012196824033,
+          2.9606741199214293,
+          2.8888891050477157,
+          2.723958289102837,
+          2.982558444440415,
+          3.069767738344931,
+          3.1104653862725953,
+          2.9662921399754274,
+          2.9277779679515543,
+          3.086206645126015,
+          3.1299434383466225,
+          3.1771426269503458,
+          3.044692852185069,
+          2.9005524682641286,
+          3.0574711297573183,
+          2.955801185621993,
+          3.1337210400526962,
+          2.955555634775466,
+          3.074285374493651
+        ],
+        "incumbent": [
+          3.1618496980532416,
+          2.9606741199214293,
+          2.8797817047935417,
+          2.857142830826051,
+          2.9548021775947615,
+          2.8500002421438775,
+          2.88524622763981,
+          2.8457448337746336,
+          2.8540541395398047,
+          3.011428423359698,
+          3.0685710457332593,
+          3.183907865717067,
+          3.1412429593904436,
+          3.132183670431994,
+          3.1065089291111043,
+          2.9720672457405413,
+          3.022598975000846,
+          3.097700985084203,
+          3.0751445079548123,
+          3.074285374493651
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 15.247999414801598,
+      "baseline_samples_us": [
+        15.58400011062622,
+        15.263999536633492,
+        14.527999520301819,
+        14.783999606966972,
+        15.263999536633492,
+        15.775999709963799,
+        14.880000337958336,
+        15.071999937295914,
+        15.007999449968338,
+        15.872000440955162,
+        15.58400011062622,
+        15.551999866962433,
+        15.648000597953796,
+        15.168000668287277,
+        14.97599920630455,
+        15.392000511288643,
+        15.104000180959702,
+        15.007999449968338,
+        15.231999292969704,
+        15.263999536633492
+      ],
+      "candidate_median_us": {
+        "candidate": 9.327240104627302,
+        "incumbent": 9.26522462773708
+      },
+      "candidate_speedup": {
+        "candidate": 1.6347814834569308,
+        "incumbent": 1.6457236632076926
+      },
+      "layer": "qkv_gate",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.7517984933149506,
+          1.622448990759821,
+          1.6099289444009517,
+          1.6441280322654677,
+          1.667832196843489,
+          1.6378736519474717,
+          1.6089965251904685,
+          1.6354166509357768,
+          1.634146315978085,
+          1.7103449476614876,
+          1.7087718949938433,
+          1.450746212042928,
+          1.7097903567710364,
+          1.6122450290334993,
+          1.653710202928588,
+          1.6472603121833267,
+          1.621993172712527,
+          1.6172413886484875,
+          1.6190476041892976,
+          1.6169491217319423
+        ],
+        "incumbent": [
+          1.7087718949938433,
+          1.6855123603773727,
+          1.5601374306659437,
+          1.5608107467462442,
+          1.6505189285716115,
+          1.7298244820619364,
+          1.6431096208995168,
+          1.61301367575504,
+          1.6456139295521628,
+          1.7044674287658614,
+          1.685121065662954,
+          1.5235109358741588,
+          1.630000031672728,
+          1.6458333968632222,
+          1.544554376777804,
+          1.6250000304803625,
+          1.6678445865417304,
+          1.6514083889141549,
+          1.6701753151711718,
+          1.5847174901125667
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 6.68799989297986,
+      "baseline_samples_us": [
+        7.872000060975552,
+        6.7840001583099365,
+        6.975999757647514,
+        7.071999557316303,
+        6.65600011497736,
+        6.816000401973724,
+        6.623999871313572,
+        6.719999670982361,
+        6.879999957978725,
+        6.719999670982361,
+        7.136000044643879,
+        6.560000315308571,
+        6.591999627649784,
+        6.560000315308571,
+        6.751999914646149,
+        6.560000315308571,
+        6.560000315308571,
+        6.65600011497736,
+        6.560000315308571,
+        6.528000071644783
+      ],
+      "candidate_median_us": {
+        "candidate": 5.417503762600225,
+        "incumbent": 5.451795494338334
+      },
+      "candidate_speedup": {
+        "candidate": 1.234516889337579,
+        "incumbent": 1.22675179212524
+      },
+      "layer": "o",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.3155081075008976,
+          1.0871795576195618,
+          1.3540372624458696,
+          1.3313251863779805,
+          1.2455089174771687,
+          1.298780653909678,
+          1.2105262009865612,
+          1.242603506617184,
+          1.2647058353437106,
+          1.2280700227024701,
+          1.359756199779314,
+          1.191860581956595,
+          1.240963755972688,
+          0.9951457351109375,
+          1.2710842912158773,
+          1.1647728311731056,
+          1.0406091493306058,
+          1.1954022739187171,
+          1.1988303765752304,
+          1.2142857995183656
+        ],
+        "incumbent": [
+          1.421965336986465,
+          1.2254335615480099,
+          1.2601155702952875,
+          1.2848837047019737,
+          1.2235293948945554,
+          1.1966292303480086,
+          1.1629212735286785,
+          1.2280700227024701,
+          1.2500000548234973,
+          1.2280700227024701,
+          1.327381039288229,
+          1.2812501629359887,
+          1.1907513845704973,
+          1.2130178265351972,
+          1.2559524394487738,
+          1.2202382261475944,
+          1.2058823734447741,
+          1.2163741982911396,
+          1.2424243299121227,
+          1.1396649029323511
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 22.256000623106956,
+      "baseline_samples_us": [
+        23.583999559283257,
+        23.2000003606081,
+        21.79200081527233,
+        21.98400041460991,
+        21.855999439954758,
+        22.784000918269157,
+        22.240000501275063,
+        21.95200017094612,
+        22.335999369621277,
+        22.335999369621277,
+        23.008000761270523,
+        22.27200074493885,
+        22.688000187277794,
+        22.75200067460537,
+        22.623999699950218,
+        22.079999282956123,
+        21.887999683618546,
+        21.82399919629097,
+        21.631999596953392,
+        22.048000901937485
+      ],
+      "candidate_median_us": {
+        "candidate": 13.912037078820708,
+        "incumbent": 13.91196544666295
+      },
+      "candidate_speedup": {
+        "candidate": 1.5997657637779634,
+        "incumbent": 1.5997740009083679
+      },
+      "layer": "pooler",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.6561798385417026,
+          1.6039822264968553,
+          1.5874125451252894,
+          1.5976745346220642,
+          1.5995315290546068,
+          1.6181819024434216,
+          1.6391510213000025,
+          1.5990675090986084,
+          1.6157407246368205,
+          1.630840999782397,
+          1.6838407568261167,
+          1.59999999850132,
+          1.4832636318746633,
+          1.5389611255051352,
+          1.6290322088990747,
+          1.5610858866564818,
+          1.590697736936595,
+          1.5714284869719009,
+          1.590588216812037,
+          1.609813075255678
+        ],
+        "incumbent": [
+          1.5952381078371565,
+          1.5864332577918654,
+          1.6023530123591634,
+          1.5976745346220642,
+          1.5737326519432717,
+          1.6792453926581494,
+          1.608796361927132,
+          1.5555555590752932,
+          1.6120091933927128,
+          1.6462264097688255,
+          1.7119047486239125,
+          1.6453901967863107,
+          1.5446622444415983,
+          1.5456523121832046,
+          1.6327944366454423,
+          1.6159249597173553,
+          1.6018734671946715,
+          1.5714284869719009,
+          1.5831380983918586,
+          1.5839080563102743
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.615999974310398,
+      "baseline_samples_us": [
+        8.128000147640705,
+        7.4559996873140335,
+        7.487999930977821,
+        7.42400037497282,
+        7.264000087976456,
+        7.711999773979187,
+        7.520000174641609,
+        7.711999773979187,
+        7.359999887645245,
+        7.264000087976456,
+        8.415999546647072,
+        7.9040003046393394,
+        7.935999616980553,
+        7.520000174641609,
+        7.711999773979187,
+        7.520000174641609,
+        7.487999930977821,
+        8.480000033974648,
+        7.744000017642975,
+        7.744000017642975
+      ],
+      "candidate_median_us": {
+        "candidate": 4.295145528008154,
+        "incumbent": 4.222089239992035
+      },
+      "candidate_speedup": {
+        "candidate": 1.7731645935271183,
+        "incumbent": 1.8038462811659486
+      },
+      "layer": "unpooler",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          1.9097746792929093,
+          1.618055363753243,
+          1.500000120892845,
+          1.7846155881562218,
+          1.7328244570172084,
+          1.8828123622399804,
+          1.7669175271825606,
+          1.853846217316618,
+          1.7557251727000425,
+          1.746153978261135,
+          1.9774437184025586,
+          1.8161764294501246,
+          1.7971014348487624,
+          1.666666845005047,
+          1.7214284019967734,
+          1.7028986587896524,
+          1.6249998605441565,
+          1.9924814285330252,
+          1.779411659871676,
+          1.81954907498756
+        ],
+        "incumbent": [
+          1.9242423576163035,
+          1.8203123438227136,
+          1.8000000977888766,
+          1.8559999174326736,
+          1.6691175651350705,
+          1.7463768306788832,
+          1.8076924645430206,
+          1.7214284019967734,
+          1.5862069867493807,
+          1.5547945696678283,
+          2.007633489544508,
+          1.9296874897397633,
+          1.8787876889314963,
+          1.8359374621138629,
+          1.7463768306788832,
+          1.7803029776675932,
+          1.7462687306267954,
+          2.0542633634641305,
+          1.7925925872780495,
+          1.861538584070762
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 27.20000008493662,
+      "baseline_samples_us": [
+        27.808000057935715,
+        27.231999397277832,
+        27.007999554276466,
+        27.87200054526329,
+        27.26399964094162,
+        26.848000198602676,
+        27.679999083280563,
+        27.072000041604042,
+        27.679999083280563,
+        27.26399964094162,
+        27.840000301599503,
+        26.912000685930252,
+        27.136000528931618,
+        27.168000772595406,
+        27.10400028526783,
+        27.360000371932983,
+        27.39200061559677,
+        27.10400028526783,
+        27.168000772595406,
+        27.136000528931618
+      ],
+      "candidate_median_us": {
+        "candidate": 4.498427895690566,
+        "incumbent": 4.749970842485801
+      },
+      "candidate_speedup": {
+        "candidate": 6.046556867343336,
+        "incumbent": 5.726350958125471
+      },
+      "layer": "router",
+      "m": 8,
+      "paired_ratios": {
+        "candidate": [
+          6.63358783280939,
+          6.078570873899975,
+          6.115942174131774,
+          6.266187079992265,
+          6.129496231228216,
+          6.035971178132906,
+          6.091549274135854,
+          5.8749995589961586,
+          6.4074071616097905,
+          6.000000098379148,
+          6.350365642631341,
+          5.964539658821307,
+          5.615893921425563,
+          5.978873586234664,
+          5.464515922891139,
+          6.063830377690075,
+          5.522580502817219,
+          5.429487724270369,
+          5.697987087392978,
+          6.0571425565537655
+        ],
+        "incumbent": [
+          5.993103893040562,
+          5.828767107831893,
+          5.375796308639946,
+          6.048610766109481,
+          5.4615388801285025,
+          5.908450922622442,
+          5.965517474099231,
+          5.7162157466645365,
+          6.006943785364001,
+          5.756756199213299,
+          6.08391600448792,
+          5.881118890523649,
+          5.729729361945782,
+          5.697987087392978,
+          5.7229725543051595,
+          5.6622515029479565,
+          5.594771650977053,
+          5.609271354710767,
+          5.697987087392978,
+          5.506493618687325
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 17.487999707460403,
+      "baseline_samples_us": [
+        17.75999991595745,
+        17.503999829292297,
+        16.99199965596199,
+        17.15200087428093,
+        17.183999255299568,
+        17.247999742627144,
+        17.60000056028366,
+        17.376000717282295,
+        17.63200080394745,
+        17.983999758958817,
+        18.495999932289124,
+        18.495999932289124,
+        17.31200022995472,
+        17.856000646948814,
+        17.47199958562851,
+        17.824000403285027,
+        17.247999742627144,
+        17.95199951529503,
+        17.407999098300934,
+        17.43999934196472
+      ],
+      "candidate_median_us": {
+        "candidate": 13.752105984701528,
+        "incumbent": 13.867500907940242
+      },
+      "candidate_speedup": {
+        "candidate": 1.2716597535617349,
+        "incumbent": 1.2610779565514316
+      },
+      "layer": "qkv_gate",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.3151659510335012,
+          1.2720930792333909,
+          1.2123287990615892,
+          1.235023083532405,
+          1.231651259008838,
+          1.271226427890079,
+          1.3033176567899636,
+          1.2686915822774214,
+          1.1978262132110364,
+          1.2244007934770544,
+          1.3894231162681419,
+          1.3664303138668177,
+          1.2759434450574427,
+          1.3006992645148545,
+          1.2847058608932065,
+          1.3075117524490756,
+          1.2593457171551452,
+          1.2926266713405468,
+          1.2534561350653073,
+          1.2645011578592695
+        ],
+        "incumbent": [
+          1.3058823559188306,
+          1.2780373114004961,
+          1.2123287990615892,
+          1.2494172330771927,
+          1.2635293658675824,
+          1.2622950269216777,
+          1.2643678128681926,
+          1.2598608861811853,
+          1.179871508981271,
+          1.2324561231877689,
+          1.356807492009941,
+          1.3348729751663944,
+          1.2184684152779792,
+          1.265306161302573,
+          1.2522934834511608,
+          1.2953489361516277,
+          1.2564101571883102,
+          1.301624141599439,
+          1.2420091259537869,
+          1.2528734728669384
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 7.231999844312668,
+      "baseline_samples_us": [
+        8.319999746978283,
+        7.231999844312668,
+        6.912000201642513,
+        7.136000044643879,
+        7.19999960064888,
+        7.071999557316303,
+        6.944000445306301,
+        7.071999557316303,
+        6.944000445306301,
+        7.264000087976456,
+        8.128000147640705,
+        7.58399973064661,
+        7.231999844312668,
+        7.711999773979187,
+        7.42400037497282,
+        8.415999546647072,
+        7.19999960064888,
+        7.264000087976456,
+        7.071999557316303,
+        7.2960003316402435
+      ],
+      "candidate_median_us": {
+        "candidate": 6.763127505132535,
+        "incumbent": 6.915399981504404
+      },
+      "candidate_speedup": {
+        "candidate": 1.0693277391006315,
+        "incumbent": 1.0457818584109417
+      },
+      "layer": "o",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.1304347654875007,
+          1.0660376880230409,
+          1.0285715089376015,
+          1.0045045389302196,
+          0.9656652229880424,
+          0.952586099154419,
+          1.0235849474148928,
+          1.0184330506626798,
+          1.0093023964707084,
+          1.0758294105157937,
+          1.0672269137417725,
+          1.1394230167726502,
+          1.091787437320485,
+          1.1157406754916714,
+          1.115384652453251,
+          1.264422986969209,
+          1.0714285644594905,
+          1.0758294105157937,
+          1.072815527424059,
+          1.0555555727423849
+        ],
+        "incumbent": [
+          1.2206571678852955,
+          1.0462962432486782,
+          0.9863013984516515,
+          1.0372093151495256,
+          1.0416665785018249,
+          1.0279069186788172,
+          0.986363665294286,
+          1.0184330506626798,
+          0.9954129424522795,
+          1.0657276495865526,
+          1.0452674735732055,
+          1.0972221512442097,
+          1.0660376880230409,
+          1.1586537921815254,
+          1.0691244094016394,
+          1.2766990324675715,
+          1.0368662354443854,
+          1.091346148211592,
+          1.042452740608148,
+          1.0961538770443757
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 25.904000461101532,
+      "baseline_samples_us": [
+        26.112000182271004,
+        26.400000512599945,
+        25.759999364614487,
+        26.719999223947525,
+        27.072000041604042,
+        26.62400035560131,
+        25.632000252604485,
+        26.01599945127964,
+        26.62400035560131,
+        26.527999624609947,
+        25.952000826597214,
+        26.14400042593479,
+        25.85600009560585,
+        25.40800040960312,
+        25.023999348282814,
+        25.823999851942062,
+        25.632000252604485,
+        25.37600016593933,
+        25.184000566601753,
+        25.37600016593933
+      ],
+      "candidate_median_us": {
+        "candidate": 20.495263273272,
+        "incumbent": 20.274059940183946
+      },
+      "candidate_speedup": {
+        "candidate": 1.263901815542087,
+        "incumbent": 1.2776918159228106
+      },
+      "layer": "pooler",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.1574468569866334,
+          1.2850467147907623,
+          1.2500000146423003,
+          1.3275039808137357,
+          1.371150722973597,
+          1.2839506205044018,
+          1.2515625038835423,
+          1.2663550749140768,
+          1.3312000038945675,
+          1.3242811015207683,
+          1.1997042025764573,
+          1.2785602778105813,
+          1.2644757545411573,
+          1.2563291309708464,
+          1.2633278765430167,
+          1.2809524012929452,
+          1.2437888773816959,
+          1.2607313703521026,
+          1.2335423685914626,
+          1.2429467378420564
+        ],
+        "incumbent": [
+          1.2035398267346746,
+          1.3242376044181356,
+          1.2859424312604026,
+          1.348949838553168,
+          1.3239436708295464,
+          1.3206349668162256,
+          1.2594340264327983,
+          1.294586019418348,
+          1.30000000858563,
+          1.3392568057668282,
+          1.2554180125770775,
+          1.3113965083986678,
+          1.2764612815309322,
+          1.2523659175200375,
+          1.2218749599276637,
+          1.2789223503146887,
+          1.1849112763581249,
+          1.2627389197598897,
+          1.214506186988865,
+          1.2607313703521026
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 20.671999737620354,
+      "baseline_samples_us": [
+        22.176000013947487,
+        20.512000381946564,
+        20.70399998128414,
+        20.800000712275505,
+        20.064000695943832,
+        20.927999824285507,
+        20.288000538945198,
+        20.480000138282776,
+        20.25600029528141,
+        20.607999250292778,
+        20.89599958062172,
+        20.639999493956566,
+        20.4159996509552,
+        20.831999093294144,
+        20.54400062561035,
+        21.087999179959297,
+        21.21600015461445,
+        20.960000067949295,
+        20.000000208616257,
+        20.960000067949295
+      ],
+      "candidate_median_us": {
+        "candidate": 19.06046901429387,
+        "incumbent": 19.34056311077641
+      },
+      "candidate_speedup": {
+        "candidate": 1.084548324709007,
+        "incumbent": 1.068841668115758
+      },
+      "layer": "unpooler",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          1.1286645308097327,
+          1.0827703122491983,
+          1.0571895001625722,
+          1.103565358906063,
+          0.9812206963686356,
+          1.0364500803947985,
+          1.0637583844480312,
+          1.0902896002956255,
+          1.085763350578108,
+          1.0805368398485578,
+          1.0061632853005495,
+          1.0988074534385583,
+          1.0868824193739481,
+          1.0868113354949278,
+          1.080808107715489,
+          1.109427560121117,
+          1.083333298839906,
+          1.1158432588856846,
+          1.0521885573171665,
+          1.0916666869811407
+        ],
+        "incumbent": [
+          1.1000000244656967,
+          1.0864407482045753,
+          1.0486223588636288,
+          1.076158939409396,
+          1.0228385791253278,
+          1.034810115252723,
+          1.0549085166985004,
+          1.072026760961768,
+          1.065656575269748,
+          1.0592104991266844,
+          1.003072220147522,
+          1.1197916729320747,
+          1.0722688695603824,
+          1.0941175793664515,
+          1.0629139022786185,
+          1.1207482255816756,
+          1.0408163643796726,
+          1.1120542887292566,
+          1.0593220937078918,
+          1.0934891828578532
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 17.61599975079298,
+      "baseline_samples_us": [
+        17.27999998629093,
+        17.376000717282295,
+        17.727999672293663,
+        17.695999428629875,
+        17.536000072956085,
+        17.536000072956085,
+        17.888000890612602,
+        17.95199951529503,
+        17.75999991595745,
+        18.23999984562397,
+        17.727999672293663,
+        17.376000717282295,
+        17.215999498963356,
+        17.695999428629875,
+        17.407999098300934,
+        18.6879995316267,
+        17.536000072956085,
+        17.536000072956085,
+        17.376000717282295,
+        17.824000403285027
+      ],
+      "candidate_median_us": {
+        "candidate": 6.170404203314695,
+        "incumbent": 6.256031603654971
+      },
+      "candidate_speedup": {
+        "candidate": 2.854918279313014,
+        "incumbent": 2.8158425127681834
+      },
+      "layer": "router",
+      "m": 128,
+      "paired_ratios": {
+        "candidate": [
+          2.812500024480566,
+          2.7014925345990637,
+          2.7024388445413923,
+          2.8652847956058194,
+          2.7676769796973417,
+          2.8994708434679644,
+          2.8963731142945703,
+          2.9526313119467487,
+          2.8906250137750553,
+          2.908163247657152,
+          2.855669852977408,
+          2.8429321950090634,
+          2.7171718349411282,
+          2.8652847956058194,
+          2.7474748042036135,
+          3.106382953374481,
+          2.457399097988825,
+          2.8541667056486206,
+          2.7150001000647896,
+          2.88601034139832
+        ],
+        "incumbent": [
+          2.9347826786493787,
+          2.6748770285424848,
+          2.8265305667648595,
+          2.8214284870868584,
+          2.8691101013539515,
+          2.8102565384495084,
+          2.809045460983823,
+          2.736585160430834,
+          2.642857259747635,
+          2.878788062978525,
+          2.9468085059743068,
+          2.7150001000647896,
+          2.7035176006862667,
+          2.8214284870868584,
+          2.6407767114069647,
+          2.9644668232583875,
+          2.7676769796973417,
+          2.824742084602674,
+          2.6748770285424848,
+          2.8274111289365615
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 19.887999355793,
+      "baseline_samples_us": [
+        21.02400055527687,
+        19.77600036561489,
+        19.552000522613525,
+        20.512000381946564,
+        19.871999233961105,
+        20.351999163627625,
+        19.93599972128868,
+        19.840000852942467,
+        19.711999878287315,
+        19.711999878287315,
+        20.159999564290047,
+        19.64799939095974,
+        19.93599972128868,
+        19.903999477624893,
+        19.64799939095974,
+        20.927999824285507,
+        20.383999407291412,
+        19.93599972128868,
+        19.48800003528595,
+        19.77600036561489
+      ],
+      "candidate_median_us": {
+        "candidate": 17.761721852630465,
+        "incumbent": 17.731831250179788
+      },
+      "candidate_speedup": {
+        "candidate": 1.119711226242834,
+        "incumbent": 1.1215987268991943
+      },
+      "layer": "qkv_gate",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.1486014080445945,
+          1.0692041759305604,
+          1.1211009896982527,
+          1.1612319592612088,
+          1.118918881080963,
+          1.1418311660202094,
+          1.1205035714047051,
+          1.1545624832836154,
+          1.051194531695962,
+          1.063903264847282,
+          1.0787671270096193,
+          1.1224862650009593,
+          1.1579925825676927,
+          1.1329689844549407,
+          1.1043165026240653,
+          1.2088724322030722,
+          1.1001726691338962,
+          1.0797227067529775,
+          1.1113138660018727,
+          1.1035714938293466
+        ],
+        "incumbent": [
+          1.1386482295181477,
+          1.0880282275421724,
+          1.0408858735763464,
+          1.1549549819263472,
+          1.1010637723173804,
+          1.1756006754443566,
+          1.0949033478198489,
+          1.1211574080887383,
+          1.1220400457096504,
+          1.07317067715526,
+          1.0659898599265116,
+          1.1391465494054465,
+          1.1306714389909405,
+          1.120720696611099,
+          1.0983898933765575,
+          1.2000000352022857,
+          1.1314386880730516,
+          1.1452206315448676,
+          1.1153846438570025,
+          1.1360294916114213
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 9.248000293970108,
+      "baseline_samples_us": [
+        10.431999996304512,
+        9.75999953597784,
+        9.088000006973743,
+        9.376000337302685,
+        9.439999893307686,
+        9.311999849975109,
+        9.248000293970108,
+        9.151999562978745,
+        9.088000006973743,
+        9.248000293970108,
+        9.728000223636627,
+        9.279999606311321,
+        8.864000163972378,
+        9.439999893307686,
+        8.927999719977379,
+        9.088000006973743,
+        8.992000207304955,
+        9.248000293970108,
+        8.799999676644802,
+        9.088000006973743
+      ],
+      "candidate_median_us": {
+        "candidate": 8.748782448640734,
+        "incumbent": 8.754561314171134
+      },
+      "candidate_speedup": {
+        "candidate": 1.057061408059922,
+        "incumbent": 1.0563636442868058
+      },
+      "layer": "o",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.2348485150614152,
+          1.1050724212004779,
+          1.0479705248214626,
+          1.0892193602576858,
+          1.038732381829207,
+          1.0659340340408698,
+          1.0176056653690126,
+          1.063196965704686,
+          1.0518518135833104,
+          1.0864661645119058,
+          1.1471698330969264,
+          1.0622710025365338,
+          1.0,
+          1.0766422788643977,
+          1.0257352764438674,
+          1.0252707399433283,
+          1.0144404378344702,
+          1.0625000487917164,
+          1.0185184432557761,
+          1.0518518135833104
+        ],
+        "incumbent": [
+          1.1854545885940244,
+          1.081560178216756,
+          1.0289855173205447,
+          1.0772059363309805,
+          1.0885609193346018,
+          1.0581818400163303,
+          1.0321428941403594,
+          1.0177935222403365,
+          1.0252707399433283,
+          1.0703703646310474,
+          1.1259259099822974,
+          1.0545454485572812,
+          0.926421427954661,
+          1.0766422788643977,
+          1.0,
+          1.0757576032846154,
+          1.0524345316976278,
+          1.0104895908627116,
+          0.9649122187282441,
+          1.0636704638460066
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 29.456001430749893,
+      "baseline_samples_us": [
+        31.00799834728241,
+        29.376000821590424,
+        28.767999917268753,
+        28.896000891923904,
+        28.223999500274658,
+        28.864000648260117,
+        27.71199932694435,
+        29.312000334262848,
+        30.015998244285583,
+        31.103999078273773,
+        30.52799841761589,
+        30.2399999499321,
+        30.944001585245132,
+        30.880001097917557,
+        27.328000128269196,
+        29.792000263929367,
+        29.40800106525421,
+        29.504001796245575,
+        28.19199925661087,
+        29.792000263929367
+      ],
+      "candidate_median_us": {
+        "candidate": 24.41840985400934,
+        "incumbent": 24.31677266875855
+      },
+      "candidate_speedup": {
+        "candidate": 1.20630301509635,
+        "incumbent": 1.2113450181896082
+      },
+      "layer": "pooler",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.240717007770359,
+          1.2158940626724046,
+          1.203480578851811,
+          1.1897233896046302,
+          1.1514360497007214,
+          1.1593830484547487,
+          1.1394736764194067,
+          1.1849935030222642,
+          1.234210475660612,
+          1.2840157765079914,
+          1.2091254513408893,
+          1.2616822082329617,
+          1.2706965265640209,
+          1.2680683856391468,
+          1.0715182285900113,
+          1.1951219387976013,
+          1.2286096508247981,
+          1.2309746759136477,
+          1.1715425471795193,
+          1.1981982091692898
+        ],
+        "incumbent": [
+          1.2204029379487389,
+          1.2175066665481145,
+          1.1907284625570604,
+          1.1803921550151386,
+          1.120711517839801,
+          1.210738300206541,
+          1.1131105022472125,
+          1.1743589537057795,
+          1.2118862701518494,
+          1.2541935362397816,
+          1.2121981309872263,
+          1.265060231816012,
+          1.22715738384049,
+          1.2387676710280653,
+          1.1019355110248845,
+          1.2314814687916869,
+          1.2108037662273667,
+          1.1820513197481082,
+          1.1426718063890515,
+          1.2331125824800158
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 24.863999992609024,
+      "baseline_samples_us": [
+        24.831999748945236,
+        24.64000014960766,
+        24.863999992609024,
+        24.704000636935234,
+        24.44800055027008,
+        25.69600073993206,
+        25.472000896930695,
+        24.704000636935234,
+        24.575999662280083,
+        24.831999748945236,
+        25.600000008940697,
+        25.7279991209507,
+        25.184000566601753,
+        24.863999992609024,
+        25.184000566601753,
+        24.79999950528145,
+        24.736000880599022,
+        25.055999591946602,
+        25.40800040960312,
+        25.279999434947968
+      ],
+      "candidate_median_us": {
+        "candidate": 24.02595441370381,
+        "incumbent": 23.868148009444248
+      },
+      "candidate_speedup": {
+        "candidate": 1.0348808444599067,
+        "incumbent": 1.041723052109897
+      },
+      "layer": "unpooler",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          1.002583999080893,
+          1.0363392085111827,
+          1.0210249744222226,
+          1.019815055963175,
+          1.028263854955832,
+          1.0706666589412428,
+          1.0641711437083166,
+          1.037634461405633,
+          1.0105263195366927,
+          1.025099035003499,
+          1.0282776255618031,
+          1.0820995975524375,
+          1.0663956968469757,
+          1.057142898541007,
+          1.0301047120323115,
+          1.0292164583532524,
+          1.0334224804086307,
+          1.0538358209380092,
+          1.087671263621368,
+          1.073369572415982
+        ],
+        "incumbent": [
+          0.9271206696769735,
+          1.0252996389570432,
+          1.0401606364617046,
+          1.0307076100331451,
+          1.020026698816667,
+          1.060766181872743,
+          1.0557029559837021,
+          1.041835361026456,
+          1.0322580762464972,
+          1.041610743193338,
+          1.0443864584941713,
+          1.0850201814109628,
+          1.0678426491357653,
+          1.0457604673826588,
+          1.0649526605617146,
+          1.0091145770702938,
+          1.0279255903391218,
+          1.0566801209406418,
+          1.0298313879944812,
+          1.0704606896123565
+        ]
+      }
+    },
+    {
+      "baseline_median_us": 18.76800014078617,
+      "baseline_samples_us": [
+        19.264000192284584,
+        19.391999304294586,
+        18.112000733613968,
+        19.231999948620796,
+        18.272000089287758,
+        18.752000018954277,
+        18.624000906944275,
+        19.04000034928322,
+        18.495999932289124,
+        18.784000262618065,
+        18.655999287962914,
+        19.04000034928322,
+        18.336000576615334,
+        19.00800010561943,
+        18.911999374628067,
+        19.135999217629433,
+        18.52800017595291,
+        18.655999287962914,
+        18.975999861955643,
+        18.5600004196167
+      ],
+      "candidate_median_us": {
+        "candidate": 7.469564013403976,
+        "incumbent": 7.346142163038084
+      },
+      "candidate_speedup": {
+        "candidate": 2.5125964657518685,
+        "incumbent": 2.5548103649854284
+      },
+      "layer": "router",
+      "m": 256,
+      "paired_ratios": {
+        "candidate": [
+          2.6755557306626057,
+          2.6120687398760514,
+          2.3292181230675824,
+          2.5146442730770473,
+          2.4934499149839198,
+          2.5701753243668732,
+          2.4453782785931026,
+          2.5982534490051346,
+          2.502164448556863,
+          2.5745613224766886,
+          2.626126099467102,
+          2.510548658426689,
+          2.4698275391294633,
+          2.549356344255282,
+          2.4024389263386725,
+          2.502091876600156,
+          2.4956895528201994,
+          2.5238093826520487,
+          2.4708331668392223,
+          2.5217392259437625
+        ],
+        "incumbent": [
+          2.5617020937373414,
+          2.657894520672944,
+          2.450216505935932,
+          2.5574467422851304,
+          2.4401709745878306,
+          2.616071325993423,
+          2.4765958077696273,
+          2.510548658426689,
+          2.4806867902313665,
+          2.552173987685727,
+          2.591111155934174,
+          2.5982534490051346,
+          2.5021836063645053,
+          2.6283186552565474,
+          2.569565171648225,
+          2.669642640618163,
+          2.5064934857721424,
+          2.5129308116489977,
+          2.5234041783596113,
+          2.5777779790354476
+        ]
+      }
+    }
+  ],
+  "source_hashes": {
+    "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40",
+    "benchmark_harness": "fbd23ff618b2598e7a348350b61c35c97b2784d01bb20b8a0a5ca4e4fc0c2d89",
+    "candidate": "1094bf0954c92bdb84d44de34d5711754ad72fdc7de6a34ffa1fb707a2a1bde3",
+    "submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965"
+  },
+  "started_utc": "2026-10-31T07:30:39.786139+00:00"
+}

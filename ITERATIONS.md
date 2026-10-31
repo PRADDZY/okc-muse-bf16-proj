@@ -49,3 +49,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one complete Daytona H200 benchmark with incumbent and A/A controls; preserve only if the route runs, all 39 correctness cases pass, and paired aggregate confidence supports a meaningful gain.
 - **Result:** full H200 benchmark completed. Raw local six-load scores were candidate `1.4419x`, incumbent `1.4411x`, and A/A `1.4440x`; the small candidate/incumbent difference is not an actionable gain by itself. Exact route and paired confidence evidence are in `profiles/daytona_full_20261031T212403Z.json` and `.log`. These are local development measurements, not official OKC results.
 - **Decision:** `KEEP VARIANT` pending extraction of the M=128 per-shape paired comparison; do not promote based on the small aggregate point estimate.
+
+### Iteration 2 correction — candidate wiring error
+
+- The runner's source manifest records `submission.py` SHA-256 `d58c6f...`, while the declared candidate `solution/submission.py` remained the incumbent hash `de35de...`. The unpooler M=128 plan was accidentally edited in the protected root file, not in the candidate path passed to Daytona.
+- Therefore the run did **not** evaluate the intended treatment. Its score and shape timings are invalid for the hypothesis and must not be used as evidence. This attempt is classified `BUG`, not a candidate decision. The prior result summary above is superseded for optimization decisions; artifact and exact hashes remain archived for audit.
+- Recovery: restore `submission.py` from the last protected commit, put the plan change only in `solution/submission.py`, then rerun the same paired H200 gate.

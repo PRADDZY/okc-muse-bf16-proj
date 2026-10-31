@@ -432,6 +432,9 @@ def main():
         "submission": ROOT / "submission.py",
         "candidate": ROOT / args.candidate,
         "baseline_contract": baseline_path,
+        "reference_oracle": ROOT / "reference.py",
+        "benchmark_helpers": ROOT / "tools" / "daytona_benchmark_helpers.py",
+        "overhead_reference": ROOT / "profiles" / "daytona_overhead_reference.json",
         "benchmark_harness": pathlib.Path(__file__).resolve(),
     }
     if args.control:

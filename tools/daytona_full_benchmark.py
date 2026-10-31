@@ -166,6 +166,43 @@ def bootstrap_ci(shape_rows, candidate_name, samples=1000):
             "high_95": estimates[int(0.975 * (samples - 1))], "resamples": samples}
 
 
+def direct_arm_comparison(shape_rows, faster_arm, reference_arm, samples=2000):
+    """Paired bootstrap of the six-load score ratio faster_arm/reference_arm."""
+    def score(draws=None):
+        per_shape = {}
+        for row in shape_rows:
+            key = (row["m"], row["layer"])
+            fast = row["adjusted_samples_us"][faster_arm]
+            ref = row["adjusted_samples_us"][reference_arm]
+            if draws is not None:
+                indices = draws[key]
+                fast = [fast[i] for i in indices]
+                ref = [ref[i] for i in indices]
+            per_shape[key] = (statistics.median(fast), statistics.median(ref))
+        load_ratios = []
+        for _, m in LOADS:
+            fast_total = sum(per_shape[(m, layer)][0] for layer in LAYERS)
+            ref_total = sum(per_shape[(m, layer)][1] for layer in LAYERS)
+            load_ratios.append(ref_total / fast_total)
+        return math.exp(sum(math.log(x) for x in load_ratios) / len(load_ratios))
+
+    point = score()
+    rng = random.Random(20261031)
+    estimates = []
+    for _ in range(samples):
+        draws = {}
+        for row in shape_rows:
+            key = (row["m"], row["layer"])
+            count = len(row["adjusted_samples_us"][faster_arm])
+            draws[key] = [rng.randrange(count) for _ in range(count)]
+        estimates.append(score(draws))
+    estimates.sort()
+    return {"six_load_geomean_ratio": point,
+            "bootstrap_95": {"low_95": estimates[int(0.025 * (samples - 1))],
+                             "high_95": estimates[int(0.975 * (samples - 1))],
+                             "resamples": samples}}
+
+
 def main():
     global CURRENT_RESULT
     parser = argparse.ArgumentParser()
@@ -174,6 +211,8 @@ def main():
                         help="candidate Python file in the project root")
     parser.add_argument("--control", default=None,
                         help="optional prior candidate to time in the same H200 session")
+    parser.add_argument("--aa-control", action="store_true",
+                        help="prepare and time the candidate source a second time as an A/A control")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -200,6 +239,8 @@ def main():
     }
     if args.control:
         source_paths["control"] = ROOT / args.control
+    if args.aa_control:
+        source_paths["aa_control"] = ROOT / args.candidate
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     print(json.dumps({"python": sys.version.split()[0], "torch": torch.__version__,
                       "torch_cuda": torch.version.cuda,
@@ -218,6 +259,8 @@ def main():
     arm_specs = [("incumbent", "submission.py"), ("candidate", args.candidate)]
     if args.control:
         arm_specs.append(("control", args.control))
+    if args.aa_control:
+        arm_specs.append(("aa_control", args.candidate))
     for name, filename in arm_specs:
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
@@ -248,7 +291,9 @@ def main():
             enabled.append(name)
         else:
             print(f"timing_skipped {name}: correctness gate failed", flush=True)
-    enabled_candidates = [name for name, _ in arm_specs if name != "incumbent" and name in enabled]
+    # Time the official incumbent as a peer arm. It was correctness-checked in
+    # prior versions but accidentally omitted from the timing list.
+    enabled_candidates = [name for name, _ in arm_specs if name in enabled]
     if not enabled_candidates:
         write_json(output, CURRENT_RESULT)
         return 2
@@ -282,6 +327,7 @@ def main():
         for layer in LAYERS:
             baseline_samples = []
             ratios = {name: [] for name in enabled_candidates}
+            arm_samples = {name: [] for name in enabled_candidates}
             for dataset_index in range(2):
                 for repetition in range(PAIRS_PER_DATASET):
                     order = enabled_candidates.copy()
@@ -304,10 +350,13 @@ def main():
                     baseline_samples.append(max(0.05, base_us - GRAPH_FIXED_US))
                     for name, candidate_us in t_candidates.items():
                         cand_adjusted = max(0.05, candidate_us - GRAPH_FIXED_US)
+                        arm_samples[name].append(cand_adjusted)
                         ratios[name].append(max(1e-6, base_us - GRAPH_FIXED_US) / cand_adjusted)
             baseline_median = statistics.median(baseline_samples)
             row = {"m": m, "layer": layer, "baseline_median_us": baseline_median,
-                   "baseline_samples_us": baseline_samples, "paired_ratios": ratios,
+                   "baseline_samples_us": baseline_samples,
+                   "adjusted_samples_us": arm_samples,
+                   "paired_ratios": ratios,
                    "candidate_median_us": {name: baseline_median / statistics.median(values)
                                             for name, values in ratios.items()},
                    "candidate_speedup": {name: statistics.median(values) for name, values in ratios.items()}}
@@ -324,6 +373,12 @@ def main():
             "load_speedups": load_speeds,
             "bootstrap_95": bootstrap_ci(CURRENT_RESULT["shapes"], name),
         }
+    comparisons = {}
+    for reference_arm in ("incumbent", "aa_control", "control"):
+        if reference_arm in enabled_candidates and reference_arm != "candidate":
+            comparisons[f"candidate_vs_{reference_arm}"] = direct_arm_comparison(
+                CURRENT_RESULT["shapes"], "candidate", reference_arm)
+    CURRENT_RESULT["paired_comparisons"] = comparisons
     CURRENT_RESULT["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     CURRENT_RESULT["elapsed_seconds"] = time.monotonic() - start
     CURRENT_RESULT["official_score"] = None

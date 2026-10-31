@@ -29,6 +29,7 @@ FILES = (
     "reference.py",
     "checks.py",
     "tools/daytona_full_benchmark.py",
+    "tools/daytona_ncu_cases.py",
 )
 REMOTE_HOME = "/home/daytona"
 REMOTE_DIR = f"{REMOTE_HOME}/okc-full-benchmark"
@@ -36,6 +37,7 @@ REMOTE_ZIP = f"{REMOTE_HOME}/okc-full-benchmark.zip"
 REMOTE_JSON = f"{REMOTE_DIR}/daytona_full_benchmark.json"
 REMOTE_LOG = f"{REMOTE_DIR}/daytona_full_benchmark.log"
 REMOTE_EXIT = f"{REMOTE_DIR}/daytona_full_benchmark.exit"
+REMOTE_NCU = f"{REMOTE_DIR}/daytona_ncu.ncu-rep"
 
 
 def require_env(name: str) -> str:
@@ -84,6 +86,14 @@ def main() -> int:
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
+    parser.add_argument("--aa-control", action="store_true",
+                        help="time the candidate source a second time as an A/A arm")
+    parser.add_argument("--probe-ncu", action="store_true",
+                        help="create a temporary H200 sandbox and inspect Nsight Compute availability")
+    parser.add_argument("--profile-ncu", action="store_true",
+                        help="profile selected candidate cases with Nsight Compute")
+    parser.add_argument("--profile-case", choices=("pooler128", "pooler256", "unpooler256", "qkv256"),
+                        action="append", default=None)
     args = parser.parse_args()
     extra_files = [ROOT / args.candidate]
     if args.control:
@@ -176,26 +186,55 @@ def main() -> int:
         )
         if unpack.exit_code != 0:
             raise RuntimeError(f"bundle extraction failed: {unpack.result[-2000:]}")
-        install = sandbox.process.exec("python -m pip install --no-deps --break-system-packages --no-cache-dir flashinfer-python", timeout=180)
-        print(f"flashinfer_install_exit={install.exit_code} tail={(install.result or '')[-1000:]}", flush=True)
-        print("bundle_uploaded; starting full correctness-gated 30-shape CUDA-graph benchmark", flush=True)
+        if not args.probe_ncu:
+            install = sandbox.process.exec("python -m pip install --no-deps --break-system-packages --no-cache-dir flashinfer-python", timeout=180)
+            print(f"flashinfer_install_exit={install.exit_code} tail={(install.result or '')[-1000:]}", flush=True)
 
-        command = (
+        if args.probe_ncu:
+            command = (
+                f"bash -lc '{{ command -v ncu || true; ncu --version 2>&1 || true; "
+                f"cat /etc/os-release; "
+                f"apt-cache policy cuda-nsight-compute-13-0 nsight-compute-2025.1.0 2>&1 || true; }} "
+                f"> {REMOTE_LOG} 2>&1; echo 0 > {REMOTE_EXIT}' "
+                f"</dev/null >/dev/null 2>&1 & echo probe_pid:$!"
+            )
+            print("bundle_uploaded; probing Nsight Compute availability", flush=True)
+        elif args.profile_ncu:
+            profile_cases = args.profile_case or ["pooler128", "pooler256", "unpooler256", "qkv256"]
+            profile_args = " ".join(f"--case {case}" for case in profile_cases)
+            command = (
+                f"bash -lc 'ncu --profile-from-start off --section SpeedOfLight "
+                f"--section ComputeWorkloadAnalysis --section LaunchStats --section Occupancy "
+                f"--section MemoryWorkloadAnalysis --csv -o {REMOTE_NCU} "
+                f"python -u {REMOTE_DIR}/tools/daytona_ncu_cases.py --candidate {args.candidate} {profile_args} "
+                f"> {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
+                f"</dev/null >/dev/null 2>&1 & echo ncu_pid:$!"
+            )
+            print("bundle_uploaded; starting correctness-gated Nsight Compute cases", flush=True)
+        else:
+            print("bundle_uploaded; starting full correctness-gated 30-shape CUDA-graph benchmark", flush=True)
+            command = (
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
             f"--candidate {args.candidate} "
             f"{('--control ' + args.control + ' ') if args.control else ''}"
+            f"{'--aa-control ' if args.aa_control else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
-        )
+            )
         launch = sandbox.process.exec(command, cwd=REMOTE_DIR, timeout=60)
         print(f"benchmark_launched {launch.result.strip()}", flush=True)
         deadline = time.monotonic() + 24 * 60
         exit_code = None
         while time.monotonic() < deadline:
-            poll = sandbox.process.exec(
-                f"if test -f {REMOTE_EXIT}; then echo DONE; cat {REMOTE_EXIT}; else echo RUNNING; fi; tail -n 4 {REMOTE_LOG} 2>/dev/null",
-                timeout=45,
-            )
+            try:
+                poll = sandbox.process.exec(
+                    f"if test -f {REMOTE_EXIT}; then echo DONE; cat {REMOTE_EXIT}; else echo RUNNING; fi; tail -n 4 {REMOTE_LOG} 2>/dev/null",
+                    timeout=45,
+                )
+            except Exception as exc:
+                print(f"controller_poll_retry={type(exc).__name__}", flush=True)
+                time.sleep(10)
+                continue
             poll_lines = (poll.result or "").splitlines()
             if poll_lines and poll_lines[0] == "DONE":
                 exit_code = int(poll_lines[1]) if len(poll_lines) > 1 else 1
@@ -207,14 +246,37 @@ def main() -> int:
         elif exit_code != 0:
             failure = f"benchmark process exited {exit_code}"
         try:
+            if args.profile_ncu and exit_code == 0:
+                report_csv = f"{REMOTE_DIR}/daytona_ncu_{run_id}.csv"
+                export = sandbox.process.exec(
+                    f"ncu --import {REMOTE_NCU} --page raw --csv > {report_csv}", timeout=180)
+                if export.exit_code != 0:
+                    failure = f"NCU report export failed: {(export.result or '')[-1000:]}"
+                else:
+                    csv_data = sandbox.fs.download_file(report_csv, 120)
+                    (profile_dir / f"daytona_ncu_{run_id}.csv").write_bytes(csv_data)
             try:
                 benchmark_logs = sandbox.fs.download_file(REMOTE_LOG, 120).decode("utf-8", errors="replace")
             except Exception:
                 pass
-            downloaded = sandbox.fs.download_file(REMOTE_JSON, 120)
-            if downloaded:
-                result_path.write_bytes(downloaded)
-                benchmark_result = json.loads(downloaded.decode("utf-8"))
+            if args.probe_ncu or args.profile_ncu:
+                probe = {"ncu_probe": True} if args.probe_ncu else {"ncu_profile": True}
+                if args.profile_ncu:
+                    try:
+                        profile_data = sandbox.fs.download_file(REMOTE_NCU, 120)
+                        if profile_data:
+                            profile_path = profile_dir / f"daytona_ncu_{run_id}.ncu-rep"
+                            profile_path.write_bytes(profile_data)
+                            probe["ncu_report"] = str(profile_path)
+                    except Exception as exc:
+                        failure = failure or f"NCU report download failed: {type(exc).__name__}: {exc}"
+                result_path.write_text(json.dumps(probe, indent=2) + "\n", encoding="utf-8")
+                benchmark_result = probe
+            else:
+                downloaded = sandbox.fs.download_file(REMOTE_JSON, 120)
+                if downloaded:
+                    result_path.write_bytes(downloaded)
+                    benchmark_result = json.loads(downloaded.decode("utf-8"))
         except Exception as exc:
             failure = failure or f"result download failed: {type(exc).__name__}: {exc}"
     except Exception as exc:

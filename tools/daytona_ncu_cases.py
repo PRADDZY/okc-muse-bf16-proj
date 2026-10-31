@@ -17,6 +17,10 @@ import reference
 CASES = {"qkv1": (1, "qkv_gate"), "o1": (1, "o"), "pooler1": (1, "pooler"),
          "unpooler1": (1, "unpooler"), "qkv8": (8, "qkv_gate"), "o8": (8, "o"),
          "pooler8": (8, "pooler"), "unpooler8": (8, "unpooler"),
+         "qkv16": (16, "qkv_gate"), "o16": (16, "o"), "pooler16": (16, "pooler"),
+         "unpooler16": (16, "unpooler"), "router16": (16, "router"),
+         "qkv32": (32, "qkv_gate"), "o32": (32, "o"), "pooler32": (32, "pooler"),
+         "unpooler32": (32, "unpooler"), "router32": (32, "router"),
          "pooler128": (128, "pooler"), "pooler256": (256, "pooler"),
          "unpooler256": (256, "unpooler"), "qkv256": (256, "qkv_gate")}
 

@@ -29,6 +29,7 @@ FILES = (
     "reference.py",
     "checks.py",
     "profiles/daytona_overhead_reference.json",
+    "tools/daytona_benchmark_helpers.py",
     "tools/daytona_full_benchmark.py",
     "tools/daytona_ncu_cases.py",
 )
@@ -95,6 +96,8 @@ def main() -> int:
                         help="time the candidate source a second time as an A/A arm")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="hold non-tested candidate route/config choices equal to incumbent")
+    parser.add_argument("--require-rs128-routes", action="store_true",
+                        help="block timing unless all three RS128 M=128 routes are registered and observed")
     parser.add_argument("--probe-ncu", action="store_true",
                         help="create a temporary H200 sandbox and inspect Nsight Compute availability")
     parser.add_argument("--profile-ncu", action="store_true",
@@ -236,6 +239,7 @@ def main() -> int:
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{'--aa-control ' if args.aa_control else ''}"
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
+            f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )

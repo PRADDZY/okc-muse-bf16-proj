@@ -18,6 +18,7 @@ from tools.daytona_benchmark_helpers import (
     primitive_call_arguments,
     project_overhead_samples,
     required_enabled_arm,
+    rs128_activation_gate,
     scored_samples_valid,
     validity_summary,
 )
@@ -136,6 +137,53 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
         self.assertIn("did not pass correctness", result["reason"])
         optional = required_enabled_arm("aa_control", ["candidate"], required=False)
         self.assertTrue(optional["passed"])
+
+    @staticmethod
+    def _rs128_manifest():
+        routes = {key: {"variant": "d2s5hzwP"} for key in (
+            "qkv_gate:128", "pooler:128", "unpooler:128")}
+        traces = {}
+        for layer in ("qkv_gate", "pooler", "unpooler"):
+            traces[f"scored:128:{layer}:normal"] = [
+                {"function": "_rs128_run", "arguments": {"KS": 7}},
+            ]
+        return {"effective": {
+            "declared_treatments": {"rs128_dispatch": routes},
+            "per_shape_dispatch": traces,
+        }}
+
+    def test_rs128_activation_gate_requires_all_registered_routes_and_hits(self):
+        result = rs128_activation_gate(self._rs128_manifest())
+        self.assertTrue(result["required"])
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["failures"], [])
+        self.assertTrue(all(item["passed"] for item in result["routes"]))
+
+    def test_rs128_activation_gate_rejects_missing_route_metadata(self):
+        manifest = self._rs128_manifest()
+        del manifest["effective"]["declared_treatments"]["rs128_dispatch"]["pooler:128"]
+
+        result = rs128_activation_gate(manifest)
+
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["failures"], ["pooler:128"])
+        self.assertIn("route_not_registered", result["routes"][1]["reasons"])
+
+    def test_rs128_activation_gate_rejects_missing_trace_hit(self):
+        manifest = self._rs128_manifest()
+        manifest["effective"]["per_shape_dispatch"]["scored:128:unpooler:normal"] = []
+
+        result = rs128_activation_gate(manifest)
+
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["failures"], ["unpooler:128"])
+        self.assertIn("kernel_call_not_observed", result["routes"][2]["reasons"])
+
+    def test_rs128_activation_gate_is_opt_in_for_other_candidates(self):
+        result = rs128_activation_gate({}, required=False)
+        self.assertFalse(result["required"])
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["routes"], [])
 
     def test_workspace_capacity_replaces_small_workspace_and_preserves_attributes(self):
         class FakeWorkspace:

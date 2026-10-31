@@ -368,6 +368,78 @@ def required_enabled_arm(arm_name, enabled_arms, required):
     }
 
 
+RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
+
+
+def rs128_activation_gate(manifest, required=True,
+                          required_routes=RS128_REQUIRED_ROUTE_KEYS,
+                          kernel_call="_rs128_run"):
+    """Require declared RS128 routes and observed per-shape kernel call hits.
+
+    The benchmark runner calls this only when its RS128-specific CLI gate is
+    enabled. A route registration alone is insufficient: correctness tracing
+    must show that the corresponding scored shape actually invoked the kernel.
+    """
+    if not required:
+        return {
+            "required": False,
+            "passed": True,
+            "routes": [],
+            "failures": [],
+            "reason": None,
+        }
+    effective = manifest.get("effective", {}) if isinstance(manifest, Mapping) else {}
+    if not isinstance(effective, Mapping):
+        effective = {}
+    declared = effective.get("declared_treatments", {})
+    routes = declared.get("rs128_dispatch", {}) if isinstance(declared, Mapping) else {}
+    traces = effective.get("per_shape_dispatch", {})
+    if not isinstance(routes, Mapping):
+        routes = {}
+    if not isinstance(traces, Mapping):
+        traces = {}
+
+    results = []
+    for route_key in required_routes:
+        layer, m_text = route_key.rsplit(":", 1)
+        m = int(m_text)
+        trace_key = f"scored:{m}:{layer}:normal"
+        registered = isinstance(routes.get(route_key), Mapping)
+        calls = traces.get(trace_key, [])
+        if not isinstance(calls, list):
+            calls = []
+        hit_count = sum(
+            isinstance(call, Mapping) and call.get("function") == kernel_call
+            for call in calls
+        )
+        reasons = []
+        if not registered:
+            reasons.append("route_not_registered")
+        if hit_count == 0:
+            reasons.append("kernel_call_not_observed")
+        results.append({
+            "route": route_key,
+            "trace_key": trace_key,
+            "registered": registered,
+            "kernel_call": kernel_call,
+            "kernel_call_hits": hit_count,
+            "passed": not reasons,
+            "reasons": reasons,
+        })
+
+    failures = [item["route"] for item in results if not item["passed"]]
+    passed = not failures
+    return {
+        "required": bool(required),
+        "passed": passed,
+        "routes": results,
+        "failures": failures,
+        "reason": None if passed else (
+            "required RS128 M=128 routes were not all registered and observed"
+        ),
+    }
+
+
 def ensure_workspace_capacity(plan, allocate_workspace):
     """Replace an undersized plan workspace through a caller-provided allocator."""
     required = int(plan.required_workspace)

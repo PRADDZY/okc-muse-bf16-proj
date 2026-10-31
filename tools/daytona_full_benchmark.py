@@ -35,6 +35,7 @@ from tools.daytona_benchmark_helpers import (
     project_overhead_samples,
     confidence_interval_within_bounds,
     required_enabled_arm,
+    rs128_activation_gate,
     validity_summary,
 )
 
@@ -398,6 +399,8 @@ def main():
                         help="prepare and time the candidate source a second time as an A/A control")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
+    parser.add_argument("--require-rs128-routes", action="store_true",
+                        help="block timing unless all three RS128 M=128 routes are registered and observed")
     args = parser.parse_args()
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
@@ -601,9 +604,14 @@ def main():
     aa_control_arm_gate = required_enabled_arm(
         "aa_control", enabled, required=bool(args.aa_control))
     CURRENT_RESULT["aa_control_arm_gate"] = aa_control_arm_gate
+    candidate_manifest = CURRENT_RESULT["dispatch_manifests"].get("candidate")
+    CURRENT_RESULT["rs128_activation_gate"] = rs128_activation_gate(
+        candidate_manifest, required=bool(args.require_rs128_routes))
     timing_gate_failures = list(manifest_gate_failures)
     if not aa_control_arm_gate["passed"]:
         timing_gate_failures.append("aa_control_not_enabled_after_correctness")
+    if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
+        timing_gate_failures.append("rs128_activation_gate_failed")
     CURRENT_RESULT["timing_gate"] = {
         "passed": not timing_gate_failures,
         "timing_allowed": not timing_gate_failures,
@@ -615,6 +623,8 @@ def main():
             reasons.append("required effective dispatch manifests are missing or differ")
         if not aa_control_arm_gate["passed"]:
             reasons.append(aa_control_arm_gate["reason"])
+        if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
+            reasons.append(CURRENT_RESULT["rs128_activation_gate"]["reason"])
         reason = "; ".join(reasons)
         print(f"timing_skipped: {reason}", flush=True)
         CURRENT_RESULT["timing_skipped_reason"] = reason

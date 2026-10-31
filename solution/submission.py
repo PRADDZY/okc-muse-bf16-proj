@@ -2346,12 +2346,11 @@ __global__ void __launch_bounds__(NTH + 32) cgemv_kernel(const uint8_t* __restri
     __nv_bfloat16* __restrict__ out, uint32_t base4) {
   constexpr int PER = K / (16 * NTH);
   constexpr int NWARP = NTH / 32;
-  constexpr bool REUSE_ESCAPE_WARP = (K == 1024 && NTH == 64);
   static_assert(PER >= 1, "cgemv: K >= 16 NTH");
   const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
   const int r0 = blockIdx.x * ROWS;
   __shared__ float red[ROWS][NWARP + 1];
-  if (warp == NWARP && !REUSE_ESCAPE_WARP) {   // escape warp: lane i takes entries 1 + i, 33 + i, ... (entry 0 = count); x[k] * delta per row
+  if (warp == NWARP) {   // escape warp: lane i takes entries 1 + i, 33 + i, ... (entry 0 = count); x[k] * delta per row
     const int2* tb = etab + (size_t)blockIdx.x * pmax;
     int2 mine = make_int2(0, 0);
     if (lane < pmax) mine = __ldg(&tb[lane]);
@@ -2428,32 +2427,6 @@ __global__ void __launch_bounds__(NTH + 32) cgemv_kernel(const uint8_t* __restri
       acc[r] = v;
     }
   }
-  if constexpr (REUSE_ESCAPE_WARP) {
-    if (warp == NWARP - 1) {
-      // O-1 has two compute warps and a small escape list. Reuse the second
-      // compute warp for exact repairs instead of launching a third warp.
-      const int2* tb = etab + (size_t)blockIdx.x * pmax;
-      int2 mine = make_int2(0, 0);
-      if (lane < pmax) mine = __ldg(&tb[lane]);
-      const int cnt = __shfl_sync(0xffffffffu, mine.x, 0);
-      float ec[ROWS];
-#pragma unroll
-      for (int r = 0; r < ROWS; ++r) ec[r] = 0.f;
-      for (int i0 = 0; i0 <= cnt; i0 += 32) {
-        const int i = i0 + lane;
-        int2 en = mine;
-        if (i0 > 0) en = (i <= cnt) ? __ldg(&tb[i]) : make_int2(0, 0);
-        if (i >= 1 && i <= cnt) {
-          const float c = __bfloat162float(x[en.x & 0xFFFF]) * esc_delta((uint32_t)en.y, base4 & 0xFFu);
-          const int rl = en.x >> 16;
-#pragma unroll
-          for (int r = 0; r < ROWS; ++r) ec[r] += (rl == r) ? c : 0.f;
-        }
-      }
-#pragma unroll
-      for (int r = 0; r < ROWS; ++r) acc[r] += ec[r];
-    }
-  }
 #pragma unroll
   for (int r = 0; r < ROWS; ++r) {
     float v = acc[r];
@@ -2465,7 +2438,7 @@ __global__ void __launch_bounds__(NTH + 32) cgemv_kernel(const uint8_t* __restri
   if (tid < ROWS) {
     float v = 0.f;
 #pragma unroll
-    for (int q = 0; q < NWARP + (REUSE_ESCAPE_WARP ? 0 : 1); ++q) v += red[tid][q];
+    for (int q = 0; q <= NWARP; ++q) v += red[tid][q];
     out[r0 + tid] = __float2bfloat16_rn(v);
   }
 }
@@ -2482,7 +2455,7 @@ void cgemv(at::Tensor L, at::Tensor C, at::Tensor x, at::Tensor etab, int64_t pm
   const uint32_t b4 = (uint32_t)base4;
   const int pm = (int)pmax;
   if (K == 8192 && rows == 2 && nth == 256) cgemv_kernel<2, 256, 8192><<<N / 2, 256 + 32, 0, st>>>(a0, a1, xp, tp, pm, op, b4);
-  else if (K == 1024 && rows == 2 && nth == 64) cgemv_kernel<2, 64, 1024><<<N / 2, 64, 0, st>>>(a0, a1, xp, tp, pm, op, b4);
+  else if (K == 1024 && rows == 2 && nth == 64) cgemv_kernel<2, 64, 1024><<<N / 2, 64 + 32, 0, st>>>(a0, a1, xp, tp, pm, op, b4);
   else if (K == 4096 && rows == 2 && nth == 128) cgemv_kernel<2, 128, 4096><<<N / 2, 128 + 32, 0, st>>>(a0, a1, xp, tp, pm, op, b4);
   else if (K == 8192 && rows == 2 && nth == 512) cgemv_kernel<2, 512, 8192><<<N / 2, 512 + 32, 0, st>>>(a0, a1, xp, tp, pm, op, b4);
   else TORCH_CHECK(false, "cgemv: no instantiation for K=", K, " rows=", rows, " nth=", nth);
@@ -4038,9 +4011,10 @@ _KLARGE_CONFIGS = {
     ("pooler", 256): ("rownn", _kplan(18, 0, 2)),
     ("pooler", 128): ("nn", _kplan(15, 4, 2)),
     ("o", 256): ("tn", _kplan(20, 6, 2)),
+    ("unpooler", 128): ("rownn", _kplan(20, 4, 2)),
     ("unpooler", 256): ("rownn", _kplan(20, 4, 2)),
 }
-_KLARGE_TRANSPOSED = {("unpooler", 256), ("pooler", 256), ("pooler", 128)}
+_KLARGE_TRANSPOSED = {("unpooler", 128), ("unpooler", 256), ("pooler", 256), ("pooler", 128)}
 _klarge_base_prepare = prepare
 _klarge_base_kernel = kernel_fn
 
@@ -6530,7 +6504,7 @@ def _combo_klarge_tune(weights, state):
     flush = torch.ones((L2_FLUSH_ROWS, 1024), dtype=torch.float32, device=device)
     sink = torch.empty((1024,), dtype=torch.float32, device=device)
     generator = torch.Generator(device=device).manual_seed(AUTOTUNE_SEED + 8841)
-    tuned = (("pooler", 128), ("qkv_gate", 256), ("pooler", 256), ("unpooler", 256))
+    tuned = (("pooler", 128), ("qkv_gate", 256), ("pooler", 256), ("unpooler", 128), ("unpooler", 256))
     for key in tuned:
         if key not in state["klarge_plans"] or key not in _KLARGE_CONFIGS:
             continue

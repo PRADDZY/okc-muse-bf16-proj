@@ -55,3 +55,12 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - The runner's source manifest records `submission.py` SHA-256 `d58c6f...`, while the declared candidate `solution/submission.py` remained the incumbent hash `de35de...`. The unpooler M=128 plan was accidentally edited in the protected root file, not in the candidate path passed to Daytona.
 - Therefore the run did **not** evaluate the intended treatment. Its score and shape timings are invalid for the hypothesis and must not be used as evidence. This attempt is classified `BUG`, not a candidate decision. The prior result summary above is superseded for optimization decisions; artifact and exact hashes remain archived for audit.
 - Recovery: restore `submission.py` from the last protected commit, put the plan change only in `solution/submission.py`, then rerun the same paired H200 gate.
+
+## Iteration 3 — Unpooler M=128 cuBLASLt plan search (correctly wired, 2026-10-31)
+
+- **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7bc19593a043665f6e96084f39d834927252286b3b5ce743e291a7965`; candidate `solution/submission.py`, SHA-256 `d58c6f917f0ccd82e5294306b0d5a676a227eb85aebbbcb447dcd9402432d44b`.
+- **Mechanism:** exact-BF16 row-major cuBLASLt plans for unpooler M=128, using the existing transposed weight copy and bounded cold-L2 graph-replay config search in preparation.
+- **Prediction:** a better library schedule may improve the current `torchT` unpooler M=128 dispatch.
+- **Budget/kill:** one full Daytona H200 run with 39-case correctness, incumbent, A/A, dispatch-manifest, and timing gates; no OKC run.
+- **Result:** source hashes now confirm the intended protected/candidate pairing. Full 30-shape run completed. Standalone raw local six-load estimates: candidate `1.44050x`, incumbent `1.43427x`, A/A `1.44382x`. The point estimate is small and below the A/A arm; decide from the paired interval and M=128 shape comparison in `profiles/daytona_full_20261031T212833Z.json`, with raw log in `.log`. No local score is an official OKC result.
+- **Decision:** hold promotion until the paired candidate/incumbent confidence interval and the unpooler M=128 change are extracted; the baseline standalone score varies across arms, so do not select on standalone rank.

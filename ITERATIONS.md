@@ -14,3 +14,12 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one Daytona H200 session; stop profiling if the sandbox TTL is approached.
 - **Result:** all six profiled paths passed local correctness and NCU completed. The process printed the incumbent dispatch table and inherited cuBLASLt tuner selections. The wrapper returned `scores={}` because NCU diagnostic mode does not run aggregate timing; this is not an A/A or score result. Artifact: `profiles/daytona_full_20261031T210910Z.json` (and associated NCU report/log).
 - **Decision:** `KEEP VARIANT` as diagnostic evidence; extract the report and run paired A/A separately before treating latency differences as actionable.
+
+## Baseline diagnostic attempt 2 — paired full-benchmark A/A (2026-10-31)
+
+- **Parent:** protected incumbent `submission.py`; candidate and A/A were byte-identical, SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`.
+- **Mechanism:** full 30-shape paired H200 graph benchmark with cold-L2 flush, 39-case correctness, separate incumbent/candidate/A-A preparations, and frozen A/A choices.
+- **Prediction:** validate paired A/A noise before screening low-M changes.
+- **Budget/kill:** one temporary H200 sandbox, deleted on completion.
+- **Result:** benchmark completed and produced valid raw six-load diagnostics for all arms; exact paired A/A interval and correctness gates are in the JSON artifact. The console also reported corrected-overhead projections, which are diagnostic only.
+- **Decision:** `KEEP VARIANT` as baseline evidence; extract exact A/A gates and scores before candidate promotion.

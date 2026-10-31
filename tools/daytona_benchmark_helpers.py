@@ -353,6 +353,23 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                 trace_prefix = "effective.per_shape_dispatch.scored:256:qkv_gate:normal"
                 return (path == trace_prefix or path.startswith(trace_prefix + "[")
                         or path.startswith(trace_prefix + "."))
+            if treatment_keys == {"pooler:128"}:
+                if path in {
+                    "effective.dispatch_state.dispatch_treatments",
+                    "effective.declared_treatments.dispatch_treatments",
+                }:
+                    return True
+                treatment_prefixes = (
+                    "effective.dispatch_state.dispatch_treatments.pooler:128",
+                    "effective.declared_treatments.dispatch_treatments.pooler:128",
+                    "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.pooler:128",
+                )
+                if any(path == prefix or path.startswith(prefix + ".")
+                       or path.startswith(prefix + "[") for prefix in treatment_prefixes):
+                    return True
+                trace_prefix = "effective.per_shape_dispatch.scored:128:pooler:normal"
+                return (path == trace_prefix or path.startswith(trace_prefix + "[")
+                        or path.startswith(trace_prefix + "."))
         return False
 
     declared = [item for item in differences if is_declared_difference(item)]
@@ -447,13 +464,15 @@ def validate_screening_runner_options(require_rs128_routes,
                                       require_cutlass_pooler256,
                                       aa_control, freeze_to_incumbent,
                                       diagnostic_mode=False,
-                                      require_qkv256_gqx=False):
+                                      require_qkv256_gqx=False,
+                                      require_pooler128_gq=False):
     """Validate opt-in route gates before the Daytona client can allocate."""
     if sum(bool(value) for value in (
-            require_rs128_routes, require_cutlass_pooler256, require_qkv256_gqx)) > 1:
+            require_rs128_routes, require_cutlass_pooler256, require_qkv256_gqx,
+            require_pooler128_gq)) > 1:
         raise ValueError("select only one specialized route screening gate")
     if diagnostic_mode and (require_rs128_routes or require_cutlass_pooler256
-                            or require_qkv256_gqx):
+                            or require_qkv256_gqx or require_pooler128_gq):
         raise ValueError("specialized route screening gates require the full benchmark mode")
     validate_rs128_runner_options(
         require_rs128_routes, aa_control, freeze_to_incumbent)
@@ -475,6 +494,15 @@ def validate_screening_runner_options(require_rs128_routes,
         if missing:
             raise ValueError(
                 "--require-qkv256-gqx requires " + " and ".join(missing))
+    if require_pooler128_gq:
+        missing = []
+        if not aa_control:
+            missing.append("--aa-control")
+        if not freeze_to_incumbent:
+            missing.append("--freeze-to-incumbent")
+        if missing:
+            raise ValueError(
+                "--require-pooler128-gq requires " + " and ".join(missing))
 
 
 RS128_REQUIRED_ROUTE_KEYS = ("qkv_gate:128", "pooler:128", "unpooler:128")
@@ -714,6 +742,94 @@ def qkv256_gqx_activation_gate(manifest, required=True,
         "failures": failures,
         "reason": None if passed else (
             "required GQX qkv_gate M=256 treatment was not registered and observed"
+        ),
+    }
+
+
+def pooler128_gq_activation_gate(manifest, required=True,
+                                 route_key="pooler:128",
+                                 config=(1, 2, 3)):
+    """Require the declared GQ config and Python route for scored pooler M=128."""
+    if not required:
+        return {
+            "required": False,
+            "passed": True,
+            "route": route_key,
+            "registered": False,
+            "kernel_call_hits": 0,
+            "failures": [],
+            "reason": None,
+        }
+    effective = manifest.get("effective", {}) if isinstance(manifest, Mapping) else {}
+    if not isinstance(effective, Mapping):
+        effective = {}
+    declared = effective.get("declared_treatments", {})
+    treatments = (declared.get("dispatch_treatments", {})
+                  if isinstance(declared, Mapping) else {})
+    if not isinstance(treatments, Mapping):
+        treatments = {}
+    normalized = {_manifest_key(key): value for key, value in treatments.items()}
+    treatment = normalized.get(route_key)
+    expected_config = {"nwg": config[0], "cl": config[1], "stages": config[2]}
+    registered = (isinstance(treatment, Mapping)
+                  and treatment.get("backend") == "gq"
+                  and treatment.get("config") == expected_config)
+    unexpected = sorted(set(normalized) - {route_key})
+
+    selectors = (effective.get("dispatch_state", {}) or {}).get(
+        "__module_route_selectors__", {})
+    gq_configs = selectors.get("GQ_CONFIGS", {}) if isinstance(selectors, Mapping) else {}
+    config_registered = (isinstance(gq_configs, Mapping)
+                         and gq_configs.get(route_key) == list(config))
+    trace_key = "scored:128:pooler:normal"
+    traces = effective.get("per_shape_dispatch", {})
+    calls = traces.get(trace_key, []) if isinstance(traces, Mapping) else []
+    if not isinstance(calls, list):
+        calls = []
+    gq_hits = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == "_run_gq"
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("layer") == "pooler"
+        and call["arguments"].get("m") == 128
+        for call in calls
+    )
+    family_hits = sum(
+        isinstance(call, Mapping)
+        and call.get("function") == "_run_gq_family"
+        and isinstance(call.get("arguments"), Mapping)
+        and call["arguments"].get("layer") == "pooler"
+        and call["arguments"].get("m") == 128
+        and call["arguments"].get("method") == "gq"
+        for call in calls
+    )
+    failures = []
+    if not registered:
+        failures.append("gq_treatment_not_registered")
+    if not config_registered:
+        failures.append("gq_config_mismatch")
+    if unexpected:
+        failures.extend(f"unexpected:{key}" for key in unexpected)
+    if not gq_hits or not family_hits:
+        failures.append("gq_pooler128_kernel_call_not_observed")
+    passed = not failures
+    return {
+        "required": True,
+        "passed": passed,
+        "route": route_key,
+        "registered": registered,
+        "backend": treatment.get("backend") if isinstance(treatment, Mapping) else None,
+        "config": treatment.get("config") if isinstance(treatment, Mapping) else None,
+        "module_config_registered": config_registered,
+        "trace_key": trace_key,
+        "gq_call_hits": gq_hits,
+        "gq_family_call_hits": family_hits,
+        "expected_route_keys": [route_key],
+        "registered_route_keys": sorted(normalized),
+        "unexpected_route_keys": unexpected,
+        "failures": failures,
+        "reason": None if passed else (
+            "required GQ pooler M=128 treatment was not registered and observed"
         ),
     }
 

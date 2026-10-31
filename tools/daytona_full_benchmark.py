@@ -35,6 +35,7 @@ from tools.daytona_benchmark_helpers import (
     project_overhead_samples,
     confidence_interval_within_bounds,
     cutlass_pooler256_activation_gate,
+    pooler128_gq_activation_gate,
     qkv256_gqx_activation_gate,
     required_enabled_arm,
     required_enabled_arms,
@@ -409,12 +410,15 @@ def main():
                         help="block timing unless CUTLASS runs for the scored pooler M=256 case")
     parser.add_argument("--require-qkv256-gqx", action="store_true",
                         help="block timing unless the declared GQX route runs for scored qkv_gate M=256")
+    parser.add_argument("--require-pooler128-gq", action="store_true",
+                        help="block timing unless the declared GQ route runs for scored pooler M=128")
     args = parser.parse_args()
     try:
         validate_screening_runner_options(
             args.require_rs128_routes, args.require_cutlass_pooler256,
             args.aa_control, args.freeze_to_incumbent,
-            require_qkv256_gqx=args.require_qkv256_gqx)
+            require_qkv256_gqx=args.require_qkv256_gqx,
+            require_pooler128_gq=args.require_pooler128_gq)
     except ValueError as exc:
         parser.error(str(exc))
     output = pathlib.Path(args.output)
@@ -636,6 +640,8 @@ def main():
         candidate_manifest, required=bool(args.require_cutlass_pooler256))
     CURRENT_RESULT["qkv256_gqx_activation_gate"] = qkv256_gqx_activation_gate(
         candidate_manifest, required=bool(args.require_qkv256_gqx))
+    CURRENT_RESULT["pooler128_gq_activation_gate"] = pooler128_gq_activation_gate(
+        candidate_manifest, required=bool(args.require_pooler128_gq))
     timing_gate_failures = list(manifest_gate_failures)
     if not required_correctness_gate["passed"]:
         timing_gate_failures.append("required_correctness_arms_not_enabled")
@@ -645,6 +651,8 @@ def main():
         timing_gate_failures.append("cutlass_pooler256_activation_gate_failed")
     if not CURRENT_RESULT["qkv256_gqx_activation_gate"]["passed"]:
         timing_gate_failures.append("qkv256_gqx_activation_gate_failed")
+    if not CURRENT_RESULT["pooler128_gq_activation_gate"]["passed"]:
+        timing_gate_failures.append("pooler128_gq_activation_gate_failed")
     CURRENT_RESULT["timing_gate"] = {
         "passed": not timing_gate_failures,
         "timing_allowed": not timing_gate_failures,
@@ -663,6 +671,8 @@ def main():
             reasons.append(CURRENT_RESULT["cutlass_pooler256_activation_gate"]["reason"])
         if not CURRENT_RESULT["qkv256_gqx_activation_gate"]["passed"]:
             reasons.append(CURRENT_RESULT["qkv256_gqx_activation_gate"]["reason"])
+        if not CURRENT_RESULT["pooler128_gq_activation_gate"]["passed"]:
+            reasons.append(CURRENT_RESULT["pooler128_gq_activation_gate"]["reason"])
         reason = "; ".join(reasons)
         print(f"timing_skipped: {reason}", flush=True)
         CURRENT_RESULT["timing_skipped_reason"] = reason

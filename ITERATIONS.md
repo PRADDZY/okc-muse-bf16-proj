@@ -23,3 +23,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget/kill:** one temporary H200 sandbox, deleted on completion.
 - **Result:** benchmark completed and produced valid raw six-load diagnostics for all arms; exact paired A/A interval and correctness gates are in the JSON artifact. The console also reported corrected-overhead projections, which are diagnostic only.
 - **Decision:** `KEEP VARIANT` as baseline evidence; extract exact A/A gates and scores before candidate promotion.
+
+### Baseline attempt 2 results
+
+- Three required arms passed 39/39 and dispatch-manifest/timing gates passed.
+- Candidate/incumbent raw six-load ratio: `1.003926`; 95% bootstrap interval and exact result are preserved in `profiles/daytona_full_20261031T211310Z.json`.
+- Candidate/A-A raw ratio: `1.000733`, 95% CI `[0.999204, 1.002471]`; the harness's A/A gate `[0.995, 1.005]` passed.
+- Same-session raw local scores were incumbent `1.4350x`, candidate `1.4407x`, A/A `1.4392x`. These are local raw diagnostic scores, not OKC scores. The 1.69x overhead-subtracted value is a separate projection, not a claim.
+- Next action: use paired local screening; preserve per-shape timing uncertainty and do not reinterpret local absolute score as official leaderboard score.

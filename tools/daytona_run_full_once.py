@@ -176,6 +176,9 @@ def main() -> int:
                     ephemeral=True,
                 ),
                 timeout=1200,
+                on_snapshot_create_logs=lambda line: print(
+                    "snapshot_build: " + line.rstrip(), flush=True
+                ),
             )
             print(f"sandbox_created id={sandbox.id}", flush=True)
 
@@ -295,6 +298,20 @@ def main() -> int:
             except Exception as exc:
                 failure = failure or f"sandbox deletion failed: {type(exc).__name__}: {exc}"
                 print(f"sandbox_delete_error={type(exc).__name__}: {exc}", flush=True)
+        elif not args.sandbox_id:
+            # create() can time out while its server-side snapshot build keeps
+            # running. Clean up the named pending sandbox rather than leave an
+            # orphaned GPU reservation behind.
+            try:
+                pending = [item for item in client.list()
+                           if item.name == "okc-muse-full-benchmark"]
+                for item in pending:
+                    print(f"deleting pending sandbox id={item.id}", flush=True)
+                    item.delete(timeout=120, wait=True)
+                    print(f"pending_sandbox_deleted id={item.id}", flush=True)
+            except Exception as exc:
+                failure = failure or f"pending sandbox cleanup failed: {type(exc).__name__}: {exc}"
+                print(f"pending_sandbox_cleanup_error={type(exc).__name__}: {exc}", flush=True)
         try:
             remaining = list(client.list())
             print(f"remaining_sandboxes={len(remaining)}", flush=True)

@@ -1,0 +1,14 @@
+========= COMPUTE-SANITIZER
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ans_probe.py", line 57, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ans_probe.py", line 37, in main
+    packed = module._ans_encode_unpooler(weights["unpooler"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/submission.unpooler256_ans.py", line 6973, in _ans_encode_unpooler
+    packed = _ANS_ENCODER.ans_pack(weight.contiguous().view(torch.int16).cpu())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ANS host round-trip symbol mismatch: tile=0 lane=17 symbol=7
+========= Target application returned an error
+========= ERROR SUMMARY: 0 errors

@@ -26,6 +26,7 @@ from tools.daytona_benchmark_helpers import validate_screening_runner_options
 
 
 IMAGE = "lmsysorg/sglang:dev-muse-spark-open"
+ANS_PROBE_IMAGE = "lmsysorg/sglang@sha256:9611bd4c5624b0e9e17829506188a12f17205f2083de0dd44d6c521733553a50"
 FILES = (
     "submission.py",
     "submission.pilot_wide.py",
@@ -93,8 +94,8 @@ def main() -> int:
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
-    parser.add_argument("--image", default=IMAGE,
-                        help="Daytona image; defaults to the OKC SGLang development image")
+    parser.add_argument("--image", default=None,
+                        help="Daytona image; defaults to the OKC image, or the pinned compatible SGLang release for --ans-probe")
     parser.add_argument("--install-flashinfer", action="store_true",
                         help="install flashinfer-python before benchmarking")
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
@@ -127,6 +128,8 @@ def main() -> int:
         "pooler128", "pooler256", "unpooler256", "qkv256"),
                         action="append", default=None)
     args = parser.parse_args()
+    if args.image is None:
+        args.image = ANS_PROBE_IMAGE if args.ans_probe else IMAGE
     try:
         validate_screening_runner_options(
             args.require_rs128_routes, args.require_cutlass_pooler256,

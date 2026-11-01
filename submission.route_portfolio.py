@@ -6592,6 +6592,13 @@ def prepare(weights):
 # backends at prepare time. A few layer/shape routes had historically been
 # pinned without a same-run comparison, even though their alternatives are
 # already present in the extension.
+_CUTLASS_OLD_TILE = "using TileShape = Shape<_128, _64, _64>;"
+if _CUTLASS_OLD_TILE not in CUTLASS_SRC:
+    raise RuntimeError("expected the current CUTLASS tile declaration")
+CUTLASS_SRC = CUTLASS_SRC.replace(
+    _CUTLASS_OLD_TILE, "using TileShape = Shape<_64, _128, _64>;")
+CUTLASS_LAYERS = {"qkv_gate", "o", "pooler", "unpooler"}
+
 GQ_CONFIGS.update({
     ("unpooler", 128): (1, 2, 8),
     ("o", 128): (1, 2, 5),
@@ -6648,14 +6655,13 @@ def _portfolio_route_tune(weights, state):
     portfolios = {
         ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
         ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        # CUTLASS was already measured as a 1.23% aggregate regression on H200;
-        # keep that known-losing route out of this portfolio search.
-        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        # Include the revised CUTLASS 64x128 tile for direct per-shape measurement.
+        ("pooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
         ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
     }
     state["combo_route_choices"] = {}
     for key, routes in portfolios.items():
@@ -6739,7 +6745,8 @@ def _portfolio_route_tune(weights, state):
             winner = incumbent
         print(
             f"[portfolio] {layer} m={m}: incumbent={medians[incumbent] * 1000:.2f}us "
-            f"best={names[winner]} {medians[winner] * 1000:.2f}us candidates={len(graphs)}",
+            f"best={names[winner]} {medians[winner] * 1000:.2f}us candidates={len(graphs)} "
+            f"routes={','.join(f'{name}:{median * 1000:.2f}' for name, median in zip(names, medians))}",
             file=sys.stderr,
         )
         del graphs, events
@@ -6757,12 +6764,12 @@ def prepare(weights):
     portfolios = {
         ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
         ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
         ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
     }
     treatments = {}
     for (layer, m), routes in portfolios.items():

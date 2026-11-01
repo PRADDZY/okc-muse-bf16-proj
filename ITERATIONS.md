@@ -161,3 +161,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** The candidate route sweep found wide split variants far slower than incumbent: qkv_gate M=256 best wide_s4 was 93.09 us vs incumbent 21.22 us; o M=256 wide_s2 was 27.36 us vs 12.19 us; pooler M=256 wide_s2 was 78.66 us vs 29.18 us; unpooler M=256 wide_s2 was 55.55 us vs 27.42 us. In the A/A prepare, o M=256 wide_s8 raised a CUDA illegal-memory-access error; correctness and aggregate timing did not run, so there is no score.
 - **Decision:** Reject the compressed-wide split-K route family for performance and isolate the launch failure before retaining any variant. No official OKC call.
 - **Artifact:** `daytona_full_20261101T190136Z.json` and its paired log.
+
+## Iteration 13 — CUTLASS 64x128x64 tile orientation (2026-11-01)
+
+- Hypothesis: the upstream Hopper pingpong 64x128x64 tile may improve the large M=256 projection routes versus this submission's 128x64x64 tile.
+- Daytona H200 full benchmark completed with correctness and the A/A noise gate passing. Candidate raw six-load geomean: **1.4488768x**; incumbent raw diagnostic: **1.4502272x**; independent control: **1.4524493x**; A/A control: **1.4522481x**. Candidate was **0.093% slower than incumbent** and its bootstrap CI overlaps all controls. No reliable improvement; not eligible for official OKC check.
+- Candidate-vs-A/A-control paired ratio: 1.0001855; 95% bootstrap interval [0.9984346, 1.0022290].
+- Artifacts: `profiles/daytona_full_20261101T190949Z.json`, `profiles/daytona_full_20261101T190949Z.log`.
+- Follow-up: inspect which per-shape routes CUTLASS selected, then revert the losing tile/portfolio code while preserving the artifact and this record. No official quota consumed.

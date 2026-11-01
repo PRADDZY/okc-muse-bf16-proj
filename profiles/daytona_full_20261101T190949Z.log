@@ -1,0 +1,559 @@
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "008d7a237de0dd2f8e3da972432e131d598e7313ff08c7c6a719f9f60abb7b9a", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "fbc18ef7675bd4435a1da9a4aacfc638b6066462475d6fe9afd84a28352b1d0d", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "55010d9ecef0551f6a1825dd61d59001f688830f0001d08bafcbee2e45e40bdb", "control": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "aa_control": "008d7a237de0dd2f8e3da972432e131d598e7313ff08c7c6a719f9f60abb7b9a"}}
+weights_ready_seconds=0.13
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.16us best=swz5 23.17us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.18us best=swz1 20.83us configs=38
+[combo-tune] pooler m=256: incumbent=27.84us best=incumbent 27.84us configs=47
+[combo-tune] unpooler m=256: incumbent=27.36us best=swz1 26.72us configs=51
+prepare_done incumbent: 163.91s
+prepare_start candidate
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.48us best=red7 23.42us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.25us best=red7 20.74us configs=38
+[combo-tune] pooler m=256: incumbent=29.12us best=swz1 27.39us configs=47
+[combo-tune] unpooler m=256: incumbent=26.91us best=incumbent 26.91us configs=51
+[portfolio] qkv_gate m=128: incumbent=18.34us best=gqx 17.92us candidates=6 routes=incumbent:18.34,gqx:17.92,gemm:22.21,wide:48.42,torchT:21.06,torch:21.25
+[portfolio] pooler m=128: incumbent=24.90us best=incumbent 24.90us candidates=7 routes=incumbent:24.90,gq:25.63,gqx:26.27,gemm:27.68,wide:68.03,torchT:26.88,torch:28.90
+[portfolio] qkv_gate m=256: incumbent=21.02us best=incumbent 21.02us candidates=7 routes=incumbent:21.02,gqx:32.58,gemm:28.19,cutlass:29.47,wide:113.89,torchT:24.29,torch:23.14
+[portfolio] o m=128: incumbent=10.56us best=incumbent 10.56us candidates=7 routes=incumbent:10.56,gq:15.49,gqx:15.97,gemm:17.79,wide:21.95,torchT:10.82,torch:10.72
+[portfolio] o m=256: incumbent=12.51us best=incumbent 12.51us candidates=8 routes=incumbent:12.51,gq:21.79,gqx:22.21,gemm:26.02,cutlass:14.21,wide:31.65,torchT:12.64,torch:12.70
+[portfolio] pooler m=256: incumbent=27.81us best=incumbent 27.81us candidates=8 routes=incumbent:27.81,gq:33.60,gqx:45.76,gemm:36.32,cutlass:31.71,wide:131.84,torchT:33.86,torch:34.59
+[portfolio] unpooler m=128: incumbent=22.59us best=incumbent 22.59us candidates=7 routes=incumbent:22.59,gq:27.55,gqx:33.06,gemm:30.94,wide:59.14,torchT:22.69,torch:24.32
+[portfolio] unpooler m=256: incumbent=27.94us best=incumbent 27.94us candidates=8 routes=incumbent:27.94,gq:38.62,gqx:49.31,gemm:41.54,cutlass:33.06,wide:84.64,torchT:27.71,torch:28.16
+prepare_done candidate: 97.58s
+prepare_start control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.71us best=swz4 23.33us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.50us best=red7 20.99us configs=38
+[combo-tune] pooler m=256: incumbent=28.51us best=red7 27.49us configs=47
+[combo-tune] unpooler m=256: incumbent=27.46us best=red5 26.94us configs=51
+prepare_done control: 97.17s
+prepare_start aa_control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.48us best=red1 23.42us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.38us best=red7 20.77us configs=38
+[combo-tune] pooler m=256: incumbent=28.58us best=red2 27.52us configs=47
+[combo-tune] unpooler m=256: incumbent=27.68us best=red3 26.91us configs=51
+[portfolio] qkv_gate m=128: incumbent=18.21us best=incumbent 18.21us candidates=6 routes=incumbent:18.21,gqx:18.21,gemm:22.40,wide:48.06,torchT:21.02,torch:21.38
+[portfolio] pooler m=128: incumbent=24.19us best=incumbent 24.19us candidates=7 routes=incumbent:24.19,gq:26.05,gqx:26.05,gemm:28.42,wide:69.34,torchT:27.23,torch:29.34
+[portfolio] qkv_gate m=256: incumbent=21.25us best=incumbent 21.25us candidates=7 routes=incumbent:21.25,gqx:32.93,gemm:28.51,cutlass:30.02,wide:114.24,torchT:24.96,torch:23.58
+[portfolio] o m=128: incumbent=11.04us best=incumbent 11.04us candidates=7 routes=incumbent:11.04,gq:16.06,gqx:16.51,gemm:18.21,wide:22.14,torchT:11.07,torch:10.94
+[portfolio] o m=256: incumbent=12.42us best=incumbent 12.42us candidates=8 routes=incumbent:12.42,gq:21.89,gqx:22.43,gemm:26.40,cutlass:14.40,wide:31.65,torchT:12.61,torch:12.70
+[portfolio] pooler m=256: incumbent=28.03us best=incumbent 28.03us candidates=8 routes=incumbent:28.03,gq:34.82,gqx:45.73,gemm:36.10,cutlass:32.10,wide:133.12,torchT:32.77,torch:33.50
+[portfolio] unpooler m=128: incumbent=22.75us best=incumbent 22.75us candidates=7 routes=incumbent:22.75,gq:27.58,gqx:33.06,gemm:30.66,wide:59.30,torchT:23.10,torch:24.16
+[portfolio] unpooler m=256: incumbent=27.49us best=incumbent 27.49us candidates=8 routes=incumbent:27.49,gq:38.50,gqx:49.54,gemm:41.09,cutlass:32.70,wide:84.38,torchT:27.78,torch:28.32
+prepare_done aa_control: 98.96s
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+froze A/A control to candidate dispatch after local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.271e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.821e-06); 30 probe rows exact to 2.9e-06
+correctness_start candidate
+correctness candidate: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness candidate: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness candidate: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness candidate: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness candidate: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness candidate: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness candidate: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness candidate: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness candidate: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness candidate: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness candidate: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness candidate: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 router: True relative L2 error 2.811e-06 (worst row 3.290e-06); 20 probe rows exact to 2.6e-06
+correctness candidate: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.818e-06); 30 probe rows exact to 2.9e-06
+correctness_start control
+correctness control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness control: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness control: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness control: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness control: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness control: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness control: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness control: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness control: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.286e-06); 20 probe rows exact to 2.6e-06
+correctness control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.825e-06); 30 probe rows exact to 2.9e-06
+correctness_start aa_control
+correctness aa_control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness aa_control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness aa_control: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness aa_control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness aa_control: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness aa_control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness aa_control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness aa_control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness aa_control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness aa_control: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness aa_control: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness aa_control: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.293e-06); 20 probe rows exact to 2.6e-06
+correctness aa_control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.818e-06); 30 probe rows exact to 2.9e-06
+dispatch_manifest candidate_vs_aa_control: equal; effective_differences=0; undeclared_differences=0
+dispatch_manifest candidate_vs_incumbent: declared differences only; effective_differences=16; undeclared_differences=0
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"o:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 5], "gqx": [1, 2, 5], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "o:256": {"backend": "route_portfolio", "config": {"gq": [1, 2, 3], "gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "pooler:128": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 6], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "pooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "qkv_gate:128": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "wide", "torchT", "torch"]}}, "qkv_gate:256": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "unpooler:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 8], "gqx": [1, 2, 4], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "unpooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": ["pooler"], "path": "effective.dispatch_state.__module_route_selectors__.CUTLASS_LAYERS", "right": ["o", "pooler", "qkv_gate", "unpooler"]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.o:128", "right": [1, 2, 5]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.o:256", "right": [1, 2, 3]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.pooler:128", "right": [1, 2, 6]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.pooler:256", "right": [1, 2, 3]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.unpooler:128", "right": [1, 2, 4]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.unpooler:256", "right": [1, 2, 3]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.o:128", "right": [1, 2, 5]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.o:256", "right": [1, 2, 3]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.unpooler:128", "right": [1, 2, 8]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": ["unpooler", "o"], "path": "effective.dispatch_state.__module_route_selectors__.TORCHT_LAYERS", "right": ["unpooler", "o", "qkv_gate", "pooler"]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.combo_route_choices", "right": {"qkv_gate:128": ["gqx"]}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"o:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 5], "gqx": [1, 2, 5], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "o:256": {"backend": "route_portfolio", "config": {"gq": [1, 2, 3], "gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "pooler:128": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 6], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "pooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "qkv_gate:128": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "wide", "torchT", "torch"]}}, "qkv_gate:256": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "unpooler:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 8], "gqx": [1, 2, 4], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "unpooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}}}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": ["o", "unpooler"], "path": "effective.dispatch_state.rawT.members", "right": ["o", "pooler", "qkv_gate", "unpooler"]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [], "path": "effective.per_shape_dispatch.scored:128:qkv_gate:normal", "right": [{"arguments": {"choice": ["gqx"], "k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7", "function": "_run"}, {"arguments": {"choice": ["gqx"], "k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606", "function": "_run"}, {"arguments": {"k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "50aa6664a484cc2afb2e1292fa4a3b9eb0395f948182614645ad9cfa34500bd2", "function": "_run_gqx"}, {"arguments": {"k": 8192, "layer": "qkv_gate", "m": 128, "method": "gqx", "n": 2304}, "code_sha256": "7d61228b64ac22c8b5fc4633482eba26265752ccafab9b8cb785a12061119e8f", "function": "_run_gq_family"}]}
+dispatch_manifest_declared_treatment candidate_vs_incumbent: [{"left": null, "path": "effective.declared_treatments.dispatch_treatments", "right": {"o:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 5], "gqx": [1, 2, 5], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "o:256": {"backend": "route_portfolio", "config": {"gq": [1, 2, 3], "gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "pooler:128": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 6], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "pooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "qkv_gate:128": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "wide", "torchT", "torch"]}}, "qkv_gate:256": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "unpooler:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 8], "gqx": [1, 2, 4], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "unpooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}}}, {"left": ["pooler"], "path": "effective.dispatch_state.__module_route_selectors__.CUTLASS_LAYERS", "right": ["o", "pooler", "qkv_gate", "unpooler"]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.o:128", "right": [1, 2, 5]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.o:256", "right": [1, 2, 3]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.pooler:128", "right": [1, 2, 6]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.pooler:256", "right": [1, 2, 3]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.unpooler:128", "right": [1, 2, 4]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQX_CONFIGS.unpooler:256", "right": [1, 2, 3]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.o:128", "right": [1, 2, 5]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.o:256", "right": [1, 2, 3]}, {"left": null, "path": "effective.dispatch_state.__module_route_selectors__.GQ_CONFIGS.unpooler:128", "right": [1, 2, 8]}, {"left": ["unpooler", "o"], "path": "effective.dispatch_state.__module_route_selectors__.TORCHT_LAYERS", "right": ["unpooler", "o", "qkv_gate", "pooler"]}, {"left": null, "path": "effective.dispatch_state.combo_route_choices", "right": {"qkv_gate:128": ["gqx"]}}, {"left": null, "path": "effective.dispatch_state.dispatch_treatments", "right": {"o:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 5], "gqx": [1, 2, 5], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "o:256": {"backend": "route_portfolio", "config": {"gq": [1, 2, 3], "gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "pooler:128": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 6], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "pooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "layout": "torchT", "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "qkv_gate:128": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "wide", "torchT", "torch"]}}, "qkv_gate:256": {"backend": "route_portfolio", "config": {"layout": "torchT", "routes": ["gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}, "unpooler:128": {"backend": "route_portfolio", "config": {"gq": [1, 2, 8], "gqx": [1, 2, 4], "routes": ["gq", "gqx", "gemm", "wide", "torchT", "torch"]}}, "unpooler:256": {"backend": "route_portfolio", "config": {"gqx": [1, 2, 3], "routes": ["gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"]}}}}, {"left": ["o", "unpooler"], "path": "effective.dispatch_state.rawT.members", "right": ["o", "pooler", "qkv_gate", "unpooler"]}, {"left": [], "path": "effective.per_shape_dispatch.scored:128:qkv_gate:normal", "right": [{"arguments": {"choice": ["gqx"], "k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7", "function": "_run"}, {"arguments": {"choice": ["gqx"], "k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606", "function": "_run"}, {"arguments": {"k": 8192, "layer": "qkv_gate", "m": 128, "n": 2304}, "code_sha256": "50aa6664a484cc2afb2e1292fa4a3b9eb0395f948182614645ad9cfa34500bd2", "function": "_run_gqx"}, {"arguments": {"k": 8192, "layer": "qkv_gate", "m": 128, "method": "gqx", "n": 2304}, "code_sha256": "7d61228b64ac22c8b5fc4633482eba26265752ccafab9b8cb785a12061119e8f", "function": "_run_gq_family"}]}]
+capture sglang_contract m=1 qkv_gate set=0
+capture incumbent m=1 qkv_gate set=0
+capture candidate m=1 qkv_gate set=0
+capture control m=1 qkv_gate set=0
+capture aa_control m=1 qkv_gate set=0
+capture sglang_contract m=1 qkv_gate set=1
+capture incumbent m=1 qkv_gate set=1
+capture candidate m=1 qkv_gate set=1
+capture control m=1 qkv_gate set=1
+capture aa_control m=1 qkv_gate set=1
+capture sglang_contract m=1 o set=0
+capture incumbent m=1 o set=0
+capture candidate m=1 o set=0
+capture control m=1 o set=0
+capture aa_control m=1 o set=0
+capture sglang_contract m=1 o set=1
+capture incumbent m=1 o set=1
+capture candidate m=1 o set=1
+capture control m=1 o set=1
+capture aa_control m=1 o set=1
+capture sglang_contract m=1 pooler set=0
+capture incumbent m=1 pooler set=0
+capture candidate m=1 pooler set=0
+capture control m=1 pooler set=0
+capture aa_control m=1 pooler set=0
+capture sglang_contract m=1 pooler set=1
+capture incumbent m=1 pooler set=1
+capture candidate m=1 pooler set=1
+capture control m=1 pooler set=1
+capture aa_control m=1 pooler set=1
+capture sglang_contract m=1 unpooler set=0
+capture incumbent m=1 unpooler set=0
+capture candidate m=1 unpooler set=0
+capture control m=1 unpooler set=0
+capture aa_control m=1 unpooler set=0
+capture sglang_contract m=1 unpooler set=1
+capture incumbent m=1 unpooler set=1
+capture candidate m=1 unpooler set=1
+capture control m=1 unpooler set=1
+capture aa_control m=1 unpooler set=1
+capture sglang_contract m=1 router set=0
+capture incumbent m=1 router set=0
+capture candidate m=1 router set=0
+capture control m=1 router set=0
+capture aa_control m=1 router set=0
+capture sglang_contract m=1 router set=1
+capture incumbent m=1 router set=1
+capture candidate m=1 router set=1
+capture control m=1 router set=1
+capture aa_control m=1 router set=1
+capture sglang_contract m=16 qkv_gate set=0
+capture incumbent m=16 qkv_gate set=0
+capture candidate m=16 qkv_gate set=0
+capture control m=16 qkv_gate set=0
+capture aa_control m=16 qkv_gate set=0
+capture sglang_contract m=16 qkv_gate set=1
+capture incumbent m=16 qkv_gate set=1
+capture candidate m=16 qkv_gate set=1
+capture control m=16 qkv_gate set=1
+capture aa_control m=16 qkv_gate set=1
+capture sglang_contract m=16 o set=0
+capture incumbent m=16 o set=0
+capture candidate m=16 o set=0
+capture control m=16 o set=0
+capture aa_control m=16 o set=0
+capture sglang_contract m=16 o set=1
+capture incumbent m=16 o set=1
+capture candidate m=16 o set=1
+capture control m=16 o set=1
+capture aa_control m=16 o set=1
+capture sglang_contract m=16 pooler set=0
+capture incumbent m=16 pooler set=0
+capture candidate m=16 pooler set=0
+capture control m=16 pooler set=0
+capture aa_control m=16 pooler set=0
+capture sglang_contract m=16 pooler set=1
+capture incumbent m=16 pooler set=1
+capture candidate m=16 pooler set=1
+capture control m=16 pooler set=1
+capture aa_control m=16 pooler set=1
+capture sglang_contract m=16 unpooler set=0
+capture incumbent m=16 unpooler set=0
+capture candidate m=16 unpooler set=0
+capture control m=16 unpooler set=0
+capture aa_control m=16 unpooler set=0
+capture sglang_contract m=16 unpooler set=1
+capture incumbent m=16 unpooler set=1
+capture candidate m=16 unpooler set=1
+capture control m=16 unpooler set=1
+capture aa_control m=16 unpooler set=1
+capture sglang_contract m=16 router set=0
+capture incumbent m=16 router set=0
+capture candidate m=16 router set=0
+capture control m=16 router set=0
+capture aa_control m=16 router set=0
+capture sglang_contract m=16 router set=1
+capture incumbent m=16 router set=1
+capture candidate m=16 router set=1
+capture control m=16 router set=1
+capture aa_control m=16 router set=1
+capture sglang_contract m=32 qkv_gate set=0
+capture incumbent m=32 qkv_gate set=0
+capture candidate m=32 qkv_gate set=0
+capture control m=32 qkv_gate set=0
+capture aa_control m=32 qkv_gate set=0
+capture sglang_contract m=32 qkv_gate set=1
+capture incumbent m=32 qkv_gate set=1
+capture candidate m=32 qkv_gate set=1
+capture control m=32 qkv_gate set=1
+capture aa_control m=32 qkv_gate set=1
+capture sglang_contract m=32 o set=0
+capture incumbent m=32 o set=0
+capture candidate m=32 o set=0
+capture control m=32 o set=0
+capture aa_control m=32 o set=0
+capture sglang_contract m=32 o set=1
+capture incumbent m=32 o set=1
+capture candidate m=32 o set=1
+capture control m=32 o set=1
+capture aa_control m=32 o set=1
+capture sglang_contract m=32 pooler set=0
+capture incumbent m=32 pooler set=0
+capture candidate m=32 pooler set=0
+capture control m=32 pooler set=0
+capture aa_control m=32 pooler set=0
+capture sglang_contract m=32 pooler set=1
+capture incumbent m=32 pooler set=1
+capture candidate m=32 pooler set=1
+capture control m=32 pooler set=1
+capture aa_control m=32 pooler set=1
+capture sglang_contract m=32 unpooler set=0
+capture incumbent m=32 unpooler set=0
+capture candidate m=32 unpooler set=0
+capture control m=32 unpooler set=0
+capture aa_control m=32 unpooler set=0
+capture sglang_contract m=32 unpooler set=1
+capture incumbent m=32 unpooler set=1
+capture candidate m=32 unpooler set=1
+capture control m=32 unpooler set=1
+capture aa_control m=32 unpooler set=1
+capture sglang_contract m=32 router set=0
+capture incumbent m=32 router set=0
+capture candidate m=32 router set=0
+capture control m=32 router set=0
+capture aa_control m=32 router set=0
+capture sglang_contract m=32 router set=1
+capture incumbent m=32 router set=1
+capture candidate m=32 router set=1
+capture control m=32 router set=1
+capture aa_control m=32 router set=1
+capture sglang_contract m=8 qkv_gate set=0
+capture incumbent m=8 qkv_gate set=0
+capture candidate m=8 qkv_gate set=0
+capture control m=8 qkv_gate set=0
+capture aa_control m=8 qkv_gate set=0
+capture sglang_contract m=8 qkv_gate set=1
+capture incumbent m=8 qkv_gate set=1
+capture candidate m=8 qkv_gate set=1
+capture control m=8 qkv_gate set=1
+capture aa_control m=8 qkv_gate set=1
+capture sglang_contract m=8 o set=0
+capture incumbent m=8 o set=0
+capture candidate m=8 o set=0
+capture control m=8 o set=0
+capture aa_control m=8 o set=0
+capture sglang_contract m=8 o set=1
+capture incumbent m=8 o set=1
+capture candidate m=8 o set=1
+capture control m=8 o set=1
+capture aa_control m=8 o set=1
+capture sglang_contract m=8 pooler set=0
+capture incumbent m=8 pooler set=0
+capture candidate m=8 pooler set=0
+capture control m=8 pooler set=0
+capture aa_control m=8 pooler set=0
+capture sglang_contract m=8 pooler set=1
+capture incumbent m=8 pooler set=1
+capture candidate m=8 pooler set=1
+capture control m=8 pooler set=1
+capture aa_control m=8 pooler set=1
+capture sglang_contract m=8 unpooler set=0
+capture incumbent m=8 unpooler set=0
+capture candidate m=8 unpooler set=0
+capture control m=8 unpooler set=0
+capture aa_control m=8 unpooler set=0
+capture sglang_contract m=8 unpooler set=1
+capture incumbent m=8 unpooler set=1
+capture candidate m=8 unpooler set=1
+capture control m=8 unpooler set=1
+capture aa_control m=8 unpooler set=1
+capture sglang_contract m=8 router set=0
+capture incumbent m=8 router set=0
+capture candidate m=8 router set=0
+capture control m=8 router set=0
+capture aa_control m=8 router set=0
+capture sglang_contract m=8 router set=1
+capture incumbent m=8 router set=1
+capture candidate m=8 router set=1
+capture control m=8 router set=1
+capture aa_control m=8 router set=1
+capture sglang_contract m=128 qkv_gate set=0
+capture incumbent m=128 qkv_gate set=0
+capture candidate m=128 qkv_gate set=0
+capture control m=128 qkv_gate set=0
+capture aa_control m=128 qkv_gate set=0
+capture sglang_contract m=128 qkv_gate set=1
+capture incumbent m=128 qkv_gate set=1
+capture candidate m=128 qkv_gate set=1
+capture control m=128 qkv_gate set=1
+capture aa_control m=128 qkv_gate set=1
+capture sglang_contract m=128 o set=0
+capture incumbent m=128 o set=0
+capture candidate m=128 o set=0
+capture control m=128 o set=0
+capture aa_control m=128 o set=0
+capture sglang_contract m=128 o set=1
+capture incumbent m=128 o set=1
+capture candidate m=128 o set=1
+capture control m=128 o set=1
+capture aa_control m=128 o set=1
+capture sglang_contract m=128 pooler set=0
+capture incumbent m=128 pooler set=0
+capture candidate m=128 pooler set=0
+capture control m=128 pooler set=0
+capture aa_control m=128 pooler set=0
+capture sglang_contract m=128 pooler set=1
+capture incumbent m=128 pooler set=1
+capture candidate m=128 pooler set=1
+capture control m=128 pooler set=1
+capture aa_control m=128 pooler set=1
+capture sglang_contract m=128 unpooler set=0
+capture incumbent m=128 unpooler set=0
+capture candidate m=128 unpooler set=0
+capture control m=128 unpooler set=0
+capture aa_control m=128 unpooler set=0
+capture sglang_contract m=128 unpooler set=1
+capture incumbent m=128 unpooler set=1
+capture candidate m=128 unpooler set=1
+capture control m=128 unpooler set=1
+capture aa_control m=128 unpooler set=1
+capture sglang_contract m=128 router set=0
+capture incumbent m=128 router set=0
+capture candidate m=128 router set=0
+capture control m=128 router set=0
+capture aa_control m=128 router set=0
+capture sglang_contract m=128 router set=1
+capture incumbent m=128 router set=1
+capture candidate m=128 router set=1
+capture control m=128 router set=1
+capture aa_control m=128 router set=1
+capture sglang_contract m=256 qkv_gate set=0
+capture incumbent m=256 qkv_gate set=0
+capture candidate m=256 qkv_gate set=0
+capture control m=256 qkv_gate set=0
+capture aa_control m=256 qkv_gate set=0
+capture sglang_contract m=256 qkv_gate set=1
+capture incumbent m=256 qkv_gate set=1
+capture candidate m=256 qkv_gate set=1
+capture control m=256 qkv_gate set=1
+capture aa_control m=256 qkv_gate set=1
+capture sglang_contract m=256 o set=0
+capture incumbent m=256 o set=0
+capture candidate m=256 o set=0
+capture control m=256 o set=0
+capture aa_control m=256 o set=0
+capture sglang_contract m=256 o set=1
+capture incumbent m=256 o set=1
+capture candidate m=256 o set=1
+capture control m=256 o set=1
+capture aa_control m=256 o set=1
+capture sglang_contract m=256 pooler set=0
+capture incumbent m=256 pooler set=0
+capture candidate m=256 pooler set=0
+capture control m=256 pooler set=0
+capture aa_control m=256 pooler set=0
+capture sglang_contract m=256 pooler set=1
+capture incumbent m=256 pooler set=1
+capture candidate m=256 pooler set=1
+capture control m=256 pooler set=1
+capture aa_control m=256 pooler set=1
+capture sglang_contract m=256 unpooler set=0
+capture incumbent m=256 unpooler set=0
+capture candidate m=256 unpooler set=0
+capture control m=256 unpooler set=0
+capture aa_control m=256 unpooler set=0
+capture sglang_contract m=256 unpooler set=1
+capture incumbent m=256 unpooler set=1
+capture candidate m=256 unpooler set=1
+capture control m=256 unpooler set=1
+capture aa_control m=256 unpooler set=1
+capture sglang_contract m=256 router set=0
+capture incumbent m=256 router set=0
+capture candidate m=256 router set=0
+capture control m=256 router set=0
+capture aa_control m=256 router set=0
+capture sglang_contract m=256 router set=1
+capture incumbent m=256 router set=1
+capture candidate m=256 router set=1
+capture control m=256 router set=1
+capture aa_control m=256 router set=1
+replay_overhead_reference_job=eeffc67036b44877 range_us=3.840..4.384
+timed m=1 qkv_gate: raw_baseline=17.18us incumbent=1.5064x/11.41us candidate=1.5201x/11.30us control=1.5199x/11.31us aa_control=1.5204x/11.30us overhead_projection_valid=True
+timed m=1 o: raw_baseline=9.39us incumbent=1.2185x/7.71us candidate=1.2079x/7.78us control=1.1988x/7.83us aa_control=1.1988x/7.83us overhead_projection_valid=True
+timed m=1 pooler: raw_baseline=24.10us incumbent=1.4708x/16.38us candidate=1.4803x/16.28us control=1.4916x/16.15us aa_control=1.4925x/16.14us overhead_projection_valid=True
+timed m=1 unpooler: raw_baseline=9.86us incumbent=1.6227x/6.07us candidate=1.6296x/6.05us control=1.6270x/6.06us aa_control=1.6296x/6.05us overhead_projection_valid=True
+timed m=1 router: raw_baseline=13.84us incumbent=2.2163x/6.24us candidate=2.2376x/6.19us control=2.2132x/6.25us aa_control=2.2041x/6.28us overhead_projection_valid=True
+timed m=16 qkv_gate: raw_baseline=17.18us incumbent=1.3955x/12.31us candidate=1.3969x/12.30us control=1.4082x/12.20us aa_control=1.4103x/12.18us overhead_projection_valid=True
+timed m=16 o: raw_baseline=9.23us incumbent=1.1277x/8.19us candidate=1.1279x/8.19us control=1.1223x/8.23us aa_control=1.1426x/8.08us overhead_projection_valid=True
+timed m=16 pooler: raw_baseline=24.27us incumbent=1.4559x/16.67us candidate=1.4511x/16.73us control=1.4654x/16.56us aa_control=1.4613x/16.61us overhead_projection_valid=True
+timed m=16 unpooler: raw_baseline=21.50us incumbent=1.2796x/16.81us candidate=1.2764x/16.85us control=1.2757x/16.86us aa_control=1.2819x/16.78us overhead_projection_valid=True
+timed m=16 router: raw_baseline=18.72us incumbent=2.6071x/7.18us candidate=2.6152x/7.16us control=2.5808x/7.25us aa_control=2.6018x/7.20us overhead_projection_valid=True
+timed m=32 qkv_gate: raw_baseline=17.38us incumbent=1.2956x/13.41us candidate=1.2934x/13.43us control=1.2917x/13.45us aa_control=1.2845x/13.53us overhead_projection_valid=True
+timed m=32 o: raw_baseline=9.57us incumbent=1.1178x/8.56us candidate=1.1144x/8.59us control=1.1149x/8.58us aa_control=1.1280x/8.48us overhead_projection_valid=True
+timed m=32 pooler: raw_baseline=24.96us incumbent=1.3921x/17.93us candidate=1.3940x/17.91us control=1.3849x/18.02us aa_control=1.3971x/17.87us overhead_projection_valid=True
+timed m=32 unpooler: raw_baseline=21.73us incumbent=1.2397x/17.53us candidate=1.2390x/17.54us control=1.2429x/17.48us aa_control=1.2431x/17.48us overhead_projection_valid=True
+timed m=32 router: raw_baseline=19.39us incumbent=2.4188x/8.02us candidate=2.4234x/8.00us control=2.3820x/8.14us aa_control=2.3879x/8.12us overhead_projection_valid=True
+timed m=8 qkv_gate: raw_baseline=17.31us incumbent=1.4765x/11.72us candidate=1.4774x/11.72us control=1.4889x/11.63us aa_control=1.4828x/11.68us overhead_projection_valid=True
+timed m=8 o: raw_baseline=9.02us incumbent=1.1598x/7.78us candidate=1.1567x/7.80us control=1.1593x/7.78us aa_control=1.1458x/7.88us overhead_projection_valid=True
+timed m=8 pooler: raw_baseline=24.22us incumbent=1.4928x/16.23us candidate=1.4961x/16.19us control=1.4960x/16.19us aa_control=1.4980x/16.17us overhead_projection_valid=True
+timed m=8 unpooler: raw_baseline=9.89us incumbent=1.5172x/6.52us candidate=1.5048x/6.57us control=1.5036x/6.58us aa_control=1.5148x/6.53us overhead_projection_valid=True
+timed m=8 router: raw_baseline=29.50us incumbent=4.2073x/7.01us candidate=4.2914x/6.88us control=4.2454x/6.95us aa_control=4.2512x/6.94us overhead_projection_valid=True
+timed m=128 qkv_gate: raw_baseline=20.16us incumbent=1.2251x/16.46us candidate=1.1624x/17.34us control=1.2346x/16.33us aa_control=1.1624x/17.34us overhead_projection_valid=True
+timed m=128 o: raw_baseline=9.70us incumbent=1.0577x/9.17us candidate=1.0469x/9.26us control=1.0628x/9.12us aa_control=1.0535x/9.20us overhead_projection_valid=True
+timed m=128 pooler: raw_baseline=28.18us incumbent=1.2036x/23.41us candidate=1.2116x/23.26us control=1.2129x/23.23us aa_control=1.2073x/23.34us overhead_projection_valid=True
+timed m=128 unpooler: raw_baseline=22.75us incumbent=1.0511x/21.65us candidate=1.0553x/21.56us control=1.0525x/21.62us aa_control=1.0594x/21.48us overhead_projection_valid=True
+timed m=128 router: raw_baseline=20.35us incumbent=2.3345x/8.72us candidate=2.3302x/8.73us control=2.3156x/8.79us aa_control=2.3641x/8.61us overhead_projection_valid=True
+timed m=256 qkv_gate: raw_baseline=22.40us incumbent=1.1051x/20.27us candidate=1.1150x/20.09us control=1.1108x/20.16us aa_control=1.1142x/20.10us overhead_projection_valid=True
+timed m=256 o: raw_baseline=11.78us incumbent=1.0471x/11.25us candidate=1.0352x/11.38us control=1.0368x/11.36us aa_control=1.0484x/11.23us overhead_projection_valid=True
+timed m=256 pooler: raw_baseline=32.19us incumbent=1.1963x/26.91us candidate=1.1840x/27.19us control=1.1961x/26.91us aa_control=1.2046x/26.72us overhead_projection_valid=True
+timed m=256 unpooler: raw_baseline=26.98us incumbent=1.0371x/26.01us candidate=1.0382x/25.98us control=1.0377x/26.00us aa_control=1.0343x/26.08us overhead_projection_valid=True
+timed m=256 router: raw_baseline=21.46us incumbent=2.1691x/9.89us candidate=2.1808x/9.84us control=2.1872x/9.81us aa_control=2.2099x/9.71us overhead_projection_valid=True
+summary: {"aa_control": {"bootstrap_95": {"high_95": 1.4547864761590215, "low_95": 1.4478307793424365, "resamples": 1000}, "load_speedups": {"decode1": 1.5620645792630838, "decode16": 1.4941642174812961, "decode32": 1.420779397020154, "verify1": 1.8286811047480678, "verify16": 1.2646778280472755, "verify32": 1.2232155630202122}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.0289870327383004, "decode16": 1.7487752308378843, "decode32": 1.6055856693401385, "verify1": 2.428010810556829, "verify16": 1.3568100781013406, "verify32": 1.2849963606176318}, "six_load_geomean_speedup": 1.6997552337722581, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4547864761590215, "low_95": 1.4478307793424365, "resamples": 1000}, "load_speedups": {"decode1": 1.5620645792630838, "decode16": 1.4941642174812961, "decode32": 1.420779397020154, "verify1": 1.8286811047480678, "verify16": 1.2646778280472755, "verify32": 1.2232155630202122}, "six_load_geomean_speedup": 1.4522480695645275}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4522480695645275, "valid": true, "validity_reason": null}, "candidate": {"bootstrap_95": {"high_95": 1.4519584576900253, "low_95": 1.4463624898370007, "resamples": 1000}, "load_speedups": {"decode1": 1.562634738860262, "decode16": 1.4850239327651664, "decode32": 1.42098787606587, "verify1": 1.8298796401557762, "verify16": 1.2617709961341517, "verify32": 1.2150784632653295}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.0309953267547107, "decode16": 1.7302742564331166, "decode32": 1.6074516652037896, "verify1": 2.4327592438910384, "verify16": 1.3537071329836825, "verify32": 1.2749887375067357}, "six_load_geomean_speedup": 1.6950479900464197, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4519584576900253, "low_95": 1.4463624898370007, "resamples": 1000}, "load_speedups": {"decode1": 1.562634738860262, "decode16": 1.4850239327651664, "decode32": 1.42098787606587, "verify1": 1.8298796401557762, "verify16": 1.2617709961341517, "verify32": 1.2150784632653295}, "six_load_geomean_speedup": 1.4488767657903179}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4488767657903179, "valid": true, "validity_reason": null}, "control": {"bootstrap_95": {"high_95": 1.455312159243619, "low_95": 1.4493481560562318, "resamples": 1000}, "load_speedups": {"decode1": 1.5621290989991397, "decode16": 1.4878750469892132, "decode32": 1.416327242611111, "verify1": 1.8309177390937978, "verify16": 1.2787706950026003, "verify32": 1.2181405364087767}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.0306772004946536, "decode16": 1.738847629411075, "decode32": 1.6007405877928302, "verify1": 2.434085925596507, "verify16": 1.3774554047623282, "verify32": 1.2791725791433588}, "six_load_geomean_speedup": 1.701222018986496, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.455312159243619, "low_95": 1.4493481560562318, "resamples": 1000}, "load_speedups": {"decode1": 1.5621290989991397, "decode16": 1.4878750469892132, "decode32": 1.416327242611111, "verify1": 1.8309177390937978, "verify16": 1.2787706950026003, "verify32": 1.2181405364087767}, "six_load_geomean_speedup": 1.4524493028130356}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4524493028130356, "valid": true, "validity_reason": null}, "incumbent": {"bootstrap_95": {"high_95": 1.4524875199744691, "low_95": 1.4467503942049975, "resamples": 1000}, "load_speedups": {"decode1": 1.5552879643953317, "decode16": 1.4865440587497503, "decode32": 1.4213780082131509, "verify1": 1.8259759865651122, "verify16": 1.2738378290996923, "verify32": 1.217051121306442}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.019494988018428, "decode16": 1.736237799599962, "decode32": 1.606897841540196, "verify1": 2.412826881924388, "verify16": 1.3703856356398831, "verify32": 1.277381248294403}, "six_load_geomean_speedup": 1.6959835095101525, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4524875199744691, "low_95": 1.4467503942049975, "resamples": 1000}, "load_speedups": {"decode1": 1.5552879643953317, "decode16": 1.4865440587497503, "decode32": 1.4213780082131509, "verify1": 1.8259759865651122, "verify16": 1.2738378290996923, "verify32": 1.217051121306442}, "six_load_geomean_speedup": 1.4502271637623874}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4502271637623874, "valid": true, "validity_reason": null}}

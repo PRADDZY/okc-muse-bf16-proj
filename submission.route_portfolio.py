@@ -6592,14 +6592,10 @@ def prepare(weights):
 # backends at prepare time. A few layer/shape routes had historically been
 # pinned without a same-run comparison, even though their alternatives are
 # already present in the extension.
-_CUTLASS_OLD_TILE = "using TileShape = Shape<_128, _64, _64>;"
-if _CUTLASS_OLD_TILE not in CUTLASS_SRC:
-    raise RuntimeError("expected the current CUTLASS tile declaration")
-CUTLASS_SRC = CUTLASS_SRC.replace(
-    _CUTLASS_OLD_TILE, "using TileShape = Shape<_64, _128, _64>;")
-CUTLASS_LAYERS = {"qkv_gate", "o", "pooler", "unpooler"}
-
 GQ_CONFIGS.update({
+    # Iteration 14: screen a six-stage pooler M=128 GQ pipeline against the
+    # incumbent cuBLASLt plan and the existing GQX alternative.
+    ("pooler", 128): (1, 2, 6),
     ("unpooler", 128): (1, 2, 8),
     ("o", 128): (1, 2, 5),
     ("o", 256): (1, 2, 3),
@@ -6655,13 +6651,14 @@ def _portfolio_route_tune(weights, state):
     portfolios = {
         ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
-        # Include the revised CUTLASS 64x128 tile for direct per-shape measurement.
-        ("pooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        # CUTLASS was already measured as a 1.23% aggregate regression on H200;
+        # keep that known-losing route out of this portfolio search.
+        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
         ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
     }
     state["combo_route_choices"] = {}
     for key, routes in portfolios.items():
@@ -6764,12 +6761,12 @@ def prepare(weights):
     portfolios = {
         ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
         ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
-        ("pooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
         ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
     }
     treatments = {}
     for (layer, m), routes in portfolios.items():
@@ -6779,7 +6776,7 @@ def prepare(weights):
         gq = GQ_CONFIGS.get((layer, m))
         gqx = GQX_CONFIGS.get((layer, m))
         if gq is not None and (layer, m) in {
-                ("unpooler", 128), ("o", 128), ("o", 256)}:
+                ("pooler", 128), ("unpooler", 128), ("o", 128), ("o", 256)}:
             config["gq"] = list(gq)
         if gqx is not None and (layer, m) in {
                 ("pooler", 128), ("pooler", 256), ("unpooler", 128),

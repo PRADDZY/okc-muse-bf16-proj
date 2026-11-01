@@ -169,3 +169,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Candidate-vs-A/A-control paired ratio: 1.0001855; 95% bootstrap interval [0.9984346, 1.0022290].
 - Artifacts: `profiles/daytona_full_20261101T190949Z.json`, `profiles/daytona_full_20261101T190949Z.log`.
 - Follow-up: inspect which per-shape routes CUTLASS selected, then revert the losing tile/portfolio code while preserving the artifact and this record. No official quota consumed.
+
+## Iteration 14 - Pooler M=128 six-stage GQ screen (2026-11-01)
+
+- Hypothesis: a six-stage GQ kernel might reduce pooler M=128 latency relative to the eight-stage incumbent.
+- Change: add `(1, 2, 6)` to the declared GQ configuration and portfolio treatment for pooler M=128. Remove the already-rejected CUTLASS tile and routes from this candidate.
+- Result: all four arms passed the 39-case correctness suite and candidate/A-A effective manifests matched. The candidate/incumbent manifest gate then rejected timing because it treated the declared `GQ_CONFIGS.pooler:128` leaf change `8 -> 6` as undeclared. Scores are empty; this is an invalid measurement, not a speed result. The prepare-time screen also showed the six-stage route at 26.34 us versus incumbent 24.35 us and GQX 25.89 us, so this configuration is a measured loser and will not be rerun.
+- Decision: reject six-stage GQ; fix the manifest leaf-list comparison independently before the public-composite benchmark. No official OKC call.
+- Artifact: `profiles/daytona_full_20261101T192314Z.json` and `.log`; candidate SHA-256 `c5259ee80dec65a1093525c7f68b3d3fcabe35f2ae5ab184acd2035c5221ad0e`.

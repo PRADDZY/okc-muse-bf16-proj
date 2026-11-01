@@ -337,7 +337,7 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                     routes = config.get("routes")
                     if not isinstance(routes, (list, tuple)) or not routes:
                         return None
-                    if any(route not in {"gq", "gqx", "gemm", "cutlass", "wide", "torchT", "torch"}
+                    if any(route not in {"gq", "gqx", "gemm", "wide", "torchT", "torch"}
                            for route in routes):
                         return None
                     return config
@@ -358,16 +358,6 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                             return key in portfolio_keys
 
                     selector_root = "effective.dispatch_state.__module_route_selectors__."
-                    if path == selector_root + "CUTLASS_LAYERS":
-                        before = set(difference.get("left") or [])
-                        after = set(difference.get("right") or [])
-                        added_layers = before ^ after
-                        return bool(added_layers) and all(
-                            any(key.startswith(layer + ":256")
-                                and "cutlass" in portfolio_config(key)["routes"]
-                                for key in portfolio_keys if portfolio_config(key))
-                            for layer in added_layers)
-
                     for selector, field in (("GQ_CONFIGS", "gq"),
                                             ("GQX_CONFIGS", "gqx")):
                         prefix = selector_root + selector + "."

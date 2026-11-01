@@ -39,6 +39,12 @@ FILES = (
     "tools/daytona_full_benchmark.py",
     "tools/daytona_ncu_cases.py",
     "tools/daytona_ans_probe.py",
+    "third_party/keell0renz/__init__.py",
+    "third_party/keell0renz/muse_bf16_proj.py",
+    "third_party/keell0renz/route_manifest.json",
+    "third_party/keell0renz/LICENSE",
+    "third_party/keell0renz/NOTICE",
+    "third_party/keell0renz/SOURCE.md",
 )
 REMOTE_HOME = "/home/daytona"
 REMOTE_DIR = f"{REMOTE_HOME}/okc-full-benchmark"
@@ -101,6 +107,8 @@ def main() -> int:
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
     parser.add_argument("--aa-control", action="store_true",
                         help="time the candidate source a second time as an A/A arm")
+    parser.add_argument("--independent-composite", action="store_true",
+                        help="benchmark a pinned external composite without incumbent route freezing")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="hold non-tested candidate route/config choices equal to incumbent")
     parser.add_argument("--require-rs128-routes", action="store_true",
@@ -128,6 +136,8 @@ def main() -> int:
         "pooler128", "pooler256", "unpooler256", "qkv256"),
                         action="append", default=None)
     args = parser.parse_args()
+    if args.independent_composite and (not args.aa_control or args.freeze_to_incumbent):
+        parser.error("--independent-composite requires --aa-control and cannot use --freeze-to-incumbent")
     if args.image is None:
         args.image = ANS_PROBE_IMAGE if args.ans_probe else IMAGE
     try:
@@ -282,6 +292,7 @@ def main() -> int:
             f"--candidate {args.candidate} "
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{'--aa-control ' if args.aa_control else ''}"
+            f"{'--independent-composite ' if args.independent_composite else ''}"
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
             f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
             f"{'--require-cutlass-pooler256 ' if args.require_cutlass_pooler256 else ''}"

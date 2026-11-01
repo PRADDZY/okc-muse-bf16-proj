@@ -161,13 +161,74 @@ def make_dispatch_manifest(name, module, state, plan_records, source_path,
     source = {"file": source_path.name, "sha256": source_hash}
     selection = dispatch_state_snapshot(state)
     selection["__module_route_selectors__"] = module_route_selector_snapshot(module)
-    return effective_manifest(
+    manifest = effective_manifest(
         source,
         wrapper,
         selection,
         current_plan_configs(state, plan_records),
         dispatch_trace,
     )
+    attestor = getattr(module, "dispatch_attestation", None)
+    if callable(attestor):
+        manifest["effective"]["source_dispatch_attestation"] = jsonable(
+            attestor(state, dispatch_trace))
+    return manifest
+
+
+def external_composite_dispatch_gate(module, dispatch_trace):
+    """Require the pinned composite table and each observed correctness route."""
+    expected_commit = "8e30e1be994db4310794b8d04e90d18d895deb84"
+    expected_source_hash = "922da8e54073b2836610d2832e06cf694dba691362dfc9969fc2e50c108c591b"
+    failures = []
+    if getattr(module, "EXTERNAL_COMPOSITE_ID", None) != f"keell0renz@{expected_commit}":
+        failures.append("unexpected_composite_id")
+    if getattr(module, "UPSTREAM_SOURCE_SHA256", None) != expected_source_hash:
+        failures.append("upstream_source_hash_mismatch")
+    route_table = getattr(module, "SCORING_ROUTE_TABLE", None)
+    if not isinstance(route_table, dict) or len(route_table) != len(LOADS) * len(LAYERS):
+        failures.append("scored_route_table_missing_or_incomplete")
+        route_table = {}
+
+    expected_cases = len(EXTENDED_CASES) + len(LOADS) * len(LAYERS)
+    if len(dispatch_trace) != expected_cases:
+        failures.append(f"correctness_dispatch_coverage_{len(dispatch_trace)}_of_{expected_cases}")
+    scored_seen = set()
+    mismatches = []
+    for test_key, entry in dispatch_trace.items():
+        try:
+            kind, m_text, layer, _dist = test_key.split(":", 3)
+            m = int(m_text)
+        except (AttributeError, TypeError, ValueError):
+            mismatches.append({"test": test_key, "reason": "malformed_test_key"})
+            continue
+        if not isinstance(entry, dict):
+            mismatches.append({"test": test_key, "reason": "missing_source_route_trace"})
+            continue
+        actual = entry.get("source_route")
+        expected = route_table.get(f"{layer}:{m}", "chenwainuo")
+        if not isinstance(actual, dict) or actual.get("route") != expected:
+            mismatches.append({"test": test_key, "expected": expected, "actual": actual})
+        if kind == "scored":
+            scored_seen.add((m, layer))
+    required_scored = {(m, layer) for _, m in LOADS for layer in LAYERS}
+    missing_scored = sorted(required_scored - scored_seen)
+    if missing_scored:
+        failures.append("scored_dispatch_coverage_incomplete")
+    if mismatches:
+        failures.append("observed_route_mismatch")
+    return {
+        "required": True,
+        "passed": not failures,
+        "failures": failures,
+        "composite_id": getattr(module, "EXTERNAL_COMPOSITE_ID", None),
+        "upstream_source_sha256": getattr(module, "UPSTREAM_SOURCE_SHA256", None),
+        "correctness_dispatches": len(dispatch_trace),
+        "required_correctness_dispatches": expected_cases,
+        "scored_shapes_observed": len(scored_seen),
+        "required_scored_shapes": len(required_scored),
+        "missing_scored_shapes": [f"{layer}:{m}" for m, layer in missing_scored],
+        "route_mismatches": mismatches,
+    }
 
 
 def comparison_projection_validity(shape_rows, first_arm, second_arm):
@@ -267,7 +328,12 @@ def run_correctness(name, module, state, weights, output, dispatch_trace=None):
             value, calls = trace_dispatch_call(module, module.kernel_fn, data, state)
             if dispatch_trace is not None:
                 trace_key = f"{kind}:{m}:{layer}:{dist}"
-                dispatch_trace[trace_key] = calls
+                route_reader = getattr(module, "last_dispatch_route", None)
+                observed_route = route_reader() if callable(route_reader) else None
+                dispatch_trace[trace_key] = (
+                    {"python_calls": calls, "source_route": observed_route}
+                    if observed_route is not None else calls
+                )
             passed, detail = reference.check_implementation(data, value, weights)
             item = {"m": m, "layer": layer, "kind": kind, "passed": bool(passed), "detail": detail}
         except Exception as exc:
@@ -405,6 +471,8 @@ def main():
                         help="optional prior candidate to time in the same H200 session")
     parser.add_argument("--aa-control", action="store_true",
                         help="prepare and time the candidate source a second time as an A/A control")
+    parser.add_argument("--independent-composite", action="store_true",
+                        help="benchmark a pinned external composite without freezing it to incumbent selectors")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
     parser.add_argument("--require-rs128-routes", action="store_true",
@@ -420,6 +488,10 @@ def main():
     parser.add_argument("--require-unpooler256-ans", action="store_true",
                         help="block timing unless the declared fused ANS route runs for unpooler M=256")
     args = parser.parse_args()
+    if args.independent_composite and not args.aa_control:
+        parser.error("--independent-composite requires --aa-control")
+    if args.independent_composite and args.freeze_to_incumbent:
+        parser.error("--independent-composite cannot freeze its nested external state to the incumbent")
     try:
         validate_screening_runner_options(
             args.require_rs128_routes, args.require_cutlass_pooler256,
@@ -469,6 +541,13 @@ def main():
         source_paths["control"] = ROOT / args.control
     if args.aa_control:
         source_paths["aa_control"] = ROOT / args.candidate
+    if args.independent_composite:
+        source_paths["external_upstream"] = ROOT / "third_party/keell0renz/muse_bf16_proj.py"
+        source_paths["external_route_manifest"] = ROOT / "third_party/keell0renz/route_manifest.json"
+        CURRENT_RESULT["notes"].append(
+            "External composite selectors are validated from the pinned source and correctness-call route trace; "
+            "candidate is intentionally not frozen to incumbent dispatch state. A/A reuses the candidate's prepared state."
+        )
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     CURRENT_RESULT["source_files"] = {name: path.name for name, path in source_paths.items()}
     CURRENT_RESULT["environment"] = {
@@ -499,6 +578,23 @@ def main():
         arm_specs.append(("aa_control", args.candidate))
     plan_records = {}
     for name, filename in arm_specs:
+        if args.independent_composite and name == "aa_control":
+            if "candidate" not in arm_states:
+                CURRENT_RESULT.setdefault("prepare_errors", {})[name] = (
+                    "candidate preparation failed; shared-state A/A arm was not available")
+                arms[name] = arms["candidate"]
+                plan_records[name] = plan_records.get("candidate", {})
+                print("prepare_skipped aa_control: candidate preparation failed", flush=True)
+                continue
+            arms[name] = arms["candidate"]
+            arm_states[name] = arm_states["candidate"]
+            plan_records[name] = plan_records["candidate"]
+            CURRENT_RESULT.setdefault("prepare_seconds", {})[name] = 0.0
+            CURRENT_RESULT.setdefault("prepare_reused_from", {})[name] = "candidate"
+            CURRENT_RESULT.setdefault("selected_choices", {})[name] = CURRENT_RESULT.get(
+                "selected_choices", {}).get("candidate", [])
+            print("prepare_reused aa_control: shared external candidate module/state", flush=True)
+            continue
         print(f"prepare_start {name}", flush=True)
         module = import_file(f"okc_{name}", ROOT / filename)
         arms[name] = module
@@ -539,7 +635,8 @@ def main():
                 preserve_keys=preserve_keys)
         print("freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds", flush=True)
 
-    if args.aa_control and "candidate" in arm_states and "aa_control" in arm_states:
+    if (args.aa_control and not args.independent_composite
+            and "candidate" in arm_states and "aa_control" in arm_states):
         # The A/A arm must use the candidate's exact effective choices even
         # when independent preparation happened to tune differently.
         freeze_records["aa_control_from_candidate"] = freeze_arm_to_reference(
@@ -548,7 +645,7 @@ def main():
         print("froze A/A control to candidate dispatch after local plan rebuilds", flush=True)
     CURRENT_RESULT["dispatch_freeze"] = {
         "requested_to_incumbent": bool(args.freeze_to_incumbent),
-        "aa_control_frozen_to_candidate": bool(args.aa_control),
+        "aa_control_frozen_to_candidate": bool(args.aa_control and not args.independent_composite),
         "accounting": freeze_records,
     }
     CURRENT_RESULT["dispatch_selection_state"] = {}
@@ -629,6 +726,20 @@ def main():
     if args.freeze_to_incumbent:
         compare_arms("incumbent", "candidate", "candidate_vs_incumbent", required=True,
                      allow_declared_treatments=True)
+    if args.independent_composite:
+        external_gates = {
+            name: external_composite_dispatch_gate(arms[name], dispatch_traces.get(name, {}))
+            for name in ("candidate", "aa_control")
+            if name in arms
+        }
+        CURRENT_RESULT["external_composite_dispatch_gates"] = external_gates
+        failed_external = [name for name, gate in external_gates.items() if not gate["passed"]]
+        if failed_external:
+            manifest_gate_failures.append("external_composite_dispatch_gate")
+        CURRENT_RESULT["cross_source_manifest_comparison"] = {
+            "compared": False,
+            "reason": "different composite source; route attestation, correctness, and paired timing are the gates",
+        }
     CURRENT_RESULT["dispatch_manifest_comparisons"] = manifest_comparisons
     CURRENT_RESULT["dispatch_manifest_gate"] = {
         "passed": not manifest_gate_failures,
@@ -687,6 +798,8 @@ def main():
         reasons = []
         if manifest_gate_failures:
             reasons.append("required effective dispatch manifests are missing or differ")
+        if "external_composite_dispatch_gate" in manifest_gate_failures:
+            reasons.append("external composite scored-route attestation failed")
         if not required_correctness_gate["passed"]:
             reasons.append("required correctness arms did not all pass: "
                            + ", ".join(required_correctness_gate["failures"]))

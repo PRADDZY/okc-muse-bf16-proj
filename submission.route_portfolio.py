@@ -6593,9 +6593,7 @@ def prepare(weights):
 # pinned without a same-run comparison, even though their alternatives are
 # already present in the extension.
 GQ_CONFIGS.update({
-    # Iteration 14: screen a six-stage pooler M=128 GQ pipeline against the
-    # incumbent cuBLASLt plan and the existing GQX alternative.
-    ("pooler", 128): (1, 2, 6),
+    ("pooler", 128): (1, 2, 8),
     ("unpooler", 128): (1, 2, 8),
     ("o", 128): (1, 2, 5),
     ("o", 256): (1, 2, 3),

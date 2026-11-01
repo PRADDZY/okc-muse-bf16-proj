@@ -1,0 +1,80 @@
+"""Benchmark adapter for the pinned keell0renz composite; leaves its source intact."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+from third_party.keell0renz import muse_bf16_proj as upstream
+
+
+_ROOT = Path(__file__).resolve().parent
+_MANIFEST = json.loads(
+    (_ROOT / "third_party" / "keell0renz" / "route_manifest.json").read_text(
+        encoding="utf-8"))
+_SOURCE_PATH = _ROOT / "third_party" / "keell0renz" / "muse_bf16_proj.py"
+_ACTUAL_SOURCE_SHA256 = hashlib.sha256(_SOURCE_PATH.read_bytes()).hexdigest()
+if _ACTUAL_SOURCE_SHA256 != _MANIFEST["source_sha256"]:
+    raise RuntimeError("pinned keell0renz source hash does not match its route manifest")
+if dict(upstream._TABLE) != _MANIFEST["scored_routes"]:
+    raise RuntimeError("pinned upstream scored route table differs from its manifest")
+
+EXTERNAL_COMPOSITE_ID = "keell0renz@8e30e1be994db4310794b8d04e90d18d895deb84"
+UPSTREAM_SOURCE_SHA256 = _ACTUAL_SOURCE_SHA256
+SCORING_ROUTE_TABLE = dict(upstream._TABLE)
+_LAST_ROUTE = None
+
+
+def prepare(weights):
+    # V6 only tunes non-scored token counts. Disable that search to reduce setup
+    # time; all pinned scored rows continue through the unmodified _TABLE.
+    upstream.V6_ON = False
+    state = upstream.prepare(weights)
+    if not isinstance(state, dict):
+        raise RuntimeError("upstream prepare() returned a non-dictionary state")
+    state["dispatch_treatments"] = {
+        key: {"backend": "external_composite", "config": {"route": route}}
+        for key, route in sorted(SCORING_ROUTE_TABLE.items())
+    }
+    return state
+
+
+def _selected_route(data, state):
+    layer = data["config"]["layer"]
+    m = int(data["x"].shape[0])
+    name = upstream._TABLE.get(f"{layer}:{m}")
+    if name is None:
+        route = state.get("routes", {}).get((layer, m))
+        if route is not None:
+            name = route[1] if route[0] == "pin" else route[0]
+        else:
+            name = upstream._DEFAULT
+    if name == "ag" and not upstream._K["ag"]["has"](state["ag"], (layer, m)):
+        name = upstream._DEFAULT
+    return {"layer": layer, "m": m, "route": name}
+
+
+def kernel_fn(data, state):
+    global _LAST_ROUTE
+    _LAST_ROUTE = _selected_route(data, state)
+    return upstream.kernel_fn(data, state)
+
+
+def last_dispatch_route():
+    return None if _LAST_ROUTE is None else dict(_LAST_ROUTE)
+
+
+def dispatch_attestation(state, dispatch_trace):
+    observed = {}
+    for test_key, entry in dispatch_trace.items():
+        route = entry.get("source_route") if isinstance(entry, dict) else None
+        if route is not None:
+            observed[test_key] = route
+    return {
+        "composite_id": EXTERNAL_COMPOSITE_ID,
+        "upstream_source_sha256": _ACTUAL_SOURCE_SHA256,
+        "scored_route_table": SCORING_ROUTE_TABLE,
+        "v6_non_scored_search_disabled": not upstream.V6_ON,
+        "observed_source_routes": observed,
+    }

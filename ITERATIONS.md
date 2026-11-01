@@ -179,3 +179,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Artifact: `profiles/daytona_full_20261101T192314Z.json` and `.log`; candidate SHA-256 `c5259ee80dec65a1093525c7f68b3d3fcabe35f2ae5ab184acd2035c5221ad0e`.
 
 - Harness follow-up: fixed the declared-treatment comparator to accept a changed GQ/GQX configuration leaf only when the candidate-side scalar matches the declared full configuration at that list index. Reversed comparison order and a mismatched declaration were checked locally; both directions accepted the valid `(1, 2, 6)` treatment, while the inconsistent declaration remained blocked.
+
+## Iteration 15 - Pinned keell0renz composite intake (2026-11-02)
+
+- Hypothesis: the public composite may improve the remaining per-shape routes, especially QKV/pooler/unpooler at M=128, several small-token projection cells, and router M=32.
+- Candidate: unchanged `third_party/keell0renz/muse_bf16_proj.py` from `keell0renz/muse-open-kernel-challenge` commit `8e30e1be994db4310794b8d04e90d18d895deb84`, SHA-256 `922da8e54073b2836610d2832e06cf694dba691362dfc9969fc2e50c108c591b`, with upstream LICENSE and NOTICE retained. The README leaderboard score is an author report, not a reproduced result.
+- Measurement: one Daytona H200 full 30-shape paired run, incumbent as control, 39 correctness cases, static table/source hash checks, actual selected-route traces, and a same-state A/A replay arm. Disable only the source's V6 search over non-scored token counts; pinned scored M rows still use the unchanged upstream table. No official OKC check.
+- Kill/promote rule: reject on import, preparation, correctness, route-attestation, manifest, or A/A failure. Treat per-shape changes as discovery only; require at least 1.5% paired aggregate improvement with 95% CI above 1.0 and a fresh confirmation run before asking to spend an official check.
+- Result: pending Daytona run.

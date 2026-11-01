@@ -103,3 +103,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Prediction:** either preparation reports the exact tile/lane/symbol that exhausts or mismatches its stream, or sanitizer gives device-side evidence for the launch failure. No performance claim.
 - **Budget/kill:** one targeted H200 diagnostic sandbox; stop this candidate family if host round-trip is exact and sanitizer reports no actionable source fault. No OKC call.
 - **Diagnostic attempt:** Daytona created sandbox `2d0ce5b9-05f6-4a82-9f6d-61804a81a23f` but remained in `BUILDING_SNAPSHOT`; the SDK then failed to resolve `app.daytona.io` while waiting for the sandbox. The probe never executed, so this is no kernel evidence. The pending sandbox was explicitly deleted after API connectivity returned. No OKC check was run.
+
+## Iteration 7 - Official M=128 cuBLASLt scored submission (2026-11-01)
+
+- **Candidate:** `submission.m128_cublaslt.py`, exact source SHA-256 `d58c6f917f0ccd82e5294306b0d5a676a227eb85aebbbcb447dcd9402432d44b`, restored from the correctly wired Daytona candidate. The protected incumbent `submission.py` was not changed.
+- **Official run:** `okc submit` job `eeb277aa9a1d4a9f` completed on H200 with status `ok`; all 9/9 correctness tests passed. Official speedup was `1.5526848036410654x`, 95% CI `[1.5293945315864494, 1.5759750756956812]`, score time `3111.256057 us`.
+- **Target shape:** unpooler verify-16 M=128 measured `18.56 us` vs SGLang `19.89 us` (`1.071x`). The overall score did not beat the preserved best job `eeffc67036b44877` at `1.577445x`; keep the incumbent unchanged.
+- **Quota and rank snapshot:** one scored attempt was used (9/10 left), checks remained 20/20. The post-run leaderboard reported PRADDZY rank 55 with best speedup `1.5774x`; this snapshot is volatile.
+- **Artifacts:** `profiles/submission.m128_cublaslt.eeb277aa9a1d4a9f.json`, `.txt`, and `.log`. This was the one explicitly authorized scored run; no retry or check was made.

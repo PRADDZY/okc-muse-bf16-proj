@@ -148,6 +148,7 @@ def main() -> int:
     profile_dir = pathlib.Path(args.profile_dir)
     profile_dir.mkdir(parents=True, exist_ok=True)
     run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    sandbox_name = f"okc-muse-full-{run_id}"
     bundle_path = pathlib.Path(os.environ.get("TEMP", "/tmp")) / f"okc-full-{run_id}.zip"
     log_path = profile_dir / f"daytona_full_{run_id}.log"
     result_path = profile_dir / f"daytona_full_{run_id}.json"
@@ -205,18 +206,18 @@ def main() -> int:
             sandbox = client.get(args.sandbox_id)
             print(f"reattached existing H200 sandbox id={sandbox.id}", flush=True)
         else:
-            print("creating one ephemeral H200 sandbox (4 CPU, 8 GiB RAM, 10 GiB disk, 30-minute TTL)", flush=True)
+            print("creating one ephemeral H200 sandbox (16 CPU, 96 GiB RAM, 128 GiB disk, 90-minute TTL)", flush=True)
             sandbox = client.create(
                 CreateSandboxFromImageParams(
-                    name="okc-muse-full-benchmark",
+                    name=sandbox_name,
                     image=args.image,
-                    resources=Resources(cpu=4, memory=8, disk=10, gpu=1, gpu_type=GpuType.H200),
+                    resources=Resources(cpu=16, memory=96, disk=128, gpu=1, gpu_type=GpuType.H200),
                     auto_delete_interval=0,
                     auto_stop_interval=0,
-                    ttl_minutes=30,
+                    ttl_minutes=90,
                     ephemeral=True,
                 ),
-                timeout=1200,
+                timeout=1800,
             )
             print(f"sandbox_created id={sandbox.id}", flush=True)
 
@@ -369,7 +370,7 @@ def main() -> int:
             # orphaned GPU reservation behind.
             try:
                 pending = [item for item in client.list()
-                           if item.name == "okc-muse-full-benchmark"]
+                           if item.name == sandbox_name]
                 for item in pending:
                     print(f"deleting pending sandbox id={item.id}", flush=True)
                     item.delete(timeout=120, wait=True)

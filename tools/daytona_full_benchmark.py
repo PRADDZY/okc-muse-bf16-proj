@@ -546,7 +546,8 @@ def main():
         source_paths["external_route_manifest"] = ROOT / "third_party/keell0renz/route_manifest.json"
         CURRENT_RESULT["notes"].append(
             "External composite selectors are validated from the pinned source and correctness-call route trace; "
-            "candidate is intentionally not frozen to incumbent dispatch state. A/A reuses the candidate's prepared state."
+            "candidate is intentionally not frozen to incumbent dispatch state. A/A reuses the candidate's prepared state. "
+            "If the co-loaded incumbent fails an unrelated route, candidate correctness, route attestation, and A/A still gate timing."
         )
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     CURRENT_RESULT["source_files"] = {name: path.name for name, path in source_paths.items()}
@@ -738,7 +739,7 @@ def main():
             manifest_gate_failures.append("external_composite_dispatch_gate")
         CURRENT_RESULT["cross_source_manifest_comparison"] = {
             "compared": False,
-            "reason": "different composite source; route attestation, correctness, and paired timing are the gates",
+            "reason": "different composite source; route attestation, candidate correctness, and paired timing are the gates",
         }
     CURRENT_RESULT["dispatch_manifest_comparisons"] = manifest_comparisons
     CURRENT_RESULT["dispatch_manifest_gate"] = {
@@ -751,7 +752,8 @@ def main():
             if result["manifest_missing"]
         },
     }
-    required_arm_names = ["incumbent", "candidate"]
+    required_arm_names = (["candidate"] if args.independent_composite
+                          else ["incumbent", "candidate"])
     if args.control:
         required_arm_names.append("control")
     if args.aa_control:

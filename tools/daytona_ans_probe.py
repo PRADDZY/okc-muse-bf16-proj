@@ -28,10 +28,23 @@ def main() -> int:
     spec.loader.exec_module(module)
     if "H200" not in torch.cuda.get_device_name(0):
         raise RuntimeError("refusing to run: this is not an H200")
+    # The candidate's public prepare() intentionally initializes and self-tests
+    # its entire inherited route portfolio. That is unrelated to this probe
+    # and launches several TMA kernels before the ANS route. Build only the
+    # target route here so Compute Sanitizer reports on the fused ANS kernel,
+    # rather than failing in an unrelated inherited self-test.
     weights = reference.generate_weights(reference.WEIGHTS_SEED, device="cuda")
-    state = module.prepare(weights)
+    packed = module._ans_encode_unpooler(weights["unpooler"])
+    state = {
+        "unpooler256_ans": dict(zip(
+            ("low", "offsets", "states", "lengths", "maxlen", "streams", "lut"),
+            packed,
+        )),
+    }
     data = reference.generate_input(256, "unpooler", seed=20261101, device="cuda")
-    output = module.kernel_fn(data, state)
+    output = module._ans_run_gqx(
+        data["x"], "unpooler", 256, data["config"]["n"], data["x"].shape[1], state
+    )
     torch.cuda.synchronize()
     passed, detail = reference.check_implementation(data, output, weights)
     print({"case": "unpooler:m256", "passed": passed, "detail": detail}, flush=True)

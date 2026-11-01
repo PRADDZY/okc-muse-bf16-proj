@@ -337,7 +337,7 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                     routes = config.get("routes")
                     if not isinstance(routes, (list, tuple)) or not routes:
                         return None
-                    if any(route not in {"gq", "gqx", "wide", "torchT", "torch"}
+                    if any(route not in {"gq", "gqx", "gemm", "wide", "torchT", "torch"}
                            for route in routes):
                         return None
                     return config

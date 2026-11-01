@@ -145,3 +145,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** Candidate raw six-load geomean was **1.457762x** (95% bootstrap CI **[1.454938, 1.460845]**); frozen incumbent was **1.456085x** (**[1.453141, 1.458894]**); A/A was **1.456451x**; independent submission.py control was **1.459349x**. Candidate vs incumbent is +0.115%, but CIs overlap and the candidate is below the independent control; this is not a reliable gain. Portfolio tuning selected 	orchT for unpooler M=128 (22.66 us vs 23.01 us in tuning) and retained incumbent for M=256.
 - **Decision:** Keep as an experiment only. Do not promote or spend an official OKC check on this result; continue looking for a clearly larger, repeatable gain.
 - **Artifact:** `daytona_full_20261101T184458Z.json` (full correctness, dispatch manifest, paired score and per-shape timings).
+
+## Iteration 11 — Add the existing TMA/WGMMA GEMM route to the search
+
+- **Hypothesis:** The implemented gemm90 TMA/WGMMA path may beat cuBLASLt or the current GQ routes on 128 and 256 token projection shapes, especially the weak verify-32 load.
+- **Changes:** Added gemm to the prepare-time route portfolio and manifest allowlist for all eight projection shapes at M=128/256. The full H200 comparison passed correctness, dispatch-manifest, timing, and A/A gates.
+- **Result:** Candidate raw six-load geomean **1.459524x** (95% bootstrap CI **[1.456522, 1.461743]**); frozen incumbent **1.455851x** (**[1.453368, 1.458810]**); independent control **1.460543x**; A/A **1.462362x**. Candidate is +0.252% over the frozen incumbent, but the intervals overlap and the candidate trails both controls. This is not a reliable score gain.
+- **Decision:** Do not promote and do not spend an official OKC check. The hidden route search is now covered; move to a kernel-level improvement for the memory-bound M=256 projections.
+- **Artifact:** `daytona_full_20261101T185314Z.json` and its paired timing log.

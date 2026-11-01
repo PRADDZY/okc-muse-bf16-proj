@@ -6646,16 +6646,16 @@ def _portfolio_route_tune(weights, state):
     sink = torch.empty((1024,), dtype=torch.float32, device=device)
     generator = torch.Generator(device=device).manual_seed(AUTOTUNE_SEED + 19517)
     portfolios = {
-        ("qkv_gate", 128): ("gqx", "wide", "torchT", "torch"),
-        ("pooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "wide", "torchT", "torch"),
-        ("o", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
         # CUTLASS was already measured as a 1.23% aggregate regression on H200;
         # keep that known-losing route out of this portfolio search.
-        ("pooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("unpooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
     }
     state["combo_route_choices"] = {}
     for key, routes in portfolios.items():
@@ -6755,14 +6755,14 @@ def prepare(weights):
     # the off-board manifest gate can audit, rather than silently reject, the
     # measured per-shape route portfolio.
     portfolios = {
-        ("qkv_gate", 128): ("gqx", "wide", "torchT", "torch"),
-        ("pooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("qkv_gate", 256): ("gqx", "wide", "torchT", "torch"),
-        ("o", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("o", 256): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("pooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("unpooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
-        ("unpooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("qkv_gate", 128): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("pooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 128): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "gemm", "wide", "torchT", "torch"),
     }
     treatments = {}
     for (layer, m), routes in portfolios.items():

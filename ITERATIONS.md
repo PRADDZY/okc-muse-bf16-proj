@@ -153,3 +153,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** Candidate raw six-load geomean **1.459524x** (95% bootstrap CI **[1.456522, 1.461743]**); frozen incumbent **1.455851x** (**[1.453368, 1.458810]**); independent control **1.460543x**; A/A **1.462362x**. Candidate is +0.252% over the frozen incumbent, but the intervals overlap and the candidate trails both controls. This is not a reliable score gain.
 - **Decision:** Do not promote and do not spend an official OKC check. The hidden route search is now covered; move to a kernel-level improvement for the memory-bound M=256 projections.
 - **Artifact:** `daytona_full_20261101T185314Z.json` and its paired timing log.
+
+## Iteration 12 - Split the compressed wide route across K
+
+- **Hypothesis:** The M=256 compressed WGMMA path used one K split and underfilled H200; 2/4/8-way split-K might recover occupancy while reducing weight traffic.
+- **Changes:** Added separate escape tables and counters for split variants, tested the variants alongside gemm90 and existing routes, and recorded per-route prepare-time latencies.
+- **Result:** The candidate route sweep found wide split variants far slower than incumbent: qkv_gate M=256 best wide_s4 was 93.09 us vs incumbent 21.22 us; o M=256 wide_s2 was 27.36 us vs 12.19 us; pooler M=256 wide_s2 was 78.66 us vs 29.18 us; unpooler M=256 wide_s2 was 55.55 us vs 27.42 us. In the A/A prepare, o M=256 wide_s8 raised a CUDA illegal-memory-access error; correctness and aggregate timing did not run, so there is no score.
+- **Decision:** Reject the compressed-wide split-K route family for performance and isolate the launch failure before retaining any variant. No official OKC call.
+- **Artifact:** `daytona_full_20261101T190136Z.json` and its paired log.

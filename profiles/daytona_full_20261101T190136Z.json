@@ -1,0 +1,701 @@
+{
+  "correctness": {},
+  "environment": {
+    "capability": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H200",
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0"
+  },
+  "kind": "offboard_daytona_h200_full_benchmark",
+  "notes": [
+    "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Per replay, a 128 MiB read reduction flushes L2; replay overhead uses the archived official per-shape reference.",
+    "Raw replay timings are primary; overhead-subtracted values are a separate projection and are never clamped."
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "prepare_errors": {
+    "aa_control": "AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\nTraceback (most recent call last):\n  File \"/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py\", line 508, in main\n    arm_states[name] = module.prepare(weights)\n                       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/daytona/okc-full-benchmark/submission.route_portfolio.py\", line 6786, in prepare\n    _portfolio_route_tune(weights, state)\n  File \"/home/daytona/okc-full-benchmark/submission.route_portfolio.py\", line 6755, in _portfolio_route_tune\n    torch.sum(flush, dim=0, out=sink)\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n\n"
+  },
+  "prepare_seconds": {
+    "candidate": 25.510658534243703,
+    "control": 23.070388348773122,
+    "incumbent": 163.50803011469543
+  },
+  "scores": {},
+  "selected_choices": {
+    "candidate": [
+      {
+        "layer": "o",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 1,
+        "route": [
+          "rgemv"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 8,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 16,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 128,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 128,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 128,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 256,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 256,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 256,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      }
+    ],
+    "control": [
+      {
+        "layer": "o",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 1,
+        "route": [
+          "rgemv"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 8,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 16,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 128,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 128,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 128,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 256,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 256,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 256,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      }
+    ],
+    "incumbent": [
+      {
+        "layer": "o",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 1,
+        "route": [
+          "rgemv"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 8,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 16,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 128,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 128,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 128,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 256,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 256,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 256,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      }
+    ]
+  },
+  "shapes": [],
+  "source_files": {
+    "aa_control": "submission.route_portfolio.py",
+    "baseline_contract": "baseline.py",
+    "benchmark_harness": "daytona_full_benchmark.py",
+    "benchmark_helpers": "daytona_benchmark_helpers.py",
+    "candidate": "submission.route_portfolio.py",
+    "control": "submission.py",
+    "overhead_reference": "daytona_overhead_reference.json",
+    "reference_oracle": "reference.py",
+    "submission": "submission.py"
+  },
+  "source_hashes": {
+    "aa_control": "ae3f0694b47706e785e82b26c481e122aa73aa4af59af16fbe74472b8b1e6c8b",
+    "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40",
+    "benchmark_harness": "55010d9ecef0551f6a1825dd61d59001f688830f0001d08bafcbee2e45e40bdb",
+    "benchmark_helpers": "960bb7719d3704abeecc5b940c8739d793b5664f1a373d5a82b7e4491f62607a",
+    "candidate": "ae3f0694b47706e785e82b26c481e122aa73aa4af59af16fbe74472b8b1e6c8b",
+    "control": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965",
+    "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36",
+    "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506",
+    "submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965"
+  },
+  "started_utc": "2026-11-01T19:01:50.824582+00:00",
+  "timing_policy": {
+    "clamp_adjusted_timing": false,
+    "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
+    "overhead_adjustment": "separate projection using archived per-shape values",
+    "primary_measurement": "raw CUDA graph replay timing"
+  },
+  "daytona_image": "lmsysorg/sglang@sha256:9611bd4c5624b0e9e17829506188a12f17205f2083de0dd44d6c521733553a50",
+  "flashinfer_installed_by_runner": false
+}

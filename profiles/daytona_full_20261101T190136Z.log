@@ -1,0 +1,72 @@
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "ae3f0694b47706e785e82b26c481e122aa73aa4af59af16fbe74472b8b1e6c8b", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "960bb7719d3704abeecc5b940c8739d793b5664f1a373d5a82b7e4491f62607a", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "55010d9ecef0551f6a1825dd61d59001f688830f0001d08bafcbee2e45e40bdb", "control": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "aa_control": "ae3f0694b47706e785e82b26c481e122aa73aa4af59af16fbe74472b8b1e6c8b"}}
+weights_ready_seconds=0.13
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.03us best=red2 23.14us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.38us best=swz1 20.83us configs=38
+[combo-tune] pooler m=256: incumbent=27.78us best=incumbent 27.78us configs=47
+[combo-tune] unpooler m=256: incumbent=27.58us best=swz4 26.91us configs=51
+prepare_done incumbent: 163.51s
+prepare_start candidate
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.38us best=red6 23.55us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.22us best=swz2 20.77us configs=38
+[combo-tune] pooler m=256: incumbent=28.03us best=swz2 27.42us configs=47
+[combo-tune] unpooler m=256: incumbent=27.30us best=red4 26.85us configs=51
+[portfolio] qkv_gate m=128: incumbent=18.08us best=gqx 17.79us candidates=6 routes=incumbent:18.08,gqx:17.79,gemm:22.37,wide:47.94,torchT:20.96,torch:21.18
+[portfolio] pooler m=128: incumbent=24.03us best=incumbent 24.03us candidates=7 routes=incumbent:24.03,gq:24.86,gqx:26.21,gemm:28.26,wide:68.64,torchT:26.91,torch:29.25
+[portfolio] qkv_gate m=256: incumbent=21.22us best=incumbent 21.22us candidates=9 routes=incumbent:21.22,gqx:32.80,gemm:28.42,wide:113.82,wide_s2:120.38,wide_s4:93.09,wide_s8:93.63,torchT:24.42,torch:23.23
+[portfolio] o m=128: incumbent=10.69us best=incumbent 10.69us candidates=7 routes=incumbent:10.69,gq:15.39,gqx:16.03,gemm:18.08,wide:22.11,torchT:10.82,torch:10.72
+[portfolio] o m=256: incumbent=12.19us best=incumbent 12.19us candidates=10 routes=incumbent:12.19,gq:21.63,gqx:22.72,gemm:26.11,wide:31.90,wide_s2:27.36,wide_s4:45.47,wide_s8:69.31,torchT:12.51,torch:12.70
+[portfolio] pooler m=256: incumbent=29.18us best=incumbent 29.18us candidates=10 routes=incumbent:29.18,gq:33.95,gqx:45.44,gemm:36.45,wide:132.03,wide_s2:78.66,wide_s4:89.06,wide_s8:109.18,torchT:33.63,torch:34.24
+[portfolio] unpooler m=128: incumbent=22.85us best=incumbent 22.85us candidates=7 routes=incumbent:22.85,gq:27.42,gqx:32.70,gemm:31.04,wide:58.98,torchT:22.85,torch:24.86
+[portfolio] unpooler m=256: incumbent=27.42us best=incumbent 27.42us candidates=10 routes=incumbent:27.42,gq:38.72,gqx:49.63,gemm:41.31,wide:85.31,wide_s2:55.55,wide_s4:77.86,wide_s8:105.09,torchT:28.26,torch:29.06
+prepare_done candidate: 25.51s
+prepare_start control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.65us best=incumbent 23.65us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.15us best=red3 20.67us configs=38
+[combo-tune] pooler m=256: incumbent=27.84us best=incumbent 27.84us configs=47
+[combo-tune] unpooler m=256: incumbent=27.33us best=incumbent 27.33us configs=51
+prepare_done control: 23.07s
+prepare_start aa_control
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.64us best=red6 23.97us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.41us best=swz3 20.86us configs=38
+[combo-tune] pooler m=256: incumbent=28.32us best=swz1 27.68us configs=47
+[combo-tune] unpooler m=256: incumbent=27.52us best=incumbent 27.52us configs=51
+[portfolio] qkv_gate m=128: incumbent=18.75us best=gqx 18.08us candidates=6 routes=incumbent:18.75,gqx:18.08,gemm:22.27,wide:47.90,torchT:20.99,torch:21.06
+[portfolio] pooler m=128: incumbent=24.67us best=incumbent 24.67us candidates=7 routes=incumbent:24.67,gq:25.50,gqx:26.50,gemm:28.19,wide:69.02,torchT:27.10,torch:29.79
+[portfolio] qkv_gate m=256: incumbent=21.76us best=incumbent 21.76us candidates=9 routes=incumbent:21.76,gqx:32.67,gemm:28.74,wide:114.50,wide_s2:120.58,wide_s4:93.73,wide_s8:94.62,torchT:24.80,torch:23.55
+[portfolio] o m=128: incumbent=10.91us best=incumbent 10.91us candidates=7 routes=incumbent:10.91,gq:15.97,gqx:16.16,gemm:18.08,wide:22.34,torchT:10.75,torch:10.88
+[portfolio] o m=256: skipped wide_s8: AcceleratorError
+[portfolio] o m=256: skipped torchT: RuntimeError
+[portfolio] o m=256: skipped torch: RuntimeError
+prepare_failed aa_control: AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[W1101 19:05:47.066334210 CUDAEvent.h:57] Warning: CUDA warning: an illegal memory access was encountered (function ~CUDAEvent)
+[W1101 19:05:47.066354377 CUDAEvent.h:57] Warning: CUDA warning: an illegal memory access was encountered (function ~CUDAEvent)
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+correctness_start incumbent
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 974, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 575, in main
+    results = run_correctness(name, arms[name], arm_states[name], weights, output,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 265, in run_correctness
+    data = reference.generate_input(m, layer, seed=seed, dist=dist, device="cuda")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/reference.py", line 54, in generate_input
+    gen = torch.Generator(device=device).manual_seed(seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.

@@ -293,6 +293,9 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
             right_treatments.get("dispatch_treatments", {})
             or left_treatments.get("dispatch_treatments", {})
         )
+        declared_dispatch_side = (
+            "right" if right_treatments.get("dispatch_treatments") else "left"
+        )
 
     def is_declared_difference(difference):
         path = difference["path"]
@@ -362,12 +365,22 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
                                             ("GQX_CONFIGS", "gqx")):
                         prefix = selector_root + selector + "."
                         if path.startswith(prefix):
-                            key = path[len(prefix):].split(".", 1)[0].split("[", 1)[0]
-                            config = portfolio_config(key)
+                            selector_path = path[len(prefix):].split(".", 1)[0]
+                            selector_key = selector_path
+                            element_index = None
+                            if selector_path.endswith("]") and "[" in selector_path:
+                                selector_key, index_text = selector_path[:-1].rsplit("[", 1)
+                                if index_text.isdigit():
+                                    element_index = int(index_text)
+                            config = portfolio_config(selector_key)
                             expected = config.get(field) if config else None
-                            return (isinstance(expected, (list, tuple))
-                                    and expected in (difference.get("left"),
-                                                     difference.get("right")))
+                            if not isinstance(expected, (list, tuple)):
+                                return False
+                            declared_value = difference.get(declared_dispatch_side)
+                            if element_index is not None:
+                                return (element_index < len(expected)
+                                        and expected[element_index] == declared_value)
+                            return expected == declared_value
 
                     for selector_path in (
                             selector_root + "TORCHT_LAYERS",

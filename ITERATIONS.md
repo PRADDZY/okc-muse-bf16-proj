@@ -194,3 +194,48 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Final Daytona run completed on the pinned H200 image. Candidate and shared-state A/A passed 39/39 correctness cases; all 30 scored route attestations passed; manifest and timing gates passed. Raw six-load score: candidate **1.478087x** (95% bootstrap [1.475300, 1.480578]); A/A **1.482381x** ([1.479509, 1.485064]). Paired candidate/A-A ratio **0.997180** (95% [0.996013, 0.999152]); the configured A/A noise gate passed.
 - The incumbent again failed only O M=128 with `custom olayer launch failed: 1`, so there is no same-run candidate/incumbent paired comparison. The previous H200 session's incumbent raw score was 1.450227x; the new candidate is about 1.9% higher across sessions, but this is not a paired confirmation and cannot promote the route table. The adjusted score is only a diagnostic projection; raw graph timing is primary.
 - Decision: keep the pinned composite as a promising comparison source, not a promoted OKC candidate. No official check or submission. Per user instruction, stop Daytona runs after this result. Artifacts: `profiles/daytona_full_20261101T194133Z.json`/`.log` (first run, candidate passed but timing initially gated by incumbent) and `profiles/daytona_full_20261101T194805Z.json`/`.log` (timed candidate/A-A result).
+
+
+## Iteration 16: Isolate public O-layer extension symbols; paired public-composite rerun
+- **Parent / mechanism:** protected `submission.py` SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`; public composite commit `8e30e1be994db4310794b8d04e90d18d895deb84`. Hypothesis: co-loaded incumbent/public extensions interposed generic O128 symbols (`ol_map`, `ol_launch_t`, `ol_projection`, `ol_launch`), causing the earlier incumbent O128 launch failure.
+- **Change:** candidate adapter privately prefixes these identifiers in only the public O-layer extension at compile time and aliases the binding back for its unchanged wrapper. The checked-in competitor source remains byte-identical to its pinned SHA.
+- **Daytona:** H200 sandbox `fe4afc97-0aac-49f9-add8-af210046a874`; full 39-case correctness and all 30 scored-route attestations passed for candidate and A/A. Incumbent also passed all 39 cases, unlike the prior co-load run. Dispatch manifest and timing gates passed. Sandbox deleted; `daytona list` empty.
+- **Raw paired result:** candidate/incumbent six-load ratio `1.019966` (+1.997%), 95% CI `[1.018617, 1.021826]`. Candidate/A-A ratio `0.996228`, 95% CI `[0.994905, 0.998063]`, narrowly outside the predeclared `[0.995,1.005]` equivalence gate. Therefore the incumbent comparison is classified inconclusive despite its positive interval; do not promote. Candidate raw six-load speedup vs SGLang contract adapter `1.476017x`; incumbent `1.444750x`; A/A `1.482344x`. The A/A result is the key reason this run is not yet a valid promotion.
+- **Per-shape lead:** at M=128, candidate estimated latency vs incumbent: QKV `14.620 vs 16.468 us`, pooler `19.726 vs 23.414 us`, unpooler `19.840 vs 22.229 us`. These correspond to large per-shape wins but require an A/A-clean repeat.
+- **Decision:** keep candidate variant; repeat in a fresh H200 session with the same source/config to test the A/A noise gate. No official OKC call. Artifact `profiles/daytona_full_20261101T210407Z.json` and `.log`.
+
+
+## Iteration 17: Fresh-session repeat and standalone packaging
+- **Repeat:** same H200 full run, same pinned image and unchanged namespaced adapter. Candidate and incumbent and A/A all passed 39 correctness cases; 30 route attestations and timing gates passed; sandbox removed. Artifact `profiles/daytona_full_20261101T211140Z.json` and `.log`.
+- **Raw paired candidate/incumbent:** `1.017825x` (+1.783%), 95% CI `[1.016182, 1.019475]`; same-session standalone raw scores candidate `1.480442x`, incumbent `1.453193x`, A/A `1.485979x`. Candidate/A-A `0.995590`, 95% CI `[0.993699, 0.997086]`, again narrowly misses the `[0.995,1.005]` gate. Candidate and A/A reuse the exact prepared module/state; scored route manifests match. Treat the recurring same-direction offset as a benchmark arm/capture-order diagnostic; retain the direct paired gain as promising, but not authority-promoted.
+- **Packaging action:** generated `submission.keell0renz_standalone.py` from the pinned public source with only (1) prefixing the known generic O-layer extension identifiers to avoid incumbent co-load symbol clashes and (2) disabling V6 searches over non-scored token counts. The file is standalone and carries the required OKC problem tag. Public source, attribution, and licenses remain preserved separately. This exact file has not yet been benchmarked.
+- **Decision:** run the standalone artifact through full Daytona correctness and paired timing. No official OKC call.
+
+
+## Iteration 18: Standalone public-source candidate validation
+- **Candidate:** `submission.keell0renz_standalone.py`, single-file derivative of the pinned public implementation; SHA-256 `12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523`. O-layer C++ identifiers are prefixed; V6 non-scored tuning is disabled.
+- **Daytona:** sandbox `4e1c42f9-2863-49a7-bd8e-0c354c895132`, pinned H200 image, deleted after full run. Candidate, incumbent, and independently prepared A/A each passed 39 correctness cases; dispatch manifest and full 30-shape timing gates passed. Artifact `profiles/daytona_full_20261101T211929Z.json` and `.log`.
+- **Result:** raw candidate six-load score `1.478976x`, incumbent `1.448812x`, A/A `1.483509x`. Direct candidate/incumbent ratio `1.020954x` (+2.095%), 95% CI `[1.019006,1.022411]`, classified `candidate_gain`. Candidate/A-A ratio `0.996987`, 95% CI `[0.995142,0.998163]`, passed the A/A gate. This is an off-board Daytona result, not an official score.
+- **Route-screen observation:** candidate beat incumbent materially on QKV M128 (~11.3% latency), pooler M128 (~17.7%), unpooler M128 (~9.9%), and QKV M32 (~4.6%). An alternate s4 unpooler M128 schedule appeared faster in one preparation but not the repeated preparation, so it remains a one-change test.
+- **Decision:** keep the standalone candidate as the current measured lead; test `submission.klnz_unpool_s4p.py`, changing only unpooler M128 from `d2s5hzwP` to `s4s5hzwP`. No official OKC call.
+
+
+## Iteration 19: Alternate M=128 unpooler screen (not accepted)
+- **Change:** standalone candidate changed only M=128 unpooler forced plan from `d2s5hzwP` to `s4s5hzwP`.
+- **Daytona:** H200 sandbox deleted; candidate, incumbent, and A/A correctness passed all 39 cases; dispatch/timing gates passed. Artifact `profiles/daytona_full_20261101T212539Z.json` and `.log`.
+- **Result:** candidate raw six-load score `1.472526x`, incumbent `1.442244x`; paired ratio `1.020588x` (+2.059%), 95% CI `[1.018689,1.022292]`. Candidate/A-A `0.995509`, CI `[0.993599,0.996805]`, failed. This does not isolate the route change from the prior standalone because no same-session control arm was included.
+- **Decision:** variant remains unproven; next run directly compares it with the original standalone using `--control`.
+
+
+## Iteration 20: Direct M=128 unpooler s4-with-P comparison (rejected)
+- **Candidate/control:** alternate `s4s5hzwP` vs original `d2s5hzwP` in the same H200 session.
+- **Daytona:** both passed all 39 correctness cases; incumbent also passed. Artifact `profiles/daytona_full_20261101T213055Z.json` and `.log`; sandbox deleted.
+- **Result:** variant/control raw paired ratio `0.993505` (variant ~0.65% slower), 95% CI `[0.992235,0.995239]`; candidate raw score `1.473284x`, control `1.481833x`. Candidate/A-A gate failed (`0.993733`, CI `[0.992429,0.995461]`), so no promotion. M=128 unpooler median was effectively tied (`19.903 vs 19.886 us`).
+- **Decision:** reject s4-with-P and test the distinct s4 no-P variant directly; keep original d2-with-P as winner unless that direct run shows a stable improvement.
+
+
+## Iteration 21: Direct M=128 unpooler s4 no-P comparison (rejected)
+- **Candidate/control:** `s4s5hzw` vs `d2s5hzwP` in one H200 session.
+- **Daytona:** candidate, control, A/A, and incumbent passed all 39 correctness cases. Artifact `profiles/daytona_full_20261101T213633Z.json` and `.log`; sandbox deleted.
+- **Result:** candidate/control raw paired ratio `0.995184` (~0.48% slower), 95% CI `[0.993640,0.996954]`; candidate six-load score `1.479976x`, control `1.487256x`. M=128 unpooler `20.057 us` vs `19.892 us` control. Candidate/A-A gate failed; no promotion.
+- **Decision:** reject both tested s4 variants. Keep `submission.keell0renz_standalone.py` with `d2s5hzwP` at M=128 for all three projection layers as the measured candidate. No official OKC call.

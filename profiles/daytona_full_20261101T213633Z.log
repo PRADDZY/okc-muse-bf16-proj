@@ -1,0 +1,824 @@
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "7651454f52449938b9e26c1cac9fdc115d17c7b278a6018b8b3a64e99e8ac038", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "d27dc570132c5bd8665a42ab3820615c753110a14c42e4c5f4c5b78fb9f025b2", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "f37b4d0d163744aab32bd148f07419bd4dddcaf733e6896bdab514e09cf5ab09", "control": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523", "aa_control": "7651454f52449938b9e26c1cac9fdc115d17c7b278a6018b8b3a64e99e8ac038"}}
+weights_ready_seconds=0.14
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=24.61us best=red1 23.26us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.12us best=red4 20.74us configs=38
+[combo-tune] pooler m=256: incumbent=27.84us best=incumbent 27.84us configs=47
+[combo-tune] unpooler m=256: incumbent=27.30us best=swz2 26.69us configs=51
+prepare_done incumbent: 163.39s
+prepare_start candidate
+RT12 off: RT12 disabled
+PREP rq thread started at 3s
+PREP rq32 thread started at 3s
+BUILD pw57_flush 39.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   13.54 us   0.47 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.82 us   1.08 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   12.48 us   1.34 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.58 us   1.96 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.20 us two_node 4.35 us overhead 2.05 us
+PREP flush+fixed done at 44s
+lt qkv_gate m128 heur 20128.00 best 0:66.80.1.0.0.2.35.0.5 18560.00 (617 tried, 2.5s)
+lt pooler m128 heur 28064.00 best 3:66.15.1.0.0.4.35.0.5 23072.00 (1052 tried, 5.5s)
+lt unpooler m128 heur 22784.00 best 2:66.18.1.0.0.6.35.0.5 21664.00 (739 tried, 7.5s)
+gv qkv_gate m8 v12 12736.00 best 1.1.1.2.16.8.1.1.2.1 7635.03 (ref 1.1.1.2.16.8.1.1.2.1 7635.03)
+  v12:12736.00 1.1.1.2.16.8.1.1.2.1:7635.03 1.1.2.1.8.16.1.1.0.1:8998.52 1.1.1.1.16.8.1.1.2.8193:8397.99 1.1.2.1.4.16.2.1.0.0:9934.64 1.1.2.1.4.16.2.1.0.1:10160.49 1.1.2.1.4.8.4.1.0.1:13760.52
+gv qkv_gate m32 v12 13472.00 best v12 13472.00 (ref v12 13472.00)
+  v12:13472.00 1.4.2.1.8.16.1.1.2.0:13862.95 1.4.2.1.8.16.1.1.2.1:13545.89 1.4.2.1.4.16.2.1.2.0:13737.62 1.4.2.1.4.16.2.1.2.1:13527.93 1.4.2.2.4.16.2.1.2.1:15874.05 1.4.1.1.4.8.4.1.2.0:18738.67 1.4.1.1.4.8.4.1.2.1:17213.93 1.4.2.1.4.8.4.1.2.1:18372.67 1.4.1.1.4.16.2.1.2.1:13440.58
+gv o m8 v12 5440.00 best 1.1.2.1.8.2.1.1.0.1 4046.14 (ref 1.1.2.1.8.2.1.1.0.1 4046.14)
+  v12:5440.00 1.1.2.1.8.2.1.1.0.1:4046.14 1.1.2.1.8.2.1.1.0.0:4563.45 1.1.2.2.4.4.1.1.0.1:4789.54 1.1.2.1.4.4.1.1.0.1:5170.59
+gv o m16 v12 5760.00 best 1.2.2.1.8.2.1.1.0.1 4175.26 (ref 1.2.2.1.8.2.1.1.0.1 4175.26)
+  v12:5760.00 1.2.2.1.8.2.1.1.0.1:4175.26 1.2.2.1.8.2.1.1.0.0:4445.35 1.2.2.1.8.2.1.1.2.1:6104.86 1.2.2.2.4.4.1.1.0.1:5081.05 1.2.2.2.4.4.1.1.2.1:4936.51 1.2.1.1.4.4.1.1.2.1:4867.65
+gv pooler m8 v12 19232.00 best 1.1.1.2.16.8.1.1.0.3 12095.10 (ref 1.1.1.2.16.8.1.1.0.3 12095.10)
+  v12:19232.00 1.1.1.2.16.8.1.1.0.3:12095.10 1.1.2.2.8.16.1.1.0.1:12959.53 1.1.2.2.8.16.1.1.0.0:13162.92 1.1.2.1.8.16.1.1.0.1:13095.47
+gv pooler m16 v12 19520.00 best 1.2.2.2.8.16.1.1.0.1 11801.71 (ref 1.2.2.2.8.16.1.1.0.1 11801.71)
+  v12:19520.00 1.2.2.2.8.16.1.1.0.1:11801.71 1.2.2.2.8.16.1.1.0.0:13285.04 1.2.2.1.8.16.1.1.2.1:13816.48 1.2.2.1.8.16.1.1.0.1:16470.79
+gv unpooler m8 v12 6112.00 best 1.1.2.1.16.4.1.1.0.1 2640.75 (ref 1.1.2.1.16.4.1.1.0.1 2640.75)
+  v12:6112.00 1.1.2.1.16.4.1.1.0.1:2640.75 1.1.2.1.16.4.1.1.0.0:3568.88 1.1.2.1.8.2.4.1.0.1:4670.28 1.1.2.1.8.4.2.1.0.1:5002.23 1.1.2.1.16.4.1.1.2.1:3303.05
+PREP r6 done in 72s
+PREP rq thread ready at 49s (bake starts at 72s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.07 at 72s
+BAKE pooler m=128 rq:d2s5hze 20.67 (ratio 1.1300 vs r6 23.07) at 72s
+BAKE pooler m=128 rq:d2s5hzwP 20.13 (ratio 1.0525 vs rq:d2s5hze 20.67) at 72s
+BAKE pooler m=128 rq:s4s5hzw 19.71 (ratio 1.0749 vs rq:d2s5hze 20.67) at 72s
+BAKE pooler m=128 rq:s4s5hzeEH 21.16 (ratio 1.0116 vs rq:d2s5hze 20.67) at 72s
+BAKE pooler m=128 rq:d2s6hze 20.84 (ratio 1.0135 vs rq:d2s5hze 20.67) at 72s
+PICK pooler m=128 rq:s4s5hzw 19.23 (ref rq:d2s5hze 20.67)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0525)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.08 at 72s
+BAKE qkv_gate m=128 rq:d2s5hze 14.65 (ratio 1.2320 vs r6 18.08) at 72s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.84 (ratio 1.0287 vs rq:d2s5hze 14.65) at 72s
+BAKE qkv_gate m=128 rq:s4s5hzw 14.77 (ratio 1.0359 vs rq:d2s5hze 14.65) at 72s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.64 (ratio 0.9905 vs rq:d2s5hze 14.65) at 72s
+BAKE qkv_gate m=128 rq:d2s6hze 16.00 (ratio 0.9643 vs rq:d2s5hze 14.65) at 72s
+PICK qkv_gate m=128 rq:s4s5hzw 14.14 (ref rq:d2s5hze 14.65)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0287)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.47 at 72s
+BAKE unpooler m=128 rq:d2s5hze 20.26 (ratio 1.0774 vs r6 21.47) at 72s
+BAKE unpooler m=128 rq:d2s5hzwP 20.16 (ratio 1.0224 vs rq:d2s5hze 20.26) at 72s
+BAKE unpooler m=128 rq:s4s5hzw 19.99 (ratio 1.0311 vs rq:d2s5hze 20.26) at 72s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.20 (ratio 0.9768 vs rq:d2s5hze 20.26) at 72s
+BAKE unpooler m=128 rq:s4s5hze 20.68 (ratio 1.0060 vs rq:d2s5hze 20.26) at 72s
+BAKE unpooler m=128 rq:d2s6hze 21.10 (ratio 0.9858 vs rq:d2s5hze 20.26) at 72s
+PICK unpooler m=128 rq:s4s5hzw 19.64 (ref rq:d2s5hze 20.26)
+PICK unpooler m=128 rq:s4s5hzw (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0311)
+PREP phase rq done at 72s
+BAKE qkv_gate m=8 r6 12.06 (ref)
+BAKE qkv_gate m=8 q144k16 14.14 (ref r6 12.06)
+PICK qkv_gate m=8 r6 12.06 (ref r6 12.06)
+BAKE unpooler m=8 r6 7.46 (ref)
+BAKE unpooler m=8 uk-s4z 7.42 (ref r6 7.46)
+BAKE unpooler m=8 uk-s4x 7.17 (ref r6 7.46)
+BAKE unpooler m=8 uk-s4w4x 7.42 (ref r6 7.46)
+PICK unpooler m=8 uk-s4x 7.17 (ref uk-s4x 7.17)
+PROBE p1alt unpooler m=8 uk-s4x 7.17 r6=7.33 delta=-0.16
+PREP phase gx done at 72s
+PREP rq32 thread ready at 50s
+PREP rq32 bake starts at 72s
+BAKE pooler m=16 r6 16.83 at 72s
+BAKE pooler m=16 rq:t16s5hze-k4 18.61 (ratio 0.8942 vs r6 16.83) at 72s
+BAKE pooler m=16 rq:t16s4hze-k4 18.60 (ratio 0.9014 vs r6 16.83) at 72s
+BAKE pooler m=16 rq:t16s6hze-k4 18.76 (ratio 0.8852 vs r6 16.83) at 72s
+BAKE pooler m=16 rq:t16s7hze-k4 17.90 (ratio 0.9294 vs r6 16.83) at 72s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.76 (ratio 0.8597 vs r6 16.83) at 73s
+BAKE pooler m=16 rq:h16s5hze2-k5 26.82 (ratio 0.6263 vs r6 16.83) at 73s
+PICK pooler m=16 r6 16.83 (ref r6 16.83)
+BAKE qkv_gate m=32 r6 17.28 at 73s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.36 vs r6 17.28)
+BAKE o m=16 r6 8.51 at 73s
+BAKE o m=16 rq:t16s5hze-k2 9.47 (ratio 0.9089 vs r6 8.51) at 73s
+BAKE o m=16 rq:t16s6hze-k2 9.48 (ratio 0.8941 vs r6 8.51) at 73s
+BAKE o m=16 rq:t16s5ze-k2 8.95 (ratio 0.9479 vs r6 8.51) at 73s
+BAKE o m=16 rq:h16s5hze2-k2 9.34 (ratio 0.8976 vs r6 8.51) at 73s
+PICK o m=16 r6 8.51 (ref r6 8.51)
+PREP phase rq32 done at 73s
+PREP phase router done at 73s
+PREP done in 73s
+[okc] tune qkv_gate m=1: cgemv=12.32 sk2=13.06 torch=17.79 -> cgemv
+[okc] tune o m=1: cgemv=8.54 sk2=8.99 torch=9.95 -> cgemv
+[okc] tune pooler m=1: cgemv=17.12 sk2=17.7 torch=25.44 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.82 sgemv=7.07 sk2=7.9 torch=10.5 -> cgemv
+[okc] tune router m=1: rgemv=6.91 sk2=8.22 torch=18.82 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.67 torch=17.7 -> sk2
+[okc] tune unpooler m=16: sk2=17.44 torch=21.92 -> sk2
+[okc] tune o m=32: sk2=9.02 torch=9.79 -> sk2
+[okc] tune pooler m=32: sk2=18.4 torch=25.7 -> sk2
+[okc] tune unpooler m=32: sk2=18.37 torch=22.3 -> sk2
+[okc] tune router m=128: rk=9.38 wide=12.03 gemm=13.28 torch=21.02 -> rk
+[okc] tune router m=256: rk=10.24 wide=13.06 gemm=16.93 torch=21.7 -> rk
+[okc] disabled: []
+prepare_done candidate: 70.35s
+prepare_start control
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   12.70 us   0.50 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.86 us   1.08 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   12.86 us   1.30 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.48 us   1.98 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.12 us two_node 4.13 us overhead 2.11 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 20096.00 best 0:66.92.1.0.0.0.35.0.5 17952.00 (1154 tried, 2.2s)
+lt pooler m128 heur 28608.00 best 2:66.15.1.0.0.6.35.0.5 22784.00 (1198 tried, 5.2s)
+lt unpooler m128 heur 22624.00 best 3:66.18.1.0.0.0.35.0.2 21568.00 (947 tried, 7.4s)
+gv qkv_gate m8 v12 13408.00 best 1.1.1.2.16.8.1.1.2.1 7523.18 (ref 1.1.1.2.16.8.1.1.2.1 7523.18)
+  v12:13408.00 1.1.1.2.16.8.1.1.2.1:7523.18 1.1.2.1.8.16.1.1.0.1:9544.49 1.1.1.1.16.8.1.1.2.8193:8393.17 1.1.2.1.4.16.2.1.0.0:10401.85 1.1.2.1.4.16.2.1.0.1:9965.83 1.1.2.1.4.8.4.1.0.1:13740.76
+gv qkv_gate m32 v12 13568.00 best 1.4.1.1.4.16.2.1.2.1 12607.80 (ref v12 13568.00)
+  v12:13568.00 1.4.2.1.8.16.1.1.2.0:13666.80 1.4.2.1.8.16.1.1.2.1:13511.91 1.4.2.1.4.16.2.1.2.0:13921.15 1.4.2.1.4.16.2.1.2.1:14587.00 1.4.2.2.4.16.2.1.2.1:15278.60 1.4.1.1.4.8.4.1.2.0:17804.62 1.4.1.1.4.8.4.1.2.1:18081.23 1.4.2.1.4.8.4.1.2.1:19260.03 1.4.1.1.4.16.2.1.2.1:12607.80
+gv o m8 v12 5536.00 best 1.1.2.1.8.2.1.1.0.1 3576.81 (ref 1.1.2.1.8.2.1.1.0.1 3576.81)
+  v12:5536.00 1.1.2.1.8.2.1.1.0.1:3576.81 1.1.2.1.8.2.1.1.0.0:4651.71 1.1.2.2.4.4.1.1.0.1:4208.60 1.1.2.1.4.4.1.1.0.1:5031.46
+gv o m16 v12 5664.00 best 1.2.2.1.8.2.1.1.0.1 3676.13 (ref 1.2.2.1.8.2.1.1.0.1 3676.13)
+  v12:5664.00 1.2.2.1.8.2.1.1.0.1:3676.13 1.2.2.1.8.2.1.1.0.0:4939.94 1.2.2.1.8.2.1.1.2.1:6533.65 1.2.2.2.4.4.1.1.0.1:5286.41 1.2.2.2.4.4.1.1.2.1:5030.58 1.2.1.1.4.4.1.1.2.1:5015.36
+gv pooler m8 v12 19360.00 best 1.1.1.2.16.8.1.1.0.3 12216.30 (ref 1.1.1.2.16.8.1.1.0.3 12216.30)
+  v12:19360.00 1.1.1.2.16.8.1.1.0.3:12216.30 1.1.2.2.8.16.1.1.0.1:13363.41 1.1.2.2.8.16.1.1.0.0:14092.08 1.1.2.1.8.16.1.1.0.1:13394.05
+gv pooler m16 v12 19840.00 best 1.2.2.2.8.16.1.1.0.1 13058.89 (ref 1.2.2.2.8.16.1.1.0.1 13058.89)
+  v12:19840.00 1.2.2.2.8.16.1.1.0.1:13058.89 1.2.2.2.8.16.1.1.0.0:13625.81 1.2.2.1.8.16.1.1.2.1:14109.74 1.2.2.1.8.16.1.1.0.1:17015.70
+gv unpooler m8 v12 6368.00 best 1.1.2.1.16.4.1.1.0.1 2967.29 (ref 1.1.2.1.16.4.1.1.0.1 2967.29)
+  v12:6368.00 1.1.2.1.16.4.1.1.0.1:2967.29 1.1.2.1.16.4.1.1.0.0:3405.81 1.1.2.1.8.2.4.1.0.1:4496.97 1.1.2.1.8.4.2.1.0.1:5841.83 1.1.2.1.16.4.1.1.2.1:3537.29
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.65 at 8s
+BAKE pooler m=128 rq:d2s5hze 20.44 (ratio 1.1600 vs r6 23.65) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 20.13 (ratio 1.0442 vs rq:d2s5hze 20.44) at 8s
+BAKE pooler m=128 rq:s4s5hzw 20.39 (ratio 1.0297 vs rq:d2s5hze 20.44) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.23 (ratio 0.9886 vs rq:d2s5hze 20.44) at 8s
+BAKE pooler m=128 rq:d2s6hze 21.24 (ratio 0.9930 vs rq:d2s5hze 20.44) at 8s
+PICK pooler m=128 rq:d2s5hzwP 19.58 (ref rq:d2s5hze 20.44)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0442)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.14 at 8s
+BAKE qkv_gate m=128 rq:d2s5hze 14.22 (ratio 1.2871 vs r6 18.14) at 8s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.57 (ratio 1.0387 vs rq:d2s5hze 14.22) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzw 15.15 (ratio 1.0162 vs rq:d2s5hze 14.22) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 14.94 (ratio 1.0149 vs rq:d2s5hze 14.22) at 8s
+BAKE qkv_gate m=128 rq:d2s6hze 15.61 (ratio 0.9964 vs rq:d2s5hze 14.22) at 8s
+PICK qkv_gate m=128 rq:d2s5hzwP 13.69 (ref rq:d2s5hze 14.22)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0387)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.34 at 8s
+BAKE unpooler m=128 rq:d2s5hze 20.44 (ratio 1.0584 vs r6 21.34) at 8s
+BAKE unpooler m=128 rq:d2s5hzwP 19.75 (ratio 1.0451 vs rq:d2s5hze 20.44) at 8s
+BAKE unpooler m=128 rq:s4s5hzw 20.19 (ratio 1.0113 vs rq:d2s5hze 20.44) at 8s
+BAKE unpooler m=128 rq:s4s5hzeEH 19.99 (ratio 1.0296 vs rq:d2s5hze 20.44) at 8s
+BAKE unpooler m=128 rq:s4s5hze 21.00 (ratio 0.9782 vs rq:d2s5hze 20.44) at 8s
+BAKE unpooler m=128 rq:d2s6hze 20.86 (ratio 0.9940 vs rq:d2s5hze 20.44) at 8s
+PICK unpooler m=128 rq:d2s5hzwP 19.56 (ref rq:d2s5hze 20.44)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0451)
+PREP phase rq done at 8s
+BAKE qkv_gate m=8 r6 12.00 (ref)
+BAKE qkv_gate m=8 q144k16 14.14 (ref r6 12.00)
+PICK qkv_gate m=8 r6 12.00 (ref r6 12.00)
+BAKE unpooler m=8 r6 7.23 (ref)
+BAKE unpooler m=8 uk-s4z 7.26 (ref r6 7.23)
+BAKE unpooler m=8 uk-s4x 6.98 (ref r6 7.23)
+BAKE unpooler m=8 uk-s4w4x 7.26 (ref r6 7.23)
+PICK unpooler m=8 uk-s4x 6.98 (ref uk-s4x 6.98)
+PROBE p1alt unpooler m=8 uk-s4x 6.98 r6=7.39 delta=-0.42
+PREP phase gx done at 8s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 8s
+BAKE pooler m=16 r6 16.86 at 8s
+BAKE pooler m=16 rq:t16s5hze-k4 18.06 (ratio 0.9320 vs r6 16.86) at 8s
+BAKE pooler m=16 rq:t16s4hze-k4 18.51 (ratio 0.9112 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 17.72 (ratio 0.9407 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 18.14 (ratio 0.9260 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.68 (ratio 0.8551 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k5 27.64 (ratio 0.6079 vs r6 16.86) at 9s
+PICK pooler m=16 r6 16.86 (ref r6 16.86)
+BAKE qkv_gate m=32 r6 17.02 at 9s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.17 vs r6 17.02)
+BAKE o m=16 r6 8.26 at 9s
+BAKE o m=16 rq:t16s5hze-k2 9.15 (ratio 0.8918 vs r6 8.26) at 9s
+BAKE o m=16 rq:t16s6hze-k2 9.63 (ratio 0.8539 vs r6 8.26) at 9s
+BAKE o m=16 rq:t16s5ze-k2 9.07 (ratio 0.9175 vs r6 8.26) at 9s
+BAKE o m=16 rq:h16s5hze2-k2 9.25 (ratio 0.8925 vs r6 8.26) at 9s
+PICK o m=16 r6 8.26 (ref r6 8.26)
+PREP phase rq32 done at 9s
+PREP phase router done at 9s
+PREP done in 9s
+[okc] tune qkv_gate m=1: cgemv=12.22 sk2=13.02 torch=17.92 -> cgemv
+[okc] tune o m=1: cgemv=8.51 sk2=8.9 torch=10.02 -> cgemv
+[okc] tune pooler m=1: cgemv=17.12 sk2=17.63 torch=24.67 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.72 sgemv=7.07 sk2=7.55 torch=10.43 -> cgemv
+[okc] tune router m=1: rgemv=6.91 sk2=8.26 torch=19.3 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.8 torch=17.76 -> sk2
+[okc] tune unpooler m=16: sk2=17.54 torch=22.34 -> sk2
+[okc] tune o m=32: sk2=9.09 torch=9.98 -> sk2
+[okc] tune pooler m=32: sk2=18.37 torch=25.44 -> sk2
+[okc] tune unpooler m=32: sk2=18.34 torch=22.21 -> sk2
+[okc] tune router m=128: rk=9.31 wide=11.97 gemm=12.99 torch=20.64 -> rk
+[okc] tune router m=256: rk=10.18 wide=13.02 gemm=16.93 torch=22.24 -> rk
+[okc] disabled: []
+prepare_done control: 9.10s
+prepare_start aa_control
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   13.18 us   0.48 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.89 us   1.07 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   13.22 us   1.27 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.48 us   1.98 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.28 us two_node 4.61 us overhead 1.95 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 20000.00 best 0:66.92.1.0.0.2.35.0.5 18016.00 (1144 tried, 2.2s)
+lt pooler m128 heur 28160.00 best 2:66.15.1.0.0.4.35.0.5 22656.00 (1198 tried, 5.2s)
+lt unpooler m128 heur 23008.00 best 3:66.18.1.0.0.4.35.0.2 21280.00 (953 tried, 7.4s)
+gv qkv_gate m8 v12 13568.00 best 1.1.1.2.16.8.1.1.2.1 7631.73 (ref 1.1.1.2.16.8.1.1.2.1 7631.73)
+  v12:13568.00 1.1.1.2.16.8.1.1.2.1:7631.73 1.1.2.1.8.16.1.1.0.1:9288.59 1.1.1.1.16.8.1.1.2.8193:8331.29 1.1.2.1.4.16.2.1.0.0:10519.65 1.1.2.1.4.16.2.1.0.1:9982.12 1.1.2.1.4.8.4.1.0.1:12700.72
+gv qkv_gate m32 v12 14144.00 best 1.4.1.1.4.16.2.1.2.1 13113.53 (ref v12 14144.00)
+  v12:14144.00 1.4.2.1.8.16.1.1.2.0:14016.65 1.4.2.1.8.16.1.1.2.1:14040.06 1.4.2.1.4.16.2.1.2.0:13759.37 1.4.2.1.4.16.2.1.2.1:13797.27 1.4.2.2.4.16.2.1.2.1:15401.55 1.4.1.1.4.8.4.1.2.0:17263.31 1.4.1.1.4.8.4.1.2.1:18627.45 1.4.2.1.4.8.4.1.2.1:19122.99 1.4.1.1.4.16.2.1.2.1:13113.53
+gv o m8 v12 5696.00 best 1.1.2.1.8.2.1.1.0.1 3986.47 (ref 1.1.2.1.8.2.1.1.0.1 3986.47)
+  v12:5696.00 1.1.2.1.8.2.1.1.0.1:3986.47 1.1.2.1.8.2.1.1.0.0:4763.11 1.1.2.2.4.4.1.1.0.1:5256.42 1.1.2.1.4.4.1.1.0.1:5205.25
+gv o m16 v12 5728.00 best 1.2.2.1.8.2.1.1.0.1 4524.38 (ref 1.2.2.1.8.2.1.1.0.1 4524.38)
+  v12:5728.00 1.2.2.1.8.2.1.1.0.1:4524.38 1.2.2.1.8.2.1.1.0.0:4914.29 1.2.2.1.8.2.1.1.2.1:6775.09 1.2.2.2.4.4.1.1.0.1:4844.22 1.2.2.2.4.4.1.1.2.1:5309.55 1.2.1.1.4.4.1.1.2.1:5114.25
+gv pooler m8 v12 19264.00 best 1.1.1.2.16.8.1.1.0.3 12163.52 (ref 1.1.1.2.16.8.1.1.0.3 12163.52)
+  v12:19264.00 1.1.1.2.16.8.1.1.0.3:12163.52 1.1.2.2.8.16.1.1.0.1:13234.77 1.1.2.2.8.16.1.1.0.0:13523.50 1.1.2.1.8.16.1.1.0.1:13367.22
+gv pooler m16 v12 19616.00 best 1.2.2.2.8.16.1.1.0.1 12469.23 (ref 1.2.2.2.8.16.1.1.0.1 12469.23)
+  v12:19616.00 1.2.2.2.8.16.1.1.0.1:12469.23 1.2.2.2.8.16.1.1.0.0:14083.43 1.2.2.1.8.16.1.1.2.1:14061.12 1.2.2.1.8.16.1.1.0.1:17069.70
+gv unpooler m8 v12 6400.00 best 1.1.2.1.16.4.1.1.0.1 3012.21 (ref 1.1.2.1.16.4.1.1.0.1 3012.21)
+  v12:6400.00 1.1.2.1.16.4.1.1.0.1:3012.21 1.1.2.1.16.4.1.1.0.0:3735.34 1.1.2.1.8.2.4.1.0.1:5014.67 1.1.2.1.8.4.2.1.0.1:5199.33 1.1.2.1.16.4.1.1.2.1:3397.91
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.36 at 8s
+BAKE pooler m=128 rq:d2s5hze 20.91 (ratio 1.1250 vs r6 23.36) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 20.38 (ratio 1.0331 vs rq:d2s5hze 20.91) at 8s
+BAKE pooler m=128 rq:s4s5hzw 19.79 (ratio 1.0671 vs rq:d2s5hze 20.91) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.76 (ratio 0.9662 vs rq:d2s5hze 20.91) at 8s
+BAKE pooler m=128 rq:d2s6hze 21.53 (ratio 0.9735 vs rq:d2s5hze 20.91) at 8s
+PICK pooler m=128 rq:s4s5hzw 19.59 (ref rq:d2s5hze 20.91)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0331)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.18 at 8s
+BAKE qkv_gate m=128 rq:d2s5hze 15.75 (ratio 1.1807 vs r6 18.18) at 8s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.81 (ratio 1.0500 vs rq:d2s5hze 15.75) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzw 15.15 (ratio 1.0246 vs rq:d2s5hze 15.75) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.52 (ratio 0.9895 vs rq:d2s5hze 15.75) at 8s
+BAKE qkv_gate m=128 rq:d2s6hze 15.65 (ratio 0.9816 vs rq:d2s5hze 15.75) at 8s
+PICK qkv_gate m=128 rq:d2s5hzwP 15.00 (ref rq:d2s5hze 15.75)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0500)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.22 at 8s
+BAKE unpooler m=128 rq:d2s5hze 20.08 (ratio 1.0993 vs r6 21.22) at 8s
+BAKE unpooler m=128 rq:d2s5hzwP 20.06 (ratio 1.0354 vs rq:d2s5hze 20.08) at 8s
+BAKE unpooler m=128 rq:s4s5hzw 20.85 (ratio 1.0036 vs rq:d2s5hze 20.08) at 8s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.15 (ratio 0.9806 vs rq:d2s5hze 20.08) at 8s
+BAKE unpooler m=128 rq:s4s5hze 20.61 (ratio 0.9966 vs rq:d2s5hze 20.08) at 8s
+BAKE unpooler m=128 rq:d2s6hze 20.63 (ratio 1.0020 vs rq:d2s5hze 20.08) at 8s
+PICK unpooler m=128 rq:d2s5hzwP 19.40 (ref rq:d2s5hze 20.08)
+PICK unpooler m=128 rq:s4s5hzw (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0036)
+PREP phase rq done at 8s
+BAKE qkv_gate m=8 r6 11.97 (ref)
+BAKE qkv_gate m=8 q144k16 14.08 (ref r6 11.97)
+PICK qkv_gate m=8 r6 11.97 (ref r6 11.97)
+BAKE unpooler m=8 r6 7.30 (ref)
+BAKE unpooler m=8 uk-s4z 7.36 (ref r6 7.30)
+BAKE unpooler m=8 uk-s4x 7.07 (ref r6 7.30)
+BAKE unpooler m=8 uk-s4w4x 7.26 (ref r6 7.30)
+PICK unpooler m=8 uk-s4x 7.07 (ref uk-s4x 7.07)
+PROBE p1alt unpooler m=8 uk-s4x 7.10 r6=7.30 delta=-0.19
+PREP phase gx done at 8s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 8s
+BAKE pooler m=16 r6 17.06 at 8s
+BAKE pooler m=16 rq:t16s5hze-k4 17.80 (ratio 0.9512 vs r6 17.06) at 8s
+BAKE pooler m=16 rq:t16s4hze-k4 18.90 (ratio 0.8840 vs r6 17.06) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 18.36 (ratio 0.9272 vs r6 17.06) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 18.30 (ratio 0.9270 vs r6 17.06) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.86 (ratio 0.8525 vs r6 17.06) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k5 27.90 (ratio 0.6183 vs r6 17.06) at 9s
+PICK pooler m=16 r6 17.06 (ref r6 17.06)
+BAKE qkv_gate m=32 r6 17.06 at 9s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.17 vs r6 17.06)
+BAKE o m=16 r6 8.38 at 9s
+BAKE o m=16 rq:t16s5hze-k2 9.23 (ratio 0.9192 vs r6 8.38) at 9s
+BAKE o m=16 rq:t16s6hze-k2 9.54 (ratio 0.8722 vs r6 8.38) at 9s
+BAKE o m=16 rq:t16s5ze-k2 9.45 (ratio 0.8800 vs r6 8.38) at 9s
+BAKE o m=16 rq:h16s5hze2-k2 9.32 (ratio 0.8860 vs r6 8.38) at 9s
+PICK o m=16 r6 8.38 (ref r6 8.38)
+PREP phase rq32 done at 9s
+PREP phase router done at 9s
+PREP done in 9s
+[okc] tune qkv_gate m=1: cgemv=12.38 sk2=12.93 torch=18.27 -> cgemv
+[okc] tune o m=1: cgemv=8.51 sk2=9.06 torch=10.21 -> cgemv
+[okc] tune pooler m=1: cgemv=17.22 sk2=17.66 torch=25.22 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.94 sgemv=7.14 sk2=7.62 torch=10.46 -> cgemv
+[okc] tune router m=1: rgemv=6.94 sk2=8.22 torch=19.39 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.9 torch=17.89 -> sk2
+[okc] tune unpooler m=16: sk2=17.73 torch=22.27 -> sk2
+[okc] tune o m=32: sk2=9.12 torch=10.02 -> sk2
+[okc] tune pooler m=32: sk2=18.66 torch=25.66 -> sk2
+[okc] tune unpooler m=32: sk2=18.62 torch=22.5 -> sk2
+[okc] tune router m=128: rk=9.57 wide=12.1 gemm=13.31 torch=20.86 -> rk
+[okc] tune router m=256: rk=10.08 wide=13.06 gemm=16.99 torch=22.18 -> rk
+[okc] disabled: []
+prepare_done aa_control: 9.11s
+froze A/A control to candidate dispatch after local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.280e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.819e-06); 30 probe rows exact to 2.9e-06
+correctness_start candidate
+correctness candidate: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness candidate: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness candidate: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness candidate: extended m=5 unpooler: True relative L2 error 3.547e-03 (worst row 3.688e-03)
+correctness candidate: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness candidate: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness candidate: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness candidate: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness candidate: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness candidate: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness candidate: scored m=32 qkv_gate: True relative L2 error 3.992e-03 (worst row 4.362e-03); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness candidate: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 unpooler: True relative L2 error 2.912e-03 (worst row 3.678e-03); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness candidate: scored m=128 qkv_gate: True relative L2 error 4.145e-03 (worst row 4.366e-03); 12 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 pooler: True relative L2 error 3.386e-03 (worst row 3.716e-03); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 router: True relative L2 error 2.657e-06 (worst row 3.058e-06); 20 probe rows exact to 2.6e-06
+correctness candidate: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.815e-06); 30 probe rows exact to 2.9e-06
+correctness_start control
+correctness control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness control: extended m=5 unpooler: True relative L2 error 3.625e-03 (worst row 3.692e-03)
+correctness control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness control: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness control: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness control: scored m=32 qkv_gate: True relative L2 error 3.971e-03 (worst row 4.379e-03); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness control: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness control: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 unpooler: True relative L2 error 2.965e-03 (worst row 3.597e-03); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness control: scored m=128 qkv_gate: True relative L2 error 4.148e-03 (worst row 4.450e-03); 12 probe rows exact to 0.0e+00
+correctness control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness control: scored m=128 pooler: True relative L2 error 3.387e-03 (worst row 3.674e-03); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 router: True relative L2 error 2.657e-06 (worst row 3.060e-06); 20 probe rows exact to 2.6e-06
+correctness control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.815e-06); 30 probe rows exact to 2.9e-06
+correctness_start aa_control
+correctness aa_control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness aa_control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness aa_control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness aa_control: extended m=5 unpooler: True relative L2 error 3.555e-03 (worst row 3.659e-03)
+correctness aa_control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness aa_control: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness aa_control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness aa_control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness aa_control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness aa_control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness aa_control: scored m=32 qkv_gate: True relative L2 error 3.978e-03 (worst row 4.346e-03); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness aa_control: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 unpooler: True relative L2 error 2.935e-03 (worst row 3.638e-03); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness aa_control: scored m=128 qkv_gate: True relative L2 error 4.147e-03 (worst row 4.423e-03); 12 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 pooler: True relative L2 error 3.397e-03 (worst row 3.689e-03); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 router: True relative L2 error 2.656e-06 (worst row 3.058e-06); 20 probe rows exact to 2.6e-06
+correctness aa_control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.816e-06); 30 probe rows exact to 2.9e-06
+dispatch_manifest candidate_vs_aa_control: equal; effective_differences=0; undeclared_differences=0
+capture sglang_contract m=1 qkv_gate set=0
+capture incumbent m=1 qkv_gate set=0
+capture candidate m=1 qkv_gate set=0
+capture control m=1 qkv_gate set=0
+capture aa_control m=1 qkv_gate set=0
+capture sglang_contract m=1 qkv_gate set=1
+capture incumbent m=1 qkv_gate set=1
+capture candidate m=1 qkv_gate set=1
+capture control m=1 qkv_gate set=1
+capture aa_control m=1 qkv_gate set=1
+capture sglang_contract m=1 o set=0
+capture incumbent m=1 o set=0
+capture candidate m=1 o set=0
+capture control m=1 o set=0
+capture aa_control m=1 o set=0
+capture sglang_contract m=1 o set=1
+capture incumbent m=1 o set=1
+capture candidate m=1 o set=1
+capture control m=1 o set=1
+capture aa_control m=1 o set=1
+capture sglang_contract m=1 pooler set=0
+capture incumbent m=1 pooler set=0
+capture candidate m=1 pooler set=0
+capture control m=1 pooler set=0
+capture aa_control m=1 pooler set=0
+capture sglang_contract m=1 pooler set=1
+capture incumbent m=1 pooler set=1
+capture candidate m=1 pooler set=1
+capture control m=1 pooler set=1
+capture aa_control m=1 pooler set=1
+capture sglang_contract m=1 unpooler set=0
+capture incumbent m=1 unpooler set=0
+capture candidate m=1 unpooler set=0
+capture control m=1 unpooler set=0
+capture aa_control m=1 unpooler set=0
+capture sglang_contract m=1 unpooler set=1
+capture incumbent m=1 unpooler set=1
+capture candidate m=1 unpooler set=1
+capture control m=1 unpooler set=1
+capture aa_control m=1 unpooler set=1
+capture sglang_contract m=1 router set=0
+capture incumbent m=1 router set=0
+capture candidate m=1 router set=0
+capture control m=1 router set=0
+capture aa_control m=1 router set=0
+capture sglang_contract m=1 router set=1
+capture incumbent m=1 router set=1
+capture candidate m=1 router set=1
+capture control m=1 router set=1
+capture aa_control m=1 router set=1
+capture sglang_contract m=16 qkv_gate set=0
+capture incumbent m=16 qkv_gate set=0
+capture candidate m=16 qkv_gate set=0
+capture control m=16 qkv_gate set=0
+capture aa_control m=16 qkv_gate set=0
+capture sglang_contract m=16 qkv_gate set=1
+capture incumbent m=16 qkv_gate set=1
+capture candidate m=16 qkv_gate set=1
+capture control m=16 qkv_gate set=1
+capture aa_control m=16 qkv_gate set=1
+capture sglang_contract m=16 o set=0
+capture incumbent m=16 o set=0
+capture candidate m=16 o set=0
+capture control m=16 o set=0
+capture aa_control m=16 o set=0
+capture sglang_contract m=16 o set=1
+capture incumbent m=16 o set=1
+capture candidate m=16 o set=1
+capture control m=16 o set=1
+capture aa_control m=16 o set=1
+capture sglang_contract m=16 pooler set=0
+capture incumbent m=16 pooler set=0
+capture candidate m=16 pooler set=0
+capture control m=16 pooler set=0
+capture aa_control m=16 pooler set=0
+capture sglang_contract m=16 pooler set=1
+capture incumbent m=16 pooler set=1
+capture candidate m=16 pooler set=1
+capture control m=16 pooler set=1
+capture aa_control m=16 pooler set=1
+capture sglang_contract m=16 unpooler set=0
+capture incumbent m=16 unpooler set=0
+capture candidate m=16 unpooler set=0
+capture control m=16 unpooler set=0
+capture aa_control m=16 unpooler set=0
+capture sglang_contract m=16 unpooler set=1
+capture incumbent m=16 unpooler set=1
+capture candidate m=16 unpooler set=1
+capture control m=16 unpooler set=1
+capture aa_control m=16 unpooler set=1
+capture sglang_contract m=16 router set=0
+capture incumbent m=16 router set=0
+capture candidate m=16 router set=0
+capture control m=16 router set=0
+capture aa_control m=16 router set=0
+capture sglang_contract m=16 router set=1
+capture incumbent m=16 router set=1
+capture candidate m=16 router set=1
+capture control m=16 router set=1
+capture aa_control m=16 router set=1
+capture sglang_contract m=32 qkv_gate set=0
+capture incumbent m=32 qkv_gate set=0
+capture candidate m=32 qkv_gate set=0
+capture control m=32 qkv_gate set=0
+capture aa_control m=32 qkv_gate set=0
+capture sglang_contract m=32 qkv_gate set=1
+capture incumbent m=32 qkv_gate set=1
+capture candidate m=32 qkv_gate set=1
+capture control m=32 qkv_gate set=1
+capture aa_control m=32 qkv_gate set=1
+capture sglang_contract m=32 o set=0
+capture incumbent m=32 o set=0
+capture candidate m=32 o set=0
+capture control m=32 o set=0
+capture aa_control m=32 o set=0
+capture sglang_contract m=32 o set=1
+capture incumbent m=32 o set=1
+capture candidate m=32 o set=1
+capture control m=32 o set=1
+capture aa_control m=32 o set=1
+capture sglang_contract m=32 pooler set=0
+capture incumbent m=32 pooler set=0
+capture candidate m=32 pooler set=0
+capture control m=32 pooler set=0
+capture aa_control m=32 pooler set=0
+capture sglang_contract m=32 pooler set=1
+capture incumbent m=32 pooler set=1
+capture candidate m=32 pooler set=1
+capture control m=32 pooler set=1
+capture aa_control m=32 pooler set=1
+capture sglang_contract m=32 unpooler set=0
+capture incumbent m=32 unpooler set=0
+capture candidate m=32 unpooler set=0
+capture control m=32 unpooler set=0
+capture aa_control m=32 unpooler set=0
+capture sglang_contract m=32 unpooler set=1
+capture incumbent m=32 unpooler set=1
+capture candidate m=32 unpooler set=1
+capture control m=32 unpooler set=1
+capture aa_control m=32 unpooler set=1
+capture sglang_contract m=32 router set=0
+capture incumbent m=32 router set=0
+capture candidate m=32 router set=0
+capture control m=32 router set=0
+capture aa_control m=32 router set=0
+capture sglang_contract m=32 router set=1
+capture incumbent m=32 router set=1
+capture candidate m=32 router set=1
+capture control m=32 router set=1
+capture aa_control m=32 router set=1
+capture sglang_contract m=8 qkv_gate set=0
+capture incumbent m=8 qkv_gate set=0
+capture candidate m=8 qkv_gate set=0
+capture control m=8 qkv_gate set=0
+capture aa_control m=8 qkv_gate set=0
+capture sglang_contract m=8 qkv_gate set=1
+capture incumbent m=8 qkv_gate set=1
+capture candidate m=8 qkv_gate set=1
+capture control m=8 qkv_gate set=1
+capture aa_control m=8 qkv_gate set=1
+capture sglang_contract m=8 o set=0
+capture incumbent m=8 o set=0
+capture candidate m=8 o set=0
+capture control m=8 o set=0
+capture aa_control m=8 o set=0
+capture sglang_contract m=8 o set=1
+capture incumbent m=8 o set=1
+capture candidate m=8 o set=1
+capture control m=8 o set=1
+capture aa_control m=8 o set=1
+capture sglang_contract m=8 pooler set=0
+capture incumbent m=8 pooler set=0
+capture candidate m=8 pooler set=0
+capture control m=8 pooler set=0
+capture aa_control m=8 pooler set=0
+capture sglang_contract m=8 pooler set=1
+capture incumbent m=8 pooler set=1
+capture candidate m=8 pooler set=1
+capture control m=8 pooler set=1
+capture aa_control m=8 pooler set=1
+capture sglang_contract m=8 unpooler set=0
+capture incumbent m=8 unpooler set=0
+capture candidate m=8 unpooler set=0
+capture control m=8 unpooler set=0
+capture aa_control m=8 unpooler set=0
+capture sglang_contract m=8 unpooler set=1
+capture incumbent m=8 unpooler set=1
+capture candidate m=8 unpooler set=1
+capture control m=8 unpooler set=1
+capture aa_control m=8 unpooler set=1
+capture sglang_contract m=8 router set=0
+capture incumbent m=8 router set=0
+capture candidate m=8 router set=0
+capture control m=8 router set=0
+capture aa_control m=8 router set=0
+capture sglang_contract m=8 router set=1
+capture incumbent m=8 router set=1
+capture candidate m=8 router set=1
+capture control m=8 router set=1
+capture aa_control m=8 router set=1
+capture sglang_contract m=128 qkv_gate set=0
+capture incumbent m=128 qkv_gate set=0
+capture candidate m=128 qkv_gate set=0
+capture control m=128 qkv_gate set=0
+capture aa_control m=128 qkv_gate set=0
+capture sglang_contract m=128 qkv_gate set=1
+capture incumbent m=128 qkv_gate set=1
+capture candidate m=128 qkv_gate set=1
+capture control m=128 qkv_gate set=1
+capture aa_control m=128 qkv_gate set=1
+capture sglang_contract m=128 o set=0
+capture incumbent m=128 o set=0
+capture candidate m=128 o set=0
+capture control m=128 o set=0
+capture aa_control m=128 o set=0
+capture sglang_contract m=128 o set=1
+capture incumbent m=128 o set=1
+capture candidate m=128 o set=1
+capture control m=128 o set=1
+capture aa_control m=128 o set=1
+capture sglang_contract m=128 pooler set=0
+capture incumbent m=128 pooler set=0
+capture candidate m=128 pooler set=0
+capture control m=128 pooler set=0
+capture aa_control m=128 pooler set=0
+capture sglang_contract m=128 pooler set=1
+capture incumbent m=128 pooler set=1
+capture candidate m=128 pooler set=1
+capture control m=128 pooler set=1
+capture aa_control m=128 pooler set=1
+capture sglang_contract m=128 unpooler set=0
+capture incumbent m=128 unpooler set=0
+capture candidate m=128 unpooler set=0
+capture control m=128 unpooler set=0
+capture aa_control m=128 unpooler set=0
+capture sglang_contract m=128 unpooler set=1
+capture incumbent m=128 unpooler set=1
+capture candidate m=128 unpooler set=1
+capture control m=128 unpooler set=1
+capture aa_control m=128 unpooler set=1
+capture sglang_contract m=128 router set=0
+capture incumbent m=128 router set=0
+capture candidate m=128 router set=0
+capture control m=128 router set=0
+capture aa_control m=128 router set=0
+capture sglang_contract m=128 router set=1
+capture incumbent m=128 router set=1
+capture candidate m=128 router set=1
+capture control m=128 router set=1
+capture aa_control m=128 router set=1
+capture sglang_contract m=256 qkv_gate set=0
+capture incumbent m=256 qkv_gate set=0
+capture candidate m=256 qkv_gate set=0
+capture control m=256 qkv_gate set=0
+capture aa_control m=256 qkv_gate set=0
+capture sglang_contract m=256 qkv_gate set=1
+capture incumbent m=256 qkv_gate set=1
+capture candidate m=256 qkv_gate set=1
+capture control m=256 qkv_gate set=1
+capture aa_control m=256 qkv_gate set=1
+capture sglang_contract m=256 o set=0
+capture incumbent m=256 o set=0
+capture candidate m=256 o set=0
+capture control m=256 o set=0
+capture aa_control m=256 o set=0
+capture sglang_contract m=256 o set=1
+capture incumbent m=256 o set=1
+capture candidate m=256 o set=1
+capture control m=256 o set=1
+capture aa_control m=256 o set=1
+capture sglang_contract m=256 pooler set=0
+capture incumbent m=256 pooler set=0
+capture candidate m=256 pooler set=0
+capture control m=256 pooler set=0
+capture aa_control m=256 pooler set=0
+capture sglang_contract m=256 pooler set=1
+capture incumbent m=256 pooler set=1
+capture candidate m=256 pooler set=1
+capture control m=256 pooler set=1
+capture aa_control m=256 pooler set=1
+capture sglang_contract m=256 unpooler set=0
+capture incumbent m=256 unpooler set=0
+capture candidate m=256 unpooler set=0
+capture control m=256 unpooler set=0
+capture aa_control m=256 unpooler set=0
+capture sglang_contract m=256 unpooler set=1
+capture incumbent m=256 unpooler set=1
+capture candidate m=256 unpooler set=1
+capture control m=256 unpooler set=1
+capture aa_control m=256 unpooler set=1
+capture sglang_contract m=256 router set=0
+capture incumbent m=256 router set=0
+capture candidate m=256 router set=0
+capture control m=256 router set=0
+capture aa_control m=256 router set=0
+capture sglang_contract m=256 router set=1
+capture incumbent m=256 router set=1
+capture candidate m=256 router set=1
+capture control m=256 router set=1
+capture aa_control m=256 router set=1
+replay_overhead_reference_job=eeffc67036b44877 range_us=3.840..4.384
+timed m=1 qkv_gate: raw_baseline=17.44us incumbent=1.5267x/11.42us candidate=1.5098x/11.55us control=1.5206x/11.47us aa_control=1.5175x/11.49us overhead_projection_valid=True
+timed m=1 o: raw_baseline=9.20us incumbent=1.2033x/7.65us candidate=1.1941x/7.70us control=1.2085x/7.61us aa_control=1.2194x/7.54us overhead_projection_valid=True
+timed m=1 pooler: raw_baseline=24.37us incumbent=1.4823x/16.44us candidate=1.4922x/16.33us control=1.5025x/16.22us aa_control=1.5064x/16.18us overhead_projection_valid=True
+timed m=1 unpooler: raw_baseline=9.79us incumbent=1.6277x/6.02us candidate=1.6164x/6.06us control=1.6270x/6.02us aa_control=1.6133x/6.07us overhead_projection_valid=True
+timed m=1 router: raw_baseline=13.82us incumbent=2.2154x/6.24us candidate=2.2046x/6.27us control=2.2318x/6.19us aa_control=2.2143x/6.24us overhead_projection_valid=True
+timed m=16 qkv_gate: raw_baseline=16.96us incumbent=1.3955x/12.15us candidate=1.3989x/12.12us control=1.4075x/12.05us aa_control=1.4026x/12.09us overhead_projection_valid=True
+timed m=16 o: raw_baseline=9.18us incumbent=1.1228x/8.18us candidate=1.1192x/8.21us control=1.1260x/8.16us aa_control=1.1354x/8.09us overhead_projection_valid=True
+timed m=16 pooler: raw_baseline=24.53us incumbent=1.4598x/16.80us candidate=1.4732x/16.65us control=1.4814x/16.56us aa_control=1.4971x/16.38us overhead_projection_valid=True
+timed m=16 unpooler: raw_baseline=21.62us incumbent=1.2806x/16.88us candidate=1.3020x/16.60us control=1.3028x/16.59us aa_control=1.3083x/16.52us overhead_projection_valid=True
+timed m=16 router: raw_baseline=18.94us incumbent=2.6890x/7.04us candidate=2.7581x/6.87us control=2.7159x/6.98us aa_control=2.7385x/6.92us overhead_projection_valid=True
+timed m=32 qkv_gate: raw_baseline=17.10us incumbent=1.2855x/13.30us candidate=1.3588x/12.59us control=1.3779x/12.41us aa_control=1.3761x/12.43us overhead_projection_valid=True
+timed m=32 o: raw_baseline=9.30us incumbent=1.0897x/8.53us candidate=1.1226x/8.28us control=1.1415x/8.14us aa_control=1.1289x/8.23us overhead_projection_valid=True
+timed m=32 pooler: raw_baseline=24.86us incumbent=1.3857x/17.94us candidate=1.3928x/17.85us control=1.3987x/17.78us aa_control=1.4072x/17.67us overhead_projection_valid=True
+timed m=32 unpooler: raw_baseline=21.62us incumbent=1.2442x/17.37us candidate=1.2182x/17.74us control=1.2207x/17.71us aa_control=1.2194x/17.73us overhead_projection_valid=True
+timed m=32 router: raw_baseline=19.09us incumbent=2.4190x/7.89us candidate=2.4486x/7.80us control=2.4843x/7.68us aa_control=2.4664x/7.74us overhead_projection_valid=True
+timed m=8 qkv_gate: raw_baseline=17.30us incumbent=1.4863x/11.64us candidate=1.4870x/11.63us control=1.4809x/11.68us aa_control=1.4869x/11.63us overhead_projection_valid=True
+timed m=8 o: raw_baseline=9.02us incumbent=1.1688x/7.72us candidate=1.1646x/7.75us control=1.1559x/7.81us aa_control=1.1594x/7.78us overhead_projection_valid=True
+timed m=8 pooler: raw_baseline=23.97us incumbent=1.4885x/16.10us candidate=1.4832x/16.16us control=1.4856x/16.13us aa_control=1.4876x/16.11us overhead_projection_valid=True
+timed m=8 unpooler: raw_baseline=9.76us incumbent=1.4867x/6.56us candidate=1.4584x/6.69us control=1.4341x/6.81us aa_control=1.4795x/6.60us overhead_projection_valid=True
+timed m=8 router: raw_baseline=29.47us incumbent=4.3077x/6.84us candidate=4.3208x/6.82us control=4.3690x/6.75us aa_control=4.3638x/6.75us overhead_projection_valid=True
+timed m=128 qkv_gate: raw_baseline=19.79us incumbent=1.2117x/16.33us candidate=1.3806x/14.34us control=1.3957x/14.18us aa_control=1.3877x/14.26us overhead_projection_valid=True
+timed m=128 o: raw_baseline=9.73us incumbent=1.0540x/9.23us candidate=1.0512x/9.25us control=1.0723x/9.07us aa_control=1.0498x/9.27us overhead_projection_valid=True
+timed m=128 pooler: raw_baseline=27.76us incumbent=1.2043x/23.05us candidate=1.4225x/19.52us control=1.4313x/19.39us aa_control=1.4299x/19.41us overhead_projection_valid=True
+timed m=128 unpooler: raw_baseline=22.75us incumbent=1.0295x/22.10us candidate=1.1344x/20.06us control=1.1438x/19.89us aa_control=1.1354x/20.04us overhead_projection_valid=True
+timed m=128 router: raw_baseline=20.19us incumbent=2.3463x/8.61us candidate=2.3841x/8.47us control=2.4104x/8.38us aa_control=2.3897x/8.45us overhead_projection_valid=True
+timed m=256 qkv_gate: raw_baseline=22.48us incumbent=1.1125x/20.21us candidate=1.1157x/20.15us control=1.1142x/20.18us aa_control=1.1133x/20.19us overhead_projection_valid=True
+timed m=256 o: raw_baseline=11.62us incumbent=1.0558x/11.00us candidate=1.0387x/11.18us control=1.0447x/11.12us aa_control=1.0365x/11.21us overhead_projection_valid=True
+timed m=256 pooler: raw_baseline=32.72us incumbent=1.2196x/26.83us candidate=1.2150x/26.93us control=1.2170x/26.89us aa_control=1.2202x/26.82us overhead_projection_valid=True
+timed m=256 unpooler: raw_baseline=27.07us incumbent=1.0384x/26.07us candidate=1.0380x/26.08us control=1.0426x/25.97us aa_control=1.0403x/26.02us overhead_projection_valid=True
+timed m=256 router: raw_baseline=20.99us incumbent=2.1821x/9.62us candidate=2.1956x/9.56us control=2.2158x/9.47us aa_control=2.2372x/9.38us overhead_projection_valid=True
+summary: {"aa_control": {"bootstrap_95": {"high_95": 1.4910105673305691, "low_95": 1.4850612535183283, "resamples": 1000}, "load_speedups": {"decode1": 1.5701778372626565, "decode16": 1.5204281067241456, "decode32": 1.4415331583010647, "verify1": 1.8314870888031025, "verify16": 1.403078037212884, "verify32": 1.2270584374096594}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.050000533064154, "decode16": 1.7913702927676411, "decode32": 1.644115867040114, "verify1": 2.435339914098491, "verify16": 1.5671388521053302, "verify32": 1.2909629668173577}, "six_load_geomean_speedup": 1.760254386118953, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4910105673305691, "low_95": 1.4850612535183283, "resamples": 1000}, "load_speedups": {"decode1": 1.5701778372626565, "decode16": 1.5204281067241456, "decode32": 1.4415331583010647, "verify1": 1.8314870888031025, "verify16": 1.403078037212884, "verify32": 1.2270584374096594}, "six_load_geomean_speedup": 1.4879273172509262}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4879273172509262, "valid": true, "validity_reason": null}, "candidate": {"bootstrap_95": {"high_95": 1.483189699350745, "low_95": 1.4774163040118846, "resamples": 1000}, "load_speedups": {"decode1": 1.5574173851053625, "decode16": 1.509212176136302, "decode32": 1.431168611156765, "verify1": 1.8249883756638392, "verify16": 1.3991576501885827, "verify32": 1.223360981213638}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.017925840226338, "decode16": 1.774786914256189, "decode32": 1.6283763616288802, "verify1": 2.4202805391275035, "verify16": 1.5613688583484153, "verify32": 1.285991286180525}, "six_load_geomean_speedup": 1.7461005243753933, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.483189699350745, "low_95": 1.4774163040118846, "resamples": 1000}, "load_speedups": {"decode1": 1.5574173851053625, "decode16": 1.509212176136302, "decode32": 1.431168611156765, "verify1": 1.8249883756638392, "verify16": 1.3991576501885827, "verify32": 1.223360981213638}, "six_load_geomean_speedup": 1.479975695320459}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.479975695320459, "valid": true, "validity_reason": null}, "control": {"bootstrap_95": {"high_95": 1.4896811513886337, "low_95": 1.4831153726974644, "resamples": 1000}, "load_speedups": {"decode1": 1.5706084009172276, "decode16": 1.512223012137958, "decode32": 1.4432146537020671, "verify1": 1.8205737572909126, "verify16": 1.4132618850528142, "verify32": 1.2270680685574304}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.0511001849030643, "decode16": 1.781426870058264, "decode32": 1.6476421107234145, "verify1": 2.4142092001410913, "verify16": 1.5843451816283716, "verify32": 1.290184486332015}, "six_load_geomean_speedup": 1.7598772608204036, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4896811513886337, "low_95": 1.4831153726974644, "resamples": 1000}, "load_speedups": {"decode1": 1.5706084009172276, "decode16": 1.512223012137958, "decode32": 1.4432146537020671, "verify1": 1.8205737572909126, "verify16": 1.4132618850528142, "verify32": 1.2270680685574304}, "six_load_geomean_speedup": 1.4872559372587102}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4872559372587102, "valid": true, "validity_reason": null}, "incumbent": {"bootstrap_95": {"high_95": 1.4547971945434446, "low_95": 1.448881494945396, "resamples": 1000}, "load_speedups": {"decode1": 1.562339974850271, "decode16": 1.494167746960325, "decode32": 1.4139657659378508, "verify1": 1.8319140176032598, "verify16": 1.263534273413433, "verify32": 1.2256826571890562}, "overhead_adjusted_projection": {"load_speedups": {"decode1": 2.03266461218539, "decode16": 1.7456346052963705, "decode32": 1.6004293085931347, "verify1": 2.436690526867586, "verify16": 1.3568358994139595, "verify32": 1.288983011200364}, "six_load_geomean_speedup": 1.7007418944876111, "valid": true, "validity_reason": null}, "raw_measurement_valid": true, "raw_primary_diagnostic": {"bootstrap_95": {"high_95": 1.4547971945434446, "low_95": 1.448881494945396, "resamples": 1000}, "load_speedups": {"decode1": 1.562339974850271, "decode16": 1.494167746960325, "decode32": 1.4139657659378508, "verify1": 1.8319140176032598, "verify16": 1.263534273413433, "verify32": 1.2256826571890562}, "six_load_geomean_speedup": 1.4518240681476455}, "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection", "six_load_geomean_speedup": 1.4518240681476455, "valid": true, "validity_reason": null}}

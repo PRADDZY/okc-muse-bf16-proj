@@ -109,8 +109,7 @@ def _copy_selection(value):
     return value
 
 
-def freeze_dispatch_state(reference_state, target_state,
-                          preserve_keys=PRESERVED_ROUTE_STATE_KEYS):
+def freeze_dispatch_state(reference_state, target_state, preserve_keys=None):
     """Make target use reference route selections while retaining its own resources.
 
     Only dispatch-selection fields are copied. cuBLASLt handles, plans, CUDA
@@ -120,6 +119,8 @@ def freeze_dispatch_state(reference_state, target_state,
     Candidate-only selection fields are removed so wrappers fall back to the
     reference route state instead of silently retaining candidate choices.
     """
+    preserve_keys = (set(PRESERVED_ROUTE_STATE_KEYS) if preserve_keys is None
+                     else set(PRESERVED_ROUTE_STATE_KEYS) | set(preserve_keys))
     keys = {key for key in reference_state if _is_dispatch_key(key)}
     keys.update(key for key in target_state if _is_dispatch_key(key))
     keys.update(key for key in reference_state if key in FREEZABLE_ROUTE_STATE_KEYS)
@@ -317,6 +318,105 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
             return f"{shape}:128" in route_keys
         if isinstance(declared_dispatch_treatments, Mapping):
             treatment_keys = set(declared_dispatch_treatments)
+            portfolio_keys = {
+                key for key, treatment in declared_dispatch_treatments.items()
+                if isinstance(key, str) and isinstance(treatment, Mapping)
+                and treatment.get("backend") == "route_portfolio"
+            }
+            if treatment_keys and portfolio_keys == treatment_keys:
+                allowed_layers = {"qkv_gate", "o", "pooler", "unpooler"}
+
+                def portfolio_config(key):
+                    treatment = declared_dispatch_treatments.get(key)
+                    config = treatment.get("config") if isinstance(treatment, Mapping) else None
+                    if not isinstance(config, Mapping):
+                        return None
+                    layer, sep, m = key.rpartition(":")
+                    if not sep or layer not in allowed_layers or not m.isdigit():
+                        return None
+                    routes = config.get("routes")
+                    if not isinstance(routes, (list, tuple)) or not routes:
+                        return None
+                    if any(route not in {"gq", "gqx", "wide", "torchT", "torch"}
+                           for route in routes):
+                        return None
+                    return config
+
+                valid_treatments = all(portfolio_config(key) is not None
+                                       for key in portfolio_keys)
+                if valid_treatments:
+                    treatment_roots = (
+                        "effective.dispatch_state.dispatch_treatments",
+                        "effective.declared_treatments.dispatch_treatments",
+                    )
+                    if path in treatment_roots:
+                        return True
+                    for root in treatment_roots:
+                        if path.startswith(root + "."):
+                            suffix = path[len(root) + 1:]
+                            key = suffix.split(".", 1)[0].split("[", 1)[0]
+                            return key in portfolio_keys
+
+                    selector_root = "effective.dispatch_state.__module_route_selectors__."
+                    for selector, field in (("GQ_CONFIGS", "gq"),
+                                            ("GQX_CONFIGS", "gqx")):
+                        prefix = selector_root + selector + "."
+                        if path.startswith(prefix):
+                            key = path[len(prefix):].split(".", 1)[0].split("[", 1)[0]
+                            config = portfolio_config(key)
+                            expected = config.get(field) if config else None
+                            return (isinstance(expected, (list, tuple))
+                                    and expected in (difference.get("left"),
+                                                     difference.get("right")))
+
+                    for selector_path in (
+                            selector_root + "TORCHT_LAYERS",
+                            "effective.dispatch_state.rawT.members"):
+                        if path == selector_path:
+                            before = set(difference.get("left") or [])
+                            after = set(difference.get("right") or [])
+                            added_layers = before ^ after
+                            return bool(added_layers) and all(
+                                any(key.startswith(layer + ":")
+                                    and portfolio_config(key).get("layout") == "torchT"
+                                    for key in portfolio_keys if portfolio_config(key))
+                                for layer in added_layers)
+
+                    choice_root = "effective.dispatch_state.combo_route_choices"
+
+                    def route_allowed(key, value):
+                        config = portfolio_config(key)
+                        if value is None:
+                            return True
+                        if not config:
+                            return False
+                        route = list(value) if isinstance(value, (list, tuple)) else [value]
+                        return len(route) == 1 and route[0] in config["routes"]
+
+                    def choice_map_allowed(value):
+                        if value is None:
+                            return True
+                        if not isinstance(value, Mapping):
+                            return False
+                        return all(route_allowed(str(key), route)
+                                   for key, route in value.items())
+
+                    if path == choice_root:
+                        return (choice_map_allowed(difference.get("left"))
+                                and choice_map_allowed(difference.get("right")))
+                    if path.startswith(choice_root + "."):
+                        key = path[len(choice_root) + 1:].split(".", 1)[0].split("[", 1)[0]
+                        return (key in portfolio_keys
+                                and route_allowed(key, difference.get("left"))
+                                and route_allowed(key, difference.get("right")))
+
+                    trace_root = "effective.per_shape_dispatch.scored:"
+                    if path.startswith(trace_root):
+                        parts = path[len(trace_root):].split(":")
+                        if len(parts) >= 2 and parts[0].isdigit():
+                            key = parts[1] + ":" + parts[0]
+                            return key in portfolio_keys
+
             if treatment_keys == {"pooler:256"}:
                 if path in {
                     "effective.dispatch_state.dispatch_treatments",

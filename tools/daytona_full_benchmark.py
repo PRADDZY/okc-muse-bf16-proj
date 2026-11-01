@@ -114,7 +114,7 @@ def current_plan_configs(state, records):
 
 
 def freeze_arm_to_reference(reference_state, reference_records, target_state,
-                            target_records):
+                            target_records, preserve_keys=None):
     """Rebuild local plans, then copy the reference's complete dispatch state."""
     rebuilt = []
     reference_plans = reference_state.get("klarge_plans", {})
@@ -144,7 +144,8 @@ def freeze_arm_to_reference(reference_state, reference_records, target_state,
 
     workspace = (ensure_workspace_capacity(target_lt, allocate_workspace)
                  if target_lt is not None else {"available": False})
-    selection = freeze_dispatch_state(reference_state, target_state)
+    selection = freeze_dispatch_state(
+        reference_state, target_state, preserve_keys=preserve_keys)
     return {"plan_rebuilds": rebuilt, "workspace": workspace, "selection": selection}
 
 
@@ -525,9 +526,17 @@ def main():
         for name, _ in arm_specs:
             if name == "incumbent" or name not in arm_states:
                 continue
+            preserve_keys = None
+            if name == "candidate":
+                treatments = arm_states[name].get("dispatch_treatments", {})
+                if any(isinstance(item, dict)
+                       and item.get("backend") == "route_portfolio"
+                       for item in treatments.values()):
+                    preserve_keys = {"combo_route_choices"}
             freeze_records[name] = freeze_arm_to_reference(
                 arm_states["incumbent"], plan_records["incumbent"],
-                arm_states[name], plan_records[name])
+                arm_states[name], plan_records[name],
+                preserve_keys=preserve_keys)
         print("freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds", flush=True)
 
     if args.aa_control and "candidate" in arm_states and "aa_control" in arm_states:

@@ -6751,6 +6751,38 @@ def prepare(weights):
     state = _portfolio_parent_prepare(weights)
     _portfolio_enable_wide(weights, state)
     _portfolio_route_tune(weights, state)
+    # Document every intentional difference from the protected incumbent so
+    # the off-board manifest gate can audit, rather than silently reject, the
+    # measured per-shape route portfolio.
+    portfolios = {
+        ("qkv_gate", 128): ("gqx", "wide", "torchT", "torch"),
+        ("pooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("qkv_gate", 256): ("gqx", "wide", "torchT", "torch"),
+        ("o", 128): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("o", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("pooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("unpooler", 128): ("gq", "gqx", "wide", "torchT", "torch"),
+        ("unpooler", 256): ("gq", "gqx", "wide", "torchT", "torch"),
+    }
+    treatments = {}
+    for (layer, m), routes in portfolios.items():
+        config = {"routes": list(routes)}
+        if layer in {"qkv_gate", "pooler"}:
+            config["layout"] = "torchT"
+        gq = GQ_CONFIGS.get((layer, m))
+        gqx = GQX_CONFIGS.get((layer, m))
+        if gq is not None and (layer, m) in {
+                ("unpooler", 128), ("o", 128), ("o", 256)}:
+            config["gq"] = list(gq)
+        if gqx is not None and (layer, m) in {
+                ("pooler", 128), ("pooler", 256), ("unpooler", 128),
+                ("unpooler", 256), ("o", 128), ("o", 256)}:
+            config["gqx"] = list(gqx)
+        treatments[f"{layer}:{m}"] = {
+            "backend": "route_portfolio",
+            "config": config,
+        }
+    state["dispatch_treatments"] = treatments
     return state
 
 

@@ -1,4 +1,4 @@
-﻿# AKO4ALL Iterations
+# AKO4ALL Iterations
 
 Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`.
 
@@ -137,3 +137,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Mechanism:** retest the candidate's prepare-time per-shape route portfolio with source-identical incumbent control and candidate A/A, frozen incumbent dispatch state, and a pinned compatible SGLang image.
 - **Result:** Daytona H200 completed the candidate/control correctness arms. Timing was withheld because the candidate had 11 effective route/config differences not declared in `dispatch_treatments` (`GQ_CONFIGS`, `GQX_CONFIGS`, `TORCHT_LAYERS`, and `rawT` membership). Artifact: `profiles/daytona_full_20261101T183612Z.json` and `.log`. No score or latency was produced; no OKC call.
 - **Decision:** `BLOCKED` as a measurement, not a performance verdict. Explicitly declare the route portfolio's treatment map, then rerun the same controlled benchmark.
+
+## Iteration 10 — Route portfolio with declared dispatch and paired controls
+
+- **Hypothesis:** The per-shape route portfolio may reduce the remaining large-batch GEMM time if candidate-selected routes survive the incumbent freeze and are compared against a frozen A/A arm.
+- **Changes:** Declared the portfolio's exact per-shape route/config/layout treatments; updated dispatch freezing to preserve candidate combo_route_choices and copy them into A/A. Ran the full correctness-gated H200 benchmark on the pinned SGLang image.
+- **Result:** Candidate raw six-load geomean was **1.457762x** (95% bootstrap CI **[1.454938, 1.460845]**); frozen incumbent was **1.456085x** (**[1.453141, 1.458894]**); A/A was **1.456451x**; independent submission.py control was **1.459349x**. Candidate vs incumbent is +0.115%, but CIs overlap and the candidate is below the independent control; this is not a reliable gain. Portfolio tuning selected 	orchT for unpooler M=128 (22.66 us vs 23.01 us in tuning) and retained incumbent for M=256.
+- **Decision:** Keep as an experiment only. Do not promote or spend an official OKC check on this result; continue looking for a clearly larger, repeatable gain.
+- **Artifact:** `daytona_full_20261101T184458Z.json` (full correctness, dispatch manifest, paired score and per-shape timings).

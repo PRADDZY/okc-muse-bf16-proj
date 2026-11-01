@@ -6724,7 +6724,7 @@ std::vector<at::Tensor> ans_pack(at::Tensor words) {
         const uint32_t f = (entry >> 8) & 2047u;
         const uint32_t c = entry >> 19;
         state = f * (state >> 10) + slot - c;
-        if (state < rans_l) {
+        while (state < rans_l) {
           TORCH_CHECK(byte_pos < byte_len, "ANS host round-trip exhausted lane stream: tile=", tile,
                       " lane=", lane, " symbol=", j);
           state = (state << 8) | outp[offp[tile] + byte_pos * 32 + lane];
@@ -6738,6 +6738,8 @@ std::vector<at::Tensor> ans_pack(at::Tensor words) {
       }
       TORCH_CHECK(byte_pos == byte_len, "ANS host round-trip left lane bytes unused: tile=", tile,
                   " lane=", lane, " consumed=", byte_pos, " length=", byte_len);
+      TORCH_CHECK(state == rans_l, "ANS host round-trip terminal state mismatch: tile=", tile,
+                  " lane=", lane, " state=", state);
     }
   }
   auto streams = stream_buf.narrow(0, 0, cursor).contiguous();
@@ -6826,7 +6828,7 @@ ans_gqx_kernel(const __grid_constant__ CUtensorMap mapX,
         const uint32_t freq = (entry >> 8) & 2047u;
         const uint32_t cdf = entry >> 19;
         state = freq * (state >> 10) + slot_bits - cdf;
-        if (state < 8388608u) {
+        while (state < 8388608u) {
           if (byte_pos >= byte_len) asm volatile("trap;");
           state = (state << 8) | streams[byte_base + byte_pos * 32 + lane];
           ++byte_pos;
@@ -6840,6 +6842,7 @@ ans_gqx_kernel(const __grid_constant__ CUtensorMap mapX,
       }
       __syncwarp();
       fence_async_smem();
+      if (byte_pos != byte_len || state != 8388608u) asm volatile("trap;");
       __syncwarp();
       if (lane == 0) mbar_arrive(full0 + 8 * slot);
     }

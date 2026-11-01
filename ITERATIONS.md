@@ -129,3 +129,11 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Budget:** one full 30-shape Daytona H200 run with 39-case correctness, explicit ANS activation, incumbent/A-A comparisons, and no OKC run.
 - **Result:** artifact `profiles/daytona_full_20261101T182054Z.json` and `.log`. Raw local six-load SGLang speedup: incumbent `1.4535529818962452x`, candidate `0.775468916708523x`; verify-32 speedup: incumbent `1.2143307889106765x`, candidate `0.02768341056877034x`. Candidate/incumbent paired ratio `0.5334248082226388`, 95% CI `{"high_95": 0.5341642882314407, "low_95": 0.5323581144065067, "resamples": 2000}`; candidate/A-A ratio `1.0005431033662198`, 95% CI `{"high_95": 1.0019546660849241, "low_95": 0.9990055305602837, "resamples": 2000}`. See the artifact for per-shape correctness and activation gates.
 - **Decision:** reject the serial per-lane rANS decode for score promotion: it materially regressed the verify-32 aggregate, so the next design must parallelize decode or use a different exact representation. This Daytona result is not an official OKC score.
+
+
+## Iteration 9 ? Route portfolio dispatch-manifest rejection (2026-11-02)
+
+- **Parent:** protected incumbent `submission.py` SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`; archived route-portfolio candidate `submission.route_portfolio.py` SHA-256 `a3b023f188c40d1f4448379e3eb6b5a6876ae74834d479dbd1fd18a6358b8d27`.
+- **Mechanism:** retest the candidate's prepare-time per-shape route portfolio with source-identical incumbent control and candidate A/A, frozen incumbent dispatch state, and a pinned compatible SGLang image.
+- **Result:** Daytona H200 completed the candidate/control correctness arms. Timing was withheld because the candidate had 11 effective route/config differences not declared in `dispatch_treatments` (`GQ_CONFIGS`, `GQX_CONFIGS`, `TORCHT_LAYERS`, and `rawT` membership). Artifact: `profiles/daytona_full_20261101T183612Z.json` and `.log`. No score or latency was produced; no OKC call.
+- **Decision:** `BLOCKED` as a measurement, not a performance verdict. Explicitly declare the route portfolio's treatment map, then rerun the same controlled benchmark.

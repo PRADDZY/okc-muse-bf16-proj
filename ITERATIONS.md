@@ -441,3 +441,8 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Correctness, dispatch manifest and A/A passed (candidate/A-A 0.9978076424). Raw candidate/incumbent six-load ratio 0.9887564168 (-1.1244%), 95% CI [0.9878348771, 0.9897949059]: conclusive regression. QKV M=256 was 17.7365 us candidate vs 17.7049 us incumbent, effectively tied/slightly slower; the first run's selected-plan advantage did not recur.
 - Local overhead sensitivity projection 1.5576954x candidate vs 1.5796635x incumbent (-1.39%), diagnostic only. Read-only official leaderboard after the run: refresh pending; no OKC check/submission was made, so official score delta 0%.
 - Decision: reject tuner-repeat-40 as an optimization candidate; do not repeat. Preserve the initial +0.444% run and this negative repeat as evidence of selection variability.
+
+## Iteration 51 setup: isolate the QKV M=256 compressed WGMMA/RQ route
+- Parent official source submission.keell0renz_standalone.py, SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate submission.qkv256_chen.py, SHA-256 $hash, changes only _TABLE['qkv_gate:256'] from g to chenwainuo; pooler M=256 and all other routes remain as in the official source.
+- Motivation: iteration 22 bundled QKV and pooler M=256 route changes. Its per-shape medians showed QKV 16.06 vs 16.28 us (candidate/control, about 1.35% faster) but pooler 24.09 vs 23.38 us (about 3.0% slower), with aggregate -0.45%. This experiment isolates the potential QKV win from the pooler regression.
+- Hypothesis: the existing chenwainuo M=256 compressed RQ/WGMMA route improves QKV enough to produce a positive aggregate. Run full Daytona correctness, route-manifest, A/A and 30-shape aggregate; no OKC quota.

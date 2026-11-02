@@ -402,3 +402,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T173047Z.json: raw candidate/incumbent aggregate ratio 0.997202962062163, CI 0.9961815643527462 to 0.9981530988089303; candidate/A-A 1.0029192006851684, gate passed True. m=16 candidate=19.19797902438719 us incumbent=18.577368206455976 us; m=8 candidate=18.827891693242037 us incumbent=18.104152942388197 us. Local overhead sensitivity projection 1.6047452805248275; official leaderboard delta 0%.
 - Decision: require passing correctness, A/A, route evidence and repeatable aggregate gain before promotion.
 
+
+## Iteration 45: pooler M=32 alternate compressed family - blocked timing
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 97895f5d2a6533e87aae005f1ea00312076552c8e19f963dae9bb9bc13ece5c7. Route pooler M=32 to chenwainuo.
+- Daytona artifact daytona_full_20261102T173533Z.json: timing skipped because candidate and A/A independently chose different unpooler M=1 routes (cgemv vs sgemv), failing dispatch-manifest gate. This is not a speed result. Official leaderboard delta 0%; no OKC evaluation.
+- Decision: no performance conclusion. Diagnose how to compare while keeping each module's resources and effective choices consistent; do not silently bypass the gate.
+

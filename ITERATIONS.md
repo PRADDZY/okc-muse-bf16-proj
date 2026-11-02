@@ -370,3 +370,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T170355Z.json: raw candidate/incumbent aggregate ratio 0.9924755098766123, CI 0.9916829472195955 to 0.9936873080477053; candidate/A-A 0.9998103771616731, gate passed True. QKV M=256 raw candidate 26.89600089590009 us vs incumbent 22.080973299260062 us. Sensitivity projection 1.6054262256655798; official leaderboard delta 0%.
 - Decision: require correct dispatch, passing gates, and repeated aggregate improvement before promotion.
 
+
+## Iteration 40: QKV M=256 single-block cluster
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 fe60837933ab1bd634904bba37040362f4afcdebb1c0c20a87e47db449ab025c. Change only QKV M=256 cuBLASLt cluster from 2 to 1; route activation must be verified.
+- Daytona artifact daytona_full_20261102T170758Z.json: raw candidate/incumbent aggregate ratio 0.9980940381238488, CI 0.9970736573673772 to 0.9989710903774425; candidate/A-A 1.0005503666586555, gate passed True. QKV M=256 candidate 24.25515302288023 us vs incumbent 22.249578122911046 us. Local overhead sensitivity projection 1.608324828869469; official leaderboard delta 0%.
+- Decision: require valid dispatch, passing gates, and repeatable aggregate improvement before promotion.
+

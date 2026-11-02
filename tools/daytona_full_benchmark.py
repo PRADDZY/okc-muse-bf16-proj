@@ -473,6 +473,8 @@ def main():
                         help="prepare and time the candidate source a second time as an A/A control")
     parser.add_argument("--independent-composite", action="store_true",
                         help="benchmark a pinned external composite without freezing it to incumbent selectors")
+    parser.add_argument("--independent-candidate", action="store_true",
+                        help="time a standalone candidate against SGLang/A-A when incumbent co-loading has a route failure")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
     parser.add_argument("--require-rs128-routes", action="store_true",
@@ -492,6 +494,12 @@ def main():
         parser.error("--independent-composite requires --aa-control")
     if args.independent_composite and args.freeze_to_incumbent:
         parser.error("--independent-composite cannot freeze its nested external state to the incumbent")
+    if args.independent_candidate and not args.aa_control:
+        parser.error("--independent-candidate requires --aa-control")
+    if args.independent_candidate and args.freeze_to_incumbent:
+        parser.error("--independent-candidate cannot freeze the candidate to the incumbent")
+    if args.independent_candidate and args.independent_composite:
+        parser.error("choose only one independent candidate mode")
     try:
         validate_screening_runner_options(
             args.require_rs128_routes, args.require_cutlass_pooler256,
@@ -548,6 +556,12 @@ def main():
             "External composite selectors are validated from the pinned source and correctness-call route trace; "
             "candidate is intentionally not frozen to incumbent dispatch state. A/A reuses the candidate's prepared state. "
             "If the co-loaded incumbent fails an unrelated route, candidate correctness, route attestation, and A/A still gate timing."
+        )
+    if args.independent_candidate:
+        CURRENT_RESULT["notes"].append(
+            "Standalone-candidate mode keeps incumbent correctness as a diagnostic but requires only candidate and A/A correctness; "
+            "the A/A state is frozen to the candidate, both are timed against the SGLang contract, and no cross-source gain is inferred "
+            "when the incumbent route fails."
         )
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     CURRENT_RESULT["source_files"] = {name: path.name for name, path in source_paths.items()}
@@ -752,7 +766,7 @@ def main():
             if result["manifest_missing"]
         },
     }
-    required_arm_names = (["candidate"] if args.independent_composite
+    required_arm_names = (["candidate"] if (args.independent_composite or args.independent_candidate)
                           else ["incumbent", "candidate"])
     if args.control:
         required_arm_names.append("control")

@@ -109,6 +109,8 @@ def main() -> int:
                         help="time the candidate source a second time as an A/A arm")
     parser.add_argument("--independent-composite", action="store_true",
                         help="benchmark a pinned external composite without incumbent route freezing")
+    parser.add_argument("--independent-candidate", action="store_true",
+                        help="time a correctness-passing standalone candidate against SGLang/A-A even if incumbent co-loading fails")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="hold non-tested candidate route/config choices equal to incumbent")
     parser.add_argument("--require-rs128-routes", action="store_true",
@@ -138,6 +140,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.independent_composite and (not args.aa_control or args.freeze_to_incumbent):
         parser.error("--independent-composite requires --aa-control and cannot use --freeze-to-incumbent")
+    if args.independent_candidate and (not args.aa_control or args.freeze_to_incumbent):
+        parser.error("--independent-candidate requires --aa-control and cannot use --freeze-to-incumbent")
+    if args.independent_candidate and args.independent_composite:
+        parser.error("choose only one independent candidate mode")
     if args.image is None:
         args.image = ANS_PROBE_IMAGE if args.ans_probe else IMAGE
     try:
@@ -293,6 +299,7 @@ def main() -> int:
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{'--aa-control ' if args.aa_control else ''}"
             f"{'--independent-composite ' if args.independent_composite else ''}"
+            f"{'--independent-candidate ' if args.independent_candidate else ''}"
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
             f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
             f"{'--require-cutlass-pooler256 ' if args.require_cutlass_pooler256 else ''}"

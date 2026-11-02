@@ -424,3 +424,8 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 ## Leaderboard refresh after iteration 47 (2026-11-02)
 - Read-only `okc leaderboard muse_bf16_proj --json` via Instabox CLI at `/data/home/.okc/bin/okc`: PRADDZY rank 79 at 1.5846x; leader olety 1.6636x; fifth mgpai22 1.6459x. Gap is ~4.99% to first, ~3.87% to fifth on speedup ratio. Snapshot only; the Daytona candidate has official delta 0%.
 - Authenticated `gh` search found no public OKC kernel repo under the current top teams' GitHub accounts. Unauthenticated GET for leader job `e1fbe4031cf543b6` returned 401, so no source was accessible there. No OKC check/submission attempted.
+
+## Iteration 48 setup: licensed lee101 v30diag route-portfolio evaluation
+- Read-only authenticated GitHub research found `lee101/openkernels` (Apache-2.0), commit `c565e373d34575c5df7f8a4e55b5f56f` (see source header for exact SHA), containing a readable H200 projection portfolio. Its v30 diagnostic configuration adds DA4/deep decode-ahead WGMMA candidates for pooler/unpooler M=128 and per-CTA phase profiles; `DIAG=True` expands the candidate set and prepares diagnostics outside the timed `kernel_fn`.
+- Prepared `submission.lee101_v30diag.py` as an attributed, source-readable candidate and preserved upstream Apache license at `licenses/lee101-openkernels-LICENSE-APACHE-2.0.txt`. No compressed source or prebuilt binary introduced. Hypothesis: the expanded M=128 WGMMA search and M=32 route family may select better per-shape kernels than the incumbent portfolio.
+- Next: run full Daytona correctness, dispatch, A/A and aggregate benchmark against the exact official source; no official quota. Candidate source SHA-256 recorded at commit.

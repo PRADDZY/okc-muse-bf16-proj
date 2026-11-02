@@ -264,13 +264,14 @@ def trace_dispatch_call(module, fn, data, state):
                 return
             function_name = frame.f_code.co_name
             lowered = function_name.lower()
-            if function_name == "kernel_fn" or not any(
+            nested_kernel_fn = function_name == "kernel_fn" and id(frame) != root_frame_id
+            if not nested_kernel_fn and not any(
                     token in lowered for token in ("run", "route", "choice", "dispatch")):
                 return
             argument_count = frame.f_code.co_argcount + frame.f_code.co_kwonlyargcount
             argument_names = frame.f_code.co_varnames[:argument_count]
             calls.append({
-                "function": function_name,
+                "function": "nested_kernel_fn" if nested_kernel_fn else function_name,
                 "code_sha256": hashlib.sha256(frame.f_code.co_code).hexdigest(),
                 "arguments": primitive_call_arguments({
                     name: frame.f_locals[name]

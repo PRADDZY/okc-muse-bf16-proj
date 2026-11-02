@@ -1,0 +1,175 @@
+==PROF== Connected to process 164 (/usr/bin/python3.12)
+RT12 off: RT12 disabled
+PREP rq thread started at 4s
+PREP rq32 thread started at 4s
+BUILD pw57_flush 38.3s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   95.74 us   0.07 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB   85.44 us   0.07 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   91.90 us   0.18 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB   84.80 us   0.20 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 96.11 us two_node 135.09 us overhead 57.14 us
+PREP flush+fixed done at 45s
+lt qkv_gate m128 heur 121376.00 best 2:66.164.1.0.0.2.35.0.5 70816.00 (425 tried, 2.6s)
+lt pooler m128 heur 72512.00 best torch 72512.00 (602 tried, 5.9s)
+lt unpooler m128 heur 70368.00 best torch 70368.00 (410 tried, 7.9s)
+PAIR ov 57.14 clamped to 39.57 (times 79.14/129.89)
+PAIR ov 57.14 clamped to 35.68 (times 72.22/71.36)
+PAIR ov 57.14 clamped to 40.78 (times 81.57/81.98)
+PAIR ov 57.14 clamped to 39.68 (times 80.83/79.36)
+PAIR ov 57.14 clamped to 41.04 (times 82.18/82.08)
+PAIR ov 57.14 clamped to 39.81 (times 79.62/82.34)
+gv qkv_gate m8 v12 37824.00 best 1.1.1.2.16.8.1.1.2.1 -28174.15 (ref 1.1.1.2.16.8.1.1.2.1 -28174.15)
+  v12:37824.00 1.1.1.2.16.8.1.1.2.1:-28174.15 1.1.2.1.8.16.1.1.0.1:-12120.38 1.1.1.1.16.8.1.1.2.8193:-2999.91 1.1.2.1.4.16.2.1.0.0:-4680.80 1.1.2.1.4.16.2.1.0.1:-8030.60 1.1.2.1.4.8.4.1.0.1:5705.44
+PAIR ov 57.14 clamped to 42.05 (times 84.10/142.66)
+PAIR ov 57.14 clamped to 44.58 (times 89.15/136.10)
+PAIR ov 57.14 clamped to 41.34 (times 82.69/133.73)
+PAIR ov 57.14 clamped to 40.61 (times 81.22/133.34)
+PAIR ov 57.14 clamped to 41.47 (times 82.94/135.26)
+PAIR ov 57.14 clamped to 37.44 (times 74.88/120.67)
+PAIR ov 57.14 clamped to 40.29 (times 80.58/126.30)
+PAIR ov 57.14 clamped to 36.14 (times 72.29/128.19)
+PAIR ov 57.14 clamped to 37.84 (times 75.68/124.29)
+gv qkv_gate m32 v12 48799.99 best 1.4.1.1.4.8.4.1.2.0 -36572.27 (ref v12 48799.99)
+  v12:48799.99 1.4.2.1.8.16.1.1.2.0:-23674.63 1.4.2.1.8.16.1.1.2.1:-21376.03 1.4.2.1.4.16.2.1.2.0:-24680.85 1.4.2.1.4.16.2.1.2.1:-23658.20 1.4.2.2.4.16.2.1.2.1:-23604.53 1.4.1.1.4.8.4.1.2.0:-36572.27 1.4.1.1.4.8.4.1.2.1:-25245.95 1.4.2.1.4.8.4.1.2.1:-31976.50 1.4.1.1.4.16.2.1.2.1:-25830.85
+PAIR ov 57.14 clamped to 47.73 (times 95.74/95.46)
+PAIR ov 57.14 clamped to 42.14 (times 85.82/84.29)
+PAIR ov 57.14 clamped to 35.86 (times 71.71/72.16)
+PAIR ov 57.14 clamped to 36.40 (times 72.96/72.80)
+gv o m8 v12 3840.00 best 1.1.2.1.4.4.1.1.0.1 -15696.96 (ref v12 3840.00)
+  v12:3840.00 1.1.2.1.8.2.1.1.0.1:6645.41 1.1.2.1.8.2.1.1.0.0:532.81 1.1.2.2.4.4.1.1.0.1:-13176.09 1.1.2.1.4.4.1.1.0.1:-15696.96
+PAIR ov 57.14 clamped to 41.82 (times 83.65/84.61)
+PAIR ov 57.14 clamped to 41.33 (times 85.34/82.66)
+PAIR ov 57.14 clamped to 37.26 (times 74.53/75.20)
+PAIR ov 57.14 clamped to 40.80 (times 81.60/82.43)
+PAIR ov 57.14 clamped to 36.27 (times 74.24/72.54)
+PAIR ov 57.14 clamped to 36.46 (times 72.93/72.93)
+gv o m16 v12 -13792.00 best v12 -13792.00 (ref v12 -13792.00)
+  v12:-13792.00 1.2.2.1.8.2.1.1.0.1:4206.09 1.2.2.1.8.2.1.1.0.0:11643.11 1.2.2.1.8.2.1.1.2.1:-2036.13 1.2.2.2.4.4.1.1.0.1:-2516.86 1.2.2.2.4.4.1.1.2.1:-10010.36 1.2.1.1.4.4.1.1.2.1:-6006.08
+PAIR ov 57.14 clamped to 42.34 (times 84.67/134.59)
+PAIR ov 57.14 clamped to 37.31 (times 75.23/74.62)
+PAIR ov 57.14 clamped to 41.98 (times 85.06/83.97)
+PAIR ov 57.14 clamped to 41.44 (times 83.94/82.88)
+gv pooler m8 v12 48768.00 best 1.1.1.2.16.8.1.1.0.3 -24401.40 (ref 1.1.1.2.16.8.1.1.0.3 -24401.40)
+  v12:48768.00 1.1.1.2.16.8.1.1.0.3:-24401.40 1.1.2.2.8.16.1.1.0.1:-2578.02 1.1.2.2.8.16.1.1.0.0:974.30 1.1.2.1.8.16.1.1.0.1:3301.75
+PAIR ov 57.14 clamped to 41.86 (times 83.71/136.64)
+PAIR ov 57.14 clamped to 40.66 (times 83.49/81.31)
+PAIR ov 57.14 clamped to 36.37 (times 73.60/72.74)
+PAIR ov 57.14 clamped to 40.51 (times 81.38/81.02)
+gv pooler m16 v12 48671.99 best 1.2.2.2.8.16.1.1.0.1 -25633.52 (ref 1.2.2.2.8.16.1.1.0.1 -25633.52)
+  v12:48671.99 1.2.2.2.8.16.1.1.0.1:-25633.52 1.2.2.2.8.16.1.1.0.0:-3087.89 1.2.2.1.8.16.1.1.2.1:-2000.37 1.2.2.1.8.16.1.1.0.1:-7909.81
+PAIR ov 57.14 clamped to 40.27 (times 80.54/132.67)
+PAIR ov 57.14 clamped to 39.18 (times 80.03/78.37)
+PAIR ov 57.14 clamped to 40.72 (times 82.50/81.44)
+PAIR ov 57.14 clamped to 41.36 (times 83.23/82.72)
+PAIR ov 57.14 clamped to 40.64 (times 83.46/81.28)
+gv unpooler m8 v12 49440.00 best 1.1.2.1.16.4.1.1.0.1 -32315.25 (ref 1.1.2.1.16.4.1.1.0.1 -32315.25)
+  v12:49440.00 1.1.2.1.16.4.1.1.0.1:-32315.25 1.1.2.1.16.4.1.1.0.0:-4117.71 1.1.2.1.8.2.4.1.0.1:-4924.32 1.1.2.1.8.4.2.1.0.1:134.44 1.1.2.1.16.4.1.1.2.1:1643.37
+PREP r6 done in 70s
+PREP rq thread ready at 46s (bake starts at 70s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 71.97 at 70s
+PAIR ov 57.14 clamped to 40.46 (times 80.93/83.01)
+BAKE pooler m=128 rq:d2s5hze 81.74 (ratio 1.0155 vs r6 71.97) at 70s
+PAIR ov 57.14 clamped to 41.31 (times 82.62/84.42)
+BAKE pooler m=128 rq:d2s5hzwP 80.86 (ratio 1.0440 vs r6 71.97) at 70s
+PAIR ov 57.14 clamped to 36.14 (times 72.42/72.29)
+BAKE pooler m=128 rq:s4s5hzw 75.06 (ratio 0.9630 vs r6 71.97) at 70s
+PAIR ov 57.14 clamped to 40.48 (times 80.96/84.22)
+BAKE pooler m=128 rq:s4s5hzeEH 84.12 (ratio 1.0012 vs r6 71.97) at 70s
+PAIR ov 57.14 clamped to 40.27 (times 80.54/82.43)
+BAKE pooler m=128 rq:d2s6hze 85.53 (ratio 0.9637 vs r6 71.97) at 70s
+PICK pooler m=128 rq:d2s5hzwP 68.93 (ref r6 71.97)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0440)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 71.42 at 70s
+PAIR ov 57.14 clamped to 35.86 (times 73.79/71.71)
+BAKE qkv_gate m=128 rq:d2s5hze 73.99 (ratio 0.9692 vs r6 71.42) at 70s
+PAIR ov 57.14 clamped to 41.06 (times 82.11/84.32)
+BAKE qkv_gate m=128 rq:d2s5hzwP 84.34 (ratio 0.9998 vs r6 71.42) at 70s
+PAIR ov 57.14 clamped to 46.62 (times 93.25/95.68)
+BAKE qkv_gate m=128 rq:s4s5hzw 97.15 (ratio 0.9849 vs r6 71.42) at 70s
+PAIR ov 57.14 clamped to 39.94 (times 84.61/79.87)
+BAKE qkv_gate m=128 rq:s4s5hzeEH 96.67 (ratio 0.8262 vs r6 71.42) at 70s
+PAIR ov 57.14 clamped to 35.44 (times 70.88/71.90)
+BAKE qkv_gate m=128 rq:d2s6hze 71.41 (ratio 1.0069 vs r6 71.42) at 70s
+PICK qkv_gate m=128 r6 71.42 (ref r6 71.42)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 0.9998)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 82.05 at 70s
+PAIR ov 57.14 clamped to 36.30 (times 72.61/73.22)
+BAKE unpooler m=128 rq:d2s5hze 72.79 (ratio 1.0059 vs r6 82.05) at 70s
+PAIR ov 57.14 clamped to 41.65 (times 83.30/84.58)
+BAKE unpooler m=128 rq:d2s5hzwP 86.26 (ratio 0.9805 vs rq:d2s5hze 72.79) at 70s
+PAIR ov 57.14 clamped to 41.33 (times 82.66/82.69)
+BAKE unpooler m=128 rq:s4s5hzw 82.29 (ratio 1.0049 vs rq:d2s5hze 72.79) at 71s
+PAIR ov 57.14 clamped to 40.85 (times 81.70/83.10)
+BAKE unpooler m=128 rq:s4s5hzeEH 87.20 (ratio 0.9531 vs rq:d2s5hze 72.79) at 71s
+PAIR ov 57.14 clamped to 41.90 (times 83.81/83.84)
+BAKE unpooler m=128 rq:s4s5hze 90.93 (ratio 0.9220 vs rq:d2s5hze 72.79) at 71s
+PAIR ov 57.14 clamped to 36.37 (times 74.69/72.74)
+BAKE unpooler m=128 rq:d2s6hze 81.89 (ratio 0.8883 vs rq:d2s5hze 72.79) at 71s
+PICK unpooler m=128 rq:d2s5hze 72.79 (ref rq:d2s5hze 72.79)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 0.9805)
+PREP phase rq done at 71s
+BAKE qkv_gate m=8 r6 71.01 (ref)
+BAKE qkv_gate m=8 q144k16 81.76 (ref r6 71.01)
+PICK qkv_gate m=8 r6 71.01 (ref r6 71.01)
+BAKE unpooler m=8 r6 73.09 (ref)
+BAKE unpooler m=8 uk-s4z 90.14 (ref r6 73.09)
+BAKE unpooler m=8 uk-s4x 75.10 (ref r6 73.09)
+BAKE unpooler m=8 uk-s4w4x 86.34 (ref r6 73.09)
+PICK unpooler m=8 uk-s4x 75.10 (ref r6 73.09)
+PROBE p1alt unpooler m=8 uk-s4x 83.10 r6=75.23 delta=+7.87
+PREP phase gx done at 73s
+PREP rq32 thread ready at 47s
+PREP rq32 bake starts at 73s
+BAKE pooler m=16 r6 74.82 at 73s
+PAIR ov 57.14 clamped to 38.21 (times 80.26/76.42)
+BAKE pooler m=16 rq:t16s5hze-k4 88.11 (ratio 0.8673 vs r6 74.82) at 74s
+PAIR ov 57.14 clamped to 42.91 (times 86.98/85.82)
+BAKE pooler m=16 rq:t16s4hze-k4 101.97 (ratio 0.8416 vs r6 74.82) at 74s
+PAIR ov 57.14 clamped to 37.10 (times 75.01/74.21)
+BAKE pooler m=16 rq:t16s6hze-k4 75.14 (ratio 0.9876 vs r6 74.82) at 75s
+PAIR ov 57.14 clamped to 42.83 (times 85.66/88.45)
+BAKE pooler m=16 rq:t16s7hze-k4 85.81 (ratio 1.0308 vs r6 74.82) at 75s
+PAIR ov 57.14 clamped to 36.59 (times 74.75/73.18)
+BAKE pooler m=16 rq:h16s5hze2-k3 86.36 (ratio 0.8474 vs r6 74.82) at 76s
+PAIR ov 57.14 clamped to 43.39 (times 87.10/86.78)
+BAKE pooler m=16 rq:h16s5hze2-k5 87.80 (ratio 0.9884 vs r6 74.82) at 76s
+PICK pooler m=16 r6 74.82 (ref r6 74.82)
+BAKE qkv_gate m=32 r6 83.42 at 76s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PAIR ov 57.14 clamped to 36.70 (times 75.36/73.41)
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 87.54 vs r6 83.42)
+BAKE o m=16 r6 85.09 at 76s
+PAIR ov 57.14 clamped to 37.09 (times 74.18/75.65)
+BAKE o m=16 rq:t16s5hze-k2 88.36 (ratio 0.8561 vs r6 85.09) at 76s
+PAIR ov 57.14 clamped to 36.98 (times 73.95/79.20)
+BAKE o m=16 rq:t16s6hze-k2 70.45 (ratio 1.1243 vs r6 85.09) at 77s
+PAIR ov 57.14 clamped to 41.20 (times 84.22/82.40)
+BAKE o m=16 rq:t16s5ze-k2 77.69 (ratio 1.0606 vs r6 85.09) at 77s
+PAIR ov 57.14 clamped to 41.22 (times 85.76/82.43)
+BAKE o m=16 rq:h16s5hze2-k2 90.88 (ratio 0.9071 vs r6 85.09) at 77s
+PICK o m=16 rq:t16s6hze-k2 75.68 (ref r6 85.09)
+PREP phase rq32 done at 77s
+PREP phase router done at 77s
+PREP done in 77s
+[okc] tune qkv_gate m=1: cgemv=36.03 sk2=37.73 torch=91.71 -> cgemv
+[okc] tune o m=1: cgemv=35.81 sk2=34.59 torch=35.07 -> sk2
+[okc] tune pooler m=1: cgemv=31.33 sk2=27.52 torch=70.91 -> sk2
+[okc] tune unpooler m=1: cgemv=25.25 sgemv=27.62 sk2=24.58 torch=75.17 -> sk2
+[okc] tune router m=1: rgemv=31.65 sk2=32.99 torch=233.57 -> rgemv
+[okc] tune qkv_gate m=16: sk2=32.77 torch=82.24 -> sk2
+[okc] tune unpooler m=16: sk2=27.94 torch=28.74 -> sk2
+[okc] tune o m=32: sk2=30.27 torch=31.9 -> sk2
+[okc] tune pooler m=32: sk2=30.02 torch=80.32 -> sk2
+[okc] tune unpooler m=32: sk2=30.43 torch=33.38 -> sk2
+[okc] tune router m=128: rk=21.98 wide=19.49 gemm=20.45 torch=202.88 -> wide
+[okc] tune router m=256: rk=27.23 wide=29.09 gemm=30.72 torch=228.22 -> rk
+[okc] disabled: []
+{"event": "profile_start", "m": 256, "layer": "qkv_gate", "correctness": "pass", "detail": "relative L2 error 2.026e-04 (worst row 4.479e-04); 33 probe rows exact to 0.0e+00"}
+{"profiled_cases": [{"m": 256, "layer": "qkv_gate", "correctness": "pass"}]}
+==PROF== Disconnected from process 164
+==PROF== Report: /home/daytona/okc-full-benchmark/daytona_ncu.ncu-rep

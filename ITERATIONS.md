@@ -396,3 +396,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T172612Z.json: AG gate passed True; raw candidate/incumbent aggregate ratio 0.9920976396063096, CI 0.9913106880590856 to 0.9931878736495614; candidate/A-A 0.9985084653988944, gate passed True. Pooler M=128 candidate 24.847530601221468 us vs incumbent 22.131200166603097 us. Local overhead sensitivity projection 1.6058820652376846; official leaderboard delta 0%.
 - Decision: require passing correctness, A/A, route gate and repeatable aggregate gain before promotion.
 
+
+## Iteration 44: alternate pooler kernels at M=8 and M=16
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 4985510cc922ff87483d62cae57422d78382bd9f50fd2ecb664eb9ad007015b0. Route pooler M=8 and M=16 to vjeux compressed family instead of chenwainuo.
+- Daytona artifact daytona_full_20261102T173047Z.json: raw candidate/incumbent aggregate ratio 0.997202962062163, CI 0.9961815643527462 to 0.9981530988089303; candidate/A-A 1.0029192006851684, gate passed True. m=16 candidate=19.19797902438719 us incumbent=18.577368206455976 us; m=8 candidate=18.827891693242037 us incumbent=18.104152942388197 us. Local overhead sensitivity projection 1.6047452805248275; official leaderboard delta 0%.
+- Decision: require passing correctness, A/A, route evidence and repeatable aggregate gain before promotion.
+

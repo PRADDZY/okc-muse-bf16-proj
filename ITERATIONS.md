@@ -408,3 +408,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T173533Z.json: timing skipped because candidate and A/A independently chose different unpooler M=1 routes (cgemv vs sgemv), failing dispatch-manifest gate. This is not a speed result. Official leaderboard delta 0%; no OKC evaluation.
 - Decision: no performance conclusion. Diagnose how to compare while keeping each module's resources and effective choices consistent; do not silently bypass the gate.
 
+
+## Iteration 46: pooler M=32 chenwainuo with frozen nested dispatch
+- Candidate `submission.pooler32_chen.py`, SHA-256 `97895f5d2a6533e87aae005f1ea00312076552c8e19f963dae9bb9bc13ece5c7`; route pooler M=32 to chenwainuo. Daytona artifact `daytona_full_20261102T173855Z.json`.
+- After recursively freezing nested vjeux dispatch choices, all arms had matching dispatch manifests; correctness and A/A passed. Raw paired candidate/incumbent six-load ratio 1.0013302393 (+0.1330%), 95% CI [1.0003484478, 1.0022708805], conclusive. Candidate/A-A ratio 0.9994860760; A/A gate passed. Pooler M=32 adjusted median 15.8197 us vs 15.9652 us.
+- Local overhead sensitivity projection 1.6090044x vs incumbent 1.6062414x (+0.172%, diagnostic only). Official leaderboard baseline 1.5845748341x remains unchanged: official delta 0%; no OKC quota used.
+- Decision: retain as a candidate and repeat in an independent Daytona session before promotion; observed single-session gain is below the 2% promotion bar.

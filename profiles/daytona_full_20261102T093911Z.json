@@ -1,0 +1,5343 @@
+{
+  "aa_control_arm_gate": {
+    "arm": "aa_control",
+    "enabled_after_correctness": true,
+    "passed": true,
+    "reason": null,
+    "required": true
+  },
+  "correctness": {
+    "aa_control": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.571e-03 (worst row 3.811e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.104e-05 (worst row 1.734e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.991e-03 (worst row 4.412e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.123e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.060e-04 (worst row 1.797e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.933e-03 (worst row 3.589e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.143e-03 (worst row 4.444e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.391e-03 (worst row 3.786e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.656e-06 (worst row 3.059e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.814e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "candidate": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.540e-03 (worst row 3.704e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.104e-05 (worst row 1.734e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.972e-03 (worst row 4.395e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.123e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.060e-04 (worst row 1.797e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.013e-03 (worst row 3.645e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.143e-03 (worst row 4.384e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.388e-03 (worst row 3.689e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.656e-06 (worst row 3.054e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.820e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "control": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.547e-03 (worst row 3.631e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.977e-03 (worst row 4.300e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.976e-03 (worst row 3.744e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.153e-03 (worst row 4.453e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.396e-03 (worst row 3.752e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.657e-06 (worst row 3.060e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.817e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "incumbent": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.091e-07 (worst row 2.389e-07)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.812e-06 (worst row 3.287e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.821e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "cutlass_pooler256_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:256",
+    "unexpected_route_keys": []
+  },
+  "dispatch_freeze": {
+    "aa_control_frozen_to_candidate": true,
+    "accounting": {
+      "aa_control_from_candidate": {
+        "plan_rebuilds": [],
+        "selection": {
+          "copied": [
+            "routes"
+          ],
+          "preserved": [],
+          "removed": []
+        },
+        "workspace": {
+          "available": false
+        }
+      }
+    },
+    "requested_to_incumbent": false
+  },
+  "dispatch_manifest_comparisons": {
+    "candidate_vs_aa_control": {
+      "arms": [
+        "candidate",
+        "aa_control"
+      ],
+      "blocked": true,
+      "declared_differences": [],
+      "differences": [
+        {
+          "left": "cgemv",
+          "path": "effective.per_shape_dispatch.scored:1:unpooler:normal[0].arguments.choice[0]",
+          "right": "sgemv"
+        }
+      ],
+      "equal": false,
+      "manifest_missing": [],
+      "required_equal": true,
+      "undeclared_differences": [
+        {
+          "left": "cgemv",
+          "path": "effective.per_shape_dispatch.scored:1:unpooler:normal[0].arguments.choice[0]",
+          "right": "sgemv"
+        }
+      ],
+      "undeclared_equal": false
+    }
+  },
+  "dispatch_manifest_gate": {
+    "failures": [
+      "candidate_vs_aa_control"
+    ],
+    "missing_arms": {},
+    "passed": false,
+    "timing_allowed": false
+  },
+  "dispatch_manifests": {
+    "aa_control": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [],
+          "extended:130:unpooler:normal": [],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [],
+          "extended:512:qkv_gate:outliers": [],
+          "extended:5:unpooler:normal": [],
+          "extended:7:pooler:normal": [],
+          "extended:8:router:normal": [],
+          "extended:9:router:outliers": [],
+          "scored:128:o:normal": [],
+          "scored:128:pooler:normal": [],
+          "scored:128:qkv_gate:normal": [],
+          "scored:128:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [],
+          "scored:16:o:normal": [],
+          "scored:16:pooler:normal": [],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [],
+          "scored:32:router:normal": [],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [],
+          "scored:8:pooler:normal": [],
+          "scored:8:qkv_gate:normal": [],
+          "scored:8:router:normal": [],
+          "scored:8:unpooler:normal": []
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "0c3949aa1d283362836762b4307f43c41db6bbb91f5f2f063512b7f19b06e454",
+        "first_line": 11657,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.guild_o_bm16_32.py",
+        "sha256": "5423564805ee001b166abe6617918e8c1b254391028d7612bb87386e6bf07504"
+      }
+    },
+    "candidate": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [],
+          "extended:130:unpooler:normal": [],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [],
+          "extended:512:qkv_gate:outliers": [],
+          "extended:5:unpooler:normal": [],
+          "extended:7:pooler:normal": [],
+          "extended:8:router:normal": [],
+          "extended:9:router:outliers": [],
+          "scored:128:o:normal": [],
+          "scored:128:pooler:normal": [],
+          "scored:128:qkv_gate:normal": [],
+          "scored:128:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [],
+          "scored:16:o:normal": [],
+          "scored:16:pooler:normal": [],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [],
+          "scored:32:router:normal": [],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [],
+          "scored:8:pooler:normal": [],
+          "scored:8:qkv_gate:normal": [],
+          "scored:8:router:normal": [],
+          "scored:8:unpooler:normal": []
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "0c3949aa1d283362836762b4307f43c41db6bbb91f5f2f063512b7f19b06e454",
+        "first_line": 11657,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.guild_o_bm16_32.py",
+        "sha256": "5423564805ee001b166abe6617918e8c1b254391028d7612bb87386e6bf07504"
+      }
+    },
+    "control": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [],
+          "extended:130:unpooler:normal": [],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [],
+          "extended:512:qkv_gate:outliers": [],
+          "extended:5:unpooler:normal": [],
+          "extended:7:pooler:normal": [],
+          "extended:8:router:normal": [],
+          "extended:9:router:outliers": [],
+          "scored:128:o:normal": [],
+          "scored:128:pooler:normal": [],
+          "scored:128:qkv_gate:normal": [],
+          "scored:128:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [],
+          "scored:16:o:normal": [],
+          "scored:16:pooler:normal": [],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [],
+          "scored:32:router:normal": [],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [],
+          "scored:8:pooler:normal": [],
+          "scored:8:qkv_gate:normal": [],
+          "scored:8:router:normal": [],
+          "scored:8:unpooler:normal": []
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11627,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.keell0renz_standalone.py",
+        "sha256": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523"
+      }
+    },
+    "incumbent": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {
+            "CG_CONFIGS": {
+              "o": [
+                2,
+                64
+              ],
+              "pooler": [
+                2,
+                512
+              ],
+              "qkv_gate": [
+                2,
+                256
+              ],
+              "unpooler": [
+                2,
+                128
+              ]
+            },
+            "CUTLASS_LAYERS": [
+              "pooler"
+            ],
+            "GEMM_CONFIGS": {
+              "o:128": [
+                2,
+                2,
+                6
+              ],
+              "o:256": [
+                2,
+                2,
+                4
+              ],
+              "o:64": [
+                2,
+                2,
+                8
+              ],
+              "pooler:128": [
+                2,
+                4,
+                6
+              ],
+              "pooler:256": [
+                2,
+                4,
+                4
+              ],
+              "pooler:64": [
+                2,
+                4,
+                8
+              ],
+              "qkv_gate:128": [
+                2,
+                7,
+                6
+              ],
+              "qkv_gate:256": [
+                2,
+                7,
+                4
+              ],
+              "qkv_gate:64": [
+                2,
+                7,
+                8
+              ],
+              "router:128": [
+                2,
+                32,
+                6
+              ],
+              "router:256": [
+                2,
+                32,
+                4
+              ],
+              "router:64": [
+                2,
+                32,
+                8
+              ],
+              "unpooler:128": [
+                2,
+                2,
+                6
+              ],
+              "unpooler:256": [
+                2,
+                2,
+                4
+              ],
+              "unpooler:64": [
+                2,
+                2,
+                8
+              ]
+            },
+            "GQX_CONFIGS": {
+              "qkv_gate:128": [
+                1,
+                3,
+                8
+              ],
+              "qkv_gate:256": [
+                1,
+                3,
+                3
+              ]
+            },
+            "GQ_CONFIGS": {
+              "pooler:128": [
+                1,
+                2,
+                8
+              ],
+              "pooler:256": [
+                1,
+                2,
+                4
+              ],
+              "pooler:64": [
+                1,
+                2,
+                10
+              ],
+              "unpooler:256": [
+                1,
+                2,
+                4
+              ]
+            },
+            "ROUTER_CONFIGS": [
+              [
+                32,
+                16,
+                4,
+                1,
+                2,
+                1
+              ],
+              [
+                32,
+                8,
+                4,
+                0,
+                2,
+                1
+              ],
+              [
+                64,
+                4,
+                8,
+                1,
+                2,
+                3
+              ]
+            ],
+            "ROUTE_BF16": [
+              [
+                32,
+                "skinny"
+              ],
+              [
+                256,
+                "wide"
+              ]
+            ],
+            "ROUTE_ROUTER": [
+              [
+                32,
+                "skinny"
+              ],
+              [
+                256,
+                "wide"
+              ]
+            ],
+            "SK2_CONFIGS": [
+              [
+                "o32h_r100",
+                "o",
+                8192,
+                32,
+                2,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                "o8h_r88",
+                "o",
+                8192,
+                32,
+                4,
+                1,
+                4,
+                1,
+                2,
+                1
+              ],
+              [
+                "pooler32_r144",
+                "pooler",
+                4096,
+                32,
+                2,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                "pooler8h_r72",
+                "pooler",
+                4096,
+                16,
+                1,
+                2,
+                2,
+                4,
+                1,
+                1
+              ],
+              [
+                "qkv32_r208",
+                "qkv_gate",
+                2304,
+                24,
+                3,
+                1,
+                4,
+                2,
+                1,
+                1
+              ],
+              [
+                "router",
+                "router",
+                256,
+                8,
+                1,
+                1,
+                8,
+                1,
+                4,
+                3
+              ],
+              [
+                "slice8_r192",
+                "unpooler",
+                1024,
+                8,
+                1,
+                1,
+                8,
+                2,
+                2,
+                1
+              ],
+              [
+                "unpooler32_r144",
+                "unpooler",
+                8192,
+                64,
+                4,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                "pooler16t_r192",
+                "pooler",
+                4096,
+                32,
+                2,
+                2,
+                2,
+                4,
+                1,
+                1
+              ],
+              [
+                "unpooler16t_r72",
+                "unpooler",
+                8192,
+                32,
+                2,
+                2,
+                2,
+                2,
+                1,
+                1
+              ],
+              [
+                "qkv8t_r144",
+                "qkv_gate",
+                2304,
+                24,
+                3,
+                1,
+                4,
+                2,
+                2,
+                1
+              ],
+              [
+                "qkv16t_r200",
+                "qkv_gate",
+                2304,
+                24,
+                3,
+                1,
+                4,
+                2,
+                2,
+                1
+              ],
+              [
+                "o16t_r68",
+                "o",
+                8192,
+                32,
+                2,
+                2,
+                1,
+                4,
+                2,
+                1
+              ]
+            ],
+            "TMA_ALT": {
+              "o:16": [
+                4,
+                16,
+                1,
+                4
+              ],
+              "o:32": [
+                4,
+                16,
+                1,
+                4
+              ],
+              "pooler:16": [
+                8,
+                16,
+                1,
+                4
+              ],
+              "pooler:8": [
+                8,
+                16,
+                1,
+                4
+              ],
+              "unpooler:1": [
+                8,
+                4,
+                1,
+                4
+              ],
+              "unpooler:16": [
+                4,
+                16,
+                1,
+                4
+              ],
+              "unpooler:8": [
+                8,
+                4,
+                1,
+                4
+              ]
+            },
+            "TMA_CONFIGS": {
+              "o:0": [
+                1,
+                4,
+                4,
+                4
+              ],
+              "o:1": [
+                1,
+                4,
+                4,
+                4
+              ],
+              "o:2": [
+                1,
+                4,
+                4,
+                4
+              ],
+              "o:4": [
+                1,
+                4,
+                4,
+                4
+              ],
+              "pooler:0": [
+                1,
+                2,
+                8,
+                4
+              ],
+              "pooler:1": [
+                2,
+                4,
+                4,
+                4
+              ],
+              "pooler:2": [
+                4,
+                8,
+                2,
+                4
+              ],
+              "pooler:4": [
+                8,
+                16,
+                1,
+                4
+              ],
+              "qkv_gate:0": [
+                8,
+                9,
+                2,
+                4
+              ],
+              "qkv_gate:1": [
+                8,
+                9,
+                2,
+                4
+              ],
+              "qkv_gate:2": [
+                8,
+                9,
+                2,
+                4
+              ],
+              "qkv_gate:4": [
+                8,
+                9,
+                1,
+                8
+              ],
+              "router:0": [
+                8,
+                1,
+                8,
+                4
+              ],
+              "router:1": [
+                8,
+                1,
+                8,
+                4
+              ],
+              "router:2": [
+                8,
+                1,
+                8,
+                4
+              ],
+              "router:4": [
+                8,
+                1,
+                8,
+                4
+              ],
+              "unpooler:0": [
+                2,
+                1,
+                8,
+                4
+              ],
+              "unpooler:1": [
+                2,
+                1,
+                8,
+                4
+              ],
+              "unpooler:2": [
+                2,
+                8,
+                2,
+                4
+              ],
+              "unpooler:4": [
+                4,
+                16,
+                1,
+                4
+              ]
+            },
+            "TORCHT_LAYERS": [
+              "unpooler",
+              "o"
+            ],
+            "USE_GQ": true,
+            "USE_GQX": true,
+            "USE_RK": true,
+            "USE_SK2": true,
+            "USE_WGM": true,
+            "WGM_SM80_TEST": false,
+            "WIDE_BF16": false,
+            "WIDE_CONFIGS": {
+              "o:128:1": [
+                1,
+                1,
+                7
+              ],
+              "o:128:2": [
+                4,
+                1,
+                4
+              ],
+              "o:64:1": [
+                1,
+                1,
+                8
+              ],
+              "pooler:128:1": [
+                1,
+                2,
+                7
+              ],
+              "pooler:128:2": [
+                2,
+                1,
+                5
+              ],
+              "pooler:64:1": [
+                1,
+                2,
+                8
+              ],
+              "qkv_gate:128:1": [
+                1,
+                3,
+                7
+              ],
+              "qkv_gate:128:2": [
+                1,
+                1,
+                7
+              ],
+              "qkv_gate:64:1": [
+                1,
+                3,
+                8
+              ],
+              "router:128:1": [
+                1,
+                32,
+                4
+              ],
+              "router:128:2": [
+                1,
+                16,
+                4
+              ],
+              "router:64:1": [
+                1,
+                32,
+                4
+              ],
+              "unpooler:128:1": [
+                1,
+                1,
+                7
+              ],
+              "unpooler:128:2": [
+                4,
+                1,
+                4
+              ],
+              "unpooler:64:1": [
+                1,
+                1,
+                8
+              ]
+            },
+            "WIDE_SM80_TEST": false,
+            "_IV_CG_CONFIGS": [
+              [
+                8192,
+                2,
+                512,
+                1
+              ],
+              [
+                8192,
+                2,
+                512,
+                2
+              ],
+              [
+                4096,
+                2,
+                256,
+                1
+              ],
+              [
+                4096,
+                2,
+                128,
+                4
+              ]
+            ],
+            "_IV_R24_CONFIGS": [
+              [
+                16384,
+                2,
+                512,
+                4,
+                8
+              ],
+              [
+                16384,
+                2,
+                512,
+                8,
+                9
+              ],
+              [
+                16384,
+                2,
+                512,
+                8,
+                10
+              ],
+              [
+                16384,
+                1,
+                512,
+                2,
+                7
+              ]
+            ],
+            "_KLARGE_CONFIGS": {
+              "o:256": [
+                "tn",
+                {
+                  "batch": 1,
+                  "cluster": 2,
+                  "custom": 6,
+                  "red": 0,
+                  "splitk": 1,
+                  "stages": 35,
+                  "swz": 0,
+                  "tile": 20
+                }
+              ],
+              "pooler:128": [
+                "nn",
+                {
+                  "batch": 1,
+                  "cluster": 2,
+                  "custom": 4,
+                  "red": 0,
+                  "splitk": 1,
+                  "stages": 35,
+                  "swz": 0,
+                  "tile": 15
+                }
+              ],
+              "pooler:256": [
+                "rownn",
+                {
+                  "batch": 1,
+                  "cluster": 2,
+                  "custom": 0,
+                  "red": 0,
+                  "splitk": 1,
+                  "stages": 35,
+                  "swz": 0,
+                  "tile": 18
+                }
+              ],
+              "qkv_gate:256": [
+                "tn",
+                {
+                  "batch": 1,
+                  "cluster": 2,
+                  "custom": 0,
+                  "red": 0,
+                  "splitk": 1,
+                  "stages": 35,
+                  "swz": 0,
+                  "tile": 124
+                }
+              ],
+              "unpooler:256": [
+                "rownn",
+                {
+                  "batch": 1,
+                  "cluster": 2,
+                  "custom": 4,
+                  "red": 0,
+                  "splitk": 1,
+                  "stages": 35,
+                  "swz": 0,
+                  "tile": 20
+                }
+              ]
+            },
+            "_NDD_tt_mw_CONFIGS": {
+              "16:pooler": [
+                [
+                  16,
+                  64,
+                  1,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                8
+              ],
+              "16:qkv_gate": [
+                [
+                  16,
+                  64,
+                  1,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                8
+              ],
+              "16:unpooler": [
+                [
+                  16,
+                  64,
+                  4,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                1
+              ],
+              "32:pooler": [
+                [
+                  32,
+                  64,
+                  1,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                8
+              ],
+              "32:qkv_gate": [
+                [
+                  32,
+                  64,
+                  1,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                8
+              ],
+              "32:unpooler": [
+                [
+                  32,
+                  64,
+                  4,
+                  2,
+                  2,
+                  true,
+                  1
+                ],
+                1
+              ]
+            },
+            "_NP_SMALLM2_ROUTES": {
+              "pooler:8": [
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1024,
+                  0,
+                  4096,
+                  8192,
+                  2,
+                  16,
+                  8,
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  16,
+                  8,
+                  1
+                ]
+              ]
+            },
+            "_NU_SMTRACE_ROUTES": {
+              "unpooler:8": [
+                [
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  0,
+                  512,
+                  8,
+                  1024,
+                  4096,
+                  1,
+                  16,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  16,
+                  2,
+                  2
+                ]
+              ]
+            },
+            "dd_DECODEDIET_ROUTES": [
+              [
+                "pooler",
+                16
+              ]
+            ]
+          },
+          "cg": {
+            "members": [
+              "o",
+              "pooler",
+              "qkv_gate",
+              "unpooler"
+            ]
+          },
+          "choice": {
+            "o:1": [
+              "cgemv"
+            ],
+            "o:128": [
+              "torchT"
+            ],
+            "o:16": [
+              "sk2"
+            ],
+            "o:256": [
+              "torchT"
+            ],
+            "o:32": [
+              "sk2"
+            ],
+            "o:8": [
+              "sk2"
+            ],
+            "pooler:1": [
+              "cgemv"
+            ],
+            "pooler:128": [
+              "gq"
+            ],
+            "pooler:16": [
+              "sk2"
+            ],
+            "pooler:256": [
+              "gq"
+            ],
+            "pooler:32": [
+              "sk2"
+            ],
+            "pooler:8": [
+              "sk2"
+            ],
+            "qkv_gate:1": [
+              "cgemv"
+            ],
+            "qkv_gate:128": [
+              "gqx"
+            ],
+            "qkv_gate:16": [
+              "sk2"
+            ],
+            "qkv_gate:256": [
+              "gqx"
+            ],
+            "qkv_gate:32": [
+              "sk2"
+            ],
+            "qkv_gate:8": [
+              "sk2"
+            ],
+            "router:1": [
+              "rgemv"
+            ],
+            "router:128": [
+              "rk"
+            ],
+            "router:16": [
+              "rsmall"
+            ],
+            "router:256": [
+              "rk"
+            ],
+            "router:32": [
+              "sk2"
+            ],
+            "router:8": [
+              "rsmall"
+            ],
+            "unpooler:1": [
+              "cgemv"
+            ],
+            "unpooler:128": [
+              "torchT"
+            ],
+            "unpooler:16": [
+              "sk2"
+            ],
+            "unpooler:256": [
+              "torchT"
+            ],
+            "unpooler:32": [
+              "sk2"
+            ],
+            "unpooler:8": [
+              "sk2"
+            ]
+          },
+          "choice_alt": {
+            "o:1": [
+              "torch"
+            ],
+            "o:128": [
+              "torch"
+            ],
+            "o:16": [
+              "torch"
+            ],
+            "o:256": [
+              "torch"
+            ],
+            "o:32": [
+              "torch"
+            ],
+            "o:8": [
+              "torch"
+            ],
+            "pooler:1": [
+              "torch"
+            ],
+            "pooler:128": [
+              "torch"
+            ],
+            "pooler:16": [
+              "torch"
+            ],
+            "pooler:256": [
+              "torch"
+            ],
+            "pooler:32": [
+              "torch"
+            ],
+            "pooler:8": [
+              "torch"
+            ],
+            "qkv_gate:1": [
+              "torch"
+            ],
+            "qkv_gate:128": [
+              "torch"
+            ],
+            "qkv_gate:16": [
+              "torch"
+            ],
+            "qkv_gate:256": [
+              "torch"
+            ],
+            "qkv_gate:32": [
+              "torch"
+            ],
+            "qkv_gate:8": [
+              "torch"
+            ],
+            "router:1": [
+              "torch"
+            ],
+            "router:128": [
+              "torch"
+            ],
+            "router:16": [
+              "torch"
+            ],
+            "router:256": [
+              "torch"
+            ],
+            "router:32": [
+              "torch"
+            ],
+            "router:8": [
+              "torch"
+            ],
+            "unpooler:1": [
+              "torch"
+            ],
+            "unpooler:128": [
+              "torch"
+            ],
+            "unpooler:16": [
+              "torch"
+            ],
+            "unpooler:256": [
+              "torch"
+            ],
+            "unpooler:32": [
+              "torch"
+            ],
+            "unpooler:8": [
+              "torch"
+            ]
+          },
+          "cut_layers": {
+            "members": [
+              "pooler"
+            ]
+          },
+          "disabled": [],
+          "iv_cg_choice": {
+            "qkv_gate": 1
+          },
+          "klarge_lt": {
+            "non_null": true,
+            "present": true
+          },
+          "klarge_plans": {
+            "members": [
+              "o:256",
+              "pooler:128",
+              "pooler:256",
+              "qkv_gate:256",
+              "unpooler:256"
+            ]
+          },
+          "nathen_pool16": {
+            "non_null": true,
+            "present": true
+          },
+          "nathen_pooler8": {
+            "non_null": true,
+            "present": true
+          },
+          "nsm": 132,
+          "old_paths": false,
+          "rawT": {
+            "members": [
+              "o",
+              "unpooler"
+            ]
+          },
+          "rk_zc": {
+            "non_null": true,
+            "present": true
+          },
+          "router_f32": {
+            "non_null": true,
+            "present": true
+          },
+          "router_small": {
+            "non_null": true,
+            "present": true
+          },
+          "sk2": {
+            "members": [
+              "o16t_r68",
+              "o32h_r100",
+              "o8h_r88",
+              "pooler16t_r192",
+              "pooler32_r144",
+              "pooler8h_r72",
+              "qkv16t_r200",
+              "qkv32_r208",
+              "qkv8t_r144",
+              "router",
+              "slice8_r192",
+              "unpooler16t_r72",
+              "unpooler32_r144"
+            ]
+          },
+          "sm90": true,
+          "u32": {
+            "non_null": true,
+            "present": true
+          },
+          "v18o": {
+            "non_null": true,
+            "present": true
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [
+            {
+              "arguments": {
+                "layer": "unpooler",
+                "m": 1000
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "layer": "unpooler",
+                "m": 1000
+              },
+              "code_sha256": "0a3341508d7ad2b987f94dff3d84bbe1923baf689924562ea849e7541d4b3d33",
+              "function": "_static_choice"
+            },
+            {
+              "arguments": {
+                "layer": "unpooler",
+                "m": 1000,
+                "sm90": true
+              },
+              "code_sha256": "b0cd9b60a02ce26f56cad04824eef71ab767ba6cf515a399e485d6892c471bad",
+              "function": "_route"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1000,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1000,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1000,
+                "n": 8192
+              },
+              "code_sha256": "a0aaf5cd4d0e4c55a7e05d3584f580affaf347fc3c78acd39ab7fc523b298c1d",
+              "function": "_run_torch"
+            }
+          ],
+          "extended:130:unpooler:normal": [
+            {
+              "arguments": {
+                "layer": "unpooler",
+                "m": 130
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 130,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 130,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 130,
+                "n": 8192
+              },
+              "code_sha256": "a0aaf5cd4d0e4c55a7e05d3584f580affaf347fc3c78acd39ab7fc523b298c1d",
+              "function": "_run_torch"
+            }
+          ],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "i": 1,
+                "n": 2304
+              },
+              "code_sha256": "68b4505171a55a82cad31dc7e3d88da9dd5a62f10ecac8906659e2533151e46d",
+              "function": "_iv_cg_run"
+            }
+          ],
+          "extended:33:o:normal": [
+            {
+              "arguments": {
+                "layer": "o",
+                "m": 33
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torchT"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 33,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torchT"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 33,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "extended:512:qkv_gate:outliers": [
+            {
+              "arguments": {
+                "layer": "qkv_gate",
+                "m": 512
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "layer": "qkv_gate",
+                "m": 512
+              },
+              "code_sha256": "0a3341508d7ad2b987f94dff3d84bbe1923baf689924562ea849e7541d4b3d33",
+              "function": "_static_choice"
+            },
+            {
+              "arguments": {
+                "layer": "qkv_gate",
+                "m": 512,
+                "sm90": true
+              },
+              "code_sha256": "b0cd9b60a02ce26f56cad04824eef71ab767ba6cf515a399e485d6892c471bad",
+              "function": "_route"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 512,
+                "n": 2304
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torch"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 512,
+                "n": 2304
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 512,
+                "n": 2304
+              },
+              "code_sha256": "a0aaf5cd4d0e4c55a7e05d3584f580affaf347fc3c78acd39ab7fc523b298c1d",
+              "function": "_run_torch"
+            }
+          ],
+          "extended:5:unpooler:normal": [
+            {
+              "arguments": {
+                "layer": "unpooler",
+                "m": 5
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 5,
+                "n": 1024
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 5,
+                "n": 1024
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 5,
+                "n": 1024
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 5,
+                "n": 1024
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {
+                "layer": "pooler",
+                "m": 7
+              },
+              "code_sha256": "59ff3656724c97d6667e960e6a0db8c74d45faa98b9b41cff6efc3434938d7af",
+              "function": "_nearby_choice"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 7,
+                "n": 4096
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 7,
+                "n": 4096
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 7,
+                "n": 4096
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 7,
+                "n": 4096
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 7,
+                "n": 4096
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "extended:8:router:normal": [
+            {
+              "arguments": {
+                "layer": "router",
+                "m": 8,
+                "route": "rsmall"
+              },
+              "code_sha256": "2deae6d6e72dfe3b333b4bbc009e256a5b92f23a6c7d76f856e5ba8ce4c7e8a8",
+              "function": "_route_key"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rsmall"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 8,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "f2ea9f4b7bfb81697912be198109e599476ec5d0ab7177db4890f96ddef87058",
+              "function": "_get_small_router_ext"
+            }
+          ],
+          "extended:9:router:outliers": [
+            {
+              "arguments": {
+                "layer": "router",
+                "m": 9,
+                "route": "rsmall"
+              },
+              "code_sha256": "2deae6d6e72dfe3b333b4bbc009e256a5b92f23a6c7d76f856e5ba8ce4c7e8a8",
+              "function": "_route_key"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rsmall"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 9,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "f2ea9f4b7bfb81697912be198109e599476ec5d0ab7177db4890f96ddef87058",
+              "function": "_get_small_router_ext"
+            }
+          ],
+          "scored:128:o:normal": [],
+          "scored:128:pooler:normal": [
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770",
+              "function": "run"
+            }
+          ],
+          "scored:128:qkv_gate:normal": [],
+          "scored:128:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "torchT"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 128,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "torchT"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 128,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:16:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:pooler:normal": [
+            {
+              "arguments": {
+                "layer": "pooler",
+                "n": 4096
+              },
+              "code_sha256": "0f3d3dfe1cb0c01aad8976434cd29a0ddd4268f28844be3391aca80a33630a43",
+              "function": "dd_run_decodediet"
+            },
+            {
+              "arguments": {
+                "layer": "pooler",
+                "n": 4096
+              },
+              "code_sha256": "5807b1d944db2f78488eedb1dd2c7d543b3673981af928fce1dd3dd2ef18e469",
+              "function": "_NDD_run_cps"
+            }
+          ],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [
+            {
+              "arguments": {
+                "layer": "router",
+                "m": 16,
+                "route": "rsmall"
+              },
+              "code_sha256": "2deae6d6e72dfe3b333b4bbc009e256a5b92f23a6c7d76f856e5ba8ce4c7e8a8",
+              "function": "_route_key"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rsmall"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 16,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "f2ea9f4b7bfb81697912be198109e599476ec5d0ab7177db4890f96ddef87058",
+              "function": "_get_small_router_ext"
+            }
+          ],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {
+                "i": 1,
+                "n": 2304
+              },
+              "code_sha256": "68b4505171a55a82cad31dc7e3d88da9dd5a62f10ecac8906659e2533151e46d",
+              "function": "_iv_cg_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "ed3af8f00fdc43dc85422f83246ad820ef2c2868d0a6bbc7504a05b95e1ba770",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 32,
+                "n": 2304
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 32,
+                "n": 2304
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 32,
+                "n": 2304
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 32,
+                "n": 2304
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 32,
+                "n": 2304
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:router:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 32,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 32,
+                "n": 256
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "router",
+                "m": 32,
+                "n": 256
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "router",
+                "m": 32,
+                "n": 256
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "router",
+                "m": 32,
+                "n": 256
+              },
+              "code_sha256": "0b0ecf562d4e5b8f731344b7678a8281a2b703d0616a20cc889bd9e50ddcb358",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [],
+          "scored:8:pooler:normal": [
+            {
+              "arguments": {
+                "layer": "pooler",
+                "n": 4096
+              },
+              "code_sha256": "d7f35c441e779fe191807bb29b530019ec3663da751b8bf7f751e7502ab81dfa",
+              "function": "_NP_run_smallm2"
+            }
+          ],
+          "scored:8:qkv_gate:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 8,
+                "n": 2304
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 8,
+                "n": 2304
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 8,
+                "n": 2304
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 8,
+                "n": 2304
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:router:normal": [
+            {
+              "arguments": {
+                "layer": "router",
+                "m": 8,
+                "route": "rsmall"
+              },
+              "code_sha256": "2deae6d6e72dfe3b333b4bbc009e256a5b92f23a6c7d76f856e5ba8ce4c7e8a8",
+              "function": "_route_key"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rsmall"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 8,
+                "n": 256
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "f2ea9f4b7bfb81697912be198109e599476ec5d0ab7177db4890f96ddef87058",
+              "function": "_get_small_router_ext"
+            }
+          ],
+          "scored:8:unpooler:normal": [
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 8,
+                "n": 1024
+              },
+              "code_sha256": "6564f2df019ccfb9647fda4ab8e5c32c393c634b39917d4b0a66e4b1ad5298a7",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 8,
+                "n": 1024
+              },
+              "code_sha256": "a0c0a60322bd4aadd230cf1c3cc2dc435f10500ec97c40128e2514b073373606",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 8,
+                "n": 1024
+              },
+              "code_sha256": "26807cf577fc43775d10c29e58ae833fe797a1aaa37205f983ce90243251ed9e",
+              "function": "_run_sk2"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 8,
+                "n": 1024
+              },
+              "code_sha256": "68c6dfc4ffc6ee68121bbef67e3394e994dd41e2e1b2f666eacda4e22a9b9cc3",
+              "function": "_run_sk2"
+            }
+          ]
+        },
+        "plan_configs": {
+          "o:256": {
+            "config": {
+              "batch": 1,
+              "cluster": 2,
+              "custom": 6,
+              "red": 0,
+              "splitk": 1,
+              "stages": 35,
+              "swz": 0,
+              "tile": 20
+            },
+            "introspectable": true,
+            "mode": "tn"
+          },
+          "pooler:128": {
+            "config": {
+              "batch": 1,
+              "cluster": 2,
+              "custom": 4,
+              "red": 0,
+              "splitk": 1,
+              "stages": 35,
+              "swz": 3,
+              "tile": 15
+            },
+            "introspectable": true,
+            "mode": "nn"
+          },
+          "pooler:256": {
+            "config": {
+              "batch": 1,
+              "cluster": 2,
+              "custom": 0,
+              "red": 3,
+              "splitk": 1,
+              "stages": 35,
+              "swz": 0,
+              "tile": 18
+            },
+            "introspectable": true,
+            "mode": "rownn"
+          },
+          "qkv_gate:256": {
+            "config": {
+              "batch": 1,
+              "cluster": 2,
+              "custom": 0,
+              "red": 7,
+              "splitk": 1,
+              "stages": 35,
+              "swz": 0,
+              "tile": 124
+            },
+            "introspectable": true,
+            "mode": "tn"
+          },
+          "unpooler:256": {
+            "config": {
+              "batch": 1,
+              "cluster": 2,
+              "custom": 4,
+              "red": 0,
+              "splitk": 1,
+              "stages": 35,
+              "swz": 0,
+              "tile": 20
+            },
+            "introspectable": true,
+            "mode": "rownn"
+          }
+        },
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "a716cf2511a712b5ac764adafcda18b2a9747f6f0b9107082d124b1720716109",
+        "first_line": 6428,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.py",
+        "sha256": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965"
+      }
+    }
+  },
+  "dispatch_selection_state": {
+    "aa_control": {
+      "routes": {
+        "members": []
+      }
+    },
+    "candidate": {
+      "routes": {
+        "members": []
+      }
+    },
+    "control": {
+      "routes": {
+        "members": []
+      }
+    },
+    "incumbent": {
+      "cg": {
+        "members": [
+          "o",
+          "pooler",
+          "qkv_gate",
+          "unpooler"
+        ]
+      },
+      "choice": {
+        "o:1": [
+          "cgemv"
+        ],
+        "o:128": [
+          "torchT"
+        ],
+        "o:16": [
+          "sk2"
+        ],
+        "o:256": [
+          "torchT"
+        ],
+        "o:32": [
+          "sk2"
+        ],
+        "o:8": [
+          "sk2"
+        ],
+        "pooler:1": [
+          "cgemv"
+        ],
+        "pooler:128": [
+          "gq"
+        ],
+        "pooler:16": [
+          "sk2"
+        ],
+        "pooler:256": [
+          "gq"
+        ],
+        "pooler:32": [
+          "sk2"
+        ],
+        "pooler:8": [
+          "sk2"
+        ],
+        "qkv_gate:1": [
+          "cgemv"
+        ],
+        "qkv_gate:128": [
+          "gqx"
+        ],
+        "qkv_gate:16": [
+          "sk2"
+        ],
+        "qkv_gate:256": [
+          "gqx"
+        ],
+        "qkv_gate:32": [
+          "sk2"
+        ],
+        "qkv_gate:8": [
+          "sk2"
+        ],
+        "router:1": [
+          "rgemv"
+        ],
+        "router:128": [
+          "rk"
+        ],
+        "router:16": [
+          "rsmall"
+        ],
+        "router:256": [
+          "rk"
+        ],
+        "router:32": [
+          "sk2"
+        ],
+        "router:8": [
+          "rsmall"
+        ],
+        "unpooler:1": [
+          "cgemv"
+        ],
+        "unpooler:128": [
+          "torchT"
+        ],
+        "unpooler:16": [
+          "sk2"
+        ],
+        "unpooler:256": [
+          "torchT"
+        ],
+        "unpooler:32": [
+          "sk2"
+        ],
+        "unpooler:8": [
+          "sk2"
+        ]
+      },
+      "choice_alt": {
+        "o:1": [
+          "torch"
+        ],
+        "o:128": [
+          "torch"
+        ],
+        "o:16": [
+          "torch"
+        ],
+        "o:256": [
+          "torch"
+        ],
+        "o:32": [
+          "torch"
+        ],
+        "o:8": [
+          "torch"
+        ],
+        "pooler:1": [
+          "torch"
+        ],
+        "pooler:128": [
+          "torch"
+        ],
+        "pooler:16": [
+          "torch"
+        ],
+        "pooler:256": [
+          "torch"
+        ],
+        "pooler:32": [
+          "torch"
+        ],
+        "pooler:8": [
+          "torch"
+        ],
+        "qkv_gate:1": [
+          "torch"
+        ],
+        "qkv_gate:128": [
+          "torch"
+        ],
+        "qkv_gate:16": [
+          "torch"
+        ],
+        "qkv_gate:256": [
+          "torch"
+        ],
+        "qkv_gate:32": [
+          "torch"
+        ],
+        "qkv_gate:8": [
+          "torch"
+        ],
+        "router:1": [
+          "torch"
+        ],
+        "router:128": [
+          "torch"
+        ],
+        "router:16": [
+          "torch"
+        ],
+        "router:256": [
+          "torch"
+        ],
+        "router:32": [
+          "torch"
+        ],
+        "router:8": [
+          "torch"
+        ],
+        "unpooler:1": [
+          "torch"
+        ],
+        "unpooler:128": [
+          "torch"
+        ],
+        "unpooler:16": [
+          "torch"
+        ],
+        "unpooler:256": [
+          "torch"
+        ],
+        "unpooler:32": [
+          "torch"
+        ],
+        "unpooler:8": [
+          "torch"
+        ]
+      },
+      "cut_layers": {
+        "members": [
+          "pooler"
+        ]
+      },
+      "disabled": [],
+      "iv_cg_choice": {
+        "qkv_gate": 1
+      },
+      "klarge_lt": {
+        "non_null": true,
+        "present": true
+      },
+      "klarge_plans": {
+        "members": [
+          "o:256",
+          "pooler:128",
+          "pooler:256",
+          "qkv_gate:256",
+          "unpooler:256"
+        ]
+      },
+      "nathen_pool16": {
+        "non_null": true,
+        "present": true
+      },
+      "nathen_pooler8": {
+        "non_null": true,
+        "present": true
+      },
+      "nsm": 132,
+      "old_paths": false,
+      "rawT": {
+        "members": [
+          "o",
+          "unpooler"
+        ]
+      },
+      "rk_zc": {
+        "non_null": true,
+        "present": true
+      },
+      "router_f32": {
+        "non_null": true,
+        "present": true
+      },
+      "router_small": {
+        "non_null": true,
+        "present": true
+      },
+      "sk2": {
+        "members": [
+          "o16t_r68",
+          "o32h_r100",
+          "o8h_r88",
+          "pooler16t_r192",
+          "pooler32_r144",
+          "pooler8h_r72",
+          "qkv16t_r200",
+          "qkv32_r208",
+          "qkv8t_r144",
+          "router",
+          "slice8_r192",
+          "unpooler16t_r72",
+          "unpooler32_r144"
+        ]
+      },
+      "sm90": true,
+      "u32": {
+        "non_null": true,
+        "present": true
+      },
+      "v18o": {
+        "non_null": true,
+        "present": true
+      }
+    }
+  },
+  "environment": {
+    "capability": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H200",
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0"
+  },
+  "kind": "offboard_daytona_h200_full_benchmark",
+  "notes": [
+    "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Per replay, a 128 MiB read reduction flushes L2; replay overhead uses the archived official per-shape reference.",
+    "Raw replay timings are primary; overhead-subtracted values are a separate projection and are never clamped."
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "pooler128_gq_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:128"
+  },
+  "prepare_seconds": {
+    "aa_control": 9.409509795950726,
+    "candidate": 63.92640475695953,
+    "control": 9.371396138099954,
+    "incumbent": 181.92190904403105
+  },
+  "qkv128_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:128"
+  },
+  "qkv256_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:256",
+    "unexpected_route_keys": []
+  },
+  "required_correctness_arms_gate": {
+    "arms": {
+      "aa_control": {
+        "arm": "aa_control",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      },
+      "candidate": {
+        "arm": "candidate",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      },
+      "control": {
+        "arm": "control",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      },
+      "incumbent": {
+        "arm": "incumbent",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      }
+    },
+    "failures": [],
+    "passed": true,
+    "required_arms": [
+      "incumbent",
+      "candidate",
+      "control",
+      "aa_control"
+    ]
+  },
+  "rs128_activation_gate": {
+    "failures": [],
+    "passed": true,
+    "reason": null,
+    "required": false,
+    "routes": []
+  },
+  "scores": {},
+  "selected_choices": {
+    "aa_control": [],
+    "candidate": [],
+    "control": [],
+    "incumbent": [
+      {
+        "layer": "o",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 1,
+        "route": [
+          "rgemv"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 1,
+        "route": [
+          "cgemv"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 8,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 8,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 16,
+        "route": [
+          "rsmall"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 16,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 32,
+        "route": [
+          "sk2"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 128,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 128,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 128,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 128,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "o",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      },
+      {
+        "layer": "pooler",
+        "m": 256,
+        "route": [
+          "gq"
+        ]
+      },
+      {
+        "layer": "qkv_gate",
+        "m": 256,
+        "route": [
+          "gqx"
+        ]
+      },
+      {
+        "layer": "router",
+        "m": 256,
+        "route": [
+          "rk"
+        ]
+      },
+      {
+        "layer": "unpooler",
+        "m": 256,
+        "route": [
+          "torchT"
+        ]
+      }
+    ]
+  },
+  "shapes": [],
+  "source_files": {
+    "aa_control": "submission.guild_o_bm16_32.py",
+    "baseline_contract": "baseline.py",
+    "benchmark_harness": "daytona_full_benchmark.py",
+    "benchmark_helpers": "daytona_benchmark_helpers.py",
+    "candidate": "submission.guild_o_bm16_32.py",
+    "control": "submission.keell0renz_standalone.py",
+    "overhead_reference": "daytona_overhead_reference.json",
+    "reference_oracle": "reference.py",
+    "submission": "submission.py"
+  },
+  "source_hashes": {
+    "aa_control": "5423564805ee001b166abe6617918e8c1b254391028d7612bb87386e6bf07504",
+    "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40",
+    "benchmark_harness": "f37b4d0d163744aab32bd148f07419bd4dddcaf733e6896bdab514e09cf5ab09",
+    "benchmark_helpers": "d27dc570132c5bd8665a42ab3820615c753110a14c42e4c5f4c5b78fb9f025b2",
+    "candidate": "5423564805ee001b166abe6617918e8c1b254391028d7612bb87386e6bf07504",
+    "control": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523",
+    "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36",
+    "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506",
+    "submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965"
+  },
+  "started_utc": "2026-11-02T09:39:24.415722+00:00",
+  "timing_gate": {
+    "failures": [
+      "candidate_vs_aa_control"
+    ],
+    "passed": false,
+    "timing_allowed": false
+  },
+  "timing_policy": {
+    "clamp_adjusted_timing": false,
+    "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
+    "overhead_adjustment": "separate projection using archived per-shape values",
+    "primary_measurement": "raw CUDA graph replay timing"
+  },
+  "timing_skipped_reason": "required effective dispatch manifests are missing or differ",
+  "unpooler256_ans_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "unpooler:256"
+  },
+  "daytona_image": "lmsysorg/sglang:dev-muse-spark-open",
+  "flashinfer_installed_by_runner": false
+}

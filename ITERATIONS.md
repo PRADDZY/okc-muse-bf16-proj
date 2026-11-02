@@ -376,3 +376,5 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T170758Z.json: raw candidate/incumbent aggregate ratio 0.9980940381238488, CI 0.9970736573673772 to 0.9989710903774425; candidate/A-A 1.0005503666586555, gate passed True. QKV M=256 candidate 24.25515302288023 us vs incumbent 22.249578122911046 us. Local overhead sensitivity projection 1.608324828869469; official leaderboard delta 0%.
 - Decision: require valid dispatch, passing gates, and repeatable aggregate improvement before promotion.
 
+**Route audit correction:** cuBLASLt rejected the requested QKV M=256 cluster-1 plan with AlgoCheck status 15; the scored QKV trace shows fallback rather than the intended library route. The measured regression applies to the fallback, not to a valid cluster-1 plan. Close this specific unsupported plan; no performance conclusion about cluster-1 itself.
+

@@ -7,3 +7,4 @@
 - Start with boring foundations and contract details before complex kernel rewrites; use bounded reproducible measurements instead of skipping basic checks. Source: user prompt, 2026-11-01.
 - From the user's prompt and approved plan: use Daytona H200 first; an OKC check requires explicit permission after two independent full-correctness sessions show at least 2% aggregate gain against the official best. Request separate permission for a submission. Initial budget is eight GPU-hours; use a single agent.
 - Submit readable source only; preserve attribution and licenses. Archived official overhead is a sensitivity estimate, not a portable measurement of Daytona overhead. Do not withdraw historical runs; the user chose to handle those.
+- From the user's prompt: after every experiment run, report its measured delta against the current official leaderboard best, clearly labeling local-only estimates and unchanged official score.

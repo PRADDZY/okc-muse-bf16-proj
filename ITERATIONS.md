@@ -384,3 +384,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T171630Z.json: raw candidate/incumbent aggregate ratio 0.997324955857176, CI 0.9961832449243466 to 0.9981205116248629; candidate/A-A 1.0009307027316616, gate passed True. Local overhead sensitivity projection 1.6093421078740515; official leaderboard delta 0%.
 - Decision: require passing correctness and A/A, route evidence and repeatable aggregate gain before promotion.
 
+
+## Iteration 42: QKV-only cgemv two-block occupancy
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 65d8d1deb39ab3e7218aa9e1364f499fe5f41d0ee50dede8c5bd6b9f00292484. Require two-block launch bounds only for K=8192 NTH=256 cgemv; preserve other geometries.
+- Daytona artifact daytona_full_20261102T172013Z.json: raw candidate/incumbent aggregate ratio 0.9991604333201246, CI 0.9982226185543409 to 1.000063884617808; candidate/A-A 1.0024088898810646, gate passed True. QKV M=1 candidate 12.98022902976767 us vs incumbent 13.296124656179437 us. Local overhead sensitivity projection 1.607547685470865; official leaderboard delta 0%.
+- Decision: require passing correctness, A/A, route evidence and repeatable aggregate gain before promotion.
+

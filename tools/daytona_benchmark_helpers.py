@@ -139,8 +139,15 @@ def freeze_dispatch_state(reference_state, target_state, preserve_keys=None):
         elif key in target_state:
             del target_state[key]
             removed.append(key)
+    # The public composite nests vjeux's independently autotuned selectors.
+    # Copy only selector fields; module-local plans, tensors and handles stay local.
+    nested = {}
+    for key in ("vjeux",):
+        left, right = reference_state.get(key), target_state.get(key)
+        if isinstance(left, dict) and isinstance(right, dict):
+            nested[key] = freeze_dispatch_state(left, right)
     preserved = sorted(key for key in preserve_keys if key in target_state)
-    return {"copied": copied, "removed": removed, "preserved": preserved}
+    return {"copied": copied, "removed": removed, "preserved": preserved, "nested": nested}
 
 
 def jsonable(value):

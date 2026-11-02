@@ -30,6 +30,15 @@ from tools.daytona_benchmark_helpers import (
 
 
 class DaytonaBenchmarkHelperTests(unittest.TestCase):
+    def test_freeze_nested_vjeux_choices_preserves_local_resources(self):
+        left = {"vjeux": {"choice": {("unpooler", 1): ("cgemv",)}, "packed": object()}}
+        right_resource = object()
+        right = {"vjeux": {"choice": {("unpooler", 1): ("sgemv",)}, "packed": right_resource}}
+        record = freeze_dispatch_state(left, right)
+        self.assertEqual(right["vjeux"]["choice"], left["vjeux"]["choice"])
+        self.assertIs(right["vjeux"]["packed"], right_resource)
+        self.assertIn("vjeux", record["nested"])
+
     def test_ag_plan_gate_rejects_fallback_and_wrong_mode(self):
         manifest = {"effective": {"per_shape_dispatch": {"scored:256:qkv_gate:normal": [{"function": "run"}]}}}
         state = {"ag": {"plans": {("qkv_gate", 256): ("rownn",)}}}

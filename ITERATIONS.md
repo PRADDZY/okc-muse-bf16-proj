@@ -378,3 +378,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 
 **Route audit correction:** cuBLASLt rejected the requested QKV M=256 cluster-1 plan with AlgoCheck status 15; the scored QKV trace shows fallback rather than the intended library route. The measured regression applies to the fallback, not to a valid cluster-1 plan. Close this specific unsupported plan; no performance conclusion about cluster-1 itself.
 
+
+## Iteration 41: cgemv two-block occupancy constraint
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 5712933e9bc22b0bb1c610deaeddc56baad18f1100355a4c080b9a7993ad01da. Set CUDA launch bounds to require two resident blocks for cgemv; rename candidate extension to isolate compilation.
+- Daytona artifact daytona_full_20261102T171630Z.json: raw candidate/incumbent aggregate ratio 0.997324955857176, CI 0.9961832449243466 to 0.9981205116248629; candidate/A-A 1.0009307027316616, gate passed True. Local overhead sensitivity projection 1.6093421078740515; official leaderboard delta 0%.
+- Decision: require passing correctness and A/A, route evidence and repeatable aggregate gain before promotion.
+

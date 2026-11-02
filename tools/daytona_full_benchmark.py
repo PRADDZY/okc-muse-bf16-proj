@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import hashlib
 import importlib.util
+import itertools
 import json
 import math
 import pathlib
@@ -60,7 +61,7 @@ LOADS = (("decode1", 1), ("decode16", 16), ("decode32", 32),
          ("verify1", 8), ("verify16", 128), ("verify32", 256))
 LAYERS = tuple(reference.LAYERS)
 L2_FLUSH_BYTES = 1024 * 1024 * 1024
-PAIRED_REPETITIONS = 100
+PAIRED_REPETITIONS = 120
 OVERHEAD_CALIBRATION_REPETITIONS = 60
 
 
@@ -503,6 +504,7 @@ def main():
             "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
             "clamp_adjusted_timing": False,
             "paired_repetitions_per_shape": PAIRED_REPETITIONS,
+            "arm_order": "balanced permutations of all timed arms",
             "l2_flush_bytes": L2_FLUSH_BYTES,
         },
         "notes": [
@@ -900,6 +902,10 @@ def main():
             raw_ratios = {name: [] for name in enabled_candidates}
             arm_raw_samples = {name: [] for name in enabled_candidates}
             official_seed = benchmark_seeds[(m, layer)]
+            orders = list(itertools.permutations(["sglang_contract", *enabled_candidates]))
+            if PAIRED_REPETITIONS % len(orders):
+                raise RuntimeError("paired repetitions must cover complete arm-order cycles")
+            random.Random(official_seed).shuffle(orders)
             for repetition in range(PAIRED_REPETITIONS):
                 fresh = reference.generate_input(
                     m, layer,
@@ -907,23 +913,11 @@ def main():
                     dist="normal", device="cuda")
                 for name in enabled:
                     graph_inputs[(name, m, layer)]["x"].copy_(fresh["x"])
-                order = enabled_candidates.copy()
-                if repetition % 2:
-                    order.reverse()
-                if repetition % 2:
-                    t_candidates = {}
-                    for name in order:
-                        t_candidates[name] = event_time_us(
-                            graphs[(name, m, layer)], flush, sink)
-                    base_us = event_time_us(
-                        graphs[("sglang_contract", m, layer)], flush, sink)
-                else:
-                    base_us = event_time_us(
-                        graphs[("sglang_contract", m, layer)], flush, sink)
-                    t_candidates = {}
-                    for name in order:
-                        t_candidates[name] = event_time_us(
-                            graphs[(name, m, layer)], flush, sink)
+                timings = {}
+                for name in orders[repetition % len(orders)]:
+                    timings[name] = event_time_us(graphs[(name, m, layer)], flush, sink)
+                base_us = timings["sglang_contract"]
+                t_candidates = {name: timings[name] for name in enabled_candidates}
                 baseline_raw_samples.append(base_us)
                 for name, candidate_us in t_candidates.items():
                     arm_raw_samples[name].append(candidate_us)

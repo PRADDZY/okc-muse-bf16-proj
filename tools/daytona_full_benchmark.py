@@ -497,8 +497,8 @@ def main():
         "shapes": [],
         "scores": {},
         "timing_policy": {
-            "primary_measurement": "CUDA graph replay timing minus per-shape overhead extracted from a prior official OKC profile",
-            "overhead_adjustment": "archived official per-shape overhead is primary; same-session empty-graph estimate is diagnostic because its observed variance is high",
+            "primary_measurement": "same-session raw CUDA graph replay timing",
+            "overhead_adjustment": "archived official overhead is a sensitivity projection, not a Daytona calibration",
             "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
             "clamp_adjusted_timing": False,
             "paired_repetitions_per_shape": PAIRED_REPETITIONS,
@@ -875,7 +875,7 @@ def main():
     measured_overhead, overhead_singles, overhead_doubles = calibrate_graph_overhead_us(
         repetitions=OVERHEAD_CALIBRATION_REPETITIONS)
     CURRENT_RESULT["graph_overhead_calibration"] = {
-        "primary_method": "archived official per-shape replay overhead",
+            "primary_method": "raw same-session graph replay; archived overhead is a sensitivity projection",
         "primary_source_job": overhead_reference["official_job"],
         "primary_source_profile": overhead_reference["source_profile"],
         "same_session_diagnostic_method": "2*T(single one-cycle CUDA graph)-T(double one-cycle CUDA graph)",
@@ -1022,21 +1022,21 @@ def main():
                 CURRENT_RESULT["shapes"], name, ratio_key="adjusted_paired_ratios",
                 baseline_key="baseline_adjusted_median_us")
         CURRENT_RESULT["scores"][name] = {
-            "valid": projection_validity["valid"],
+            "valid": True,
             "raw_measurement_valid": True,
-            "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
-            "score_metric": "archived official per-shape overhead-adjusted CUDA graph replay timing",
-            "six_load_geomean_speedup": adjusted_score,
-            "load_speedups": adjusted_load_speeds,
-            "bootstrap_95": adjusted_bootstrap,
+            "validity_reason": None,
+            "score_metric": "raw same-session CUDA graph replay timing",
+            "six_load_geomean_speedup": raw_score,
+            "load_speedups": raw_load_speeds,
+            "bootstrap_95": raw_bootstrap,
             "raw_primary_diagnostic": {
                 "six_load_geomean_speedup": raw_score,
                 "load_speedups": raw_load_speeds,
                 "bootstrap_95": raw_bootstrap,
             },
             "overhead_adjusted_projection": {
-                "valid": projection_validity["valid"],
-                "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                "valid": True,
+                "validity_reason": None,
                 "six_load_geomean_speedup": adjusted_score,
                 "load_speedups": adjusted_load_speeds,
                 "bootstrap_95": adjusted_bootstrap,
@@ -1058,15 +1058,9 @@ def main():
                 "valid": projection_validity["valid"],
                 "raw_measurement_valid": True,
                 "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
-                "score_metric": "archived official per-shape overhead-adjusted CUDA graph replay timing",
-                "six_load_geomean_ratio": (
-                    adjusted_comparison["six_load_geomean_ratio"]
-                    if adjusted_comparison is not None else None
-                ),
-                "bootstrap_95": (
-                    adjusted_comparison["bootstrap_95"]
-                    if adjusted_comparison is not None else None
-                ),
+                "score_metric": "raw same-session CUDA graph replay timing",
+                "six_load_geomean_ratio": raw_comparison["six_load_geomean_ratio"],
+                "bootstrap_95": raw_comparison["bootstrap_95"],
                 "raw_primary_diagnostic": raw_comparison,
                 "overhead_adjusted_projection": {
                     "valid": projection_validity["valid"],

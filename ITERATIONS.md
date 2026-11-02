@@ -162,7 +162,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Decision:** Reject the compressed-wide split-K route family for performance and isolate the launch failure before retaining any variant. No official OKC call.
 - **Artifact:** `daytona_full_20261101T190136Z.json` and its paired log.
 
-## Iteration 13 — CUTLASS 64x128x64 tile orientation (2026-11-01)
+## Iteration 13 ï¿½ CUTLASS 64x128x64 tile orientation (2026-11-01)
 
 - Hypothesis: the upstream Hopper pingpong 64x128x64 tile may improve the large M=256 projection routes versus this submission's 128x64x64 tile.
 - Daytona H200 full benchmark completed with correctness and the A/A noise gate passing. Candidate raw six-load geomean: **1.4488768x**; incumbent raw diagnostic: **1.4502272x**; independent control: **1.4524493x**; A/A control: **1.4522481x**. Candidate was **0.093% slower than incumbent** and its bootstrap CI overlaps all controls. No reliable improvement; not eligible for official OKC check.
@@ -250,6 +250,6 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 ## Iteration 23: Restore QKV M=1 cgemv to 512 threads (keep pending paired repeat)
 - **Parent / mechanism:** protected standalone candidate SHA-256 `12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523`. The previous scored source and candidate differed at QKV M=1 compressed GEMV: parent used 512 math threads; candidate used 256.
 - **Change:** candidate `submission.cg512.py`, SHA-256 `bf77315e8d027b37c444d73c5e7398db36df4c9457fbd456b4f85fdd671521d1`, changed only QKV's cgemv configuration from `(rows=2, threads=256)` to `(2,512)`.
-- **Daytona:** full H200 30-shape paired run with candidate, standalone control, incumbent, and same-source A/A. Run completed and the sandbox was deleted. Artifact `profiles/daytona_full_20261102T085830Z.json` and `.log`.
-- **Result:** candidate raw six-load speedup `1.4758253x` (95% CI `[1.4725837,1.4790713]`); control `1.4805838x` (95% CI `[1.4778665,1.4832002]`). QKV M=1 measured `11.22 us` candidate vs `11.46 us` control, a promising local improvement. The aggregate point estimate is lower, so do not promote without reading the paired comparison and repeating the local result with clean A/A.
-- **Decision:** retain as a targeted route variant pending a direct paired-confidence review; no official OKC run.
+- **Daytona:** full H200 30-shape paired run with candidate, standalone control, incumbent, and same-source A/A. Run completed and the sandbox was deleted. Artifact `profiles/daytona_full_20261102T085831Z.json` and `.log`.
+- **Result:** candidate raw six-load speedup `1.4758253x` (95% CI `[1.4725837,1.4790713]`); control `1.4805838x` (95% CI `[1.4778665,1.4832002]`). Candidate/control paired ratio was 0.9967 with 95% CI `[0.9950532,0.9984357]`; the candidate/A-A ratio was 0.9948 with CI `[0.9931095,0.9965622]`, failing the required A/A gate. QKV M=1 measured `11.22 us` candidate vs `11.46 us` control, a promising local improvement, but the run is inconclusive overall.
+- **Decision:** keep only as a research variant; reject promotion because A/A failed and aggregate paired timing is inconclusive. No official OKC run.

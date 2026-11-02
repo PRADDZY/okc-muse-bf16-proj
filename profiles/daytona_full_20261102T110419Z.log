@@ -1,0 +1,666 @@
+{"python": "3.12.3", "torch": "2.14.1+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 134217728, "source_hashes": {"submission": "de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965", "candidate": "08ace4b2bb229ffdc847f1e2b27a2c9a0fb83f42133965a5b97a1cf0720806e6", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_helpers": "d27dc570132c5bd8665a42ab3820615c753110a14c42e4c5f4c5b78fb9f025b2", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "f37b4d0d163744aab32bd148f07419bd4dddcaf733e6896bdab514e09cf5ab09", "control": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523", "aa_control": "08ace4b2bb229ffdc847f1e2b27a2c9a0fb83f42133965a5b97a1cf0720806e6"}}
+weights_ready_seconds=0.22
+prepare_start incumbent
+[proj] pinned choices: {('qkv_gate', 1): ('cgemv',), ('o', 1): ('cgemv',), ('pooler', 1): ('cgemv',), ('unpooler', 1): ('cgemv',), ('router', 1): ('rgemv',), ('qkv_gate', 16): ('sk2',), ('o', 16): ('sk2',), ('pooler', 16): ('sk2',), ('unpooler', 16): ('sk2',), ('router', 16): ('rsmall',), ('qkv_gate', 32): ('sk2',), ('o', 32): ('sk2',), ('pooler', 32): ('sk2',), ('unpooler', 32): ('sk2',), ('router', 32): ('sk2',), ('qkv_gate', 8): ('sk2',), ('o', 8): ('sk2',), ('pooler', 8): ('sk2',), ('unpooler', 8): ('sk2',), ('router', 8): ('rsmall',), ('qkv_gate', 128): ('gqx',), ('o', 128): ('torchT',), ('pooler', 128): ('gq',), ('unpooler', 128): ('torchT',), ('router', 128): ('rk',), ('qkv_gate', 256): ('gqx',), ('o', 256): ('torchT',), ('pooler', 256): ('gq',), ('unpooler', 256): ('torchT',), ('router', 256): ('rk',)}
+[combo-tune] pooler m=128: incumbent=23.97us best=red4 23.30us configs=46
+[combo-tune] qkv_gate m=256: incumbent=21.02us best=swz4 20.58us configs=38
+[combo-tune] pooler m=256: incumbent=28.38us best=red5 27.39us configs=47
+[combo-tune] unpooler m=256: incumbent=27.39us best=swz5 26.78us configs=51
+prepare_done incumbent: 158.72s
+prepare_start candidate
+RT12 off: RT12 disabled
+PREP rq thread started at 3s
+PREP rq32 thread started at 3s
+BUILD pw57_flush 36.2s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   17.09 us   0.37 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.79 us   1.09 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   16.90 us   0.99 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.42 us   1.99 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.44 us two_node 3.73 us overhead 3.15 us
+PREP flush+fixed done at 41s
+lt qkv_gate m128 heur 19968.00 best 0:66.92.1.0.0.0.35.0.5 17760.00 (686 tried, 2.4s)
+lt pooler m128 heur 28192.00 best 2:66.15.1.0.0.6.35.0.5 22816.00 (1098 tried, 5.5s)
+lt unpooler m128 heur 23008.00 best 3:66.18.1.0.0.6.35.0.5 21536.00 (741 tried, 7.5s)
+gv qkv_gate m8 v12 12992.00 best 1.1.1.2.16.8.1.1.2.1 6670.06 (ref 1.1.1.2.16.8.1.1.2.1 6670.06)
+  v12:12992.00 1.1.1.2.16.8.1.1.2.1:6670.06 1.1.2.1.8.16.1.1.0.1:9065.32 1.1.1.1.16.8.1.1.2.8193:8299.59 1.1.2.1.4.16.2.1.0.0:10603.83 1.1.2.1.4.16.2.1.0.1:10145.88 1.1.2.1.4.8.4.1.0.1:13546.26
+gv qkv_gate m32 v12 13152.00 best v12 13152.00 (ref v12 13152.00)
+  v12:13152.00 1.4.2.1.8.16.1.1.2.0:14661.78 1.4.2.1.8.16.1.1.2.1:13973.59 1.4.2.1.4.16.2.1.2.0:13937.85 1.4.2.1.4.16.2.1.2.1:13482.35 1.4.2.2.4.16.2.1.2.1:15894.73 1.4.1.1.4.8.4.1.2.0:18978.77 1.4.1.1.4.8.4.1.2.1:18906.86 1.4.2.1.4.8.4.1.2.1:19289.42 1.4.1.1.4.16.2.1.2.1:12685.63
+gv o m8 v12 5248.00 best 1.1.2.1.8.2.1.1.0.1 3100.16 (ref 1.1.2.1.8.2.1.1.0.1 3100.16)
+  v12:5248.00 1.1.2.1.8.2.1.1.0.1:3100.16 1.1.2.1.8.2.1.1.0.0:4113.82 1.1.2.2.4.4.1.1.0.1:4670.02 1.1.2.1.4.4.1.1.0.1:5422.46
+gv o m16 v12 5312.00 best 1.2.2.1.8.2.1.1.0.1 3946.32 (ref 1.2.2.1.8.2.1.1.0.1 3946.32)
+  v12:5312.00 1.2.2.1.8.2.1.1.0.1:3946.32 1.2.2.1.8.2.1.1.0.0:4488.48 1.2.2.1.8.2.1.1.2.1:7013.42 1.2.2.2.4.4.1.1.0.1:5181.02 1.2.2.2.4.4.1.1.2.1:5326.99 1.2.1.1.4.4.1.1.2.1:4794.53
+gv pooler m8 v12 19264.00 best 1.1.1.2.16.8.1.1.0.3 12892.44 (ref 1.1.1.2.16.8.1.1.0.3 12892.44)
+  v12:19264.00 1.1.1.2.16.8.1.1.0.3:12892.44 1.1.2.2.8.16.1.1.0.1:12856.13 1.1.2.2.8.16.1.1.0.0:13170.48 1.1.2.1.8.16.1.1.0.1:12911.63
+gv pooler m16 v12 19424.00 best 1.2.2.2.8.16.1.1.0.1 12203.45 (ref 1.2.2.2.8.16.1.1.0.1 12203.45)
+  v12:19424.00 1.2.2.2.8.16.1.1.0.1:12203.45 1.2.2.2.8.16.1.1.0.0:13413.23 1.2.2.1.8.16.1.1.2.1:13578.27 1.2.2.1.8.16.1.1.0.1:17121.44
+gv unpooler m8 v12 6176.00 best 1.1.2.1.16.4.1.1.0.1 1939.06 (ref 1.1.2.1.16.4.1.1.0.1 1939.06)
+  v12:6176.00 1.1.2.1.16.4.1.1.0.1:1939.06 1.1.2.1.16.4.1.1.0.0:3967.82 1.1.2.1.8.2.4.1.0.1:4916.00 1.1.2.1.8.4.2.1.0.1:4787.43 1.1.2.1.16.4.1.1.2.1:3487.28
+PREP r6 done in 63s
+PREP rq thread ready at 43s (bake starts at 63s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.14 at 63s
+BAKE pooler m=128 rq:d2s5hze 20.81 (ratio 1.1071 vs r6 23.14) at 63s
+BAKE pooler m=128 rq:d2s5hzwP 19.93 (ratio 1.0643 vs rq:d2s5hze 20.81) at 63s
+BAKE pooler m=128 rq:s4s5hzw 21.15 (ratio 1.0167 vs rq:d2s5hze 20.81) at 63s
+BAKE pooler m=128 rq:s4s5hzeEH 21.52 (ratio 0.9860 vs rq:d2s5hze 20.81) at 63s
+BAKE pooler m=128 rq:d2s6hze 21.59 (ratio 0.9869 vs rq:d2s5hze 20.81) at 63s
+PICK pooler m=128 rq:d2s5hzwP 19.56 (ref rq:d2s5hze 20.81)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0643)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.24 at 63s
+BAKE qkv_gate m=128 rq:d2s5hze 14.51 (ratio 1.2990 vs r6 18.24) at 63s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.87 (ratio 1.0546 vs rq:d2s5hze 14.51) at 63s
+BAKE qkv_gate m=128 rq:s4s5hzw 14.68 (ratio 1.0374 vs rq:d2s5hze 14.51) at 63s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.46 (ratio 1.0040 vs rq:d2s5hze 14.51) at 63s
+BAKE qkv_gate m=128 rq:d2s6hze 15.50 (ratio 0.9887 vs rq:d2s5hze 14.51) at 63s
+PICK qkv_gate m=128 rq:d2s5hzwP 13.76 (ref rq:d2s5hze 14.51)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0546)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 22.02 at 63s
+BAKE unpooler m=128 rq:d2s5hze 20.73 (ratio 1.0607 vs r6 22.02) at 63s
+BAKE unpooler m=128 rq:d2s5hzwP 20.37 (ratio 1.0211 vs rq:d2s5hze 20.73) at 63s
+BAKE unpooler m=128 rq:s4s5hzw 20.76 (ratio 1.0034 vs rq:d2s5hze 20.73) at 63s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.05 (ratio 0.9910 vs rq:d2s5hze 20.73) at 63s
+BAKE unpooler m=128 rq:s4s5hze 21.17 (ratio 0.9991 vs rq:d2s5hze 20.73) at 63s
+BAKE unpooler m=128 rq:d2s6hze 21.13 (ratio 0.9920 vs rq:d2s5hze 20.73) at 63s
+PICK unpooler m=128 rq:d2s5hzwP 20.30 (ref rq:d2s5hze 20.73)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0211)
+PREP phase rq done at 63s
+BAKE qkv_gate m=8 r6 12.32 (ref)
+BAKE qkv_gate m=8 q144k16 13.89 (ref r6 12.32)
+PICK qkv_gate m=8 r6 12.32 (ref r6 12.32)
+BAKE unpooler m=8 r6 7.26 (ref)
+BAKE unpooler m=8 uk-s4z 7.46 (ref r6 7.26)
+BAKE unpooler m=8 uk-s4x 7.04 (ref r6 7.26)
+BAKE unpooler m=8 uk-s4w4x 7.30 (ref r6 7.26)
+PICK unpooler m=8 uk-s4x 7.04 (ref uk-s4x 7.04)
+PROBE p1alt unpooler m=8 uk-s4x 7.10 r6=7.20 delta=-0.10
+PREP phase gx done at 63s
+PREP rq32 thread ready at 43s
+PREP rq32 bake starts at 63s
+BAKE pooler m=16 r6 17.06 at 63s
+BAKE pooler m=16 rq:t16s5hze-k4 18.57 (ratio 0.9148 vs r6 17.06) at 64s
+BAKE pooler m=16 rq:t16s4hze-k4 19.32 (ratio 0.8862 vs r6 17.06) at 64s
+BAKE pooler m=16 rq:t16s6hze-k4 18.62 (ratio 0.9039 vs r6 17.06) at 64s
+BAKE pooler m=16 rq:t16s7hze-k4 18.34 (ratio 0.9315 vs r6 17.06) at 64s
+BAKE pooler m=16 rq:h16s5hze2-k3 20.32 (ratio 0.8489 vs r6 17.06) at 64s
+BAKE pooler m=16 rq:h16s5hze2-k5 28.48 (ratio 0.5855 vs r6 17.06) at 64s
+PICK pooler m=16 r6 17.06 (ref r6 17.06)
+BAKE qkv_gate m=32 r6 17.63 at 64s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 11.90 vs r6 17.63)
+BAKE o m=16 r6 8.32 at 64s
+BAKE o m=16 rq:t16s5hze-k2 9.69 (ratio 0.8653 vs r6 8.32) at 64s
+BAKE o m=16 rq:t16s6hze-k2 9.59 (ratio 0.8646 vs r6 8.32) at 64s
+BAKE o m=16 rq:t16s5ze-k2 9.78 (ratio 0.8634 vs r6 8.32) at 64s
+BAKE o m=16 rq:h16s5hze2-k2 9.55 (ratio 0.8844 vs r6 8.32) at 64s
+PICK o m=16 r6 8.32 (ref r6 8.32)
+PREP phase rq32 done at 64s
+PREP phase router done at 64s
+PREP done in 64s
+[okc] tune qkv_gate m=1: cgemv=12.26 sk2=12.93 torch=17.86 -> cgemv
+[okc] tune o m=1: cgemv=8.45 sk2=8.99 torch=10.11 -> cgemv
+[okc] tune pooler m=1: cgemv=17.09 sk2=17.7 torch=25.34 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.94 sgemv=7.14 sk2=7.58 torch=10.34 -> cgemv
+[okc] tune router m=1: rgemv=6.88 sk2=8.1 torch=19.1 -> rgemv
+[okc] tune qkv_gate m=16: sk2=13.02 torch=17.79 -> sk2
+[okc] tune unpooler m=16: sk2=17.66 torch=21.95 -> sk2
+[okc] tune o m=32: sk2=9.12 torch=10.05 -> sk2
+[okc] tune pooler m=32: sk2=18.46 torch=25.34 -> sk2
+[okc] tune unpooler m=32: sk2=18.43 torch=22.27 -> sk2
+[okc] tune router m=128: rk=9.41 wide=12.03 gemm=13.25 torch=20.93 -> rk
+[okc] tune router m=256: rk=10.34 wide=13.12 gemm=16.96 torch=22.21 -> rk
+[okc] disabled: []
+prepare_failed candidate: RuntimeError: Error building extension 'okc_ans_p4_host_3496b2684fc8': [1/2] ccache c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=okc_ans_p4_host_3496b2684fc8 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/include/python3.12 -fPIC -std=c++20 -O3 -std=c++17 -c /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_host_3496b2684fc8/main.cpp -o main.o 
+FAILED: [code=1] main.o 
+ccache c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=okc_ans_p4_host_3496b2684fc8 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /opt/sglang/lib/python3.12/site-packages/torch/include -isystem /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/include/python3.12 -fPIC -std=c++20 -O3 -std=c++17 -c /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_host_3496b2684fc8/main.cpp -o main.o 
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/extension.h:6,
+                 from /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_host_3496b2684fc8/main.cpp:1:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:5:2: error: #error C++20 or later compatible compiler is required to use PyTorch.
+    5 | #error C++20 or later compatible compiler is required to use PyTorch.
+      |  ^~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/types.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader_options.h:5,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/base.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader/stateful.h:5,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/data/dataloader.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/data.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:10:
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/ATen.h:5:2: error: #error C++20 or later compatible compiler is required to use ATen.
+    5 | #error C++20 or later compatible compiler is required to use ATen.
+      |  ^~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymNodeImpl.h:8,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymBool.h:5,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:11,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:17,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/Tensor.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/Tensor.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/function_hook.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/cpp_hook.h:3,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:7,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/autograd.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/autograd.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/api/include/torch/all.h:8:
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:775:27: error: ‘strong_ordering’ in namespace ‘std’ does not name a type
+  775 | [[nodiscard]] inline std::strong_ordering operator<=>(
+      |                           ^~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:775:22: note: ‘std::strong_ordering’ is only available from C++20 onwards
+  775 | [[nodiscard]] inline std::strong_ordering operator<=>(
+      |                      ^~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:1104:15: error: ‘strong_ordering’ in namespace ‘std’ does not name a type
+ 1104 |   friend std::strong_ordering operator<=>(
+      |               ^~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:1104:10: note: ‘std::strong_ordering’ is only available from C++20 onwards
+ 1104 |   friend std::strong_ordering operator<=>(
+      |          ^~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:1124:27: error: ‘strong_ordering’ in namespace ‘std’ does not name a type
+ 1124 | [[nodiscard]] inline std::strong_ordering operator<=>(
+      |                           ^~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/intrusive_ptr.h:1124:22: note: ‘std::strong_ordering’ is only available from C++20 onwards
+ 1124 | [[nodiscard]] inline std::strong_ordering operator<=>(
+      |                      ^~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/typeid.h:20,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarTypeToTypeMeta.h:6,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:19:
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/TypeIndex.h: In function ‘constexpr c10::c10_string_view c10::util::detail::fully_qualified_type_name_impl()’:
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/TypeIndex.h:56:25: error: ‘const std::string_view’ {aka ‘const class std::basic_string_view<char>’} has no member named ‘starts_with’
+   56 |   static_assert(fun_sig.starts_with(prefix));
+      |                         ^~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/TypeIndex.h:57:25: error: ‘const std::string_view’ {aka ‘const class std::basic_string_view<char>’} has no member named ‘ends_with’
+   57 |   static_assert(fun_sig.ends_with(suffix));
+      |                         ^~~~~~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:39:
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h: At global scope:
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1031:5: error: ‘requires’ does not name a type
+ 1031 |     requires std::is_same_v<T, c10::SymInt>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1031:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1034:5: error: ‘requires’ does not name a type
+ 1034 |     requires std::is_same_v<T, int64_t>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1034:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1038:5: error: ‘requires’ does not name a type
+ 1038 |     requires std::is_same_v<T, c10::SymInt>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1038:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1041:5: error: ‘requires’ does not name a type
+ 1041 |     requires std::is_same_v<T, int64_t>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1041:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1045:5: error: ‘requires’ does not name a type
+ 1045 |     requires std::is_same_v<T, c10::SymInt>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1045:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1048:5: error: ‘requires’ does not name a type
+ 1048 |     requires std::is_same_v<T, int64_t>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1048:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1052:5: error: ‘requires’ does not name a type
+ 1052 |     requires std::is_same_v<T, c10::SymInt>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1052:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1055:5: error: ‘requires’ does not name a type
+ 1055 |     requires std::is_same_v<T, int64_t>
+      |     ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBase.h:1055:5: note: ‘requires’ only available with ‘-std=c++20’ or ‘-fconcepts’
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:8:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/edge.h: In member function ‘bool torch::autograd::Edge::is_valid() const’:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/edge.h:23:21: error: no match for ‘operator!=’ (operand types are ‘const c10::intrusive_ptr<torch::autograd::Node>’ and ‘std::nullptr_t’)
+   23 |     return function != nullptr;
+      |            ~~~~~~~~~^~~~~~~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/complex.h:8,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarType.h:14,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:10:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:501:16: note: candidate: ‘template<class T> constexpr bool c10::operator!=(const complex<U>&, const complex<U>&)’
+  501 | constexpr bool operator!=(const complex<T>& lhs, const complex<T>& rhs) {
+      |                ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:501:16: note:   template argument deduction/substitution failed:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/edge.h:23:24: note:   ‘const c10::intrusive_ptr<torch::autograd::Node>’ is not derived from ‘const c10::complex<U>’
+   23 |     return function != nullptr;
+      |                        ^~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:506:16: note: candidate: ‘template<class T> constexpr bool c10::operator!=(const complex<U>&, const T&)’
+  506 | constexpr bool operator!=(const complex<T>& lhs, const T& rhs) {
+      |                ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:506:16: note:   template argument deduction/substitution failed:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/edge.h:23:24: note:   ‘const c10::intrusive_ptr<torch::autograd::Node>’ is not derived from ‘const c10::complex<U>’
+   23 |     return function != nullptr;
+      |                        ^~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:511:16: note: candidate: ‘template<class T> constexpr bool c10::operator!=(const T&, const complex<U>&)’
+  511 | constexpr bool operator!=(const T& lhs, const complex<T>& rhs) {
+      |                ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/complex.h:511:16: note:   template argument deduction/substitution failed:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/edge.h:23:24: note:   mismatched types ‘const c10::complex<U>’ and ‘std::nullptr_t’
+   23 |     return function != nullptr;
+      |                        ^~~~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Allocator.h:18,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Storage.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/ATen/core/TensorBody.h:20:
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/UniqueVoidPtr.h:138:27: note: candidate: ‘bool c10::detail::operator!=(const UniqueVoidPtr&, std::nullptr_t)’
+  138 | [[nodiscard]] inline bool operator!=(
+      |                           ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/UniqueVoidPtr.h:139:26: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::detail::UniqueVoidPtr&’
+  139 |     const UniqueVoidPtr& sp,
+      |     ~~~~~~~~~~~~~~~~~~~~~^~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/UniqueVoidPtr.h:143:27: note: candidate: ‘bool c10::detail::operator!=(std::nullptr_t, const UniqueVoidPtr&)’
+  143 | [[nodiscard]] inline bool operator!=(
+      |                           ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/UniqueVoidPtr.h:144:5: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘std::nullptr_t’
+  144 |     std::nullptr_t,
+      |     ^~~~~~~~~~~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/util/Float4_e2m1fn_x2.h:2,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarType.h:6:
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/Float4_e2m1fn_x2.h:35:29: note: candidate: ‘bool c10::operator!=(const Float4_e2m1fn_x2&, const Float4_e2m1fn_x2&)’
+   35 | inline C10_HOST_DEVICE bool operator!=(
+      |                             ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/torch/headeronly/util/Float4_e2m1fn_x2.h:36:29: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::Float4_e2m1fn_x2&’
+   36 |     const Float4_e2m1fn_x2& a,
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~^
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Scalar.h:13:
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:488:1: note: candidate: ‘bool c10::operator!=(const SymInt&, int64_t)’
+  488 | DECLARE_SYMINT_OP(int64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:488:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  488 | DECLARE_SYMINT_OP(int64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:488:1: note: candidate: ‘bool c10::operator!=(int64_t, const SymInt&)’
+  488 | DECLARE_SYMINT_OP(int64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:488:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  488 | DECLARE_SYMINT_OP(int64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:489:1: note: candidate: ‘bool c10::operator!=(const SymInt&, int32_t)’
+  489 | DECLARE_SYMINT_OP(int32_t, SymInt) // make sure constants work
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:489:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  489 | DECLARE_SYMINT_OP(int32_t, SymInt) // make sure constants work
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:489:1: note: candidate: ‘bool c10::operator!=(int32_t, const SymInt&)’
+  489 | DECLARE_SYMINT_OP(int32_t, SymInt) // make sure constants work
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:489:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  489 | DECLARE_SYMINT_OP(int32_t, SymInt) // make sure constants work
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:490:1: note: candidate: ‘bool c10::operator!=(const SymInt&, uint64_t)’
+  490 | DECLARE_SYMINT_OP(uint64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:490:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  490 | DECLARE_SYMINT_OP(uint64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:490:1: note: candidate: ‘bool c10::operator!=(uint64_t, const SymInt&)’
+  490 | DECLARE_SYMINT_OP(uint64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:490:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  490 | DECLARE_SYMINT_OP(uint64_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:491:1: note: candidate: ‘bool c10::operator!=(const SymInt&, uint32_t)’
+  491 | DECLARE_SYMINT_OP(uint32_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:491:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  491 | DECLARE_SYMINT_OP(uint32_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:491:1: note: candidate: ‘bool c10::operator!=(uint32_t, const SymInt&)’
+  491 | DECLARE_SYMINT_OP(uint32_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:491:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  491 | DECLARE_SYMINT_OP(uint32_t, SymInt)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:492:1: note: candidate: ‘bool c10::operator!=(const SymInt&, double)’
+  492 | DECLARE_SYMINT_OP(double, SymFloat)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:492:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  492 | DECLARE_SYMINT_OP(double, SymFloat)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:492:1: note: candidate: ‘bool c10::operator!=(double, const SymInt&)’
+  492 | DECLARE_SYMINT_OP(double, SymFloat)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:492:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  492 | DECLARE_SYMINT_OP(double, SymFloat)
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:493:1: note: candidate: ‘bool c10::operator!=(const SymInt&, float)’
+  493 | DECLARE_SYMINT_OP(float, SymFloat) // just for completeness
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:493:1: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::SymInt&’
+  493 | DECLARE_SYMINT_OP(float, SymFloat) // just for completeness
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:493:1: note: candidate: ‘bool c10::operator!=(float, const SymInt&)’
+  493 | DECLARE_SYMINT_OP(float, SymFloat) // just for completeness
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/SymInt.h:493:1: note:   no known conversion for argument 2 from ‘std::nullptr_t’ to ‘const c10::SymInt&’
+  493 | DECLARE_SYMINT_OP(float, SymFloat) // just for completeness
+      | ^~~~~~~~~~~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarTypeToTypeMeta.h:50:13: note: candidate: ‘bool c10::operator!=(ScalarType, caffe2::TypeMeta)’
+   50 | inline bool operator!=(ScalarType t, caffe2::TypeMeta m) {
+      |             ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarTypeToTypeMeta.h:50:35: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘c10::ScalarType’
+   50 | inline bool operator!=(ScalarType t, caffe2::TypeMeta m) {
+      |                        ~~~~~~~~~~~^
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarTypeToTypeMeta.h:54:13: note: candidate: ‘bool c10::operator!=(caffe2::TypeMeta, ScalarType)’
+   54 | inline bool operator!=(caffe2::TypeMeta m, ScalarType t) {
+      |             ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/ScalarTypeToTypeMeta.h:54:41: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘caffe2::TypeMeta’
+   54 | inline bool operator!=(caffe2::TypeMeta m, ScalarType t) {
+      |                        ~~~~~~~~~~~~~~~~~^
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Allocator.h:152:13: note: candidate: ‘bool c10::operator!=(const DataPtr&, std::nullptr_t)’
+  152 | inline bool operator!=(const DataPtr& dp, std::nullptr_t) noexcept {
+      |             ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Allocator.h:152:39: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘const c10::DataPtr&’
+  152 | inline bool operator!=(const DataPtr& dp, std::nullptr_t) noexcept {
+      |                        ~~~~~~~~~~~~~~~^~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Allocator.h:155:13: note: candidate: ‘bool c10::operator!=(std::nullptr_t, const DataPtr&)’
+  155 | inline bool operator!=(std::nullptr_t, const DataPtr& dp) noexcept {
+      |             ^~~~~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/c10/core/Allocator.h:155:24: note:   no known conversion for argument 1 from ‘const c10::intrusive_ptr<torch::autograd::Node>’ to ‘std::nullptr_t’
+  155 | inline bool operator!=(std::nullptr_t, const DataPtr& dp) noexcept {
+      |                        ^~~~~~~~~~~~~~
+In file included from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/input_metadata.h:4,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/node.h:8,
+                 from /opt/sglang/lib/python3.12/site-packages/torch/include/torch/csrc/autograd/variable.h:11:
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/ExpandUtils.h: In function ‘at::Tensor at::_sum_to(Tensor, c10::ArrayRef<T>, bool)’:
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/ExpandUtils.h:470:28: error: ‘sizes’ is not a member of ‘at::symint’
+  470 |   auto sizes = at::symint::sizes<T>(tensor);
+      |                            ^~~~~
+/opt/sglang/lib/python3.12/site-packages/torch/include/ATen/ExpandUtils.h:470:35: error: expected primary-expression before ‘>’ token
+  470 |   auto sizes = at::symint::sizes<T>(tensor);
+      |                                   ^
+ninja: build stopped: subcommand failed.
+
+prepare_start control
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   17.38 us   0.36 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.95 us   1.06 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   17.02 us   0.99 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.51 us   1.97 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.26 us two_node 4.74 us overhead 1.79 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 19840.00 best 1:66.92.1.0.0.0.35.0.5 18016.00 (1136 tried, 2.1s)
+lt pooler m128 heur 28320.00 best 2:66.15.1.0.0.4.35.0.2 23168.00 (1169 tried, 5.2s)
+lt unpooler m128 heur 22848.00 best 2:66.18.1.0.0.4.35.0.5 21376.00 (923 tried, 7.4s)
+gv qkv_gate m8 v12 13248.00 best 1.1.1.2.16.8.1.1.2.1 7864.00 (ref 1.1.1.2.16.8.1.1.2.1 7864.00)
+  v12:13248.00 1.1.1.2.16.8.1.1.2.1:7864.00 1.1.2.1.8.16.1.1.0.1:9349.18 1.1.1.1.16.8.1.1.2.8193:8487.48 1.1.2.1.4.16.2.1.0.0:10634.48 1.1.2.1.4.16.2.1.0.1:10146.12 1.1.2.1.4.8.4.1.0.1:13095.18
+gv qkv_gate m32 v12 13504.00 best v12 13504.00 (ref v12 13504.00)
+  v12:13504.00 1.4.2.1.8.16.1.1.2.0:13999.41 1.4.2.1.8.16.1.1.2.1:13933.13 1.4.2.1.4.16.2.1.2.0:13765.10 1.4.2.1.4.16.2.1.2.1:13740.96 1.4.2.2.4.16.2.1.2.1:14895.42 1.4.1.1.4.8.4.1.2.0:18747.49 1.4.1.1.4.8.4.1.2.1:18564.36 1.4.2.1.4.8.4.1.2.1:20064.51 1.4.1.1.4.16.2.1.2.1:13103.77
+gv o m8 v12 5504.00 best 1.1.2.1.8.2.1.1.0.1 4182.19 (ref 1.1.2.1.8.2.1.1.0.1 4182.19)
+  v12:5504.00 1.1.2.1.8.2.1.1.0.1:4182.19 1.1.2.1.8.2.1.1.0.0:4551.23 1.1.2.2.4.4.1.1.0.1:4854.14 1.1.2.1.4.4.1.1.0.1:5169.74
+gv o m16 v12 5472.00 best 1.2.2.1.8.2.1.1.0.1 4297.24 (ref 1.2.2.1.8.2.1.1.0.1 4297.24)
+  v12:5472.00 1.2.2.1.8.2.1.1.0.1:4297.24 1.2.2.1.8.2.1.1.0.0:4658.26 1.2.2.1.8.2.1.1.2.1:6511.70 1.2.2.2.4.4.1.1.0.1:5270.64 1.2.2.2.4.4.1.1.2.1:4948.32 1.2.1.1.4.4.1.1.2.1:4919.93
+gv pooler m8 v12 19584.00 best 1.1.1.2.16.8.1.1.0.3 12541.65 (ref 1.1.1.2.16.8.1.1.0.3 12541.65)
+  v12:19584.00 1.1.1.2.16.8.1.1.0.3:12541.65 1.1.2.2.8.16.1.1.0.1:13122.26 1.1.2.2.8.16.1.1.0.0:13137.64 1.1.2.1.8.16.1.1.0.1:13365.69
+gv pooler m16 v12 19712.00 best 1.2.2.2.8.16.1.1.0.1 12751.78 (ref 1.2.2.2.8.16.1.1.0.1 12751.78)
+  v12:19712.00 1.2.2.2.8.16.1.1.0.1:12751.78 1.2.2.2.8.16.1.1.0.0:13319.13 1.2.2.1.8.16.1.1.2.1:14150.43 1.2.2.1.8.16.1.1.0.1:17188.66
+gv unpooler m8 v12 6336.00 best 1.1.2.1.16.4.1.1.0.1 2812.18 (ref 1.1.2.1.16.4.1.1.0.1 2812.18)
+  v12:6336.00 1.1.2.1.16.4.1.1.0.1:2812.18 1.1.2.1.16.4.1.1.0.0:3798.67 1.1.2.1.8.2.4.1.0.1:4389.24 1.1.2.1.8.4.2.1.0.1:4744.76 1.1.2.1.16.4.1.1.2.1:3708.91
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.36 at 8s
+BAKE pooler m=128 rq:d2s5hze 21.29 (ratio 1.1106 vs r6 23.36) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 20.58 (ratio 1.0293 vs rq:d2s5hze 21.29) at 8s
+BAKE pooler m=128 rq:s4s5hzw 19.83 (ratio 1.0537 vs rq:d2s5hze 21.29) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.46 (ratio 0.9857 vs rq:d2s5hze 21.29) at 8s
+BAKE pooler m=128 rq:d2s6hze 21.38 (ratio 1.0041 vs rq:d2s5hze 21.29) at 8s
+PICK pooler m=128 rq:s4s5hzw 20.21 (ref rq:d2s5hze 21.29)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0293)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.82 at 8s
+BAKE qkv_gate m=128 rq:d2s5hze 14.68 (ratio 1.2886 vs r6 18.82) at 8s
+BAKE qkv_gate m=128 rq:d2s5hzwP 15.06 (ratio 1.0243 vs rq:d2s5hze 14.68) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzw 14.66 (ratio 1.0437 vs rq:d2s5hze 14.68) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.41 (ratio 0.9965 vs rq:d2s5hze 14.68) at 8s
+BAKE qkv_gate m=128 rq:d2s6hze 16.05 (ratio 0.9687 vs rq:d2s5hze 14.68) at 8s
+PICK qkv_gate m=128 rq:s4s5hzw 14.06 (ref rq:d2s5hze 14.68)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0243)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.38 at 8s
+BAKE unpooler m=128 rq:d2s5hze 20.28 (ratio 1.0921 vs r6 21.38) at 8s
+BAKE unpooler m=128 rq:d2s5hzwP 19.97 (ratio 1.0349 vs rq:d2s5hze 20.28) at 8s
+BAKE unpooler m=128 rq:s4s5hzw 20.08 (ratio 1.0564 vs rq:d2s5hze 20.28) at 8s
+BAKE unpooler m=128 rq:s4s5hzeEH 20.54 (ratio 1.0390 vs rq:d2s5hze 20.28) at 8s
+BAKE unpooler m=128 rq:s4s5hze 20.75 (ratio 1.0008 vs rq:d2s5hze 20.28) at 8s
+BAKE unpooler m=128 rq:d2s6hze 20.87 (ratio 1.0133 vs rq:d2s5hze 20.28) at 8s
+PICK unpooler m=128 rq:s4s5hzw 19.19 (ref rq:d2s5hze 20.28)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0349)
+PREP phase rq done at 8s
+BAKE qkv_gate m=8 r6 12.35 (ref)
+BAKE qkv_gate m=8 q144k16 14.40 (ref r6 12.35)
+PICK qkv_gate m=8 r6 12.35 (ref r6 12.35)
+BAKE unpooler m=8 r6 7.39 (ref)
+BAKE unpooler m=8 uk-s4z 7.68 (ref r6 7.39)
+BAKE unpooler m=8 uk-s4x 7.04 (ref r6 7.39)
+BAKE unpooler m=8 uk-s4w4x 7.20 (ref r6 7.39)
+PICK unpooler m=8 uk-s4x 7.04 (ref uk-s4x 7.04)
+PROBE p1alt unpooler m=8 uk-s4x 7.01 r6=7.33 delta=-0.32
+PREP phase gx done at 8s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 8s
+BAKE pooler m=16 r6 16.86 at 8s
+BAKE pooler m=16 rq:t16s5hze-k4 18.14 (ratio 0.9279 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:t16s4hze-k4 18.01 (ratio 0.9362 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 18.03 (ratio 0.9604 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 18.10 (ratio 0.9389 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.77 (ratio 0.8481 vs r6 16.86) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k5 27.42 (ratio 0.6186 vs r6 16.86) at 9s
+PICK pooler m=16 r6 16.86 (ref r6 16.86)
+BAKE qkv_gate m=32 r6 17.66 at 9s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 11.99 vs r6 17.66)
+BAKE o m=16 r6 8.45 at 9s
+BAKE o m=16 rq:t16s5hze-k2 9.23 (ratio 0.9011 vs r6 8.45) at 9s
+BAKE o m=16 rq:t16s6hze-k2 9.55 (ratio 0.8682 vs r6 8.45) at 9s
+BAKE o m=16 rq:t16s5ze-k2 9.38 (ratio 0.9073 vs r6 8.45) at 9s
+BAKE o m=16 rq:h16s5hze2-k2 9.26 (ratio 0.9192 vs r6 8.45) at 9s
+PICK o m=16 r6 8.45 (ref r6 8.45)
+PREP phase rq32 done at 9s
+PREP phase router done at 9s
+PREP done in 9s
+[okc] tune qkv_gate m=1: cgemv=12.13 sk2=12.8 torch=17.82 -> cgemv
+[okc] tune o m=1: cgemv=8.38 sk2=8.93 torch=9.89 -> cgemv
+[okc] tune pooler m=1: cgemv=17.09 sk2=17.66 torch=25.22 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.72 sgemv=7.07 sk2=7.65 torch=10.56 -> cgemv
+[okc] tune router m=1: rgemv=6.78 sk2=7.97 torch=18.56 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.77 torch=17.44 -> sk2
+[okc] tune unpooler m=16: sk2=17.47 torch=22.05 -> sk2
+[okc] tune o m=32: sk2=9.06 torch=9.89 -> sk2
+[okc] tune pooler m=32: sk2=18.53 torch=25.57 -> sk2
+[okc] tune unpooler m=32: sk2=18.56 torch=22.34 -> sk2
+[okc] tune router m=128: rk=9.41 wide=12.1 gemm=13.22 torch=21.02 -> rk
+[okc] tune router m=256: rk=10.3 wide=13.09 gemm=16.86 torch=21.73 -> rk
+[okc] disabled: []
+prepare_done control: 9.32s
+prepare_start aa_control
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   18.88 us   0.33 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.98 us   1.05 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   17.18 us   0.98 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.64 us   1.94 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.20 us two_node 4.13 us overhead 2.27 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 19872.00 best 0:66.92.1.0.0.2.35.0.5 18272.00 (1152 tried, 2.2s)
+lt pooler m128 heur 27936.00 best 2:66.15.1.0.0.4.35.0.2 22560.00 (1161 tried, 5.1s)
+lt unpooler m128 heur 22432.00 best 2:66.18.1.0.0.6.35.0.5 21536.00 (951 tried, 7.4s)
+gv qkv_gate m8 v12 13056.00 best 1.1.1.2.16.8.1.1.2.1 7760.13 (ref 1.1.1.2.16.8.1.1.2.1 7760.13)
+  v12:13056.00 1.1.1.2.16.8.1.1.2.1:7760.13 1.1.2.1.8.16.1.1.0.1:8832.74 1.1.1.1.16.8.1.1.2.8193:8314.97 1.1.2.1.4.16.2.1.0.0:10099.93 1.1.2.1.4.16.2.1.0.1:9870.57 1.1.2.1.4.8.4.1.0.1:12929.72
+gv qkv_gate m32 v12 13632.00 best v12 13632.00 (ref v12 13632.00)
+  v12:13632.00 1.4.2.1.8.16.1.1.2.0:13338.82 1.4.2.1.8.16.1.1.2.1:14099.67 1.4.2.1.4.16.2.1.2.0:13212.08 1.4.2.1.4.16.2.1.2.1:13438.82 1.4.2.2.4.16.2.1.2.1:15013.13 1.4.1.1.4.8.4.1.2.0:17565.05 1.4.1.1.4.8.4.1.2.1:18436.87 1.4.2.1.4.8.4.1.2.1:18320.81 1.4.1.1.4.16.2.1.2.1:13337.46
+gv o m8 v12 5280.00 best 1.1.2.1.8.2.1.1.0.1 3794.58 (ref 1.1.2.1.8.2.1.1.0.1 3794.58)
+  v12:5280.00 1.1.2.1.8.2.1.1.0.1:3794.58 1.1.2.1.8.2.1.1.0.0:4094.98 1.1.2.2.4.4.1.1.0.1:5295.26 1.1.2.1.4.4.1.1.0.1:4880.58
+gv o m16 v12 5600.00 best 1.2.2.1.8.2.1.1.0.1 4238.92 (ref 1.2.2.1.8.2.1.1.0.1 4238.92)
+  v12:5600.00 1.2.2.1.8.2.1.1.0.1:4238.92 1.2.2.1.8.2.1.1.0.0:4650.72 1.2.2.1.8.2.1.1.2.1:6723.80 1.2.2.2.4.4.1.1.0.1:4865.18 1.2.2.2.4.4.1.1.2.1:5063.04 1.2.1.1.4.4.1.1.2.1:4685.73
+gv pooler m8 v12 19392.00 best 1.1.1.2.16.8.1.1.0.3 11498.31 (ref 1.1.1.2.16.8.1.1.0.3 11498.31)
+  v12:19392.00 1.1.1.2.16.8.1.1.0.3:11498.31 1.1.2.2.8.16.1.1.0.1:12967.11 1.1.2.2.8.16.1.1.0.0:13073.14 1.1.2.1.8.16.1.1.0.1:12786.49
+gv pooler m16 v12 19168.00 best 1.2.2.2.8.16.1.1.0.1 12323.21 (ref 1.2.2.2.8.16.1.1.0.1 12323.21)
+  v12:19168.00 1.2.2.2.8.16.1.1.0.1:12323.21 1.2.2.2.8.16.1.1.0.0:13583.56 1.2.2.1.8.16.1.1.2.1:13727.97 1.2.2.1.8.16.1.1.0.1:15882.38
+gv unpooler m8 v12 6304.00 best 1.1.2.1.16.4.1.1.0.1 2609.56 (ref 1.1.2.1.16.4.1.1.0.1 2609.56)
+  v12:6304.00 1.1.2.1.16.4.1.1.0.1:2609.56 1.1.2.1.16.4.1.1.0.0:3529.44 1.1.2.1.8.2.4.1.0.1:4662.47 1.1.2.1.8.4.2.1.0.1:4695.08 1.1.2.1.16.4.1.1.2.1:3311.74
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 22.98 at 8s
+BAKE pooler m=128 rq:d2s5hze 21.65 (ratio 1.0806 vs r6 22.98) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 19.68 (ratio 1.0848 vs rq:d2s5hze 21.65) at 8s
+BAKE pooler m=128 rq:s4s5hzw 20.45 (ratio 1.0296 vs rq:d2s5hze 21.65) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.51 (ratio 0.9908 vs rq:d2s5hze 21.65) at 8s
+BAKE pooler m=128 rq:d2s6hze 20.96 (ratio 1.0196 vs rq:d2s5hze 21.65) at 8s
+PICK pooler m=128 rq:d2s5hzwP 19.96 (ref rq:d2s5hze 21.65)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0848)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 19.04 at 8s
+BAKE qkv_gate m=128 rq:d2s5hze 15.47 (ratio 1.2325 vs r6 19.04) at 8s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.71 (ratio 1.0461 vs rq:d2s5hze 15.47) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzw 14.88 (ratio 1.0277 vs rq:d2s5hze 15.47) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.46 (ratio 0.9975 vs rq:d2s5hze 15.47) at 8s
+BAKE qkv_gate m=128 rq:d2s6hze 15.53 (ratio 0.9914 vs rq:d2s5hze 15.47) at 8s
+PICK qkv_gate m=128 rq:d2s5hzwP 14.79 (ref rq:d2s5hze 15.47)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0461)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.34 at 8s
+BAKE unpooler m=128 rq:d2s5hze 20.91 (ratio 1.0223 vs r6 21.34) at 8s
+BAKE unpooler m=128 rq:d2s5hzwP 20.51 (ratio 1.0283 vs rq:d2s5hze 20.91) at 8s
+BAKE unpooler m=128 rq:s4s5hzw 20.25 (ratio 1.0526 vs rq:d2s5hze 20.91) at 8s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.05 (ratio 1.0032 vs rq:d2s5hze 20.91) at 8s
+BAKE unpooler m=128 rq:s4s5hze 20.68 (ratio 1.0195 vs rq:d2s5hze 20.91) at 8s
+BAKE unpooler m=128 rq:d2s6hze 21.11 (ratio 0.9838 vs rq:d2s5hze 20.91) at 8s
+PICK unpooler m=128 rq:s4s5hzw 19.86 (ref rq:d2s5hze 20.91)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0283)
+PREP phase rq done at 8s
+BAKE qkv_gate m=8 r6 12.00 (ref)
+BAKE qkv_gate m=8 q144k16 14.08 (ref r6 12.00)
+PICK qkv_gate m=8 r6 12.00 (ref r6 12.00)
+BAKE unpooler m=8 r6 7.33 (ref)
+BAKE unpooler m=8 uk-s4z 7.42 (ref r6 7.33)
+BAKE unpooler m=8 uk-s4x 7.14 (ref r6 7.33)
+BAKE unpooler m=8 uk-s4w4x 7.46 (ref r6 7.33)
+PICK unpooler m=8 uk-s4x 7.14 (ref uk-s4x 7.14)
+PROBE p1alt unpooler m=8 uk-s4x 7.07 r6=7.58 delta=-0.51
+PREP phase gx done at 8s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 8s
+BAKE pooler m=16 r6 16.83 at 8s
+BAKE pooler m=16 rq:t16s5hze-k4 18.16 (ratio 0.9267 vs r6 16.83) at 9s
+BAKE pooler m=16 rq:t16s4hze-k4 19.28 (ratio 0.8830 vs r6 16.83) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 17.85 (ratio 0.9359 vs r6 16.83) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 17.70 (ratio 0.9474 vs r6 16.83) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.93 (ratio 0.8494 vs r6 16.83) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k5 27.69 (ratio 0.6136 vs r6 16.83) at 9s
+PICK pooler m=16 r6 16.83 (ref r6 16.83)
+BAKE qkv_gate m=32 r6 17.60 at 9s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.35 vs r6 17.60)
+BAKE o m=16 r6 8.42 at 9s
+BAKE o m=16 rq:t16s5hze-k2 9.53 (ratio 0.8801 vs r6 8.42) at 9s
+BAKE o m=16 rq:t16s6hze-k2 9.45 (ratio 0.8908 vs r6 8.42) at 9s
+BAKE o m=16 rq:t16s5ze-k2 9.11 (ratio 0.9239 vs r6 8.42) at 9s
+BAKE o m=16 rq:h16s5hze2-k2 9.74 (ratio 0.8708 vs r6 8.42) at 9s
+PICK o m=16 r6 8.42 (ref r6 8.42)
+PREP phase rq32 done at 9s
+PREP phase router done at 9s
+PREP done in 9s
+[okc] tune qkv_gate m=1: cgemv=12.32 sk2=13.06 torch=17.79 -> cgemv
+[okc] tune o m=1: cgemv=8.45 sk2=9.09 torch=10.08 -> cgemv
+[okc] tune pooler m=1: cgemv=17.09 sk2=17.66 torch=25.25 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.91 sgemv=7.17 sk2=7.71 torch=10.62 -> cgemv
+[okc] tune router m=1: rgemv=7.04 sk2=8.29 torch=18.82 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.77 torch=17.54 -> sk2
+[okc] tune unpooler m=16: sk2=17.44 torch=21.92 -> sk2
+[okc] tune o m=32: sk2=9.06 torch=10.08 -> sk2
+[okc] tune pooler m=32: sk2=18.53 torch=25.54 -> sk2
+[okc] tune unpooler m=32: sk2=18.53 torch=22.46 -> sk2
+[okc] tune router m=128: rk=9.5 wide=12.16 gemm=13.44 torch=21.22 -> rk
+[okc] tune router m=256: rk=10.14 wide=13.06 gemm=16.99 torch=21.86 -> rk
+[okc] disabled: []
+prepare_failed aa_control: ImportError: /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_host_3496b2684fc8/okc_ans_p4_host_3496b2684fc8.so: cannot open shared object file: No such file or directory
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 1.551e-04 (worst row 2.495e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 1.091e-07 (worst row 2.389e-07)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.507e-06 (worst row 2.759e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 4.470e-05 (worst row 9.019e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 8.814e-05 (worst row 1.813e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.478e-06 (worst row 2.766e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 6.380e-05 (worst row 1.711e-04); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 6.463e-06 (worst row 1.091e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 2.107e-05 (worst row 6.053e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 2.223e-08 (worst row 6.008e-08); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 1.148e-04 (worst row 3.301e-04); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 2.106e-04 (worst row 4.489e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 1.409e-04 (worst row 4.069e-04); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.812e-06 (worst row 3.293e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.823e-06); 30 probe rows exact to 2.9e-06
+correctness_start control
+correctness control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness control: extended m=5 unpooler: True relative L2 error 3.526e-03 (worst row 3.782e-03)
+correctness control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness control: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness control: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness control: scored m=32 qkv_gate: True relative L2 error 3.979e-03 (worst row 4.363e-03); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness control: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness control: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness control: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 unpooler: True relative L2 error 2.949e-03 (worst row 3.611e-03); 3 probe rows exact to 0.0e+00
+correctness control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness control: scored m=128 qkv_gate: True relative L2 error 4.142e-03 (worst row 4.333e-03); 12 probe rows exact to 0.0e+00
+correctness control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness control: scored m=128 pooler: True relative L2 error 3.389e-03 (worst row 3.706e-03); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness control: scored m=128 router: True relative L2 error 2.656e-06 (worst row 3.058e-06); 20 probe rows exact to 2.6e-06
+correctness control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.816e-06); 30 probe rows exact to 2.9e-06
+dispatch_manifest candidate_vs_aa_control: missing arms=["candidate", "aa_control"]
+dispatch_manifest candidate_vs_incumbent: missing arms=["candidate"]
+timing_skipped: required effective dispatch manifests are missing or differ; required correctness arms did not all pass: candidate, aa_control; required fused ANS unpooler M=256 treatment was not registered and observed

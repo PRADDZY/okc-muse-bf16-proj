@@ -1,0 +1,68 @@
+========= COMPUTE-SANITIZER
+RT12 off: RT12 disabled
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2774, in _run_ninja_build
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ninja', '-v']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ans_probe.py", line 57, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ans_probe.py", line 45, in main
+    output = module._ans_run_gqx(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/submission.unpooler256_ans_p4.py", line 11706, in _ans_run_gqx
+    return _ans_p4_run(x, layer, m, n, k, {"unpooler256_ans_p4": value})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/submission.unpooler256_ans_p4.py", line 11697, in _ans_p4_run
+    _K["vjeux"]["ans_p4_get_ext"]().ans_gqx_p4(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/submission.unpooler256_ans_p4.py", line 10506, in _ans_p4_get_ext
+    _ANS_P4_EXT = load_inline(
+                  ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2174, in load_inline
+    return _jit_compile(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2268, in _jit_compile
+    _write_ninja_file_and_build_library(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2429, in _write_ninja_file_and_build_library
+    _run_ninja_build(
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/cpp_extension.py", line 2791, in _run_ninja_build
+    raise RuntimeError(message) from e
+RuntimeError: Error building extension 'okc_ans_p4_59e31d027876': [1/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=okc_ans_p4_59e31d027876 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr --compiler-options '-fPIC' -O3 -std=c++20 -gencode=arch=compute_90a,code=sm_90a -c /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/cuda.cu -o cuda.cuda.o 
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/cuda.cu(412): warning #177-D: variable "JM" was declared but never referenced
+    constexpr int NB = BN / 8, JM = (NB + CL - 1) / CL, LUT_BYTES = 4096;
+                               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/cuda.cu(167): warning #177-D: function "make_map_x3d" was declared but never referenced
+  static CUtensorMap make_map_x3d(const void* ptr, uint64_t m, uint64_t k, uint32_t box_rows, uint32_t units) {
+                     ^
+
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/cuda.cu: In function ‘CUresult (* get_encode())(CUtensorMap*, CUtensorMapDataType, cuuint32_t, void*, const cuuint64_t*, const cuuint64_t*, const cuuint32_t*, const cuuint32_t*, CUtensorMapInterleave, CUtensorMapSwizzle, CUtensorMapL2promotion, CUtensorMapFloatOOBfill)’:
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/cuda.cu:159:24: warning: ‘cudaError_t cudaGetDriverEntryPoint(const char*, void**, long long unsigned int, cudaDriverEntryPointQueryResult*)’ is deprecated [-Wdeprecated-declarations]
+  159 |     cudaGetDriverEntryPoint("cuTensorMapEncodeTiled", &p, cudaEnableDefault, &q);
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/cuda/include/cuda_runtime_api.h:13101:46: note: declared here
+13101 | extern __CUDA_DEPRECATED __host__ cudaError_t CUDARTAPI cudaGetDriverEntryPoint(const char *symbol, void **funcPtr, unsigned long long flags, enum cudaDriverEntryPointQueryResult *driverStatus = NULL);
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=okc_ans_p4_59e31d027876 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/main.cpp -o main.o 
+FAILED: [code=1] main.o 
+c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=okc_ans_p4_59e31d027876 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -fPIC -std=c++17 -c /root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/main.cpp -o main.o 
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/main.cpp:1:29: warning: extra tokens at end of #include directive
+    1 | #include <torch/extension.h>\nvoid ans_gqx_p4(at::Tensor low, at::Tensor offsets, at::Tensor states, at::Tensor lengths, at::Tensor streams, at::Tensor lut, at::Tensor x, at::Tensor out);
+      |                             ^
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/main.cpp: In function ‘void pybind11_init_okc_ans_p4_59e31d027876(pybind11::module_&)’:
+/root/.cache/torch_extensions/py312_cu130/okc_ans_p4_59e31d027876/main.cpp:3:49: error: ‘ans_gqx_p4’ was not declared in this scope
+    3 | m.def("ans_gqx_p4", torch::wrap_pybind_function(ans_gqx_p4), "ans_gqx_p4");
+      |                                                 ^~~~~~~~~~
+ninja: build stopped: subcommand failed.
+
+========= Target application returned an error
+========= ERROR SUMMARY: 0 errors

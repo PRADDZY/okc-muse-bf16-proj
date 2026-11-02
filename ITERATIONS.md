@@ -6,7 +6,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 |---|---|---|---|---|---|
 | Baseline setup | Active incumbent; establish A/A and focused NCU evidence | incumbent hash above | Pending | Pending | Pending |
 
-## Baseline diagnostic attempt 1 — H200 NCU probe (2026-10-31)
+## Baseline diagnostic attempt 1 â€” H200 NCU probe (2026-10-31)
 
 - **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`.
 - **Mechanism:** correctness-gated `ncu --section SpeedOfLight` probes of qkv-gate M=1, O M=1, pooler M=1, unpooler M=1, unpooler M=8, and router M=16.
@@ -15,7 +15,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** all six profiled paths passed local correctness and NCU completed. The process printed the incumbent dispatch table and inherited cuBLASLt tuner selections. The wrapper returned `scores={}` because NCU diagnostic mode does not run aggregate timing; this is not an A/A or score result. Artifact: `profiles/daytona_full_20261031T210910Z.json` (and associated NCU report/log).
 - **Decision:** `KEEP VARIANT` as diagnostic evidence; extract the report and run paired A/A separately before treating latency differences as actionable.
 
-## Baseline diagnostic attempt 2 — paired full-benchmark A/A (2026-10-31)
+## Baseline diagnostic attempt 2 â€” paired full-benchmark A/A (2026-10-31)
 
 - **Parent:** protected incumbent `submission.py`; candidate and A/A were byte-identical, SHA-256 `de35de7bc19593a043665f6fe96084f39d834927252286b3b5ce743e291a7965`.
 - **Mechanism:** full 30-shape paired H200 graph benchmark with cold-L2 flush, 39-case correctness, separate incumbent/candidate/A-A preparations, and frozen A/A choices.
@@ -32,7 +32,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Same-session raw local scores were incumbent `1.4350x`, candidate `1.4407x`, A/A `1.4392x`. These are local raw diagnostic scores, not OKC scores. The 1.69x overhead-subtracted value is a separate projection, not a claim.
 - Next action: use paired local screening; preserve per-shape timing uncertainty and do not reinterpret local absolute score as official leaderboard score.
 
-## Iteration 1 — O-1 warp reuse (2026-10-31)
+## Iteration 1 â€” O-1 warp reuse (2026-10-31)
 
 - **Parent:** protected incumbent, source SHA-256 `de35de7bc19593a043665f6e96084f39d834927252286b3b5ce743e291a7965`.
 - **Mechanism:** for the O, M=1 compressed GEMV (`K=1024`, two rows/CTA), reuse the second compute warp to apply exact escape corrections and launch 64 threads/CTA instead of 96. All other shapes retain the incumbent dispatch.
@@ -41,7 +41,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** the full run completed and all required correctness/dispatch gates passed. The raw local six-load score was candidate `1.4331x`, incumbent `1.4395x`, and A/A `1.4381x`. O-1 raw latency was candidate `8.77 us` versus incumbent `7.40 us` (SGLang `8.94 us`), so the target route regressed materially. Raw timings and confidence intervals are preserved in `profiles/daytona_full_20261031T211832Z.json` and `.log`; these are local Daytona diagnostics, not official OKC results.
 - **Decision:** `REJECT`; do not promote. This change does not support the warp-reuse hypothesis for O-1. Restore the protected code in the candidate before the next independent mechanism.
 
-## Iteration 2 — Unpooler M=128 cuBLASLt plan search (2026-10-31)
+## Iteration 2 â€” Unpooler M=128 cuBLASLt plan search (2026-10-31)
 
 - **Parent:** protected incumbent, SHA-256 `de35de7bc19593a043665f6e96084f39d834927252286b3b5ce743e291a7965`.
 - **Mechanism:** add an exact-BF16 cuBLASLt row-major plan for unpooler M=128 using the existing contiguous transposed weight copy; run the bounded mixed tile/config search during untimed preparation, selecting a plan only when its cold-L2 graph replay beats the seed by at least 1.5%.
@@ -50,13 +50,13 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** full H200 benchmark completed. Raw local six-load scores were candidate `1.4419x`, incumbent `1.4411x`, and A/A `1.4440x`; the small candidate/incumbent difference is not an actionable gain by itself. Exact route and paired confidence evidence are in `profiles/daytona_full_20261031T212403Z.json` and `.log`. These are local development measurements, not official OKC results.
 - **Decision:** `KEEP VARIANT` pending extraction of the M=128 per-shape paired comparison; do not promote based on the small aggregate point estimate.
 
-### Iteration 2 correction — candidate wiring error
+### Iteration 2 correction â€” candidate wiring error
 
 - The runner's source manifest records `submission.py` SHA-256 `d58c6f...`, while the declared candidate `solution/submission.py` remained the incumbent hash `de35de...`. The unpooler M=128 plan was accidentally edited in the protected root file, not in the candidate path passed to Daytona.
 - Therefore the run did **not** evaluate the intended treatment. Its score and shape timings are invalid for the hypothesis and must not be used as evidence. This attempt is classified `BUG`, not a candidate decision. The prior result summary above is superseded for optimization decisions; artifact and exact hashes remain archived for audit.
 - Recovery: restore `submission.py` from the last protected commit, put the plan change only in `solution/submission.py`, then rerun the same paired H200 gate.
 
-## Iteration 3 — Unpooler M=128 cuBLASLt plan search (correctly wired, 2026-10-31)
+## Iteration 3 â€” Unpooler M=128 cuBLASLt plan search (correctly wired, 2026-10-31)
 
 - **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7bc19593a043665f6e96084f39d834927252286b3b5ce743e291a7965`; candidate `solution/submission.py`, SHA-256 `d58c6f917f0ccd82e5294306b0d5a676a227eb85aebbbcb447dcd9402432d44b`.
 - **Mechanism:** exact-BF16 row-major cuBLASLt plans for unpooler M=128, using the existing transposed weight copy and bounded cold-L2 graph-replay config search in preparation.
@@ -71,14 +71,14 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Candidate/incumbent paired raw six-load ratio was `1.005255`, 95% CI `[1.003594, 1.007008]` (about `+0.53%`); the local paired interval is conclusive but the gain is below the predeclared `+1.5%` threshold for considering an official OKC check. The M=128 unpooler raw medians were `21.504 us` candidate and `21.604 us` incumbent; A/A was `21.080 us`.
 - **Decision:** `KEEP VARIANT` for local composition; not ready for an official check. Require independent confirmation and a stronger aggregate bundle before asking the user about OKC. Do not describe this as a top-five-level gain.
 
-### Iteration 3 calibration correction — M=128 gain is not attributable
+### Iteration 3 calibration correction â€” M=128 gain is not attributable
 
 - A prior baseline A/A Daytona run used byte-identical source hashes (`de35de7...`) for both arms and produced a candidate/incumbent paired raw ratio of `1.005305`, 95% CI `[1.003388, 1.006956]` (`profiles/daytona_full_20261031T211310Z.json`). This is effectively the same +0.53% point shift as the correctly wired M=128 candidate run.
 - Therefore the candidate's `1.005255` ratio is not evidence that the plan caused a gain; independent prepare/autotune and arm-order effects can produce that apparent shift. The existing candidate/A-A control alone did not calibrate this source-identical arm bias.
 - **Final decision:** reject the M=128 plan as unproven and below the +1.5% threshold. Restore `solution/submission.py` to the protected incumbent source. Keep its source, timings, and artifacts in history for audit; no official OKC check was run.
 - **Measurement implication:** future promotion requires a source-identical A/A calibration in the same run or a design that shares/fixes prepared dispatch across arms, in addition to the existing correctness, paired timing, and aggregate gates.
 
-## Iteration 4 — Fused ANS unpooler M=256 compile repair
+## Iteration 4 â€” Fused ANS unpooler M=256 compile repair
 
 - **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; candidate is isolated in `submission.unpooler256_ans.py`.
 - **Mechanism:** preserve the prototype's warp-cooperative rANS decode directly into the shared-memory BF16 WGMMA operand, then inject the missing generated SS-WGMMA BN=256 specialization into its standalone CUDA extension. This repairs the previous compile failure without changing the fused data path or math.
@@ -87,7 +87,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** the H200 extension compiled, confirming the missing-specialization fix. Correctness then failed at fused unpooler M=256 because the LUT tensor was allocated as signed `Int32` while `data_ptr<uint32_t>()` requires `UInt32`; candidate/A-A timing was withheld. The run artifact is `profiles/daytona_full_20261031T214318Z.json` and `.log`. Sandbox deletion completed. No performance result and no official OKC call.
 - **Decision:** repair the host LUT dtype explicitly and repeat as a new iteration; do not infer a speedup from compilation or partial correctness.
 
-## Iteration 5 — Fused ANS unpooler M=256 LUT dtype repair
+## Iteration 5 â€” Fused ANS unpooler M=256 LUT dtype repair
 
 - **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; isolated candidate `submission.unpooler256_ans.py`.
 - **Mechanism:** keep the compiled fused ANS decoder/WGMMA kernel; allocate the packed lookup table with `UInt32` so its tensor dtype matches the CUDA wrapper's `uint32_t*` pointer contract.
@@ -96,7 +96,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** extension compilation and the `UInt32` binding succeeded. All prior cases passed, but the fused unpooler M=256 kernel raised `CUDA_ERROR_LAUNCH_FAILED`; the candidate and A/A timing gates stopped, so no performance score exists. Artifact: `profiles/daytona_full_20261031T214812Z.json` and `.log`. Sandbox deletion completed.
 - **Decision:** no performance conclusion. Debug the fused kernel's launch/synchronization/shared-memory path from the captured source and logs before spending another H200 run; do not run official OKC.
 
-## Iteration 6 — Fused ANS runtime-failure isolation
+## Iteration 6 â€” Fused ANS runtime-failure isolation
 
 - **Parent:** protected incumbent `submission.py`, SHA-256 `de35de7...`; isolated ANS candidate `submission.unpooler256_ans.py`.
 - **Mechanism:** validate every encoded tile/lane by decoding its rANS stream on CPU during preparation, then run only the scored unpooler M=256 case under Compute Sanitizer `synccheck`. This separates stream underflow/corruption from device synchronization faults without timing a broken candidate.
@@ -114,7 +114,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Diagnostic retry (2026-11-01):** Daytona OAuth was refreshed through the CLI browser flow. Capacity reported H200 available, but the created sandbox `76a708fa-d3e9-41b2-8a9a-7eac4c41a641` did not start or return a usable state. The runner ended with `DaytonaNotFoundError` while refreshing the sandbox. The sandbox was explicitly deleted; `daytona list` then confirmed zero remaining sandboxes. The ANS host round-trip and CUDA `synccheck` probe never ran, so no kernel evidence or OKC quota use resulted.
 - **Diagnostic retry 2 (2026-11-01):** with H200 on-demand capacity reported available, the Daytona image build for `lmsysorg/sglang:dev-muse-spark-open` immediately entered `BUILD_FAILED` with reason `Image processing cancelled`. The runner cleaned up the pending sandbox; `daytona list` confirmed zero remaining. The host rANS round-trip and CUDA `synccheck` probe did not execute. No kernel evidence or OKC quota use resulted. Stop retries against this image pipeline until Daytona image processing recovers.
 
-### Iteration 6 follow-up — Daytona provisioning and ANS isolation (2026-11-01)
+### Iteration 6 follow-up â€” Daytona provisioning and ANS isolation (2026-11-01)
 
 - **Provisioning diagnosis:** the requested `lmsysorg/sglang:dev-muse-spark-open` manifest has 79 layers and a 23.87 GB layer sum. Daytona reported that images over 69 layers are unsupported when squashing fails. The runner also requested only 10 GB disk, so it now reserves 128 GB, 16 CPU, 96 GiB RAM, and a 90-minute TTL, with a 30-minute create wait and a unique sandbox name. For `--ans-probe` only, the runner defaults to the pinned public SGLang v0.5.14 amd64 manifest (`sha256:9611bd4c5624b0e9e17829506188a12f17205f2083de0dd44d6c521733553a50`), which has 62 layers and CUDA 13.0. The full benchmark default remains the challenge image. Daytona GPU image requirements are documented at https://www.daytona.io/docs/en/gpu-sandboxes/; the pinned release tag is listed at https://hub.docker.com/r/lmsysorg/sglang/tags?name=v0.5.14.
 - **Probe isolation:** the first fallback-image attempt invoked the candidate's public `prepare()`, which ran its entire inherited kernel portfolio under `synccheck` and failed in an unrelated TMA self-test before ANS execution. The probe now bypasses inherited preparation and initializes only `_ans_encode_unpooler` and `_ans_run_gqx`.
@@ -138,7 +138,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Result:** Daytona H200 completed the candidate/control correctness arms. Timing was withheld because the candidate had 11 effective route/config differences not declared in `dispatch_treatments` (`GQ_CONFIGS`, `GQX_CONFIGS`, `TORCHT_LAYERS`, and `rawT` membership). Artifact: `profiles/daytona_full_20261101T183612Z.json` and `.log`. No score or latency was produced; no OKC call.
 - **Decision:** `BLOCKED` as a measurement, not a performance verdict. Explicitly declare the route portfolio's treatment map, then rerun the same controlled benchmark.
 
-## Iteration 10 — Route portfolio with declared dispatch and paired controls
+## Iteration 10 â€” Route portfolio with declared dispatch and paired controls
 
 - **Hypothesis:** The per-shape route portfolio may reduce the remaining large-batch GEMM time if candidate-selected routes survive the incumbent freeze and are compared against a frozen A/A arm.
 - **Changes:** Declared the portfolio's exact per-shape route/config/layout treatments; updated dispatch freezing to preserve candidate combo_route_choices and copy them into A/A. Ran the full correctness-gated H200 benchmark on the pinned SGLang image.
@@ -146,7 +146,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Decision:** Keep as an experiment only. Do not promote or spend an official OKC check on this result; continue looking for a clearly larger, repeatable gain.
 - **Artifact:** `daytona_full_20261101T184458Z.json` (full correctness, dispatch manifest, paired score and per-shape timings).
 
-## Iteration 11 — Add the existing TMA/WGMMA GEMM route to the search
+## Iteration 11 â€” Add the existing TMA/WGMMA GEMM route to the search
 
 - **Hypothesis:** The implemented gemm90 TMA/WGMMA path may beat cuBLASLt or the current GQ routes on 128 and 256 token projection shapes, especially the weak verify-32 load.
 - **Changes:** Added gemm to the prepare-time route portfolio and manifest allowlist for all eight projection shapes at M=128/256. The full H200 comparison passed correctness, dispatch-manifest, timing, and A/A gates.
@@ -162,7 +162,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Decision:** Reject the compressed-wide split-K route family for performance and isolate the launch failure before retaining any variant. No official OKC call.
 - **Artifact:** `daytona_full_20261101T190136Z.json` and its paired log.
 
-## Iteration 13 � CUTLASS 64x128x64 tile orientation (2026-11-01)
+## Iteration 13 ï¿½ CUTLASS 64x128x64 tile orientation (2026-11-01)
 
 - Hypothesis: the upstream Hopper pingpong 64x128x64 tile may improve the large M=256 projection routes versus this submission's 128x64x64 tile.
 - Daytona H200 full benchmark completed with correctness and the A/A noise gate passing. Candidate raw six-load geomean: **1.4488768x**; incumbent raw diagnostic: **1.4502272x**; independent control: **1.4524493x**; A/A control: **1.4522481x**. Candidate was **0.093% slower than incumbent** and its bootstrap CI overlaps all controls. No reliable improvement; not eligible for official OKC check.
@@ -270,14 +270,14 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Decision:** do not spend an official OKC check. Keep the official artifact unchanged. The C7512 mechanism remains unconfirmed; a further performance test requires an independent compile/SASS diagnostic first.
 
 ## Iteration 26: Guild row-major O projection at M=8/16/32 (rejected)
-- **Hypothesis:** directly compute `W @ X.T` using native BF16 tensor cores, BN=64, BK=128, no split-K, four warps/four stages, and a transposed `[N,M]` output view. The source report claimed 7–13% per-shape wins; the goal was to screen both BM=16 and BM=32 without changing other routes.
+- **Hypothesis:** directly compute `W @ X.T` using native BF16 tensor cores, BN=64, BK=128, no split-K, four warps/four stages, and a transposed `[N,M]` output view. The source report claimed 7â€“13% per-shape wins; the goal was to screen both BM=16 and BM=32 without changing other routes.
 - **Implementation:** three isolated Triton variants: `submission.guild_o_bm16_32.py` (BM16 at M8/16, BM32 at M32), `submission.guild_o_bm32.py` (BM32 everywhere), and `submission.guild_o_bm16.py` (BM16 everywhere). All three passed the full correctness checks, including one-hot probe rows. Their SHA-256s are recorded in the corresponding result JSONs.
 - **Harness diagnostics:** two initial full runs had no timing: `093911Z` stopped because independent preparations of the same source chose different M=1 unpooler routes; `094439Z` used shared-state A/A but the custom external composite had no route attestation. Both artifacts are retained. The valid paired runs omitted A/A and directly compared the candidate with the unchanged standalone control; their candidate/control timing noise gates passed.
 - **Daytona results:** H200, full 30-shape cold-L2 graph replay, candidate compared in-session with `submission.keell0renz_standalone.py`; sandboxes were deleted. Artifacts: `profiles/daytona_full_20261102T094935Z.json/.log`, `095507Z.json/.log`, and `100017Z.json/.log`.
   - BM16 at M8/16 and BM32 at M32: candidate `1.467886x`, control `1.477566x`; paired raw six-load ratio `0.992969`, 95% CI `[0.990952,0.994657]`. O M8/16/32 overhead-adjusted candidate/control ratios: `0.8336/0.8852/0.9267`.
   - BM32 everywhere: candidate `1.466688x`, control `1.481628x`; paired raw ratio `0.988609`, 95% CI `[0.986624,0.989939]`. O ratios: `0.8179/0.8461/0.9466`.
   - BM16 everywhere: candidate `1.464913x`, control `1.480716x`; paired raw ratio `0.989934`, 95% CI `[0.988258,0.991679]`. O ratios: `0.8179/0.8567/0.8104`.
-- **Decision:** reject all tested BM16/BM32 configurations. This direct Triton implementation is reproducibly slower on the three O cases and lowers the aggregate score by about 0.7–1.1%. Keep the measured standalone source and official artifact unchanged. PDL, M=1 direct reductions, router hi+lo, and other reported ideas were already present or separately screened; do not treat this negative result as invalidating their mechanisms. No official OKC check was used.
+- **Decision:** reject all tested BM16/BM32 configurations. This direct Triton implementation is reproducibly slower on the three O cases and lowers the aggregate score by about 0.7â€“1.1%. Keep the measured standalone source and official artifact unchanged. PDL, M=1 direct reductions, router hi+lo, and other reported ideas were already present or separately screened; do not treat this negative result as invalidating their mechanisms. No official OKC check was used.
 
 ## Iteration 27: Parallel four-warp rANS decoder for unpooler M=256 (rejected)
 - **Hypothesis:** replace the serial 128-symbol-per-lane entropy decode with 128 independent 32-symbol rANS substreams per 64x64 tile, decoded by four producer warps while the existing WGMMA consumer computes the previous K tile.
@@ -426,6 +426,12 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Authenticated `gh` search found no public OKC kernel repo under the current top teams' GitHub accounts. Unauthenticated GET for leader job `e1fbe4031cf543b6` returned 401, so no source was accessible there. No OKC check/submission attempted.
 
 ## Iteration 48 setup: licensed lee101 v30diag route-portfolio evaluation
-- Read-only authenticated GitHub research found `lee101/openkernels` (Apache-2.0), commit `c565e373d34575c5df7f8a4e55b5f56f` (see source header for exact SHA), containing a readable H200 projection portfolio. Its v30 diagnostic configuration adds DA4/deep decode-ahead WGMMA candidates for pooler/unpooler M=128 and per-CTA phase profiles; `DIAG=True` expands the candidate set and prepares diagnostics outside the timed `kernel_fn`.
+- Read-only authenticated GitHub research found `lee101/openkernels` (Apache-2.0), commit `c565e373d34575c5f7df862b05f8be7619078b0f` (see source header for exact SHA), containing a readable H200 projection portfolio. Its v30 diagnostic configuration adds DA4/deep decode-ahead WGMMA candidates for pooler/unpooler M=128 and per-CTA phase profiles; `DIAG=True` expands the candidate set and prepares diagnostics outside the timed `kernel_fn`.
 - Prepared `submission.lee101_v30diag.py` as an attributed, source-readable candidate and preserved upstream Apache license at `licenses/lee101-openkernels-LICENSE-APACHE-2.0.txt`. No compressed source or prebuilt binary introduced. Hypothesis: the expanded M=128 WGMMA search and M=32 route family may select better per-shape kernels than the incumbent portfolio.
 - Next: run full Daytona correctness, dispatch, A/A and aggregate benchmark against the exact official source; no official quota. Candidate source SHA-256 recorded at commit.
+
+## Iteration 49: lee101 v30diag full-source portfolio (rejected)
+- Candidate `submission.lee101_v30diag.py`, SHA-256 `665a641d362376cdb15b407c67732fabcbab9eced6b8956311752c352c640d6d`, based on Apache-2.0 `lee101/openkernels` commit `c565e373d34575c5f7df862b05f8be7619078b0f`. Daytona artifact `profiles/daytona_full_20261102T175146Z.json`.
+- Candidate correctness, dispatch manifest, and A/A passed (candidate/A-A 0.9996829036). Aggregate raw candidate/incumbent ratio was 0.9535076298 (-4.6492%), 95% CI [0.9526263918, 0.9544841943]: decisive regression. M=128 qkv/o/pooler/unpooler medians were respectively 16.298/12.871, 7.468/7.151, 20.931/17.692, and 19.566/17.919 us (candidate/control); reject the whole-source portfolio.
+- Local overhead sensitivity projections were 1.4862220x candidate vs 1.5877703x incumbent. Official leaderboard remains 1.5846x (#79 on the last read-only snapshot), official candidate delta 0%; no OKC quota used.
+- Decision: preserve the upstream source as an archived research artifact but do not promote. The advanced candidate tuner did not compensate for the slower base kernels across scored shapes; next use its profiling method only to isolate transferable shape-local findings.

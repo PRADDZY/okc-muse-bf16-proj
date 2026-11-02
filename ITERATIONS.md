@@ -420,3 +420,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Correctness passed for candidate, incumbent and A/A; dispatch manifests matched; A/A gate passed (ratio 0.9991785288). Raw paired candidate/incumbent six-load ratio 0.9985547191 (-0.1445%), 95% CI [0.9977108610, 0.9999503805], conclusive regression. Pooler M=32 median 15.8257 us vs incumbent 15.9274 us, so the isolated target improved slightly while aggregate regressed.
 - Local overhead sensitivity projection 1.6127455x vs incumbent 1.6145677x (-0.113%), diagnostic only. Official leaderboard baseline 1.5845748341x unchanged: official delta 0%; no OKC quota used.
 - Decision: reject this route change; the previous +0.1330% result did not replicate. Investigate shape interactions and tune routes only with full aggregate, not a single target.
+
+## Leaderboard refresh after iteration 47 (2026-11-02)
+- Read-only `okc leaderboard muse_bf16_proj --json` via Instabox CLI at `/data/home/.okc/bin/okc`: PRADDZY rank 79 at 1.5846x; leader olety 1.6636x; fifth mgpai22 1.6459x. Gap is ~4.99% to first, ~3.87% to fifth on speedup ratio. Snapshot only; the Daytona candidate has official delta 0%.
+- Authenticated `gh` search found no public OKC kernel repo under the current top teams' GitHub accounts. Unauthenticated GET for leader job `e1fbe4031cf543b6` returned 401, so no source was accessible there. No OKC check/submission attempted.

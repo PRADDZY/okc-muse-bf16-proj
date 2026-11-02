@@ -239,3 +239,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - **Daytona:** candidate, control, A/A, and incumbent passed all 39 correctness cases. Artifact `profiles/daytona_full_20261101T213633Z.json` and `.log`; sandbox deleted.
 - **Result:** candidate/control raw paired ratio `0.995184` (~0.48% slower), 95% CI `[0.993640,0.996954]`; candidate six-load score `1.479976x`, control `1.487256x`. M=128 unpooler `20.057 us` vs `19.892 us` control. Candidate/A-A gate failed; no promotion.
 - **Decision:** reject both tested s4 variants. Keep `submission.keell0renz_standalone.py` with `d2s5hzwP` at M=128 for all three projection layers as the measured candidate. No official OKC call.
+
+## Iteration 22: Enable the existing `rq` family at M=256 QKV and pooler (rejected)
+- **Parent / mechanism:** protected standalone candidate SHA-256 `12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523`. Hypothesis: the compressed BF16 `rq` path could improve M=256 QKV and pooler, which use `ag`/cuBLASLt in the parent.
+- **Change:** candidate `submission.rq256.py`, SHA-256 `1a75f1acab4d2116c0a0d69e4e96f828a230653136cd6f3fb9bcf16ee047eab4`, changed only `qkv_gate:256` and `pooler:256` dispatch from `ag` to `chenwainuo`.
+- **Daytona:** full 30-shape H200 comparison with incumbent, candidate, byte-identical control and same-source A/A. All arms completed; correctness/timing gates passed. Sandbox `e3d46343-d520-4f45-92ce-0f92abc55992` was deleted. Artifact `profiles/daytona_full_20261102T083307Z.json` and `.log`.
+- **Result:** candidate raw six-load speedup `1.4712559x`, 95% CI `[1.4678465,1.4744382]`; control `1.4778440x`, CI `[1.4734733,1.4804740]`; A/A `1.4764409x`, CI `[1.4730529,1.4792440]`. Candidate was about 0.45% slower than the control; reject this dispatch-only transfer. The intended family did not create a net gain.
+- **Decision:** keep the prior official candidate unchanged. Narrow the negative to forcing this `rq` family at these two M=256 shapes; do not claim the whole compressed-weight method is closed. No OKC run.

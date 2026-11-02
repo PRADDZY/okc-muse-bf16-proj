@@ -390,3 +390,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact daytona_full_20261102T172013Z.json: raw candidate/incumbent aggregate ratio 0.9991604333201246, CI 0.9982226185543409 to 1.000063884617808; candidate/A-A 1.0024088898810646, gate passed True. QKV M=1 candidate 12.98022902976767 us vs incumbent 13.296124656179437 us. Local overhead sensitivity projection 1.607547685470865; official leaderboard delta 0%.
 - Decision: require passing correctness, A/A, route evidence and repeatable aggregate gain before promotion.
 
+
+## Iteration 43: existing pooler M=128 AG plan
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 05500e546d15df3923c47f4c5ebb1318a106cac891ed278d7860a3ead8542e2a. Route pooler M=128 to existing AG nn plan; require prepared plan and observed invocation.
+- Daytona artifact daytona_full_20261102T172612Z.json: AG gate passed True; raw candidate/incumbent aggregate ratio 0.9920976396063096, CI 0.9913106880590856 to 0.9931878736495614; candidate/A-A 0.9985084653988944, gate passed True. Pooler M=128 candidate 24.847530601221468 us vs incumbent 22.131200166603097 us. Local overhead sensitivity projection 1.6058820652376846; official leaderboard delta 0%.
+- Decision: require passing correctness, A/A, route gate and repeatable aggregate gain before promotion.
+

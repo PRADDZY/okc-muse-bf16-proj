@@ -364,3 +364,9 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Daytona artifact: daytona_full_20261102T170013Z.json. Candidate/incumbent raw aggregate ratio 0.9983227494374702, CI 0.9974559504294087 to 0.9993230563953684; candidate/A-A ratio 1.0018411063296115, gate passed True. Candidate raw score 1.4230929195341127; overhead sensitivity projection 1.609038971402914. Official leaderboard delta 0%; no official evaluation.
 - Decision: apply A/A and correctness gates; retain as research variant unless a repeatable >=2% aggregate gain is proven.
 
+
+## Iteration 39: QKV M=256 transposed cuBLASLt plan
+- Parent official source SHA-256 12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523. Candidate SHA-256 af23e3495c2bee515123d86c139c77e5d2467d91c3592cd0c560147464fd8fe6. Use rownn layout and tile 18 for QKV M=256, selected from the existing pooler plan. Route activation must be verified before attribution.
+- Daytona artifact daytona_full_20261102T170355Z.json: raw candidate/incumbent aggregate ratio 0.9924755098766123, CI 0.9916829472195955 to 0.9936873080477053; candidate/A-A 0.9998103771616731, gate passed True. QKV M=256 raw candidate 26.89600089590009 us vs incumbent 22.080973299260062 us. Sensitivity projection 1.6054262256655798; official leaderboard delta 0%.
+- Decision: require correct dispatch, passing gates, and repeated aggregate improvement before promotion.
+

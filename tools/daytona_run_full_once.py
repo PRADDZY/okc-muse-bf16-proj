@@ -100,6 +100,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
+    parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
     parser.add_argument("--image", default=None,
                         help="Daytona image; defaults to the OKC image, or the pinned compatible SGLang release for --ans-probe")
@@ -162,7 +163,7 @@ def main() -> int:
         parser.error(str(exc))
     if args.ans_probe and (args.probe_ncu or args.profile_ncu or args.aa_control or args.control):
         parser.error("--ans-probe cannot be combined with NCU profiling or multi-arm controls")
-    extra_files = [ROOT / args.candidate]
+    extra_files = [ROOT / args.incumbent, ROOT / args.candidate]
     if args.control:
         extra_files.append(ROOT / args.control)
     extra_files.extend(ROOT / path for path in args.dependency)
@@ -302,7 +303,7 @@ def main() -> int:
             print("bundle_uploaded; starting full correctness-gated 30-shape CUDA-graph benchmark", flush=True)
             command = (
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
-            f"--candidate {args.candidate} "
+            f"--incumbent {args.incumbent} --candidate {args.candidate} "
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{''.join(f'--source-dependency {path} ' for path in args.dependency)}"
             f"{'--aa-control ' if args.aa_control else ''}"

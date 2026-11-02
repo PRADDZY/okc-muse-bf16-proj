@@ -437,6 +437,7 @@ def main():
     global CURRENT_RESULT
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="daytona_full_benchmark.json")
+    parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
     parser.add_argument("--candidate", default="submission.router_cluster8.py",
                         help="candidate Python file in the project root")
     parser.add_argument("--control", default=None,
@@ -514,7 +515,7 @@ def main():
     }
     baseline_path = ROOT / "baseline.py"
     source_paths = {
-        "submission": ROOT / "submission.py",
+        "submission": ROOT / args.incumbent,
         "candidate": ROOT / args.candidate,
         "baseline_contract": baseline_path,
         "reference_oracle": ROOT / "reference.py",
@@ -568,7 +569,7 @@ def main():
     print(f"weights_ready_seconds={time.monotonic() - start:.2f}", flush=True)
     arms = {"sglang_contract": import_file("okc_daytona_baseline", baseline_path)}
     arm_states = {"sglang_contract": arms["sglang_contract"].prepare(weights)}
-    arm_specs = [("incumbent", "submission.py"), ("candidate", args.candidate)]
+    arm_specs = [("incumbent", args.incumbent), ("candidate", args.candidate)]
     if args.control:
         arm_specs.append(("control", args.control))
     if args.aa_control:

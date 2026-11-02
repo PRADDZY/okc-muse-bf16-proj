@@ -469,6 +469,8 @@ def main():
                         help="candidate Python file in the project root")
     parser.add_argument("--control", default=None,
                         help="optional prior candidate to time in the same H200 session")
+    parser.add_argument("--source-dependency", action="append", default=[],
+                        help="additional source file required by candidate/control; recorded in the result hashes")
     parser.add_argument("--aa-control", action="store_true",
                         help="prepare and time the candidate source a second time as an A/A control")
     parser.add_argument("--independent-composite", action="store_true",
@@ -547,6 +549,8 @@ def main():
     }
     if args.control:
         source_paths["control"] = ROOT / args.control
+    for index, dependency in enumerate(args.source_dependency):
+        source_paths[f"source_dependency_{index}"] = ROOT / dependency
     if args.aa_control:
         source_paths["aa_control"] = ROOT / args.candidate
     if args.independent_composite:

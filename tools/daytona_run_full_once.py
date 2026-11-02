@@ -105,6 +105,8 @@ def main() -> int:
     parser.add_argument("--install-flashinfer", action="store_true",
                         help="install flashinfer-python before benchmarking")
     parser.add_argument("--control", default=None, help="optional earlier candidate to compare in the same session")
+    parser.add_argument("--dependency", action="append", default=[],
+                        help="additional repository file required by candidate/control at runtime; repeat as needed")
     parser.add_argument("--aa-control", action="store_true",
                         help="time the candidate source a second time as an A/A arm")
     parser.add_argument("--independent-composite", action="store_true",
@@ -162,6 +164,7 @@ def main() -> int:
     extra_files = [ROOT / args.candidate]
     if args.control:
         extra_files.append(ROOT / args.control)
+    extra_files.extend(ROOT / path for path in args.dependency)
     if any(not path.resolve().is_relative_to(ROOT.resolve()) or not path.is_file() for path in extra_files):
         raise RuntimeError("candidate/control must be existing files inside the repository root")
     profile_dir = pathlib.Path(args.profile_dir)
@@ -297,6 +300,7 @@ def main() -> int:
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
             f"--candidate {args.candidate} "
             f"{('--control ' + args.control + ' ') if args.control else ''}"
+            f"{''.join(f'--source-dependency {path} ' for path in args.dependency)}"
             f"{'--aa-control ' if args.aa_control else ''}"
             f"{'--independent-composite ' if args.independent_composite else ''}"
             f"{'--independent-candidate ' if args.independent_candidate else ''}"

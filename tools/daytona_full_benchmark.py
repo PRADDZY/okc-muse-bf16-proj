@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 import reference
 from tools.daytona_benchmark_helpers import (
+    ag_plan_activation_gate,
     classify_raw_comparison,
     compare_manifest_arms,
     dispatch_state_snapshot,
@@ -439,6 +440,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="daytona_full_benchmark.json")
     parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
+    parser.add_argument("--require-ag-plan", default=None, help="require layer:m:mode AG plan and observed call")
     parser.add_argument("--candidate", default="submission.router_cluster8.py",
                         help="candidate Python file in the project root")
     parser.add_argument("--control", default=None,
@@ -763,6 +765,8 @@ def main():
         "aa_control", required_enabled_arm("aa_control", enabled, required=False))
     CURRENT_RESULT["aa_control_arm_gate"] = aa_control_arm_gate
     candidate_manifest = CURRENT_RESULT["dispatch_manifests"].get("candidate")
+    CURRENT_RESULT["ag_plan_activation_gate"] = ag_plan_activation_gate(
+        arm_states.get("candidate"), candidate_manifest, args.require_ag_plan)
     CURRENT_RESULT["rs128_activation_gate"] = rs128_activation_gate(
         candidate_manifest, required=bool(args.require_rs128_routes))
     CURRENT_RESULT["cutlass_pooler256_activation_gate"] = cutlass_pooler256_activation_gate(
@@ -776,6 +780,8 @@ def main():
     CURRENT_RESULT["unpooler256_ans_activation_gate"] = unpooler256_ans_activation_gate(
         candidate_manifest, required=bool(args.require_unpooler256_ans))
     timing_gate_failures = list(manifest_gate_failures)
+    if not CURRENT_RESULT["ag_plan_activation_gate"]["passed"]:
+        timing_gate_failures.append("ag_plan_activation_gate_failed")
     if not required_correctness_gate["passed"]:
         timing_gate_failures.append("required_correctness_arms_not_enabled")
     if not CURRENT_RESULT["rs128_activation_gate"]["passed"]:
@@ -797,6 +803,8 @@ def main():
     }
     if timing_gate_failures:
         reasons = []
+        if not CURRENT_RESULT["ag_plan_activation_gate"]["passed"]:
+            reasons.append(CURRENT_RESULT["ag_plan_activation_gate"]["reason"])
         if manifest_gate_failures:
             reasons.append("required effective dispatch manifests are missing or differ")
         if "external_composite_dispatch_gate" in manifest_gate_failures:

@@ -1278,6 +1278,22 @@ def project_overhead_samples(raw_samples, overhead_us):
     }
 
 
+def ag_plan_activation_gate(state, manifest, requirement):
+    """Require a prepared AG plan, selected AG route, and observed call."""
+    if not requirement:
+        return {"required": False, "passed": True, "reason": None}
+    layer, m_text, mode = requirement.split(":")
+    m = int(m_text)
+    ag = state.get("ag", {}) if isinstance(state, dict) else {}
+    plan = ag.get("plans", {}).get((layer, m))
+    trace = (manifest or {}).get("effective", {}).get("per_shape_dispatch", {}).get(
+        f"scored:{m}:{layer}:normal", [])
+    observed = any(item.get("function") == "run" for item in trace)
+    passed = bool(plan and plan[0] == mode and observed)
+    return {"required": True, "passed": passed,
+            "reason": None if passed else f"AG {requirement} plan absent, wrong mode, or not observed"}
+
+
 def validity_summary(validity_by_arm):
     """Summarize baseline/arm projection validity for one scored shape."""
     invalid = [

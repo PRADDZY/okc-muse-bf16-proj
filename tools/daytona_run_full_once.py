@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import zipfile
@@ -101,6 +102,7 @@ def main() -> int:
     parser.add_argument("--profile-dir", default=str(ROOT / "profiles"))
     parser.add_argument("--sandbox-id", help="resume the benchmark in an existing H200 sandbox")
     parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
+    parser.add_argument("--require-ag-plan", default=None, help="require layer:m:mode AG plan and observed call")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
     parser.add_argument("--image", default=None,
                         help="Daytona image; defaults to the OKC image, or the pinned compatible SGLang release for --ans-probe")
@@ -142,6 +144,8 @@ def main() -> int:
         "pooler128", "pooler256", "unpooler256", "qkv256"),
                         action="append", default=None)
     args = parser.parse_args()
+    if args.require_ag_plan and not re.fullmatch(r"[a-z_]+:[0-9]+:(?:tn|nn|rownn)", args.require_ag_plan):
+        parser.error("--require-ag-plan must be layer:m:mode with mode tn, nn, or rownn")
     if args.independent_composite and (not args.aa_control or args.freeze_to_incumbent):
         parser.error("--independent-composite requires --aa-control and cannot use --freeze-to-incumbent")
     if args.independent_candidate and (not args.aa_control or args.freeze_to_incumbent):
@@ -304,6 +308,7 @@ def main() -> int:
             command = (
             f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_full_benchmark.py "
             f"--incumbent {args.incumbent} --candidate {args.candidate} "
+            f"{('--require-ag-plan ' + args.require_ag_plan + ' ') if args.require_ag_plan else ''}"
             f"{('--control ' + args.control + ' ') if args.control else ''}"
             f"{''.join(f'--source-dependency {path} ' for path in args.dependency)}"
             f"{'--aa-control ' if args.aa_control else ''}"

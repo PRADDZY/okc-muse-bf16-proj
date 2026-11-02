@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import unittest
 
 from tools.daytona_benchmark_helpers import (
+    ag_plan_activation_gate,
     classify_raw_comparison,
     compare_effective_manifests,
     compare_manifest_arms,
@@ -29,6 +30,14 @@ from tools.daytona_benchmark_helpers import (
 
 
 class DaytonaBenchmarkHelperTests(unittest.TestCase):
+    def test_ag_plan_gate_rejects_fallback_and_wrong_mode(self):
+        manifest = {"effective": {"per_shape_dispatch": {"scored:256:qkv_gate:normal": [{"function": "run"}]}}}
+        state = {"ag": {"plans": {("qkv_gate", 256): ("rownn",)}}}
+        self.assertTrue(ag_plan_activation_gate(state, manifest, "qkv_gate:256:rownn")["passed"])
+        self.assertFalse(ag_plan_activation_gate(state, manifest, "qkv_gate:256:tn")["passed"])
+        self.assertFalse(ag_plan_activation_gate({"ag": {"plans": {}}}, manifest, "qkv_gate:256:rownn")["passed"])
+        self.assertFalse(ag_plan_activation_gate(state, {}, "qkv_gate:256:rownn")["passed"])
+
     def test_freeze_copies_all_dispatch_choices_but_keeps_module_resources(self):
         incumbent_plan = object()
         incumbent_lt = object()

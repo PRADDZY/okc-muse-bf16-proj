@@ -1267,7 +1267,7 @@ def project_overhead_samples(raw_samples, overhead_us):
             projected.append(value)
     valid = not invalid_indices
     reason = None if valid else (
-        "archived overhead subtraction produced nonpositive or nonfinite values "
+        "configured replay-overhead subtraction produced nonpositive or nonfinite values "
         f"at sample indices {invalid_indices}"
     )
     return {

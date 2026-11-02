@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from tools.daytona_benchmark_helpers import validate_screening_runner_options
 
 
-IMAGE = "lmsysorg/sglang:dev-muse-spark-open"
+IMAGE = "lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a"
 ANS_PROBE_IMAGE = "lmsysorg/sglang@sha256:9611bd4c5624b0e9e17829506188a12f17205f2083de0dd44d6c521733553a50"
 FILES = (
     "submission.py",
@@ -34,6 +34,7 @@ FILES = (
     "baseline.py",
     "reference.py",
     "checks.py",
+    "profiles/okc_muse_bf16_proj_benchmarks.json",
     "profiles/daytona_overhead_reference.json",
     "tools/daytona_benchmark_helpers.py",
     "tools/daytona_full_benchmark.py",
@@ -243,9 +244,12 @@ def main() -> int:
             )
             print(f"sandbox_created id={sandbox.id}", flush=True)
 
-        gpu = sandbox.process.exec("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", timeout=60)
-        print(f"gpu={gpu.result.strip()} exit={gpu.exit_code}", flush=True)
-        if gpu.exit_code != 0 or "H200" not in gpu.result:
+        gpu = sandbox.process.exec(
+            "nvidia-smi --query-gpu=name,uuid,memory.total,driver_version,power.limit,clocks.current.graphics,clocks.current.memory --format=csv,noheader",
+            timeout=60)
+        gpu_diagnostics = (gpu.result or "").strip()
+        print(f"gpu_diagnostics={gpu_diagnostics} exit={gpu.exit_code}", flush=True)
+        if gpu.exit_code != 0 or "H200" not in gpu_diagnostics:
             raise RuntimeError("created sandbox did not report an NVIDIA H200")
 
         sandbox.process.exec(f"mkdir -p {REMOTE_DIR}", timeout=30)
@@ -372,6 +376,7 @@ def main() -> int:
                     benchmark_result = json.loads(downloaded.decode("utf-8"))
             if benchmark_result:
                 benchmark_result["daytona_image"] = args.image
+                benchmark_result["daytona_gpu_diagnostics"] = gpu_diagnostics
                 benchmark_result["flashinfer_installed_by_runner"] = bool(args.install_flashinfer)
                 result_path.write_text(json.dumps(benchmark_result, indent=2) + "\n", encoding="utf-8")
         except Exception as exc:

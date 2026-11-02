@@ -16,7 +16,6 @@ import time
 import traceback
 
 import torch
-import torch.nn.functional as F
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -60,8 +59,9 @@ EXTENDED_CASES = (
 LOADS = (("decode1", 1), ("decode16", 16), ("decode32", 32),
          ("verify1", 8), ("verify16", 128), ("verify32", 256))
 LAYERS = tuple(reference.LAYERS)
-L2_FLUSH_BYTES = 128 * 1024 * 1024
-PAIRS_PER_DATASET = 24
+L2_FLUSH_BYTES = 1024 * 1024 * 1024
+PAIRED_REPETITIONS = 100
+OVERHEAD_CALIBRATION_REPETITIONS = 60
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -247,35 +247,6 @@ def comparison_projection_validity(shape_rows, first_arm, second_arm):
     return {"valid": not invalid_shapes, "invalid_shapes": invalid_shapes}
 
 
-def make_sglang_contract_adapter():
-    """Implement baseline.py's documented H200 cuBLAS path without importing SGLang."""
-
-    class Baseline:
-        @staticmethod
-        def prepare(weights):
-            state = {name: weight.contiguous() for name, weight in weights.items()}
-            router = weights["router"]
-            hi = router.to(torch.bfloat16)
-            lo = (router - hi.float()).to(torch.bfloat16)
-            state["router_hi_t"] = hi.t().contiguous()
-            state["router_lo_t"] = lo.t().contiguous()
-            return state
-
-        @staticmethod
-        def kernel_fn(data, state):
-            x, layer = data["x"], data["config"]["layer"]
-            n = data["config"]["n"]
-            if layer != "router":
-                return F.linear(x, state[layer][:n])
-            if x.shape[0] <= 8:
-                return F.linear(x.float(), state["router"])
-            acc = torch.mm(x, state["router_hi_t"], out_dtype=torch.float32)
-            acc += torch.mm(x, state["router_lo_t"], out_dtype=torch.float32)
-            return acc
-
-    return Baseline
-
-
 def trace_dispatch_call(module, fn, data, state):
     """Record module-local route dispatch calls made by one kernel_fn call."""
     calls = []
@@ -404,16 +375,17 @@ def aggregate_score(shape_rows, candidate_name):
     return score, load_speeds
 
 
-def bootstrap_ci(shape_rows, candidate_name, samples=1000):
+def bootstrap_ci(shape_rows, candidate_name, samples=1000,
+                 ratio_key="paired_ratios", baseline_key="baseline_median_us"):
     rng = random.Random(20261030)
     estimates = []
     for _ in range(samples):
         rows = []
         for row in shape_rows:
-            ratios = row["paired_ratios"][candidate_name]
+            ratios = row[ratio_key][candidate_name]
             resampled = [rng.choice(ratios) for _ in ratios]
             ratio = statistics.median(resampled)
-            baseline = row["baseline_median_us"]
+            baseline = row[baseline_key]
             rows.append({"m": row["m"], "layer": row["layer"],
                          "baseline_median_us": baseline,
                          "candidate_median_us": {candidate_name: baseline / ratio}})
@@ -525,16 +497,19 @@ def main():
         "shapes": [],
         "scores": {},
         "timing_policy": {
-            "primary_measurement": "raw CUDA graph replay timing",
-            "overhead_adjustment": "separate projection using archived per-shape values",
+            "primary_measurement": "CUDA graph replay timing minus per-shape overhead extracted from a prior official OKC profile",
+            "overhead_adjustment": "archived official per-shape overhead is primary; same-session empty-graph estimate is diagnostic because its observed variance is high",
             "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
             "clamp_adjusted_timing": False,
+            "paired_repetitions_per_shape": PAIRED_REPETITIONS,
+            "l2_flush_bytes": L2_FLUSH_BYTES,
         },
         "notes": [
-            "SGLang contract adapter uses the H200 cuBLAS/F.linear dense path documented in baseline.py.",
+            "SGLang arm imports and runs the bundled official baseline.py implementation.",
             "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
-            "Per replay, a 128 MiB read reduction flushes L2; replay overhead uses the archived official per-shape reference.",
-            "Raw replay timings are primary; overhead-subtracted values are a separate projection and are never clamped.",
+            "Every timed pair receives fresh activations from the public benchmark case seed; repetition seed derivation is local because the judge's derivation is private.",
+            "Per replay, a 1 GiB read reduction flushes L2; each baseline/candidate/A-A comparison uses identical activation contents.",
+            "The judge's private estimator remains unknown; archived official overhead-adjusted score is a local projection, same-session calibration is diagnostic, and values are never clamped.",
         ],
     }
     baseline_path = ROOT / "baseline.py"
@@ -543,6 +518,7 @@ def main():
         "candidate": ROOT / args.candidate,
         "baseline_contract": baseline_path,
         "reference_oracle": ROOT / "reference.py",
+        "benchmark_cases": ROOT / "profiles" / "okc_muse_bf16_proj_benchmarks.json",
         "benchmark_helpers": ROOT / "tools" / "daytona_benchmark_helpers.py",
         "overhead_reference": ROOT / "profiles" / "daytona_overhead_reference.json",
         "benchmark_harness": pathlib.Path(__file__).resolve(),
@@ -569,12 +545,14 @@ def main():
         )
     CURRENT_RESULT["source_hashes"] = {name: sha256(path) for name, path in source_paths.items()}
     CURRENT_RESULT["source_files"] = {name: path.name for name, path in source_paths.items()}
+    gpu_query = torch.cuda.get_device_properties(0)
     CURRENT_RESULT["environment"] = {
         "python": sys.version.split()[0],
         "torch": torch.__version__,
         "torch_cuda": torch.version.cuda,
         "gpu": torch.cuda.get_device_name(0),
         "capability": torch.cuda.get_device_capability(0),
+        "gpu_total_memory_bytes": gpu_query.total_memory,
     }
     print(json.dumps({"python": sys.version.split()[0], "torch": torch.__version__,
                       "torch_cuda": torch.version.cuda,
@@ -588,7 +566,7 @@ def main():
     start = time.monotonic()
     weights = reference.generate_weights(reference.WEIGHTS_SEED, device="cuda")
     print(f"weights_ready_seconds={time.monotonic() - start:.2f}", flush=True)
-    arms = {"sglang_contract": make_sglang_contract_adapter()}
+    arms = {"sglang_contract": import_file("okc_daytona_baseline", baseline_path)}
     arm_states = {"sglang_contract": arms["sglang_contract"].prepare(weights)}
     arm_specs = [("incumbent", "submission.py"), ("candidate", args.candidate)]
     if args.control:
@@ -848,25 +826,38 @@ def main():
         write_json(output, CURRENT_RESULT)
         return 2
 
-    datasets = {}
-    for shape_index, (_, m) in enumerate(LOADS):
-        for layer_index, layer in enumerate(LAYERS):
-            for dataset_index in range(2):
-                seed = 20261030 + shape_index * 1000 + layer_index * 20 + dataset_index
-                datasets[(m, layer, dataset_index)] = reference.generate_input(
-                    m, layer, seed=seed, dist="normal", device="cuda")
+    benchmark_path = ROOT / "profiles" / "okc_muse_bf16_proj_benchmarks.json"
+    benchmark_cases = json.loads(benchmark_path.read_text(encoding="utf-8-sig"))
+    expected_shapes = {(m, layer) for _, m in LOADS for layer in LAYERS}
+    benchmark_shapes = {(int(case["m"]), case["layer"]) for case in benchmark_cases}
+    if len(benchmark_cases) != 30 or benchmark_shapes != expected_shapes:
+        raise RuntimeError("bundled official benchmark list does not cover the 30 scored shapes")
+    if any(int(case["weight"]) != 62 for case in benchmark_cases):
+        raise RuntimeError("official benchmark weight changed; update load aggregation before timing")
+    benchmark_seeds = {(int(case["m"]), case["layer"]): int(case["seed"])
+                       for case in benchmark_cases}
+    CURRENT_RESULT["official_benchmark_cases"] = benchmark_cases
+    CURRENT_RESULT["benchmark_case_source"] = {
+        "url": "https://openkernelchallenge.dev/api/v1/problems/muse_bf16_proj",
+        "sha256": sha256(benchmark_path),
+        "count": len(benchmark_cases),
+        "repetition_seed_policy": "official per-shape seed * 1000003 + repetition * 97 + 20261102; private judge derivation unknown",
+    }
 
-    graphs, graph_outputs = {}, {}
+    graphs, graph_inputs, graph_outputs = {}, {}, {}
     for _, m in LOADS:
         for layer in LAYERS:
-            for dataset_index in range(2):
-                data = datasets[(m, layer, dataset_index)]
-                for name in enabled:
-                    fn = lambda data=data, name=name: arms[name].kernel_fn(data, arm_states[name])
-                    print(f"capture {name} m={m} {layer} set={dataset_index}", flush=True)
-                    graph, captured_output = capture_graph(fn, data)
-                    graphs[(name, m, layer, dataset_index)] = graph
-                    graph_outputs[(name, m, layer, dataset_index)] = captured_output
+            data = reference.generate_input(
+                m, layer, seed=benchmark_seeds[(m, layer)], dist="normal", device="cuda")
+            for name in enabled:
+                arm_data = {"x": data["x"].clone(), "config": dict(data["config"])}
+                fn = lambda arm_data=arm_data, name=name: arms[name].kernel_fn(
+                    arm_data, arm_states[name])
+                print(f"capture {name} m={m} {layer}", flush=True)
+                graph, captured_output = capture_graph(fn, arm_data)
+                graphs[(name, m, layer)] = graph
+                graph_inputs[(name, m, layer)] = arm_data
+                graph_outputs[(name, m, layer)] = captured_output
 
     flush = torch.empty((L2_FLUSH_BYTES // 4,), dtype=torch.float32, device="cuda")
     flush.uniform_(-1.0, 1.0)
@@ -881,46 +872,61 @@ def main():
     }
     if len(overhead_by_shape) != len(LOADS) * len(LAYERS):
         raise RuntimeError("official replay-overhead reference does not cover all scored shapes")
+    measured_overhead, overhead_singles, overhead_doubles = calibrate_graph_overhead_us(
+        repetitions=OVERHEAD_CALIBRATION_REPETITIONS)
     CURRENT_RESULT["graph_overhead_calibration"] = {
-        "method": "archived official per-shape replay overhead",
-        "official_job": overhead_reference["official_job"],
-        "source_profile": overhead_reference["source_profile"],
-        "overhead_us_by_shape": {
+        "primary_method": "archived official per-shape replay overhead",
+        "primary_source_job": overhead_reference["official_job"],
+        "primary_source_profile": overhead_reference["source_profile"],
+        "same_session_diagnostic_method": "2*T(single one-cycle CUDA graph)-T(double one-cycle CUDA graph)",
+        "same_session_diagnostic_overhead_us": measured_overhead,
+        "calibration_repetitions": OVERHEAD_CALIBRATION_REPETITIONS,
+        "single_graph_median_us": statistics.median(overhead_singles),
+        "double_graph_median_us": statistics.median(overhead_doubles),
+        "archived_official_overhead_us_by_shape": {
             f"{layer}:{m}": overhead
             for (m, layer), overhead in sorted(overhead_by_shape.items())
         },
     }
-    print(f"replay_overhead_reference_job={overhead_reference['official_job']} "
-          f"range_us={min(overhead_by_shape.values()):.3f}..{max(overhead_by_shape.values()):.3f}", flush=True)
+    print(f"archived_official_replay_overhead_job={overhead_reference['official_job']} "
+          f"same_session_diagnostic_us={measured_overhead:.3f} "
+          f"archived_official_range_us={min(overhead_by_shape.values()):.3f}.."
+          f"{max(overhead_by_shape.values()):.3f}", flush=True)
     for _, m in LOADS:
         for layer in LAYERS:
             overhead_us = overhead_by_shape[(m, layer)]
             baseline_raw_samples = []
             raw_ratios = {name: [] for name in enabled_candidates}
             arm_raw_samples = {name: [] for name in enabled_candidates}
-            for dataset_index in range(2):
-                for repetition in range(PAIRS_PER_DATASET):
-                    order = enabled_candidates.copy()
-                    if repetition % 2:
-                        order.reverse()
-                    if repetition % 2:
-                        t_candidates = {}
-                        for name in order:
-                            t_candidates[name] = event_time_us(
-                                graphs[(name, m, layer, dataset_index)], flush, sink)
-                        base_us = event_time_us(
-                            graphs[("sglang_contract", m, layer, dataset_index)], flush, sink)
-                    else:
-                        base_us = event_time_us(
-                            graphs[("sglang_contract", m, layer, dataset_index)], flush, sink)
-                        t_candidates = {}
-                        for name in order:
-                            t_candidates[name] = event_time_us(
-                                graphs[(name, m, layer, dataset_index)], flush, sink)
-                    baseline_raw_samples.append(base_us)
-                    for name, candidate_us in t_candidates.items():
-                        arm_raw_samples[name].append(candidate_us)
-                        raw_ratios[name].append(base_us / candidate_us)
+            official_seed = benchmark_seeds[(m, layer)]
+            for repetition in range(PAIRED_REPETITIONS):
+                fresh = reference.generate_input(
+                    m, layer,
+                    seed=official_seed * 1_000_003 + repetition * 97 + 20261102,
+                    dist="normal", device="cuda")
+                for name in enabled:
+                    graph_inputs[(name, m, layer)]["x"].copy_(fresh["x"])
+                order = enabled_candidates.copy()
+                if repetition % 2:
+                    order.reverse()
+                if repetition % 2:
+                    t_candidates = {}
+                    for name in order:
+                        t_candidates[name] = event_time_us(
+                            graphs[(name, m, layer)], flush, sink)
+                    base_us = event_time_us(
+                        graphs[("sglang_contract", m, layer)], flush, sink)
+                else:
+                    base_us = event_time_us(
+                        graphs[("sglang_contract", m, layer)], flush, sink)
+                    t_candidates = {}
+                    for name in order:
+                        t_candidates[name] = event_time_us(
+                            graphs[(name, m, layer)], flush, sink)
+                baseline_raw_samples.append(base_us)
+                for name, candidate_us in t_candidates.items():
+                    arm_raw_samples[name].append(candidate_us)
+                    raw_ratios[name].append(base_us / candidate_us)
 
             baseline_projection = project_overhead_samples(baseline_raw_samples, overhead_us)
             arm_projections = {
@@ -1010,14 +1016,19 @@ def main():
             adjusted_score, adjusted_load_speeds = aggregate_score(projection_rows, name)
         else:
             adjusted_score, adjusted_load_speeds = None, None
+        adjusted_bootstrap = None
+        if projection_validity["valid"]:
+            adjusted_bootstrap = bootstrap_ci(
+                CURRENT_RESULT["shapes"], name, ratio_key="adjusted_paired_ratios",
+                baseline_key="baseline_adjusted_median_us")
         CURRENT_RESULT["scores"][name] = {
-            "valid": True,
+            "valid": projection_validity["valid"],
             "raw_measurement_valid": True,
-            "validity_reason": None,
-            "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
-            "six_load_geomean_speedup": raw_score,
-            "load_speedups": raw_load_speeds,
-            "bootstrap_95": raw_bootstrap,
+            "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+            "score_metric": "archived official per-shape overhead-adjusted CUDA graph replay timing",
+            "six_load_geomean_speedup": adjusted_score,
+            "load_speedups": adjusted_load_speeds,
+            "bootstrap_95": adjusted_bootstrap,
             "raw_primary_diagnostic": {
                 "six_load_geomean_speedup": raw_score,
                 "load_speedups": raw_load_speeds,
@@ -1028,6 +1039,7 @@ def main():
                 "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
                 "six_load_geomean_speedup": adjusted_score,
                 "load_speedups": adjusted_load_speeds,
+                "bootstrap_95": adjusted_bootstrap,
             },
         }
     comparisons = {}
@@ -1043,12 +1055,18 @@ def main():
                     CURRENT_RESULT["shapes"], "candidate", reference_arm,
                     sample_key="adjusted_samples_us")
             comparisons[f"candidate_vs_{reference_arm}"] = {
-                "valid": True,
+                "valid": projection_validity["valid"],
                 "raw_measurement_valid": True,
-                "validity_reason": None,
-                "score_metric": "raw graph-replay timing; overhead-subtracted value is a separate projection",
-                "six_load_geomean_ratio": raw_comparison["six_load_geomean_ratio"],
-                "bootstrap_95": raw_comparison["bootstrap_95"],
+                "validity_reason": None if projection_validity["valid"] else projection_validity["invalid_shapes"],
+                "score_metric": "archived official per-shape overhead-adjusted CUDA graph replay timing",
+                "six_load_geomean_ratio": (
+                    adjusted_comparison["six_load_geomean_ratio"]
+                    if adjusted_comparison is not None else None
+                ),
+                "bootstrap_95": (
+                    adjusted_comparison["bootstrap_95"]
+                    if adjusted_comparison is not None else None
+                ),
                 "raw_primary_diagnostic": raw_comparison,
                 "overhead_adjusted_projection": {
                     "valid": projection_validity["valid"],

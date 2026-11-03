@@ -1,0 +1,3734 @@
+{
+  "aa_control_arm_gate": {
+    "arm": "aa_control",
+    "enabled_after_correctness": true,
+    "passed": true,
+    "reason": null,
+    "required": true
+  },
+  "ag_plan_activation_gate": {
+    "passed": true,
+    "reason": null,
+    "required": false
+  },
+  "benchmark_case_source": {
+    "count": 30,
+    "repetition_seed_policy": "official per-shape seed * 1000003 + repetition * 97 + 20261102; private judge derivation unknown",
+    "sha256": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd",
+    "url": "https://openkernelchallenge.dev/api/v1/problems/muse_bf16_proj"
+  },
+  "correctness": {
+    "aa_control": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.519e-03 (worst row 3.760e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.098e-05 (worst row 4.966e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.952e-03 (worst row 4.280e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.972e-03 (worst row 3.817e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.143e-03 (worst row 4.453e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.385e-03 (worst row 3.671e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.657e-06 (worst row 3.053e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.817e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "candidate": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.565e-03 (worst row 3.688e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.976e-03 (worst row 4.357e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.978e-03 (worst row 3.712e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.155e-03 (worst row 4.373e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.386e-03 (worst row 3.732e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.656e-06 (worst row 3.058e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.823e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    },
+    "incumbent": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.473e-03 (worst row 3.601e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.985e-03 (worst row 4.349e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.939e-03 (worst row 3.683e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.141e-03 (worst row 4.436e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.385e-03 (worst row 3.717e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.657e-06 (worst row 3.062e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.815e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "cutlass_pooler256_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:256",
+    "unexpected_route_keys": []
+  },
+  "dispatch_freeze": {
+    "aa_control_frozen_to_candidate": true,
+    "accounting": {
+      "aa_control_from_candidate": {
+        "plan_rebuilds": [],
+        "selection": {
+          "copied": [
+            "routes"
+          ],
+          "nested": {
+            "vjeux": {
+              "copied": [
+                "choice",
+                "choice_alt",
+                "disabled",
+                "nsm",
+                "old_paths",
+                "sm90"
+              ],
+              "nested": {},
+              "preserved": [],
+              "removed": []
+            }
+          },
+          "preserved": [],
+          "removed": []
+        },
+        "workspace": {
+          "available": false
+        }
+      }
+    },
+    "requested_to_incumbent": false
+  },
+  "dispatch_manifest_comparisons": {
+    "candidate_vs_aa_control": {
+      "arms": [
+        "candidate",
+        "aa_control"
+      ],
+      "blocked": false,
+      "declared_differences": [],
+      "differences": [],
+      "equal": true,
+      "manifest_missing": [],
+      "required_equal": true,
+      "undeclared_differences": [],
+      "undeclared_equal": true
+    }
+  },
+  "dispatch_manifest_gate": {
+    "failures": [],
+    "missing_arms": {},
+    "passed": true,
+    "timing_allowed": true
+  },
+  "dispatch_manifests": {
+    "aa_control": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:130:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:512:qkv_gate:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:5:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:9:router:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:16:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:32:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11658,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.pooler8_cta_split.py",
+        "sha256": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074"
+      }
+    },
+    "candidate": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:130:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:512:qkv_gate:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:5:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:9:router:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:16:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:32:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "a910f65f38231ba848a7a7e503782ebb1c8bf5c095a35c7b21c1e6e4d8f7968b",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11658,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.pooler8_cta_split.py",
+        "sha256": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074"
+      }
+    },
+    "incumbent": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:130:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:512:qkv_gate:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:5:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:9:router:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:16:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:32:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11627,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.keell0renz_standalone.py",
+        "sha256": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539"
+      }
+    }
+  },
+  "dispatch_selection_state": {
+    "aa_control": {
+      "routes": {
+        "members": []
+      }
+    },
+    "candidate": {
+      "routes": {
+        "members": []
+      }
+    },
+    "incumbent": {
+      "routes": {
+        "members": []
+      }
+    }
+  },
+  "elapsed_seconds": 144.68149301502854,
+  "environment": {
+    "capability": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H200",
+    "gpu_total_memory_bytes": 150109880320,
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "torch_cuda": "13.0"
+  },
+  "finished_utc": "2026-11-03T13:08:11.826765+00:00",
+  "kind": "offboard_daytona_h200_target_screen",
+  "notes": [
+    "Alternative torch F.linear diagnostic baseline; not official SGLang benchmark results.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Every timed pair receives fresh activations from the public benchmark case seed; repetition seed derivation is local because the judge's derivation is private.",
+    "Per replay, a 1 GiB read reduction flushes L2; each baseline/candidate/A-A comparison uses identical activation contents.",
+    "The judge's private estimator remains unknown; archived official overhead-adjusted score is a local projection, same-session calibration is diagnostic, and values are never clamped."
+  ],
+  "official_benchmark_cases": [
+    {
+      "layer": "qkv_gate",
+      "load": "decode 1",
+      "m": 1,
+      "seed": 201,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "decode 1",
+      "m": 1,
+      "seed": 202,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "decode 1",
+      "m": 1,
+      "seed": 203,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "decode 1",
+      "m": 1,
+      "seed": 204,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "decode 1",
+      "m": 1,
+      "seed": 205,
+      "weight": 62
+    },
+    {
+      "layer": "qkv_gate",
+      "load": "decode 16",
+      "m": 16,
+      "seed": 206,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "decode 16",
+      "m": 16,
+      "seed": 207,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "decode 16",
+      "m": 16,
+      "seed": 208,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "decode 16",
+      "m": 16,
+      "seed": 209,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "decode 16",
+      "m": 16,
+      "seed": 210,
+      "weight": 62
+    },
+    {
+      "layer": "qkv_gate",
+      "load": "decode 32",
+      "m": 32,
+      "seed": 211,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "decode 32",
+      "m": 32,
+      "seed": 212,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "decode 32",
+      "m": 32,
+      "seed": 213,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "decode 32",
+      "m": 32,
+      "seed": 214,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "decode 32",
+      "m": 32,
+      "seed": 215,
+      "weight": 62
+    },
+    {
+      "layer": "qkv_gate",
+      "load": "verify 1",
+      "m": 8,
+      "seed": 216,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "verify 1",
+      "m": 8,
+      "seed": 217,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "verify 1",
+      "m": 8,
+      "seed": 218,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "verify 1",
+      "m": 8,
+      "seed": 219,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "verify 1",
+      "m": 8,
+      "seed": 220,
+      "weight": 62
+    },
+    {
+      "layer": "qkv_gate",
+      "load": "verify 16",
+      "m": 128,
+      "seed": 221,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "verify 16",
+      "m": 128,
+      "seed": 222,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "verify 16",
+      "m": 128,
+      "seed": 223,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "verify 16",
+      "m": 128,
+      "seed": 224,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "verify 16",
+      "m": 128,
+      "seed": 225,
+      "weight": 62
+    },
+    {
+      "layer": "qkv_gate",
+      "load": "verify 32",
+      "m": 256,
+      "seed": 226,
+      "weight": 62
+    },
+    {
+      "layer": "o",
+      "load": "verify 32",
+      "m": 256,
+      "seed": 227,
+      "weight": 62
+    },
+    {
+      "layer": "pooler",
+      "load": "verify 32",
+      "m": 256,
+      "seed": 228,
+      "weight": 62
+    },
+    {
+      "layer": "unpooler",
+      "load": "verify 32",
+      "m": 256,
+      "seed": 229,
+      "weight": 62
+    },
+    {
+      "layer": "router",
+      "load": "verify 32",
+      "m": 256,
+      "seed": 230,
+      "weight": 62
+    }
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "pooler128_gq_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:128"
+  },
+  "prepare_seconds": {
+    "aa_control": 9.668048821389675,
+    "candidate": 64.65354800410569,
+    "incumbent": 66.46100703626871
+  },
+  "qkv128_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:128"
+  },
+  "qkv256_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:256",
+    "unexpected_route_keys": []
+  },
+  "required_correctness_arms_gate": {
+    "arms": {
+      "aa_control": {
+        "arm": "aa_control",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      },
+      "candidate": {
+        "arm": "candidate",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      },
+      "incumbent": {
+        "arm": "incumbent",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      }
+    },
+    "failures": [],
+    "passed": true,
+    "required_arms": [
+      "incumbent",
+      "candidate",
+      "aa_control"
+    ]
+  },
+  "rs128_activation_gate": {
+    "failures": [],
+    "passed": true,
+    "reason": null,
+    "required": false,
+    "routes": []
+  },
+  "scores": {},
+  "screen_gate": {
+    "a_a_noise_gate": {
+      "bootstrap_95": {
+        "high_95": 1.011019546573194,
+        "low_95": 0.9908842586125721,
+        "resamples": 4000
+      },
+      "passed": false,
+      "ratio_candidate_over_aa": 0.9990876089351817,
+      "required_interval": {
+        "high": 1.005,
+        "low": 0.995
+      }
+    },
+    "candidate_over_incumbent_latency": {
+      "bootstrap_95": {
+        "high_95": 1.0810279433300034,
+        "low_95": 1.0605470992253967
+      },
+      "ratio": 1.0705883185438314
+    },
+    "candidate_over_incumbent_speedup": {
+      "bootstrap_95": {
+        "high_95": 0.9429095612353104,
+        "low_95": 0.925045468223139,
+        "resamples": 4000
+      },
+      "ratio": 0.9340658614322985
+    },
+    "decision": "inconclusive_a_a_noise_gate_failed",
+    "interpretation": "target-shape diagnostic only; not an OKC score or promotion result",
+    "passed": false
+  },
+  "screen_raw_samples_us": {
+    "aa_control": [
+      18.52799952030182,
+      17.08799973130226,
+      17.376000061631203,
+      17.343999817967415,
+      17.40800030529499,
+      17.40800030529499,
+      17.88800023496151,
+      17.44000054895878,
+      17.343999817967415,
+      17.44000054895878,
+      17.696000635623932,
+      17.535999417304993,
+      17.503999173641205,
+      17.376000061631203,
+      17.376000061631203,
+      18.144000321626663,
+      18.624000251293182,
+      17.08799973130226,
+      17.472000792622566,
+      17.11999997496605
+    ],
+    "candidate": [
+      17.88800023496151,
+      17.72800087928772,
+      17.535999417304993,
+      17.472000792622566,
+      17.56799966096878,
+      17.472000792622566,
+      17.44000054895878,
+      17.40800030529499,
+      17.56799966096878,
+      17.27999933063984,
+      17.503999173641205,
+      17.343999817967415,
+      17.216000705957413,
+      17.472000792622566,
+      18.559999763965607,
+      17.56799966096878,
+      17.472000792622566,
+      17.343999817967415,
+      17.376000061631203,
+      17.27999933063984
+    ],
+    "incumbent": [
+      16.48000068962574,
+      16.543999314308167,
+      16.224000602960587,
+      16.575999557971954,
+      16.127999871969223,
+      16.16000011563301,
+      17.855999991297722,
+      16.416000202298164,
+      16.16000011563301,
+      16.256000846624374,
+      17.24799908697605,
+      16.256000846624374,
+      16.256000846624374,
+      16.3199994713068,
+      16.1920003592968,
+      16.03199914097786,
+      16.3199994713068,
+      16.35199971497059,
+      16.543999314308167,
+      16.127999871969223
+    ]
+  },
+  "screen_replay_correctness": {
+    "checked": 60,
+    "failures": [],
+    "passed": true
+  },
+  "selected_choices": {
+    "aa_control": [],
+    "candidate": [],
+    "incumbent": []
+  },
+  "shapes": [],
+  "source_files": {
+    "aa_control": "submission.pooler8_cta_split.py",
+    "baseline_contract": "baseline.daytona_linear_diagnostic.py",
+    "benchmark_cases": "okc_muse_bf16_proj_benchmarks.json",
+    "benchmark_harness": "daytona_full_benchmark.py",
+    "benchmark_helpers": "daytona_benchmark_helpers.py",
+    "candidate": "submission.pooler8_cta_split.py",
+    "overhead_reference": "daytona_overhead_reference.json",
+    "reference_oracle": "reference.py",
+    "submission": "submission.keell0renz_standalone.py"
+  },
+  "source_hashes": {
+    "aa_control": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074",
+    "baseline_contract": "693797c73bc8151e509624a86cee9f7e69a5c52755e1fef17fd8b5a72bde876b",
+    "benchmark_cases": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd",
+    "benchmark_harness": "eeea82d6dcae1a3194ce38b30caf08e9889fd0b728f3e40ef450a07b2ca44847",
+    "benchmark_helpers": "56abf9edfa720c0137b62f365508000b5549dd3a5b19851399d0e92a7f11351c",
+    "candidate": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074",
+    "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36",
+    "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506",
+    "submission": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539"
+  },
+  "started_utc": "2026-11-03T13:05:46.905536+00:00",
+  "target_screen_policy": {
+    "aggregate_score": false,
+    "arms": [
+      "incumbent",
+      "candidate",
+      "aa_control"
+    ],
+    "case": "pooler:8",
+    "early_reject_rule": "reject if reciprocal speedup CI shows candidate latency entirely above 1.05x incumbent",
+    "promotion_rule": "A/A 95% CI inside [0.995,1.005] and candidate/incumbent speedup CI entirely above 1.0; then run the full 30-shape gate",
+    "repetitions": 20
+  },
+  "timing_gate": {
+    "failures": [],
+    "passed": true,
+    "timing_allowed": true
+  },
+  "timing_policy": {
+    "arm_order": "balanced permutations of all timed arms",
+    "clamp_adjusted_timing": false,
+    "l2_flush_bytes": 1073741824,
+    "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
+    "overhead_adjustment": "archived official overhead is a sensitivity projection, not a Daytona calibration",
+    "paired_repetitions_per_shape": 20,
+    "primary_measurement": "same-session raw CUDA graph replay timing"
+  },
+  "unchanged_rq128_gate": {
+    "failures": [],
+    "passed": true,
+    "required": false
+  },
+  "unpooler256_ans_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "unpooler:256"
+  },
+  "daytona_image": "lmsysorg/sglang@sha256:9611bd4c5624b0e9e17829506188a12f17205f2083de0dd44d6c521733553a50",
+  "daytona_gpu_diagnostics": "NVIDIA H200, GPU-fc754ee6-2827-f8f9-b1ec-ec2b44038d5b, 143771 MiB, 580.173.02, 700.00 W, 345 MHz, 3201 MHz",
+  "flashinfer_installed_by_runner": false
+}

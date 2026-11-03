@@ -1,0 +1,18 @@
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 1073741824, "source_hashes": {"submission": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539", "candidate": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_cases": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd", "benchmark_helpers": "56abf9edfa720c0137b62f365508000b5549dd3a5b19851399d0e92a7f11351c", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "eeea82d6dcae1a3194ce38b30caf08e9889fd0b728f3e40ef450a07b2ca44847", "aa_control": "ade1b83fddc75571e86635437a729aabb773e8dd69d489fc4166c9157b76f074"}}
+weights_ready_seconds=0.16
+/usr/local/lib/python3.12/dist-packages/torchao/quantization/quant_api.py:1731: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 1261, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 598, in main
+    arms = {"sglang_contract": import_file("okc_daytona_baseline", baseline_path)}
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 85, in import_file
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/daytona/okc-full-benchmark/baseline.py", line 18, in <module>
+    from sglang.srt.layers.quantization.unquant import _bf16_gemm_dispatch_impl
+ImportError: cannot import name '_bf16_gemm_dispatch_impl' from 'sglang.srt.layers.quantization.unquant' (/sgl-workspace/sglang/python/sglang/srt/layers/quantization/unquant.py)

@@ -227,24 +227,32 @@ def main() -> int:
         "X-Daytona-Organization-ID": organization_id,
     }
     if not args.sandbox_id:
-        capacity = requests.get(
-            f"{api_url}/organizations/{organization_id}/gpu-capacity",
-            headers=headers,
-            timeout=30,
-        )
-        if capacity.status_code >= 500:
+        try:
+            capacity = requests.get(
+                f"{api_url}/organizations/{organization_id}/gpu-capacity",
+                headers=headers,
+                timeout=30,
+            )
+        except requests.exceptions.Timeout as exc:
             print(
-                f"capacity preflight returned HTTP {capacity.status_code}; "
+                f"capacity preflight timed out ({type(exc).__name__}); "
                 "attempting the actual on-demand H200 sandbox create",
                 flush=True,
             )
         else:
-            capacity.raise_for_status()
-            report = capacity.json()
-            h200 = next((item for item in report.get("capacity", []) if item.get("gpuType") == "H200"), {})
-            print(f"capacity observed={report.get('observedAt')} H200 on_demand={h200.get('availableOnDemand')} spot={h200.get('availableSpot')}", flush=True)
-            if int(h200.get("availableOnDemand", 0)) < 1:
-                print("no immediate H200 capacity; Daytona will queue this on-demand request until capacity frees or its create timeout expires", flush=True)
+            if capacity.status_code >= 500:
+                print(
+                    f"capacity preflight returned HTTP {capacity.status_code}; "
+                    "attempting the actual on-demand H200 sandbox create",
+                    flush=True,
+                )
+            else:
+                capacity.raise_for_status()
+                report = capacity.json()
+                h200 = next((item for item in report.get("capacity", []) if item.get("gpuType") == "H200"), {})
+                print(f"capacity observed={report.get('observedAt')} H200 on_demand={h200.get('availableOnDemand')} spot={h200.get('availableSpot')}", flush=True)
+                if int(h200.get("availableOnDemand", 0)) < 1:
+                    print("no immediate H200 capacity; Daytona will queue this on-demand request until capacity frees or its create timeout expires", flush=True)
 
     with zipfile.ZipFile(bundle_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for relative in dict.fromkeys((*FILES, *(str(path.relative_to(ROOT)) for path in extra_files))):

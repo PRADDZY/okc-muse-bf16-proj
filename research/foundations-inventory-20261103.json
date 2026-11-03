@@ -1,0 +1,267 @@
+{
+  "job": "1adad13d7d3447a9",
+  "official_score": 1.5845748341488002,
+  "caveat": "Historical measurements; declared backend is not runtime attestation. NCU durations are instrumented. Score scenarios are not forecasts.",
+  "shapes": [
+    {
+      "case": "qkv_gate:1",
+      "load": "decode 1",
+      "official_effective_us": 8.994535398455058,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4820810886746907
+    },
+    {
+      "case": "o:1",
+      "load": "decode 1",
+      "official_effective_us": 5.302151963043841,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4820810886746907
+    },
+    {
+      "case": "pooler:1",
+      "load": "decode 1",
+      "official_effective_us": 13.354130415921427,
+      "declared_backend": "vjeux",
+      "observed_ncu": {
+        "kernel": "void cgemv_kernel<2, 512, 8192>(const unsigned char *, const unsigned char *, const __nv_bfloat16 *, const int2 *, int, __nv_bfloat16 *, unsigned int)",
+        "dram_TB_per_s": 3.50334,
+        "instrumented_us": 15.136
+      },
+      "score_gain_if_1us_removed_pct": 0.4820810886746907
+    },
+    {
+      "case": "unpooler:1",
+      "load": "decode 1",
+      "official_effective_us": 3.687640139925933,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4820810886746907
+    },
+    {
+      "case": "router:1",
+      "load": "decode 1",
+      "official_effective_us": 3.8195435798460124,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4820810886746907
+    },
+    {
+      "case": "qkv_gate:16",
+      "load": "decode 16",
+      "official_effective_us": 9.842275121492985,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.35470837437601155
+    },
+    {
+      "case": "o:16",
+      "load": "decode 16",
+      "official_effective_us": 5.598843939737503,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.35470837437601155
+    },
+    {
+      "case": "pooler:16",
+      "load": "decode 16",
+      "official_effective_us": 14.037058867208275,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.35470837437601155
+    },
+    {
+      "case": "unpooler:16",
+      "load": "decode 16",
+      "official_effective_us": 13.708349839506061,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.35470837437601155
+    },
+    {
+      "case": "router:16",
+      "load": "decode 16",
+      "official_effective_us": 4.385482459548178,
+      "declared_backend": "nb",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.35470837437601155
+    },
+    {
+      "case": "qkv_gate:32",
+      "load": "decode 32",
+      "official_effective_us": 10.008408476222488,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.3279740063369063
+    },
+    {
+      "case": "o:32",
+      "load": "decode 32",
+      "official_effective_us": 5.861554491852765,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.3279740063369063
+    },
+    {
+      "case": "pooler:32",
+      "load": "decode 32",
+      "official_effective_us": 15.277172975457344,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.3279740063369063
+    },
+    {
+      "case": "unpooler:32",
+      "load": "decode 32",
+      "official_effective_us": 15.036302526150351,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.3279740063369063
+    },
+    {
+      "case": "router:32",
+      "load": "decode 32",
+      "official_effective_us": 5.2185218903765485,
+      "declared_backend": "nb",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.3279740063369063
+    },
+    {
+      "case": "qkv_gate:8",
+      "load": "verify 1",
+      "official_effective_us": 9.1065014621944,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4710406790063626
+    },
+    {
+      "case": "o:8",
+      "load": "verify 1",
+      "official_effective_us": 5.131467853632715,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4710406790063626
+    },
+    {
+      "case": "pooler:8",
+      "load": "verify 1",
+      "official_effective_us": 13.538225295232671,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": {
+        "kernel": "void gv_predxor<1, 1, 1, 2, 16, 8, 1, 1, 0, 3>(G)",
+        "dram_TB_per_s": 3.41959,
+        "instrumented_us": 15.616
+      },
+      "score_gain_if_1us_removed_pct": 0.4710406790063626
+    },
+    {
+      "case": "unpooler:8",
+      "load": "verify 1",
+      "official_effective_us": 4.121884646897871,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4710406790063626
+    },
+    {
+      "case": "router:8",
+      "load": "verify 1",
+      "official_effective_us": 4.07018672042929,
+      "declared_backend": "nb",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.4710406790063626
+    },
+    {
+      "case": "qkv_gate:128",
+      "load": "verify 16",
+      "official_effective_us": 12.257137961675198,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": {
+        "kernel": "void rq<128, 5, 1, 0, 0, 0, 42999939, 1>(RqP, RqTmap, RqTmap)",
+        "dram_TB_per_s": 2.340171,
+        "instrumented_us": 13.504
+      },
+      "score_gain_if_1us_removed_pct": 0.2835676715162494
+    },
+    {
+      "case": "o:128",
+      "load": "verify 16",
+      "official_effective_us": 6.763172452117811,
+      "declared_backend": "nb",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.2835676715162494
+    },
+    {
+      "case": "pooler:128",
+      "load": "verify 16",
+      "official_effective_us": 17.523012871762628,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": {
+        "kernel": "void rq<128, 5, 1, 0, 0, 0, 42999939, 1>(RqP, RqTmap, RqTmap)",
+        "dram_TB_per_s": 2.810291,
+        "instrumented_us": 19.776
+      },
+      "score_gain_if_1us_removed_pct": 0.2835676715162494
+    },
+    {
+      "case": "unpooler:128",
+      "load": "verify 16",
+      "official_effective_us": 16.9228320030143,
+      "declared_backend": "chenwainuo",
+      "observed_ncu": {
+        "kernel": "void rq<128, 5, 1, 0, 0, 0, 42999939, 1>(RqP, RqTmap, RqTmap)",
+        "dram_TB_per_s": 2.709237,
+        "instrumented_us": 20.288
+      },
+      "score_gain_if_1us_removed_pct": 0.2835676715162494
+    },
+    {
+      "case": "router:128",
+      "load": "verify 16",
+      "official_effective_us": 5.893472632331884,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.2835676715162494
+    },
+    {
+      "case": "qkv_gate:256",
+      "load": "verify 32",
+      "official_effective_us": 17.319340581621116,
+      "declared_backend": "ag",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.20780527760377865
+    },
+    {
+      "case": "o:256",
+      "load": "verify 32",
+      "official_effective_us": 9.10950093570285,
+      "declared_backend": "ag",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.20780527760377865
+    },
+    {
+      "case": "pooler:256",
+      "load": "verify 32",
+      "official_effective_us": 24.050657902913148,
+      "declared_backend": "ag",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.20780527760377865
+    },
+    {
+      "case": "unpooler:256",
+      "load": "verify 32",
+      "official_effective_us": 23.403946489250934,
+      "declared_backend": "ag",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.20780527760377865
+    },
+    {
+      "case": "router:256",
+      "load": "verify 32",
+      "official_effective_us": 6.904185206907929,
+      "declared_backend": "vjeux",
+      "observed_ncu": null,
+      "score_gain_if_1us_removed_pct": 0.20780527760377865
+    }
+  ]
+}

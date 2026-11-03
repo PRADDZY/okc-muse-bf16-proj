@@ -34,6 +34,22 @@ from tools.daytona_benchmark_helpers import (
 
 
 class DaytonaBenchmarkHelperTests(unittest.TestCase):
+    def test_composite_mismatch_fails_without_moving_resources(self):
+        resource = object()
+        left = {"chenwainuo": {"sel": {("pooler", 8): (1, resource, 2, 3, 4096)}}}
+        right = {"chenwainuo": {"sel": {("pooler", 8): (2, resource, 2, 3, 4096)}}}
+        self.assertNotEqual(dispatch_state_snapshot(left), dispatch_state_snapshot(right))
+        with self.assertRaisesRegex(ValueError, "cannot safely freeze"):
+            freeze_dispatch_state(left, right)
+        self.assertIs(right["chenwainuo"]["sel"][("pooler", 8)][1], resource)
+
+    def test_ag_plan_algorithm_is_attested(self):
+        a = {"ag": {"plans": {("o", 256): ("tn", object(), SimpleNamespace(data=[1, 2]))}}}
+        b = {"ag": {"plans": {("o", 256): ("tn", object(), SimpleNamespace(data=[1, 3]))}}}
+        self.assertNotEqual(dispatch_state_snapshot(a), dispatch_state_snapshot(b))
+        with self.assertRaises(ValueError):
+            freeze_dispatch_state(a, b)
+
     def test_freeze_nested_vjeux_choices_preserves_local_resources(self):
         left = {"vjeux": {"choice": {("unpooler", 1): ("cgemv",)}, "packed": object()}}
         right_resource = object()

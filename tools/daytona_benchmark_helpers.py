@@ -122,6 +122,14 @@ def freeze_dispatch_state(reference_state, target_state, preserve_keys=None):
     Candidate-only selection fields are removed so wrappers fall back to the
     reference route state instead of silently retaining candidate choices.
     """
+    # Nested composite plans cannot safely be transplanted: their tensors and
+    # cuBLAS descriptors belong to the preparation that created them. Refuse
+    # to claim an arm is frozen when independently prepared selections differ.
+    left_snapshot = dispatch_state_snapshot(reference_state)
+    right_snapshot = dispatch_state_snapshot(target_state)
+    for field in ("__chen_selectors__", "__ag_plans__"):
+        if left_snapshot.get(field) != right_snapshot.get(field):
+            raise ValueError(f"cannot safely freeze mismatched composite state: {field}")
     preserve_keys = (set(PRESERVED_ROUTE_STATE_KEYS) if preserve_keys is None
                      else set(PRESERVED_ROUTE_STATE_KEYS) | set(preserve_keys))
     keys = {key for key in reference_state if _is_dispatch_key(key)}
@@ -210,6 +218,27 @@ def dispatch_state_snapshot(state):
         if (key != "rs128_routes" and (_is_dispatch_key(key) or key == "disabled"))
     }
     snapshot.update(_route_selector_snapshot(state))
+    # Composite backends own their plans and tensors. Record only semantic
+    # selectors here; never copy GPU resources between independently prepared arms.
+    chen = state.get("chenwainuo")
+    if isinstance(chen, Mapping):
+        snapshot["__chen_selectors__"] = {
+            "sel": {_manifest_key(k): jsonable(v[:1] + v[2:5])
+                    for k, v in chen.get("sel", {}).items()
+                    if isinstance(v, (tuple, list))},
+            "rq": {_manifest_key(k): {field: jsonable(v.get(field))
+                    for field in ("i", "KS", "n", "tab") if field in v and field != "tab"}
+                   for k, v in chen.get("rq", {}).items() if isinstance(v, Mapping)},
+        }
+    ag = state.get("ag")
+    if isinstance(ag, Mapping):
+        plans = {}
+        for key, plan in ag.get("plans", {}).items():
+            try:
+                plans[_manifest_key(key)] = {"mode": plan[0], "algorithm": list(plan[2].data)}
+            except (AttributeError, IndexError, TypeError):
+                plans[_manifest_key(key)] = {"unavailable": True}
+        snapshot["__ag_plans__"] = plans
     return snapshot
 
 

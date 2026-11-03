@@ -503,3 +503,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 ## Iteration 54 forced streamed pooler measurement (rejected)
 - `submission.pooler1_stream4x128_forced.py` on the alternate image / labeled F.linear diagnostic baseline; artifact `profiles/daytona_full_20261103T054250Z.json`/.log. Correctness, A/A, M128 semantic route guard, dispatch manifest and 14,400 captured replay checks passed. Trace showed pooler M1 cgemv selected for both candidate and incumbent; candidate cgemv is the 4-row streamed specialization.
 - Pooler M1 candidate 19.191 us vs incumbent 18.113 us (+5.95% slower). Raw six-load candidate/incumbent ratio 0.9960809 (-0.3919%), 95% CI [0.9951796, 0.9970737]; A/A 0.9971344 passed. Reject the 4x128 streamed variant on this stack; no official score or quota used. Last read-only board 1.5846x (#91), official delta 0%.
+
+## Iteration 55 setup: streamed pooler M1, four rows / 256 threads
+- `submission.pooler1_stream4x256_forced.py` retains the iteration 54 streamed kernel and exact correction but doubles math threads to 256; force cgemv so the route is actually measured. Prior four-row/128-thread run was 5.95% slower at pooler M1. This run tests whether more parallelism offsets its latency.
+- Require 39-case correctness, M128 RQ route preservation, dispatch A/A, 14,400 fresh replay checks and paired H200 timing on the labeled alternate stack. No OKC quota.

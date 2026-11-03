@@ -1340,7 +1340,7 @@ def confidence_interval_within_bounds(interval, lower, upper):
     )
 
 
-def unchanged_rq128_gate(incumbent, candidate, required=False):
+def unchanged_rq128_gate(incumbent, candidate, required=False, manifest=None):
     """Check stable RQ selections without copying device-owned plan state."""
     if not required:
         return {"required": False, "passed": True, "failures": []}
@@ -1355,4 +1355,11 @@ def unchanged_rq128_gate(incumbent, candidate, required=False):
             failures.append(f"{key}: missing prepared route")
         elif any(a.get(k) != b.get(k) for k in ("i", "KS", "n")):
             failures.append(f"{key}: prepared route differs")
+    traces = (manifest or {}).get("effective", {}).get("per_shape_dispatch", {})
+    for layer, m in keys:
+        calls = traces.get(f"scored:{m}:{layer}:normal", [])
+        if isinstance(calls, dict):
+            calls = calls.get("python_calls", [])
+        if not any(c.get("function") == "_rqcall" for c in calls if isinstance(c, dict)):
+            failures.append(f"{(layer, m)}: RQ call not observed")
     return {"required": True, "passed": not failures, "failures": failures}

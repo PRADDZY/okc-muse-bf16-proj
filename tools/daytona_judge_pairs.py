@@ -43,6 +43,12 @@ L2_FLUSH_BYTES = 1024 * 1024 * 1024
 
 OFFICIAL_REFERENCE_JOB = "1adad13d7d3447a9"
 OFFICIAL_REFERENCE_SCORE = 1.5845748341488002
+OFFICIAL_REFERENCE_CANDIDATE_SHA256_LF = (
+    "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523"
+)
+OFFICIAL_BASELINE_SHA256_LF = (
+    "39f52ea5b65505958aa9dee9c8129dd394cbba4e670046f862b5a88ce91a0574"
+)
 OFFICIAL_BASELINE_US = 4830.8
 DEFAULT_REPETITIONS_PER_ARM = 60
 DEFAULT_CALIBRATION_REPETITIONS = 40
@@ -51,6 +57,11 @@ DEFAULT_CALIBRATION_REFERENCE = "profiles/judge_official_best_1adad13d7d3447a9.j
 
 def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def sha256_lf_normalized(path: pathlib.Path) -> str:
+    content = path.read_bytes().replace(bytes((13, 10)), bytes((10,)))
+    return hashlib.sha256(content).hexdigest()
 
 
 def import_file(name: str, path: pathlib.Path):
@@ -242,6 +253,15 @@ def main() -> int:
             "job_id": OFFICIAL_REFERENCE_JOB,
             "score": OFFICIAL_REFERENCE_SCORE,
             "baseline_us": OFFICIAL_BASELINE_US,
+            "candidate_source_sha256_lf_normalized": OFFICIAL_REFERENCE_CANDIDATE_SHA256_LF,
+            "baseline_source_sha256_lf_normalized": OFFICIAL_BASELINE_SHA256_LF,
+            "candidate_source_matches": (
+                sha256_lf_normalized(candidate_path)
+                == OFFICIAL_REFERENCE_CANDIDATE_SHA256_LF
+            ),
+            "baseline_source_matches": (
+                sha256_lf_normalized(baseline_path) == OFFICIAL_BASELINE_SHA256_LF
+            ),
             "purpose": "archived reference only; this Daytona result is not a leaderboard delta",
         },
         "estimator_policy": {
@@ -280,6 +300,14 @@ def main() -> int:
             "benchmark_cases": sha256(case_path),
             "calibration_reference": sha256(calibration_path),
             "collector": sha256(pathlib.Path(__file__).resolve()),
+        },
+        "source_hashes_lf_normalized": {
+            "candidate": sha256_lf_normalized(candidate_path),
+            "baseline_contract": sha256_lf_normalized(baseline_path),
+            "reference": sha256_lf_normalized(ROOT / "reference.py"),
+            "benchmark_cases": sha256_lf_normalized(case_path),
+            "calibration_reference": sha256_lf_normalized(calibration_path),
+            "collector": sha256_lf_normalized(pathlib.Path(__file__).resolve()),
         },
         "source_files": {
             "candidate": str(candidate_path.relative_to(ROOT)),

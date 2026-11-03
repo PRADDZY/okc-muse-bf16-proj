@@ -39,14 +39,42 @@ the historical overhead, the off-board estimator returned 1.587203x
 1.7090x, 1.6027x, 1.5225x, 2.0570x, 1.4963x, and 1.2456x. The second-run
 sleep-graph proxy was 9.52-12.24 us and does not reproduce judge calibration.
 The +0.1659% score difference is inside the archived official run's reported
-CI [1.560806, 1.608343]. The archived submitted candidate hash is not the same as this
-local candidate (`a6259337…`), and the public Daytona SGLang image differs from
-the private judge image. The Daytona image was
+CI [1.560806, 1.608343]. The local candidate's raw SHA is `a6259337…` because
+its file uses CRLF; after LF normalization it matches the archived submitted
+candidate SHA exactly: `12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523`.
+The baseline likewise matches its official LF-normalized SHA. The public
+Daytona SGLang image differs from the private judge image. The Daytona image was
 `lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a`;
 the archived judge image was
 `localhost:30500/kc/judge@sha256:8c102d00529abd8b80898116ac64a9c8f66bbd256d56142be4b96fb626e89452`.
 Treat the near-parity estimate as a measurement-path diagnostic, not evidence
 of an official leaderboard improvement.
+
+### What accounts for the +0.1659% arithmetic
+
+The candidate source is identical to the archived official source after LF
+normalization, and the baseline source matches too. There was no kernel change.
+The aggregate difference comes from this run's per-load timings versus the
+archived official run:
+
+| Load | Archived official | Daytona reconstruction | Relative shift |
+|---|---:|---:|---:|
+| decode1 | 1.722510x | 1.709042x | -0.7819% |
+| decode16 | 1.593878x | 1.602693x | +0.5530% |
+| decode32 | 1.509359x | 1.522459x | +0.8679% |
+| verify1 | 2.094291x | 2.057003x | -1.7805% |
+| verify16 | 1.437475x | 1.496320x | +4.0936% |
+| verify32 | 1.268907x | 1.245626x | -1.8348% |
+
+The biggest favorable movement was verify16/M128; verify1 and verify32 moved
+the other way and erased most of it. These are measurement/session shifts, not
+an implementation improvement. The off-board +0.1659% is inside the archived
+official confidence interval and has not changed the official leaderboard.
+
+The candidate's source-port `_fixed_cost()` logged one-node 4.74 us,
+two-node 5.38 us, and overhead 4.10 us in this run. That value was not used in
+the score calculation, which instead reused archived per-shape overheads. The
+separate sleep-graph proxy is not a valid substitute for judge calibration.
 
 This is **not judge-equivalent timing**. It uses historical per-shape overhead,
 which may differ from the current session; the private calibration gate

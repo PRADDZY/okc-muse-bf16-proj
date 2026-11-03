@@ -645,6 +645,8 @@
       "passed": true
     }
   },
+  "daytona_gpu_diagnostics": "NVIDIA H200, GPU-b8c381cd-2f23-5e1d-55a4-c8e9695bf861, 143771 MiB, 595.91.07, 700.00 W, 345 MHz, 3201 MHz",
+  "daytona_image": "lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a",
   "elapsed_seconds": 83.8893890385516,
   "environment": {
     "capability": [
@@ -668,11 +670,16 @@
     "shape_speedup": "median of adjacent geometric means of overhead-adjusted sample ratios"
   },
   "finished_utc": "2026-11-03T13:58:00.591632+00:00",
+  "flashinfer_installed_by_runner": false,
   "kind": "offboard_judge_estimator_reconstruction",
   "leaderboard_delta": null,
   "official_okc_run": false,
   "official_reference": {
+    "baseline_source_matches": true,
+    "baseline_source_sha256_lf_normalized": "39f52ea5b65505958aa9dee9c8129dd394cbba4e670046f862b5a88ce91a0574",
     "baseline_us": 4830.8,
+    "candidate_source_matches": true,
+    "candidate_source_sha256_lf_normalized": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523",
     "job_id": "1adad13d7d3447a9",
     "purpose": "archived reference only; this Daytona result is not a leaderboard delta",
     "score": 1.5845748341488002
@@ -10135,6 +10142,10 @@
     "collector": "aa7cd10487616eddb9fb8ca19535b9060d35a2a556da465c47babd3f1bb0f4d8",
     "reference": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506"
   },
+  "source_hashes_lf_normalized": {
+    "baseline_contract": "39f52ea5b65505958aa9dee9c8129dd394cbba4e670046f862b5a88ce91a0574",
+    "candidate": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523"
+  },
   "started_utc": "2026-11-03T13:56:36.445137+00:00",
   "timing_policy": {
     "capture_warmup": "two eager calls per arm and shape; exact judge warmup count is unknown",
@@ -10143,8 +10154,5 @@
     "fresh_activation_per_ordered_sample": true,
     "l2_flush_bytes": 1073741824,
     "timer": "CUDA events around one captured graph replay"
-  },
-  "daytona_image": "lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a",
-  "daytona_gpu_diagnostics": "NVIDIA H200, GPU-b8c381cd-2f23-5e1d-55a4-c8e9695bf861, 143771 MiB, 595.91.07, 700.00 W, 345 MHz, 3201 MHz",
-  "flashinfer_installed_by_runner": false
+  }
 }

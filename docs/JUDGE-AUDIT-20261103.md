@@ -124,11 +124,22 @@ correctness checks per arm, collected 30 shapes with 60 samples per arm, and
 passed all 3,600 captured replay checks. Its off-board reconstruction is
 1.587203x (3043.592 us), +0.1659% against the archived official best. However,
 the sleep-graph proxy remained 9.52–12.24 us, versus archived official overheads
-of 3.6–4.7 us. Historical overhead is not proven to match the present session;
-the local candidate's source hash also differs from the archived submitted
-source, and the Daytona public SGLang image differs from the private judge image.
-This run validates collection and estimator plumbing but does not establish a
-leaderboard gain. Details and invocation: `docs/DAYTONA-JUDGE-PAIRS.md`.
+of 3.6–4.7 us. Historical overhead is not proven to match the present session.
+The candidate and baseline source hashes match the archived official sources
+after LF normalization; the local raw candidate hash differs because its file
+uses CRLF. The Daytona public SGLang image digest differs from the private judge
+image. This run validates collection and estimator plumbing but does not
+establish a leaderboard gain. Details and invocation:
+`docs/DAYTONA-JUDGE-PAIRS.md`.
+
+The off-board +0.1659% is entirely a measurement difference: the candidate and
+baseline sources match the archived sources after LF normalization. The main
+favorable load movement was verify16/M128 (+4.0936% relative speedup); decode16
+and decode32 also rose slightly, while decode1, verify1, and verify32 fell.
+The source-port `_fixed_cost()` measured 4.10 us, but that was not used by the
+reconstruction; archived per-shape overheads were used. The difference is
+inside the archived official confidence interval and does not establish a real
+kernel gain or an official leaderboard change.
 
 The ST2 candidate remains unmeasured. Judge audit has priority over its next
 Daytona run until the collector's runtime and calibration behavior are assessed;

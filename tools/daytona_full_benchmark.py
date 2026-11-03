@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT))
 import reference
 from tools.daytona_benchmark_helpers import (
     ag_plan_activation_gate,
+    unchanged_rq128_gate,
     classify_raw_comparison,
     compare_manifest_arms,
     dispatch_state_snapshot,
@@ -456,6 +457,7 @@ def main():
                         help="time a standalone candidate against SGLang/A-A when incumbent co-loading has a route failure")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="rebuild candidate cuBLASLt plans using the incumbent's selected configurations")
+    parser.add_argument("--require-unchanged-rq128", action="store_true", help="require matching incumbent M128 RQ routes")
     parser.add_argument("--require-rs128-routes", action="store_true",
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
     parser.add_argument("--require-cutlass-pooler256", action="store_true",
@@ -780,7 +782,10 @@ def main():
         candidate_manifest, required=bool(args.require_qkv128_gqx))
     CURRENT_RESULT["unpooler256_ans_activation_gate"] = unpooler256_ans_activation_gate(
         candidate_manifest, required=bool(args.require_unpooler256_ans))
+    CURRENT_RESULT["unchanged_rq128_gate"] = unchanged_rq128_gate(arm_states.get("incumbent"), arm_states.get("candidate"), args.require_unchanged_rq128)
     timing_gate_failures = list(manifest_gate_failures)
+    if not CURRENT_RESULT["unchanged_rq128_gate"]["passed"]:
+        timing_gate_failures.append("unchanged_rq128_gate_failed")
     if not CURRENT_RESULT["ag_plan_activation_gate"]["passed"]:
         timing_gate_failures.append("ag_plan_activation_gate_failed")
     if not required_correctness_gate["passed"]:

@@ -119,6 +119,7 @@ def main() -> int:
                         help="time a correctness-passing standalone candidate against SGLang/A-A even if incumbent co-loading fails")
     parser.add_argument("--freeze-to-incumbent", action="store_true",
                         help="hold non-tested candidate route/config choices equal to incumbent")
+    parser.add_argument("--require-unchanged-rq128", action="store_true", help="require matching incumbent M128 RQ routes")
     parser.add_argument("--require-rs128-routes", action="store_true",
                         help="block timing unless all three RS128 M=128 routes are registered and observed")
     parser.add_argument("--require-cutlass-pooler256", action="store_true",
@@ -315,6 +316,7 @@ def main() -> int:
             f"{'--independent-composite ' if args.independent_composite else ''}"
             f"{'--independent-candidate ' if args.independent_candidate else ''}"
             f"{'--freeze-to-incumbent ' if args.freeze_to_incumbent else ''}"
+            f"{'--require-unchanged-rq128 ' if args.require_unchanged_rq128 else ''}"
             f"{'--require-rs128-routes ' if args.require_rs128_routes else ''}"
             f"{'--require-cutlass-pooler256 ' if args.require_cutlass_pooler256 else ''}"
             f"{'--require-qkv256-gqx ' if args.require_qkv256_gqx else ''}"

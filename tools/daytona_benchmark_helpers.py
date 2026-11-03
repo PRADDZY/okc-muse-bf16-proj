@@ -1338,3 +1338,21 @@ def confidence_interval_within_bounds(interval, lower, upper):
         and math.isfinite(high)
         and lower <= low <= high <= upper
     )
+
+
+def unchanged_rq128_gate(incumbent, candidate, required=False):
+    """Check stable RQ selections without copying device-owned plan state."""
+    if not required:
+        return {"required": False, "passed": True, "failures": []}
+    failures = []
+    keys = [(layer, 128) for layer in ("qkv_gate", "pooler", "unpooler")]
+    def plans(state):
+        return state.get("chenwainuo", {}).get("rq", {}) if isinstance(state, dict) else {}
+    left, right = plans(incumbent), plans(candidate)
+    for key in keys:
+        a, b = left.get(key), right.get(key)
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            failures.append(f"{key}: missing prepared route")
+        elif any(a.get(k) != b.get(k) for k in ("i", "KS", "n")):
+            failures.append(f"{key}: prepared route differs")
+    return {"required": True, "passed": not failures, "failures": failures}

@@ -14,12 +14,6 @@ import subprocess
 import sys
 import time
 
-import torch
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-import reference
-
 LOADS = (1, 16, 32, 8, 128, 256)
 LAYER_SLUGS = {"qkv_gate": "qkv", "o": "o", "pooler": "pooler",
                "unpooler": "unpooler", "router": "router"}
@@ -34,14 +28,17 @@ class ProfilingParams(ctypes.Structure):
     _fields_ = [("structSize", ctypes.c_size_t), ("pPriv", ctypes.c_void_p)]
 
 
-def begin_ncu_in_process():
+def initialize_ncu_in_process():
     ncu_path = shutil.which("ncu")
     if not ncu_path:
         raise RuntimeError("ncu is not available on PATH")
     result = subprocess.run(
         [ncu_path, "--list-injection-path-64"],
         check=True, capture_output=True, text=True, timeout=60)
-    injection_dir = result.stdout.splitlines()[0].strip()
+    lines = result.stdout.splitlines()
+    if not lines:
+        raise RuntimeError("ncu returned no injection-library path")
+    injection_dir = lines[0].strip()
     injection_path = os.path.join(injection_dir, "libcuda-injection.so")
     if not os.path.isfile(injection_path):
         raise RuntimeError(f"Nsight injection library is missing: {injection_path}")
@@ -56,10 +53,19 @@ def begin_ncu_in_process():
     end.argtypes = [ctypes.POINTER(ProfilingParams)]
     end.restype = ctypes.c_int
     params = ProfilingParams(ctypes.sizeof(ProfilingParams), None)
-    status = begin(ctypes.byref(params))
-    if status != 0:
-        raise RuntimeError(f"nvInjBeginProfiling failed with code {status}")
-    return library, end, params
+    return library, begin, end, params
+
+
+# NVIDIA's Nsight Python initializes the injection library when the profiler is
+# activated, before user code initializes CUDA. Begin/end bracket only the
+# captured graph replays after preparation is complete.
+NCU_INJECTION = initialize_ncu_in_process()
+
+import torch
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import reference
 
 
 def import_file(path: pathlib.Path):
@@ -120,7 +126,13 @@ def main():
     torch.cuda.synchronize()
     ready = pathlib.Path(args.ready_file)
     trigger = pathlib.Path(args.trigger_file)
-    injection_library, end_profiling, profiling_params = begin_ncu_in_process()
+    injection_library, begin_profiling, end_profiling, profiling_params = NCU_INJECTION
+    status = begin_profiling(ctypes.byref(profiling_params))
+    if status != 0:
+        names = {1: "NV_INJ_ERROR_UNKNOWN", 2: "NV_INJ_ERROR_INVALID_PARAMS",
+                 3: "NV_INJ_ERROR_NOT_INITIALIZED"}
+        name = names.get(status, "unknown")
+        raise RuntimeError(f"nvInjBeginProfiling failed: {name} (code {status})")
     profiled = []
     try:
         ready_metadata = {

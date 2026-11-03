@@ -1,7 +1,7 @@
 {
   "job": "1adad13d7d3447a9",
   "official_score": 1.5845748341488002,
-  "caveat": "Historical measurements; declared backend is not runtime attestation. NCU durations are instrumented. Score scenarios are not forecasts.",
+  "caveat": "Historical measurements; declared backend is not runtime attestation. Logical bytes are not observed HBM traffic or a lower bound for compressed weights. NCU durations are instrumented. Score scenarios are not forecasts.",
   "shapes": [
     {
       "case": "qkv_gate:1",
@@ -9,6 +9,15 @@
       "official_effective_us": 8.994535398455058,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        1,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 16384,
+      "output_bytes": 4608,
+      "logical_flops": 37748736,
       "score_gain_if_1us_removed_pct": 0.4820810886746907
     },
     {
@@ -17,6 +26,15 @@
       "official_effective_us": 5.302151963043841,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        1,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 2048,
+      "output_bytes": 16384,
+      "logical_flops": 16777216,
       "score_gain_if_1us_removed_pct": 0.4820810886746907
     },
     {
@@ -29,6 +47,15 @@
         "dram_TB_per_s": 3.50334,
         "instrumented_us": 15.136
       },
+      "m_n_k": [
+        1,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 16384,
+      "output_bytes": 8192,
+      "logical_flops": 67108864,
       "score_gain_if_1us_removed_pct": 0.4820810886746907
     },
     {
@@ -37,6 +64,15 @@
       "official_effective_us": 3.687640139925933,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        1,
+        1024,
+        4096
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 8192,
+      "output_bytes": 2048,
+      "logical_flops": 8388608,
       "score_gain_if_1us_removed_pct": 0.4820810886746907
     },
     {
@@ -45,6 +81,15 @@
       "official_effective_us": 3.8195435798460124,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        1,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 16384,
+      "output_bytes": 1024,
+      "logical_flops": 4194304,
       "score_gain_if_1us_removed_pct": 0.4820810886746907
     },
     {
@@ -53,6 +98,15 @@
       "official_effective_us": 9.842275121492985,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        16,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 262144,
+      "output_bytes": 73728,
+      "logical_flops": 603979776,
       "score_gain_if_1us_removed_pct": 0.35470837437601155
     },
     {
@@ -61,6 +115,15 @@
       "official_effective_us": 5.598843939737503,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        16,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 32768,
+      "output_bytes": 262144,
+      "logical_flops": 268435456,
       "score_gain_if_1us_removed_pct": 0.35470837437601155
     },
     {
@@ -69,6 +132,15 @@
       "official_effective_us": 14.037058867208275,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        16,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 262144,
+      "output_bytes": 131072,
+      "logical_flops": 1073741824,
       "score_gain_if_1us_removed_pct": 0.35470837437601155
     },
     {
@@ -77,6 +149,15 @@
       "official_effective_us": 13.708349839506061,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        16,
+        8192,
+        4096
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 131072,
+      "output_bytes": 262144,
+      "logical_flops": 1073741824,
       "score_gain_if_1us_removed_pct": 0.35470837437601155
     },
     {
@@ -85,6 +166,15 @@
       "official_effective_us": 4.385482459548178,
       "declared_backend": "nb",
       "observed_ncu": null,
+      "m_n_k": [
+        16,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 262144,
+      "output_bytes": 16384,
+      "logical_flops": 67108864,
       "score_gain_if_1us_removed_pct": 0.35470837437601155
     },
     {
@@ -93,6 +183,15 @@
       "official_effective_us": 10.008408476222488,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        32,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 524288,
+      "output_bytes": 147456,
+      "logical_flops": 1207959552,
       "score_gain_if_1us_removed_pct": 0.3279740063369063
     },
     {
@@ -101,6 +200,15 @@
       "official_effective_us": 5.861554491852765,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        32,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 65536,
+      "output_bytes": 524288,
+      "logical_flops": 536870912,
       "score_gain_if_1us_removed_pct": 0.3279740063369063
     },
     {
@@ -109,6 +217,15 @@
       "official_effective_us": 15.277172975457344,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        32,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 524288,
+      "output_bytes": 262144,
+      "logical_flops": 2147483648,
       "score_gain_if_1us_removed_pct": 0.3279740063369063
     },
     {
@@ -117,6 +234,15 @@
       "official_effective_us": 15.036302526150351,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        32,
+        8192,
+        4096
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 262144,
+      "output_bytes": 524288,
+      "logical_flops": 2147483648,
       "score_gain_if_1us_removed_pct": 0.3279740063369063
     },
     {
@@ -125,6 +251,15 @@
       "official_effective_us": 5.2185218903765485,
       "declared_backend": "nb",
       "observed_ncu": null,
+      "m_n_k": [
+        32,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 524288,
+      "output_bytes": 32768,
+      "logical_flops": 134217728,
       "score_gain_if_1us_removed_pct": 0.3279740063369063
     },
     {
@@ -133,6 +268,15 @@
       "official_effective_us": 9.1065014621944,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        8,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 131072,
+      "output_bytes": 36864,
+      "logical_flops": 301989888,
       "score_gain_if_1us_removed_pct": 0.4710406790063626
     },
     {
@@ -141,6 +285,15 @@
       "official_effective_us": 5.131467853632715,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        8,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 16384,
+      "output_bytes": 131072,
+      "logical_flops": 134217728,
       "score_gain_if_1us_removed_pct": 0.4710406790063626
     },
     {
@@ -153,6 +306,15 @@
         "dram_TB_per_s": 3.41959,
         "instrumented_us": 15.616
       },
+      "m_n_k": [
+        8,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 131072,
+      "output_bytes": 65536,
+      "logical_flops": 536870912,
       "score_gain_if_1us_removed_pct": 0.4710406790063626
     },
     {
@@ -161,6 +323,15 @@
       "official_effective_us": 4.121884646897871,
       "declared_backend": "chenwainuo",
       "observed_ncu": null,
+      "m_n_k": [
+        8,
+        1024,
+        4096
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 65536,
+      "output_bytes": 16384,
+      "logical_flops": 67108864,
       "score_gain_if_1us_removed_pct": 0.4710406790063626
     },
     {
@@ -169,6 +340,15 @@
       "official_effective_us": 4.07018672042929,
       "declared_backend": "nb",
       "observed_ncu": null,
+      "m_n_k": [
+        8,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 131072,
+      "output_bytes": 8192,
+      "logical_flops": 33554432,
       "score_gain_if_1us_removed_pct": 0.4710406790063626
     },
     {
@@ -181,6 +361,15 @@
         "dram_TB_per_s": 2.340171,
         "instrumented_us": 13.504
       },
+      "m_n_k": [
+        128,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 2097152,
+      "output_bytes": 589824,
+      "logical_flops": 4831838208,
       "score_gain_if_1us_removed_pct": 0.2835676715162494
     },
     {
@@ -189,6 +378,15 @@
       "official_effective_us": 6.763172452117811,
       "declared_backend": "nb",
       "observed_ncu": null,
+      "m_n_k": [
+        128,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 262144,
+      "output_bytes": 2097152,
+      "logical_flops": 2147483648,
       "score_gain_if_1us_removed_pct": 0.2835676715162494
     },
     {
@@ -201,6 +399,15 @@
         "dram_TB_per_s": 2.810291,
         "instrumented_us": 19.776
       },
+      "m_n_k": [
+        128,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 2097152,
+      "output_bytes": 1048576,
+      "logical_flops": 8589934592,
       "score_gain_if_1us_removed_pct": 0.2835676715162494
     },
     {
@@ -213,6 +420,15 @@
         "dram_TB_per_s": 2.709237,
         "instrumented_us": 20.288
       },
+      "m_n_k": [
+        128,
+        8192,
+        4096
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 1048576,
+      "output_bytes": 2097152,
+      "logical_flops": 8589934592,
       "score_gain_if_1us_removed_pct": 0.2835676715162494
     },
     {
@@ -221,6 +437,15 @@
       "official_effective_us": 5.893472632331884,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        128,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 2097152,
+      "output_bytes": 131072,
+      "logical_flops": 536870912,
       "score_gain_if_1us_removed_pct": 0.2835676715162494
     },
     {
@@ -229,6 +454,15 @@
       "official_effective_us": 17.319340581621116,
       "declared_backend": "ag",
       "observed_ncu": null,
+      "m_n_k": [
+        256,
+        2304,
+        8192
+      ],
+      "logical_weight_bytes": 37748736,
+      "activation_bytes": 4194304,
+      "output_bytes": 1179648,
+      "logical_flops": 9663676416,
       "score_gain_if_1us_removed_pct": 0.20780527760377865
     },
     {
@@ -237,6 +471,15 @@
       "official_effective_us": 9.10950093570285,
       "declared_backend": "ag",
       "observed_ncu": null,
+      "m_n_k": [
+        256,
+        8192,
+        1024
+      ],
+      "logical_weight_bytes": 16777216,
+      "activation_bytes": 524288,
+      "output_bytes": 4194304,
+      "logical_flops": 4294967296,
       "score_gain_if_1us_removed_pct": 0.20780527760377865
     },
     {
@@ -245,6 +488,15 @@
       "official_effective_us": 24.050657902913148,
       "declared_backend": "ag",
       "observed_ncu": null,
+      "m_n_k": [
+        256,
+        4096,
+        8192
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 4194304,
+      "output_bytes": 2097152,
+      "logical_flops": 17179869184,
       "score_gain_if_1us_removed_pct": 0.20780527760377865
     },
     {
@@ -253,6 +505,15 @@
       "official_effective_us": 23.403946489250934,
       "declared_backend": "ag",
       "observed_ncu": null,
+      "m_n_k": [
+        256,
+        8192,
+        4096
+      ],
+      "logical_weight_bytes": 67108864,
+      "activation_bytes": 2097152,
+      "output_bytes": 4194304,
+      "logical_flops": 17179869184,
       "score_gain_if_1us_removed_pct": 0.20780527760377865
     },
     {
@@ -261,6 +522,15 @@
       "official_effective_us": 6.904185206907929,
       "declared_backend": "vjeux",
       "observed_ncu": null,
+      "m_n_k": [
+        256,
+        256,
+        8192
+      ],
+      "logical_weight_bytes": 8388608,
+      "activation_bytes": 4194304,
+      "output_bytes": 262144,
+      "logical_flops": 1073741824,
       "score_gain_if_1us_removed_pct": 0.20780527760377865
     }
   ]

@@ -28,13 +28,24 @@ def main():
     ncu = {f'{layer}:{m}': {'kernel': row['Kernel Name'], 'dram_TB_per_s': float(row[metric]),
            'instrumented_us': float(row['gpu__time_duration.sum'])} for (layer, m), row in zip(cases, counters)}
     inventory = []
+    dimensions = {'qkv_gate': (2304, 8192), 'o': (8192, 1024),
+                  'pooler': (4096, 8192), 'unpooler': (8192, 4096),
+                  'router': (256, 8192)}
     for row in profile['benchmarks']:
         case = row['case']; key = f"{case['layer']}:{case['m']}"; total = totals[case['load']]
+        layer, m = case['layer'], case['m']
+        n, k = dimensions[layer]
+        if layer == 'unpooler' and m <= 8:
+            n = 1024
+        weight_bytes = n * k * (4 if layer == 'router' else 2)
         inventory.append({'case': key, 'load': case['load'], 'official_effective_us': row['median_ns']/1000,
                           'declared_backend': table[key], 'observed_ncu': ncu.get(key),
+                          'm_n_k': [m, n, k], 'logical_weight_bytes': weight_bytes,
+                          'activation_bytes': m*k*2, 'output_bytes': m*n*(4 if layer == 'router' else 2),
+                          'logical_flops': 2*m*n*k,
                           'score_gain_if_1us_removed_pct': 100*((total/(total-1))**(1/6)-1)})
     output = {'job': profile['job_id'], 'official_score': profile['summary']['speedup'],
-              'caveat': 'Historical measurements; declared backend is not runtime attestation. NCU durations are instrumented. Score scenarios are not forecasts.',
+              'caveat': 'Historical measurements; declared backend is not runtime attestation. Logical bytes are not observed HBM traffic or a lower bound for compressed weights. NCU durations are instrumented. Score scenarios are not forecasts.',
               'shapes': inventory}
     path = ROOT / 'research/foundations-inventory-20261103.json'
     path.write_text(json.dumps(output, indent=2) + '\n', encoding='utf-8')

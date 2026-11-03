@@ -507,3 +507,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 ## Iteration 55 setup: streamed pooler M1, four rows / 256 threads
 - `submission.pooler1_stream4x256_forced.py` retains the iteration 54 streamed kernel and exact correction but doubles math threads to 256; force cgemv so the route is actually measured. Prior four-row/128-thread run was 5.95% slower at pooler M1. This run tests whether more parallelism offsets its latency.
 - Require 39-case correctness, M128 RQ route preservation, dispatch A/A, 14,400 fresh replay checks and paired H200 timing on the labeled alternate stack. No OKC quota.
+
+## Iteration 55 result: streamed pooler 4x256 (rejected)
+- Alternate SGLang image / F.linear diagnostic baseline, artifact `profiles/daytona_full_20261103T054713Z.json`/.log. Candidate route `cgemv` was observed, M128 RQ preservation and manifest gates passed, as did all correctness and 14,400 captured-replay checks; A/A ratio 0.9989777 passed.
+- Pooler M1 candidate 18.848 us vs incumbent 17.969 us (+4.89% slower). Paired aggregate candidate/incumbent 0.9954874 (-0.4513%), 95% CI [0.9946612,0.9965962]; reject this configuration on the alternate stack. Last read-only official score 1.5846x, delta 0%; no OKC quota.

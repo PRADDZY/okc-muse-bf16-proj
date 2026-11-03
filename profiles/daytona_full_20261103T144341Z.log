@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ncu_cases.py", line 62, in <module>
+    NCU_INJECTION = initialize_ncu_in_process()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_ncu_cases.py", line 35, in initialize_ncu_in_process
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/local/cuda/bin/ncu', '--list-injection-path-64']' returned non-zero exit status 1.
+==ERROR== The application returned an error code (1).

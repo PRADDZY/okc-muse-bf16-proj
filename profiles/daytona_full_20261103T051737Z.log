@@ -1,0 +1,148 @@
+flashinfer install:
+Requirement already satisfied: flashinfer-python in /usr/local/lib/python3.12/dist-packages (0.6.12)
+Collecting flashinfer-python
+  Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl.metadata (13 kB)
+Collecting apache-tvm-ffi<0.2,>=0.1.11 (from flashinfer-python)
+  Downloading apache_tvm_ffi-0.1.15.post2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Requirement already satisfied: click in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (8.4.2)
+Requirement already satisfied: cuda-python>=12.0 in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (13.2.0)
+Collecting cuda-tile>=1.4.0 (from flashinfer-python)
+  Downloading cuda_tile-1.7.0-cp312-cp312-manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: einops in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (0.8.2)
+Collecting nccl-extensions>=0.1.0 (from flashinfer-python)
+  Downloading nccl_extensions-0.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (4.8 kB)
+Collecting nccl4py>=0.4.1 (from flashinfer-python)
+  Downloading nccl4py-0.6.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+Requirement already satisfied: ninja in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (1.13.0)
+Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.3.5)
+Collecting nvidia-cudnn-frontend>=1.31.0 (from flashinfer-python)
+  Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting nvidia-cutlass-dsl>=4.6.2a0 (from flashinfer-python)
+  Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl.metadata (3.1 kB)
+Requirement already satisfied: nvidia-ml-py in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (13.610.43)
+Requirement already satisfied: packaging>=24.2 in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (26.2)
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.34.2)
+Requirement already satisfied: tabulate in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (0.10.0)
+Requirement already satisfied: torch in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.11.0+cu130)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (4.68.3)
+Requirement already satisfied: typing-extensions>=4.13 in /usr/local/lib/python3.12/dist-packages (from apache-tvm-ffi<0.2,>=0.1.11->flashinfer-python) (4.15.0)
+Requirement already satisfied: cuda-bindings~=13.2.0 in /usr/local/lib/python3.12/dist-packages (from cuda-python>=12.0->flashinfer-python) (13.2.0)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.12/dist-packages (from cuda-python>=12.0->flashinfer-python) (1.5.5)
+Requirement already satisfied: cuda-core~=1.0 in /usr/local/lib/python3.12/dist-packages (from nccl-extensions>=0.1.0->flashinfer-python) (1.0.1)
+Collecting nvidia-cutlass-dsl-libs-base==4.8.1 (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu12==4.8.1 (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: protobuf>=4.21.12 in /usr/local/lib/python3.12/dist-packages (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (6.33.6)
+Collecting nvidia-cutlass-dsl-libs-core==4.8.1 (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu13==4.8.1 (from nvidia-cutlass-dsl[cu13]>=4.8.0; sys_platform != "win32" or platform_machine != "ARM64"->nvidia-cudnn-frontend>=1.31.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (3.18)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (2.7.0)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (2026.6.17)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.29.4)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (2026.4.0)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.2)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy>=1.13.3->torch->flashinfer-python) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->torch->flashinfer-python) (3.0.3)
+Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl (62.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 MB 110.5 MB/s  0:00:00
+Downloading apache_tvm_ffi-0.1.15.post2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 95.8 MB/s  0:00:00
+Downloading cuda_tile-1.7.0-cp312-cp312-manylinux2014_x86_64.whl (426 kB)
+Downloading nccl_extensions-0.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (22.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.6/22.6 MB 126.4 MB/s  0:00:00
+Downloading nccl4py-0.6.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 91.8 MB/s  0:00:00
+Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 141.5 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl (10 kB)
+Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 232.5 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 214.2 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (91.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 105.5 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (92.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 101.4 MB/s  0:00:00
+Installing collected packages: cuda-tile, apache-tvm-ffi, nvidia-cutlass-dsl-libs-core, nccl4py, nvidia-cutlass-dsl-libs-base, nccl-extensions, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, nvidia-cutlass-dsl, nvidia-cudnn-frontend, flashinfer-python
+  Attempting uninstall: cuda-tile
+    Found existing installation: cuda-tile 1.3.0
+    Uninstalling cuda-tile-1.3.0:
+      Successfully uninstalled cuda-tile-1.3.0
+  Attempting uninstall: apache-tvm-ffi
+    Found existing installation: apache-tvm-ffi 0.1.9
+    Uninstalling apache-tvm-ffi-0.1.9:
+      Successfully uninstalled apache-tvm-ffi-0.1.9
+  Attempting uninstall: nvidia-cutlass-dsl-libs-base
+    Found existing installation: nvidia-cutlass-dsl-libs-base 4.5.2
+    Uninstalling nvidia-cutlass-dsl-libs-base-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-libs-base-4.5.2
+  Attempting uninstall: nvidia-cutlass-dsl-libs-cu13
+    Found existing installation: nvidia-cutlass-dsl-libs-cu13 4.5.2
+    Uninstalling nvidia-cutlass-dsl-libs-cu13-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-libs-cu13-4.5.2
+  Attempting uninstall: nvidia-cutlass-dsl
+    Found existing installation: nvidia-cutlass-dsl 4.5.2
+    Uninstalling nvidia-cutlass-dsl-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-4.5.2
+  Attempting uninstall: nvidia-cudnn-frontend
+    Found existing installation: nvidia-cudnn-frontend 1.25.0
+    Uninstalling nvidia-cudnn-frontend-1.25.0:
+      Successfully uninstalled nvidia-cudnn-frontend-1.25.0
+  Attempting uninstall: flashinfer-python
+    Found existing installation: flashinfer-python 0.6.12
+    Uninstalling flashinfer-python-0.6.12:
+      Successfully uninstalled flashinfer-python-0.6.12
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+sglang 0.5.14 requires apache-tvm-ffi==0.1.9, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+sglang 0.5.14 requires flashinfer_python[cu13]==0.6.12, but you have flashinfer-python 0.7.2.post1 which is incompatible.
+sglang 0.5.14 requires nvidia-cutlass-dsl[cu13]==4.5.2, but you have nvidia-cutlass-dsl 4.8.1 which is incompatible.
+sgl-deep-gemm 0.1.3 requires apache-tvm-ffi==0.1.9, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+tokenspeed-mla 0.1.7 requires apache-tvm-ffi<=0.1.11,>=0.1.5, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+Successfully installed apache-tvm-ffi-0.1.15.post2 cuda-tile-1.7.0 flashinfer-python-0.7.2.post1 nccl-extensions-0.1.0 nccl4py-0.6.0 nvidia-cudnn-frontend-1.32.1 nvidia-cutlass-dsl-4.8.1 nvidia-cutlass-dsl-libs-base-4.8.1 nvidia-cutlass-dsl-libs-core-4.8.1 nvidia-cutlass-dsl-libs-cu12-4.8.1 nvidia-cutlass-dsl-libs-cu13-4.8.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 1073741824, "source_hashes": {"submission": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523", "candidate": "522ef0cce97fe45c8874ff6c5787b25ec3f8b52b428475f2be122b93948212b1", "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_cases": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd", "benchmark_helpers": "1e90dab521147647249407ceacf46c53cf629b41e2ea4cca62578547bfed1c78", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "aff154b234f8383f0ba7e080ae656dae0d8bd600db6a8e9160b9a60baad6032e", "aa_control": "522ef0cce97fe45c8874ff6c5787b25ec3f8b52b428475f2be122b93948212b1"}}
+weights_ready_seconds=0.36
+Ignoring incompatible flashinfer-cubin package (cubins will be downloaded on demand to /root/.cache/flashinfer/cubins): flashinfer-cubin version (0.6.12) does not match flashinfer version (0.7.2.post1). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.12+cu130) does not match flashinfer version (0.7.2.post1). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+/usr/local/lib/python3.12/dist-packages/torchao/quantization/quant_api.py:1731: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+Traceback (most recent call last):
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 1147, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 577, in main
+    arms = {"sglang_contract": import_file("okc_daytona_baseline", baseline_path)}
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/daytona/okc-full-benchmark/tools/daytona_full_benchmark.py", line 79, in import_file
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/daytona/okc-full-benchmark/baseline.py", line 18, in <module>
+    from sglang.srt.layers.quantization.unquant import _bf16_gemm_dispatch_impl
+ImportError: cannot import name '_bf16_gemm_dispatch_impl' from 'sglang.srt.layers.quantization.unquant' (/sgl-workspace/sglang/python/sglang/srt/layers/quantization/unquant.py)

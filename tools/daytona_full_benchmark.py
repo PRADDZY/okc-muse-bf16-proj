@@ -443,6 +443,7 @@ def main():
     parser.add_argument("--output", default="daytona_full_benchmark.json")
     parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
     parser.add_argument("--require-ag-plan", default=None, help="require layer:m:mode AG plan and observed call")
+    parser.add_argument("--baseline-contract", default="baseline.py", help="baseline source; alternatives are diagnostic only")
     parser.add_argument("--candidate", default="submission.router_cluster8.py",
                         help="candidate Python file in the project root")
     parser.add_argument("--control", default=None,
@@ -520,7 +521,9 @@ def main():
             "The judge's private estimator remains unknown; archived official overhead-adjusted score is a local projection, same-session calibration is diagnostic, and values are never clamped.",
         ],
     }
-    baseline_path = ROOT / "baseline.py"
+    baseline_path = ROOT / args.baseline_contract
+    if args.baseline_contract != "baseline.py":
+        CURRENT_RESULT["notes"][0] = "Alternative torch F.linear diagnostic baseline; not official SGLang benchmark results."
     source_paths = {
         "submission": ROOT / args.incumbent,
         "candidate": ROOT / args.candidate,

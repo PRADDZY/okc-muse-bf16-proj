@@ -324,6 +324,7 @@ def main() -> int:
                 f"--candidate {args.candidate} --baseline-contract {args.baseline_contract} "
                 f"--repetitions-per-arm {args.judge_repetitions} "
                 f"--calibration-repetitions {args.judge_calibration_repetitions} "
+                f"--container-image {args.image} "
                 f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
                 f"</dev/null >/dev/null 2>&1 & echo judge_pairs_pid:$!"
             )

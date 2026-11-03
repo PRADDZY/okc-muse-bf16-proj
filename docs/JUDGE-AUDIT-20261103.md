@@ -119,9 +119,16 @@ but exposed an invalid local sleep-graph calibration: its 9.1–9.3 us estimate
 exceeded some M=1 samples. The run stopped at unpooler M=1 after preserving four
 shapes of raw samples. The collector now uses the archived official per-shape
 overhead for the estimator and records the same-session value only as a proxy.
-That historical overhead is not proven to match the present session, so the
-score remains an off-board reconstruction. Details and invocation:
-`docs/DAYTONA-JUDGE-PAIRS.md`.
+The corrected full run `profiles/daytona_full_20261103T135611Z.json` passed 39/39
+correctness checks per arm, collected 30 shapes with 60 samples per arm, and
+passed all 3,600 captured replay checks. Its off-board reconstruction is
+1.587203x (3043.592 us), +0.1659% against the archived official best. However,
+the sleep-graph proxy remained 9.52–12.24 us, versus archived official overheads
+of 3.6–4.7 us. Historical overhead is not proven to match the present session;
+the local candidate's source hash also differs from the archived submitted
+source, and the Daytona public SGLang image differs from the private judge image.
+This run validates collection and estimator plumbing but does not establish a
+leaderboard gain. Details and invocation: `docs/DAYTONA-JUDGE-PAIRS.md`.
 
 The ST2 candidate remains unmeasured. Judge audit has priority over its next
 Daytona run until the collector's runtime and calibration behavior are assessed;

@@ -31,14 +31,32 @@ value. The first H200 attempt showed why: that proxy was 9.1–9.3 us, while the
 archived judge overheads range from 3.6–4.7 us and some M=1 replay samples were
 below the proxy.
 
+The corrected full run is `profiles/daytona_full_20261103T135611Z.json` and
+`.log`. Baseline and candidate passed 39/39 correctness cases each, all 30
+shapes were collected, and all 3,600 timed outputs passed replay checks. Using
+the historical overhead, the off-board estimator returned 1.587203x
+(3043.592 us), +0.1659% versus the archived official best; load speedups were
+1.7090x, 1.6027x, 1.5225x, 2.0570x, 1.4963x, and 1.2456x. The second-run
+sleep-graph proxy was 9.52-12.24 us and does not reproduce judge calibration.
+The +0.1659% score difference is inside the archived official run's reported
+CI [1.560806, 1.608343]. The archived submitted candidate hash is not the same as this
+local candidate (`a6259337…`), and the public Daytona SGLang image differs from
+the private judge image. The Daytona image was
+`lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a`;
+the archived judge image was
+`localhost:30500/kc/judge@sha256:8c102d00529abd8b80898116ac64a9c8f66bbd256d56142be4b96fb626e89452`.
+Treat the near-parity estimate as a measurement-path diagnostic, not evidence
+of an official leaderboard improvement.
+
 This is **not judge-equivalent timing**. It uses historical per-shape overhead,
 which may differ from the current session; the private calibration gate
 arrangement is unknown. The exact evaluator runtime, cold-cache sequence,
 warmup counts, input freshness procedure, and confidence-interval algorithm
 also remain unresolved. The output therefore leaves `official_score`,
 `leaderboard_delta`, and official confidence interval unset, and labels its
-score as off-board. Use the official baseline image; an alternate image with the
-F.linear fallback is not a valid run of this collector.
+score as off-board. Use the public SGLang image above, which imports the official
+`baseline.py`; an alternate image with the F.linear fallback is not a valid run
+of this collector. The private judge image digest remains different.
 
 The mode consumes no OKC quota. It is separate from the existing randomized
 multi-arm/A-A development runner; A/A remains a local noise diagnostic and is

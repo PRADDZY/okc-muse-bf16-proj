@@ -191,6 +191,8 @@ def main() -> int:
                         default=DEFAULT_CALIBRATION_REPETITIONS)
     parser.add_argument("--calibration-reference", default=DEFAULT_CALIBRATION_REFERENCE,
                         help="archived official profile supplying per-shape overhead; local proxy remains diagnostic")
+    parser.add_argument("--container-image", default=None,
+                        help="container image digest supplied by the Daytona wrapper")
     args = parser.parse_args()
     if args.repetitions_per_arm < 2 or args.repetitions_per_arm % 2:
         parser.error("--repetitions-per-arm must be positive and even")
@@ -257,6 +259,7 @@ def main() -> int:
             "official_source_job": calibration_profile.get("job_id"),
             "official_source_profile": str(calibration_path.relative_to(ROOT)),
             "official_source_profile_sha256": sha256(calibration_path),
+            "official_reference_image": calibration_profile.get("summary", {}).get("evaluator", {}).get("image"),
             "same_session_diagnostic_method": "2*median(single torch.cuda._sleep(1) graph replay)-median(double graph replay)",
             "repetitions": args.calibration_repetitions,
             "status": "historical judge calibration used; current-run calibration remains unverified",
@@ -300,6 +303,7 @@ def main() -> int:
             "gpu": torch.cuda.get_device_name(0),
             "capability": torch.cuda.get_device_capability(0),
             "gpu_total_memory_bytes": gpu.total_memory,
+            "container_image": args.container_image,
         }
         if "H200" not in result["environment"]["gpu"]:
             raise RuntimeError("refusing to run: this is not an H200")

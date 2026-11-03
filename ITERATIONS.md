@@ -470,3 +470,7 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Iteration 52's actual artifact regressed, but its forced-Chen route conclusion was contaminated by the preparation failure; reopen that specific experiment. CPU guard suite: 28 tests passed.
 - Provisioning attempt on 2026-11-03 failed before GPU timing: Daytona reported `BUILD_FAILED` / `Image processing cancelled`. A prior creation request was canceled after remaining unresolved; both pending sandboxes were explicitly deleted. No score, correctness result, or OKC quota use resulted.
 - The guard now additionally requires `_rqcall` to be observed during each scored M128 correctness call; plan registration alone is insufficient. CPU suite again passed 28 tests. Rerun the corrected candidate when the pinned image provisions.
+
+## Evaluator milestone: captured replay correctness
+- After every timed CUDA-graph replay, validate that arm's captured output against the fresh input for that exact repetition, outside the event interval and before the next arm. Fail immediately and persist the arm, shape, repetition and error if verification fails. This closes the gap where eager checks passed but a captured graph produced stale or invalid results.
+- Source syntax and 28 CPU helper tests pass. H200 verification remains pending; the prior Daytona pinned-image attempts returned `BUILD_FAILED: Image processing cancelled`. No score or OKC quota was used.

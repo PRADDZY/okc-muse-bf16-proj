@@ -909,6 +909,7 @@ def main():
           f"same_session_diagnostic_us={measured_overhead:.3f} "
           f"archived_official_range_us={min(overhead_by_shape.values()):.3f}.."
           f"{max(overhead_by_shape.values()):.3f}", flush=True)
+    CURRENT_RESULT["replay_correctness"] = {"passed": True, "checked": 0, "failures": []}
     for _, m in LOADS:
         for layer in LAYERS:
             overhead_us = overhead_by_shape[(m, layer)]
@@ -929,7 +930,25 @@ def main():
                     graph_inputs[(name, m, layer)]["x"].copy_(fresh["x"])
                 timings = {}
                 for name in orders[repetition % len(orders)]:
-                    timings[name] = event_time_us(graphs[(name, m, layer)], flush, sink)
+                    key = (name, m, layer)
+                    timings[name] = event_time_us(graphs[key], flush, sink)
+                    # event_time_us synchronizes the end event before returning.
+                    # Check the captured output against this replay's fresh input,
+                    # outside the recorded interval and before another arm runs.
+                    try:
+                        passed, detail = reference.check_implementation(
+                            graph_inputs[key], graph_outputs[key], weights)
+                    except Exception as exc:
+                        passed, detail = False, f"{type(exc).__name__}: {exc}"
+                    gate = CURRENT_RESULT["replay_correctness"]
+                    gate["checked"] += 1
+                    if not passed:
+                        failure = {"arm": name, "m": m, "layer": layer,
+                                   "repetition": repetition, "detail": str(detail)}
+                        gate["passed"] = False
+                        gate["failures"].append(failure)
+                        write_json(output, CURRENT_RESULT)
+                        raise RuntimeError(f"captured replay correctness failed: {failure}")
                 base_us = timings["sglang_contract"]
                 t_candidates = {name: timings[name] for name in enabled_candidates}
                 baseline_raw_samples.append(base_us)

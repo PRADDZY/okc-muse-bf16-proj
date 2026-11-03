@@ -110,5 +110,19 @@ warmup/replay counts across evaluator versions, scheduling/power state, and
 private freshness/check sequences. The existing artifact's evaluator code hash
 and file hashes allow version comparisons, but do not reveal this code.
 
+The first implementation of this gate is `tools/daytona_judge_pairs.py`,
+launched through `tools/daytona_run_full_once.py --judge-shaped-pairs`. It
+collects 60 raw samples per arm and shape in 30 adjacent order-swapped pairs,
+checks each captured output, and applies the reconstructed estimator. A first
+H200 attempt confirmed the official baseline image and both arms' correctness,
+but exposed an invalid local sleep-graph calibration: its 9.1–9.3 us estimate
+exceeded some M=1 samples. The run stopped at unpooler M=1 after preserving four
+shapes of raw samples. The collector now uses the archived official per-shape
+overhead for the estimator and records the same-session value only as a proxy.
+That historical overhead is not proven to match the present session, so the
+score remains an off-board reconstruction. Details and invocation:
+`docs/DAYTONA-JUDGE-PAIRS.md`.
+
 The ST2 candidate remains unmeasured. Judge audit has priority over its next
-Daytona run; no official quota is authorized by this audit.
+Daytona run until the collector's runtime and calibration behavior are assessed;
+no official quota is authorized by this audit.

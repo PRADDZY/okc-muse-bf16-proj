@@ -37,8 +37,10 @@ FILES = (
     "checks.py",
     "profiles/okc_muse_bf16_proj_benchmarks.json",
     "profiles/daytona_overhead_reference.json",
+    "profiles/judge_official_best_1adad13d7d3447a9.json",
     "tools/daytona_benchmark_helpers.py",
     "tools/daytona_full_benchmark.py",
+    "tools/daytona_judge_pairs.py",
     "tools/daytona_ncu_cases.py",
     "tools/daytona_ans_probe.py",
     "third_party/keell0renz/__init__.py",
@@ -112,6 +114,12 @@ def main() -> int:
                         help="paired one-shape regression screen, formatted layer:m (requires --aa-control)")
     parser.add_argument("--screen-repetitions", type=int, default=20,
                         help="balanced graph replays for --screen-case")
+    parser.add_argument("--judge-shaped-pairs", action="store_true",
+                        help="collect 30-shape opposite-order samples and apply the reconstructed official estimator")
+    parser.add_argument("--judge-repetitions", type=int, default=60,
+                        help="raw samples per arm and shape in --judge-shaped-pairs mode")
+    parser.add_argument("--judge-calibration-repetitions", type=int, default=40,
+                        help="same-session sleep-graph calibration repetitions per shape")
     parser.add_argument("--baseline-contract", default="baseline.py", help="baseline source; alternatives are diagnostic only")
     parser.add_argument("--image", default=None,
                         help="Daytona image; defaults to the OKC image, or the pinned compatible SGLang release for --ans-probe")
@@ -168,6 +176,19 @@ def main() -> int:
             parser.error("--screen-case requires --aa-control and at least six repetitions")
         if args.profile_ncu or args.probe_ncu or args.ans_probe or args.control:
             parser.error("--screen-case cannot be combined with diagnostic or extra control modes")
+    if args.judge_shaped_pairs:
+        if (args.screen_case or args.profile_ncu or args.probe_ncu or args.ans_probe
+                or args.control or args.aa_control or args.independent_composite
+                or args.independent_candidate or args.freeze_to_incumbent
+                or args.require_ag_plan or args.require_unchanged_rq128
+                or args.require_rs128_routes or args.require_cutlass_pooler256
+                or args.require_qkv256_gqx or args.require_pooler128_gq
+                or args.require_qkv128_gqx or args.require_unpooler256_ans):
+            parser.error("--judge-shaped-pairs runs a separate baseline/candidate collector and cannot use other comparison or diagnostic modes")
+        if args.judge_repetitions < 2 or args.judge_repetitions % 2:
+            parser.error("--judge-repetitions must be positive and even")
+        if args.judge_calibration_repetitions < 10:
+            parser.error("--judge-calibration-repetitions must be at least 10")
     if args.image is None:
         args.image = ANS_PROBE_IMAGE if args.ans_probe else IMAGE
     try:
@@ -296,7 +317,17 @@ def main() -> int:
             setup_log = "flashinfer install:\n" + (install.result or "")
             if install.exit_code != 0:
                 raise RuntimeError(f"FlashInfer installation failed: {(install.result or '')[-2000:]}")
-        if args.ans_probe:
+        if args.judge_shaped_pairs:
+            print("bundle_uploaded; starting off-board judge-estimator reconstruction on H200", flush=True)
+            command = (
+                f"bash -lc 'nohup python -u {REMOTE_DIR}/tools/daytona_judge_pairs.py "
+                f"--candidate {args.candidate} --baseline-contract {args.baseline_contract} "
+                f"--repetitions-per-arm {args.judge_repetitions} "
+                f"--calibration-repetitions {args.judge_calibration_repetitions} "
+                f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
+                f"</dev/null >/dev/null 2>&1 & echo judge_pairs_pid:$!"
+            )
+        elif args.ans_probe:
             command = (
                 f"bash -lc 'compute-sanitizer --tool synccheck --error-exitcode 1 "
                 f"python -u {REMOTE_DIR}/tools/daytona_ans_probe.py --candidate {args.candidate} "

@@ -1,0 +1,10 @@
+﻿Attempt: pooler M=8 load-ring depth-2 screen
+Candidate: submission.pooler8_stage2.py
+Candidate SHA-256: d9f8fca7be9c4bbe57e47b40848f5aaf534c059edbab8146add9bcf542c9e9a5
+Candidate commit: f508dfe
+Runner commit: efd4470
+Requested screen: pooler:8, 80 balanced CUDA-graph replays, A/A control, H200, pinned alternate SGLang image, labeled F.linear diagnostic baseline.
+
+Daytona GPU-capacity preflight returned HTTP 500. The runner treated that status endpoint as advisory and attempted the actual sandbox create. Daytona returned HTTP 502 Bad Gateway. Runner reported remaining_sandboxes=0.
+
+No sandbox was created. No H200 correctness or timing ran, no candidate result exists, and no official OKC quota was used. This is a platform-blocked setup attempt, not a candidate rejection. Retry only after Daytona provisioning recovers.

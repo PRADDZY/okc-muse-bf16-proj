@@ -58,6 +58,7 @@ REMOTE_NCU = f"{REMOTE_DIR}/daytona_ncu.ncu-rep"
 REMOTE_NCU_LOG = f"{REMOTE_DIR}/daytona_ncu.log"
 REMOTE_NCU_READY = f"{REMOTE_DIR}/daytona_ncu.ready"
 REMOTE_NCU_TRIGGER = f"{REMOTE_DIR}/daytona_ncu.trigger"
+REMOTE_NCU_BIN_FILE = f"{REMOTE_DIR}/daytona_ncu.bin"
 
 
 def require_env(name: str) -> str:
@@ -312,6 +313,22 @@ def main() -> int:
             profile_args = " ".join(f"--case {case}" for case in profile_cases)
             command = (
                 f"bash -lc 'set +e; "
+                f": > {REMOTE_NCU_LOG}; "
+                f"NCU_BIN=$(command -v ncu); "
+                f"if ! $NCU_BIN --help 2>&1 | grep -q -- --process-id; then "
+                f"NCU_INSTALL_DIR=/tmp/nsight-compute-2026.3.1; "
+                f"NCU_RUNFILE=/tmp/nsight_compute-linux-x86_64-2026.3.1.2.run; "
+                f"echo Installing_Nsight_Compute_2026.3.1_for_post_prepare_attach >> {REMOTE_NCU_LOG}; "
+                f"curl -fL --retry 2 --connect-timeout 20 "
+                f"https://developer.nvidia.com/downloads/assets/tools/secure/nsight-compute/2026_3_1/"
+                f"nsight_compute-linux-x86_64-2026.3.1.2.run -o $NCU_RUNFILE >> {REMOTE_NCU_LOG} 2>&1 && "
+                f"sh $NCU_RUNFILE --quiet -- -noprompt -targetpath=$NCU_INSTALL_DIR >> {REMOTE_NCU_LOG} 2>&1 && "
+                f"rm -f $NCU_RUNFILE && NCU_BIN=$NCU_INSTALL_DIR/ncu; fi; "
+                f"if ! $NCU_BIN --help 2>&1 | grep -q -- --process-id; then "
+                f"echo Nsight_Compute_with_process_id_support_required >> {REMOTE_NCU_LOG}; "
+                f"echo 71 > {REMOTE_EXIT}; exit 71; fi; "
+                f"$NCU_BIN --version >> {REMOTE_NCU_LOG} 2>&1; "
+                f"echo $NCU_BIN > {REMOTE_NCU_BIN_FILE}; "
                 f"python -u {REMOTE_DIR}/tools/daytona_ncu_cases.py --candidate {args.candidate} {profile_args} "
                 f"--ready-file {REMOTE_NCU_READY} --trigger-file {REMOTE_NCU_TRIGGER} "
                 f"> {REMOTE_LOG} 2>&1 & target_pid=$!; "
@@ -319,12 +336,12 @@ def main() -> int:
                 f"kill -0 $target_pid 2>/dev/null || break; sleep 1; done; "
                 f"if ! test -f {REMOTE_NCU_READY}; then wait $target_pid; status=$?; "
                 f"echo target_prepare_failed:$status; echo $status > {REMOTE_EXIT}; exit $status; fi; "
-                f"ncu --mode attach --process-id $target_pid --profile-from-start off "
+                f"$NCU_BIN --mode attach --process-id $target_pid --profile-from-start off "
                 f"--graph-profiling node --section SpeedOfLight "
                 f"--section ComputeWorkloadAnalysis --section LaunchStats --section Occupancy "
                 f"--section MemoryWorkloadAnalysis --section SchedulerStats "
                 f"--section WarpStateStats --section SourceCounters --csv -o {REMOTE_NCU} "
-                f"> {REMOTE_NCU_LOG} 2>&1 & ncu_pid=$!; attached=0; "
+                f">> {REMOTE_NCU_LOG} 2>&1 & ncu_pid=$!; attached=0; "
                 f"for i in $(seq 1 120); do grep -q Connected {REMOTE_NCU_LOG} && attached=1 && break; "
                 f"kill -0 $ncu_pid 2>/dev/null || break; sleep 0.25; done; "
                 f"if test $attached -ne 1; then cat {REMOTE_NCU_LOG}; kill $target_pid $ncu_pid 2>/dev/null; "
@@ -389,7 +406,9 @@ def main() -> int:
             if args.profile_ncu and exit_code == 0:
                 report_csv = f"{REMOTE_DIR}/daytona_ncu_{run_id}.csv"
                 export = sandbox.process.exec(
-                    f"ncu --import {REMOTE_NCU} --page raw --csv > {report_csv}", timeout=180)
+                    f"read -r NCU_BIN < {REMOTE_NCU_BIN_FILE}; "
+                    f"\"$NCU_BIN\" --import {REMOTE_NCU} --page raw --csv > {report_csv}",
+                    timeout=180)
                 if export.exit_code != 0:
                     failure = f"NCU report export failed: {(export.result or '')[-1000:]}"
                 else:

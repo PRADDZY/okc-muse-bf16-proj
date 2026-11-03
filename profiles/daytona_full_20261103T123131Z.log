@@ -1,0 +1,114 @@
+RT12 off: RT12 disabled
+PREP rq thread started at 3s
+PREP rq32 thread started at 3s
+BUILD pw57_flush 36.8s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   21.22 us   0.30 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    5.86 us   1.08 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   21.22 us   0.79 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB    8.51 us   1.97 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 3.15 us two_node 4.58 us overhead 1.73 us
+PREP flush+fixed done at 43s
+lt qkv_gate m128 heur 19808.00 best 0:66.104.1.0.0.0.35.0.2 18144.00 (579 tried, 2.5s)
+lt pooler m128 heur 28032.00 best 2:66.15.1.0.0.6.35.0.5 22624.00 (965 tried, 5.5s)
+lt unpooler m128 heur 22144.00 best 3:66.18.1.0.0.4.35.0.2 21504.00 (699 tried, 7.5s)
+gv qkv_gate m8 v12 13376.00 best 1.1.1.2.16.8.1.1.2.1 8128.15 (ref 1.1.1.2.16.8.1.1.2.1 8128.15)
+  v12:13376.00 1.1.1.2.16.8.1.1.2.1:8128.15 1.1.2.1.8.16.1.1.0.1:9679.98 1.1.1.1.16.8.1.1.2.8193:8862.23 1.1.2.1.4.16.2.1.0.0:10923.24 1.1.2.1.4.16.2.1.0.1:10195.65 1.1.2.1.4.8.4.1.0.1:13381.75
+gv qkv_gate m32 v12 13984.00 best 1.4.1.1.4.16.2.1.2.1 13418.88 (ref v12 13984.00)
+  v12:13984.00 1.4.2.1.8.16.1.1.2.0:14611.48 1.4.2.1.8.16.1.1.2.1:14124.34 1.4.2.1.4.16.2.1.2.0:14306.30 1.4.2.1.4.16.2.1.2.1:14225.62 1.4.2.2.4.16.2.1.2.1:16405.54 1.4.1.1.4.8.4.1.2.0:17660.55 1.4.1.1.4.8.4.1.2.1:18437.72 1.4.2.1.4.8.4.1.2.1:18339.88 1.4.1.1.4.16.2.1.2.1:13418.88
+gv o m8 v12 5792.00 best 1.1.2.2.4.4.1.1.0.1 4284.35 (ref 1.1.2.1.8.2.1.1.0.1 4625.21)
+  v12:5792.00 1.1.2.1.8.2.1.1.0.1:4625.21 1.1.2.1.8.2.1.1.0.0:4865.72 1.1.2.2.4.4.1.1.0.1:4284.35 1.1.2.1.4.4.1.1.0.1:4640.76
+gv o m16 v12 5760.00 best 1.2.2.1.8.2.1.1.0.1 4812.74 (ref 1.2.2.1.8.2.1.1.0.1 4812.74)
+  v12:5760.00 1.2.2.1.8.2.1.1.0.1:4812.74 1.2.2.1.8.2.1.1.0.0:5035.60 1.2.2.1.8.2.1.1.2.1:7044.88 1.2.2.2.4.4.1.1.0.1:5221.96 1.2.2.2.4.4.1.1.2.1:5258.04 1.2.1.1.4.4.1.1.2.1:5050.62
+gv pooler m8 v12 19648.00 best 1.1.1.2.16.8.1.1.0.3 12342.65 (ref 1.1.1.2.16.8.1.1.0.3 12342.65)
+  v12:19648.00 1.1.1.2.16.8.1.1.0.3:12342.65 1.1.2.2.8.16.1.1.0.1:13314.44 1.1.2.2.8.16.1.1.0.0:13488.50 1.1.2.1.8.16.1.1.0.1:13349.48
+gv pooler m16 v12 19616.00 best 1.2.2.2.8.16.1.1.0.1 12825.25 (ref 1.2.2.2.8.16.1.1.0.1 12825.25)
+  v12:19616.00 1.2.2.2.8.16.1.1.0.1:12825.25 1.2.2.2.8.16.1.1.0.0:13834.58 1.2.2.1.8.16.1.1.2.1:14115.53 1.2.2.1.8.16.1.1.0.1:16835.98
+gv unpooler m8 v12 6784.00 best 1.1.2.1.16.4.1.1.0.1 2863.44 (ref 1.1.2.1.16.4.1.1.0.1 2863.44)
+  v12:6784.00 1.1.2.1.16.4.1.1.0.1:2863.44 1.1.2.1.16.4.1.1.0.0:4355.61 1.1.2.1.8.2.4.1.0.1:4803.00 1.1.2.1.8.4.2.1.0.1:5151.03 1.1.2.1.16.4.1.1.2.1:3851.75
+PREP r6 done in 70s
+PREP rq thread ready at 45s (bake starts at 70s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 22.82 at 70s
+BAKE pooler m=128 rq:d2s5hze 20.60 (ratio 1.1542 vs r6 22.82) at 70s
+BAKE pooler m=128 rq:d2s5hzwP 20.27 (ratio 1.0324 vs rq:d2s5hze 20.60) at 70s
+BAKE pooler m=128 rq:s4s5hzw 19.53 (ratio 1.0878 vs rq:d2s5hze 20.60) at 70s
+BAKE pooler m=128 rq:s4s5hzeEH 21.12 (ratio 0.9892 vs rq:d2s5hze 20.60) at 70s
+BAKE pooler m=128 rq:d2s6hze 20.88 (ratio 1.0128 vs rq:d2s5hze 20.60) at 70s
+PICK pooler m=128 rq:s4s5hzw 18.94 (ref rq:d2s5hze 20.60)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0324)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.14 at 70s
+BAKE qkv_gate m=128 rq:d2s5hze 14.93 (ratio 1.2602 vs r6 18.14) at 70s
+BAKE qkv_gate m=128 rq:d2s5hzwP 14.97 (ratio 1.0302 vs rq:d2s5hze 14.93) at 70s
+BAKE qkv_gate m=128 rq:s4s5hzw 15.45 (ratio 1.0025 vs rq:d2s5hze 14.93) at 70s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 15.31 (ratio 1.0074 vs rq:d2s5hze 14.93) at 70s
+BAKE qkv_gate m=128 rq:d2s6hze 15.74 (ratio 0.9758 vs rq:d2s5hze 14.93) at 70s
+PICK qkv_gate m=128 rq:d2s5hzwP 14.49 (ref rq:d2s5hze 14.93)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0302)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 21.76 at 70s
+BAKE unpooler m=128 rq:d2s5hze 20.84 (ratio 1.0412 vs r6 21.76) at 70s
+BAKE unpooler m=128 rq:d2s5hzwP 19.93 (ratio 1.0386 vs rq:d2s5hze 20.84) at 70s
+BAKE unpooler m=128 rq:s4s5hzw 20.10 (ratio 1.0381 vs rq:d2s5hze 20.84) at 70s
+BAKE unpooler m=128 rq:s4s5hzeEH 20.67 (ratio 1.0062 vs rq:d2s5hze 20.84) at 70s
+BAKE unpooler m=128 rq:s4s5hze 21.66 (ratio 0.9544 vs rq:d2s5hze 20.84) at 70s
+BAKE unpooler m=128 rq:d2s6hze 21.29 (ratio 0.9756 vs rq:d2s5hze 20.84) at 70s
+PICK unpooler m=128 rq:d2s5hzwP 20.06 (ref rq:d2s5hze 20.84)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0386)
+PREP phase rq done at 70s
+BAKE qkv_gate m=8 r6 12.38 (ref)
+BAKE qkv_gate m=8 q144k16 14.37 (ref r6 12.38)
+PICK qkv_gate m=8 r6 12.38 (ref r6 12.38)
+BAKE unpooler m=8 r6 7.71 (ref)
+BAKE unpooler m=8 uk-s4z 7.71 (ref r6 7.71)
+BAKE unpooler m=8 uk-s4x 7.17 (ref r6 7.71)
+BAKE unpooler m=8 uk-s4w4x 7.33 (ref r6 7.71)
+PICK unpooler m=8 uk-s4x 7.17 (ref uk-s4x 7.17)
+PROBE p1alt unpooler m=8 uk-s4x 7.14 r6=7.46 delta=-0.32
+PREP phase gx done at 70s
+PREP rq32 thread ready at 45s
+PREP rq32 bake starts at 70s
+BAKE pooler m=16 r6 16.86 at 70s
+BAKE pooler m=16 rq:t16s5hze-k4 18.20 (ratio 0.9215 vs r6 16.86) at 71s
+BAKE pooler m=16 rq:t16s4hze-k4 18.46 (ratio 0.9084 vs r6 16.86) at 71s
+BAKE pooler m=16 rq:t16s6hze-k4 17.69 (ratio 0.9461 vs r6 16.86) at 71s
+BAKE pooler m=16 rq:t16s7hze-k4 18.27 (ratio 0.9160 vs r6 16.86) at 71s
+BAKE pooler m=16 rq:h16s5hze2-k3 19.50 (ratio 0.8597 vs r6 16.86) at 71s
+BAKE pooler m=16 rq:h16s5hze2-k5 26.76 (ratio 0.6338 vs r6 16.86) at 71s
+PICK pooler m=16 r6 16.86 (ref r6 16.86)
+BAKE qkv_gate m=32 r6 17.25 at 71s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.68 vs r6 17.25)
+BAKE o m=16 r6 8.54 at 71s
+BAKE o m=16 rq:t16s5hze-k2 10.07 (ratio 0.8514 vs r6 8.54) at 71s
+BAKE o m=16 rq:t16s6hze-k2 10.05 (ratio 0.8598 vs r6 8.54) at 71s
+BAKE o m=16 rq:t16s5ze-k2 9.51 (ratio 0.8853 vs r6 8.54) at 71s
+BAKE o m=16 rq:h16s5hze2-k2 9.85 (ratio 0.8580 vs r6 8.54) at 71s
+PICK o m=16 r6 8.54 (ref r6 8.54)
+PREP phase rq32 done at 71s
+PREP phase router done at 71s
+PREP done in 71s
+[okc] tune qkv_gate m=1: cgemv=12.35 sk2=12.93 torch=17.95 -> cgemv
+[okc] tune o m=1: cgemv=8.42 sk2=8.93 torch=9.98 -> cgemv
+[okc] tune pooler m=1: cgemv=17.06 sk2=17.76 torch=24.77 -> cgemv
+[okc] tune unpooler m=1: cgemv=6.91 sgemv=7.17 sk2=7.65 torch=10.59 -> cgemv
+[okc] tune router m=1: rgemv=7.14 sk2=8.22 torch=19.14 -> rgemv
+[okc] tune qkv_gate m=16: sk2=12.93 torch=17.63 -> sk2
+[okc] tune unpooler m=16: sk2=17.34 torch=22.24 -> sk2
+[okc] tune o m=32: sk2=9.06 torch=10.02 -> sk2
+[okc] tune pooler m=32: sk2=18.37 torch=25.82 -> sk2
+[okc] tune unpooler m=32: sk2=18.37 torch=22.5 -> sk2
+[okc] tune router m=128: rk=9.54 wide=12.35 gemm=13.41 torch=21.06 -> rk
+[okc] tune router m=256: rk=10.34 wide=13.28 gemm=17.09 torch=21.79 -> rk
+[okc] disabled: []
+{"event": "prepared_case", "case": "pooler128", "m": 128, "layer": "pooler", "correctness": "pass", "detail": "relative L2 error 3.396e-03 (worst row 3.808e-03); 19 probe rows exact to 0.0e+00"}
+{"event": "prepared_case", "case": "qkv128", "m": 128, "layer": "qkv_gate", "correctness": "pass", "detail": "relative L2 error 4.010e-03 (worst row 4.411e-03); 14 probe rows exact to 0.0e+00"}
+{"event": "prepared_case", "case": "unpooler128", "m": 128, "layer": "unpooler", "correctness": "pass", "detail": "relative L2 error 2.770e-03 (worst row 2.966e-03); 13 probe rows exact to 0.0e+00"}
+{"event": "prepared_case", "case": "pooler1", "m": 1, "layer": "pooler", "correctness": "pass", "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)"}
+{"event": "prepared_case", "case": "pooler8", "m": 8, "layer": "pooler", "correctness": "pass", "detail": "relative L2 error 1.459e-05 (worst row 3.070e-05); 3 probe rows exact to 0.0e+00"}
+{"event": "awaiting_ncu_attach", "pid": 137, "source": "submission.keell0renz_standalone.py", "source_sha256": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539", "cases": ["pooler128", "qkv128", "unpooler128", "pooler1", "pooler8"], "cuda_graphs_captured": 5}
+
+--- Nsight Compute attach log ---
+==ERROR== unrecognised option '--process-id'. Use --help for further details.

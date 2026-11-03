@@ -328,6 +328,7 @@ def main() -> int:
                 f"echo Nsight_Compute_with_process_id_support_required >> {REMOTE_NCU_LOG}; "
                 f"echo 71 > {REMOTE_EXIT}; exit 71; fi; "
                 f"$NCU_BIN --version >> {REMOTE_NCU_LOG} 2>&1; "
+                f"NCU_DIR=${{NCU_BIN%/*}}; export PATH=$NCU_DIR:$PATH; "
                 f"echo $NCU_BIN > {REMOTE_NCU_BIN_FILE}; "
                 f"python -u {REMOTE_DIR}/tools/daytona_ncu_cases.py --candidate {args.candidate} {profile_args} "
                 f"--ready-file {REMOTE_NCU_READY} --trigger-file {REMOTE_NCU_TRIGGER} "
@@ -336,7 +337,7 @@ def main() -> int:
                 f"kill -0 $target_pid 2>/dev/null || break; sleep 1; done; "
                 f"if ! test -f {REMOTE_NCU_READY}; then wait $target_pid; status=$?; "
                 f"echo target_prepare_failed:$status; echo $status > {REMOTE_EXIT}; exit $status; fi; "
-                f"$NCU_BIN --mode attach --process-id $target_pid --profile-from-start off "
+                f"$NCU_BIN --mode attach --process-id $target_pid "
                 f"--graph-profiling node --section SpeedOfLight "
                 f"--section ComputeWorkloadAnalysis --section LaunchStats --section Occupancy "
                 f"--section MemoryWorkloadAnalysis --section SchedulerStats "
@@ -405,6 +406,7 @@ def main() -> int:
         try:
             if args.profile_ncu and exit_code == 0:
                 report_csv = f"{REMOTE_DIR}/daytona_ncu_{run_id}.csv"
+                source_csv = f"{REMOTE_DIR}/daytona_ncu_{run_id}_source.csv"
                 export = sandbox.process.exec(
                     f"read -r NCU_BIN < {REMOTE_NCU_BIN_FILE}; "
                     f"\"$NCU_BIN\" --import {REMOTE_NCU} --page raw --csv > {report_csv}",
@@ -414,6 +416,17 @@ def main() -> int:
                 else:
                     csv_data = sandbox.fs.download_file(report_csv, 120)
                     (profile_dir / f"daytona_ncu_{run_id}.csv").write_bytes(csv_data)
+                    source_export = sandbox.process.exec(
+                        f"read -r NCU_BIN < {REMOTE_NCU_BIN_FILE}; "
+                        f"\"$NCU_BIN\" --import {REMOTE_NCU} --page source "
+                        f"--print-source sass --csv > {source_csv}",
+                        timeout=180)
+                    if source_export.exit_code != 0:
+                        failure = (f"NCU source-page export failed: "
+                                   f"{(source_export.result or '')[-1000:]}")
+                    else:
+                        source_data = sandbox.fs.download_file(source_csv, 120)
+                        (profile_dir / f"daytona_ncu_{run_id}_source.csv").write_bytes(source_data)
             try:
                 benchmark_logs = sandbox.fs.download_file(REMOTE_LOG, 120).decode("utf-8", errors="replace")
             except Exception:

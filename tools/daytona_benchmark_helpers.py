@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import math
+import itertools
+import random
+import statistics
 from collections.abc import Mapping
 
 
@@ -1344,6 +1347,99 @@ def confidence_interval_within_bounds(interval, lower, upper):
         and math.isfinite(high)
         and lower <= low <= high <= upper
     )
+
+
+def balanced_arm_orders(arms, repetitions, seed):
+    """Return randomized arm orders with balanced position counts."""
+    permutations = list(itertools.permutations(arms))
+    rng = random.Random(seed)
+    full_cycles, remainder = divmod(repetitions, len(permutations))
+    orders = []
+    counts = {arm: [0] * len(arms) for arm in arms}
+    for _ in range(full_cycles):
+        cycle = permutations[:]
+        rng.shuffle(cycle)
+        orders.extend(cycle)
+        for order in cycle:
+            for position, arm in enumerate(order):
+                counts[arm][position] += 1
+    if remainder:
+        choices = list(itertools.combinations(permutations, remainder))
+
+        def imbalance(choice):
+            trial = {arm: row[:] for arm, row in counts.items()}
+            for order in choice:
+                for position, arm in enumerate(order):
+                    trial[arm][position] += 1
+            values = [value for row in trial.values() for value in row]
+            mean = sum(values) / len(values)
+            return sum((value - mean) ** 2 for value in values)
+
+        best = min(imbalance(choice) for choice in choices)
+        choices = [choice for choice in choices if imbalance(choice) == best]
+        tail = list(rng.choice(choices))
+        rng.shuffle(tail)
+        orders.extend(tail)
+    return orders[:repetitions]
+
+
+def paired_ratio_summary(numerator_samples, denominator_samples, seed, resamples=4000):
+    """Bootstrap the median of paired ratios; ratios above one favor numerator."""
+    if len(numerator_samples) != len(denominator_samples) or not numerator_samples:
+        raise ValueError("paired comparison requires equally sized, non-empty samples")
+    ratios = [float(numerator) / float(denominator)
+              for numerator, denominator in zip(numerator_samples, denominator_samples)]
+    point = statistics.median(ratios)
+    rng = random.Random(seed)
+    estimates = []
+    for _ in range(resamples):
+        estimates.append(statistics.median(
+            ratios[rng.randrange(len(ratios))] for _ in ratios))
+    estimates.sort()
+    return {
+        "median_ratio": point,
+        "bootstrap_95": {
+            "low_95": estimates[int(0.025 * (resamples - 1))],
+            "high_95": estimates[int(0.975 * (resamples - 1))],
+            "resamples": resamples,
+        },
+        "paired_ratios": ratios,
+    }
+
+
+def classify_target_screen(speedup_interval, aa_interval, regression_limit=1.05):
+    """Gate a target-cell screen on A/A noise and a reciprocal latency bound."""
+    aa_passed = confidence_interval_within_bounds(aa_interval, 0.995, 1.005)
+    low = speedup_interval.get("low_95") if isinstance(speedup_interval, Mapping) else None
+    high = speedup_interval.get("high_95") if isinstance(speedup_interval, Mapping) else None
+    valid = (isinstance(low, (int, float)) and isinstance(high, (int, float))
+             and math.isfinite(low) and math.isfinite(high) and 0 < low <= high)
+    if not valid:
+        return {"passed": False, "decision": "inconclusive_invalid_speedup_interval",
+                "a_a_passed": aa_passed, "candidate_latency_interval": None}
+    latency = {"low_95": 1.0 / high, "high_95": 1.0 / low}
+    if not aa_passed:
+        decision = "inconclusive_a_a_noise_gate_failed"
+    elif latency["low_95"] > regression_limit:
+        decision = "reject_candidate_latency_over_1_05x"
+    elif low > 1.0:
+        decision = "advance_to_full_30_shape_gate"
+    else:
+        decision = "do_not_advance_candidate_gain_not_established"
+    return {"passed": decision == "advance_to_full_30_shape_gate", "decision": decision,
+            "a_a_passed": aa_passed, "candidate_latency_interval": latency}
+
+
+def record_replay_correctness(gate, passed, arm, m, layer, repetition, detail):
+    """Update the fail-closed captured-graph correctness record."""
+    gate["checked"] = int(gate.get("checked", 0)) + 1
+    if not passed:
+        gate["passed"] = False
+        gate.setdefault("failures", []).append({
+            "arm": arm, "m": m, "layer": layer,
+            "repetition": repetition, "detail": str(detail),
+        })
+    return gate
 
 
 def rq_variant_names(module):

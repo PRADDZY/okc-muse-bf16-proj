@@ -24,9 +24,11 @@ sys.path.insert(0, str(ROOT))
 import reference
 from tools.daytona_benchmark_helpers import (
     ag_plan_activation_gate,
+    balanced_arm_orders,
     unchanged_rq128_gate,
     rq_variant_names,
     classify_raw_comparison,
+    classify_target_screen,
     compare_manifest_arms,
     dispatch_state_snapshot,
     ensure_workspace_capacity,
@@ -34,8 +36,10 @@ from tools.daytona_benchmark_helpers import (
     freeze_dispatch_state,
     jsonable,
     module_route_selector_snapshot,
+    paired_ratio_summary,
     primitive_call_arguments,
     project_overhead_samples,
+    record_replay_correctness,
     confidence_interval_within_bounds,
     cutlass_pooler256_activation_gate,
     pooler128_gq_activation_gate,
@@ -63,6 +67,7 @@ EXTENDED_CASES = (
 LOADS = (("decode1", 1), ("decode16", 16), ("decode32", 32),
          ("verify1", 8), ("verify16", 128), ("verify32", 256))
 LAYERS = tuple(reference.LAYERS)
+SCREEN_CASES = tuple(f"{layer}:{m}" for _, m in LOADS for layer in LAYERS)
 L2_FLUSH_BYTES = 1024 * 1024 * 1024
 PAIRED_REPETITIONS = 120
 OVERHEAD_CALIBRATION_REPETITIONS = 60
@@ -447,6 +452,10 @@ def main():
     parser.add_argument("--baseline-contract", default="baseline.py", help="baseline source; alternatives are diagnostic only")
     parser.add_argument("--candidate", default="submission.router_cluster8.py",
                         help="candidate Python file in the project root")
+    parser.add_argument("--screen-case", choices=SCREEN_CASES, default=None,
+                        help="run a 39-case correctness-gated, one-shape paired screen instead of the 30-shape score")
+    parser.add_argument("--screen-repetitions", type=int, default=20,
+                        help="balanced paired graph replays for --screen-case (default: 20)")
     parser.add_argument("--control", default=None,
                         help="optional prior candidate to time in the same H200 session")
     parser.add_argument("--source-dependency", action="append", default=[],
@@ -473,6 +482,12 @@ def main():
     parser.add_argument("--require-unpooler256-ans", action="store_true",
                         help="block timing unless the declared fused ANS route runs for unpooler M=256")
     args = parser.parse_args()
+    if args.screen_case and not args.aa_control:
+        parser.error("--screen-case requires --aa-control")
+    if args.screen_case and args.screen_repetitions < 6:
+        parser.error("--screen-repetitions must be at least 6 for a balanced three-arm screen")
+    if args.screen_case and (args.independent_candidate or args.independent_composite):
+        parser.error("--screen-case requires the incumbent, candidate, and A/A comparison arms")
     if args.independent_composite and not args.aa_control:
         parser.error("--independent-composite requires --aa-control")
     if args.independent_composite and args.freeze_to_incumbent:
@@ -495,7 +510,8 @@ def main():
         parser.error(str(exc))
     output = pathlib.Path(args.output)
     CURRENT_RESULT = {
-        "kind": "offboard_daytona_h200_full_benchmark",
+        "kind": ("offboard_daytona_h200_target_screen" if args.screen_case
+                  else "offboard_daytona_h200_full_benchmark"),
         "official_okc_run": False,
         "official_score": None,
         "started_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -510,7 +526,8 @@ def main():
             "overhead_adjustment": "archived official overhead is a sensitivity projection, not a Daytona calibration",
             "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
             "clamp_adjusted_timing": False,
-            "paired_repetitions_per_shape": PAIRED_REPETITIONS,
+            "paired_repetitions_per_shape": (args.screen_repetitions if args.screen_case
+                                              else PAIRED_REPETITIONS),
             "arm_order": "balanced permutations of all timed arms",
             "l2_flush_bytes": L2_FLUSH_BYTES,
         },
@@ -865,26 +882,121 @@ def main():
         "repetition_seed_policy": "official per-shape seed * 1000003 + repetition * 97 + 20261102; private judge derivation unknown",
     }
 
+    expected_shapes = {(m, layer) for _, m in LOADS for layer in LAYERS}
+    timing_shapes = expected_shapes
+    if args.screen_case:
+        screen_layer, screen_m_text = args.screen_case.split(":", 1)
+        screen_shape = (int(screen_m_text), screen_layer)
+        if screen_shape not in expected_shapes:
+            raise RuntimeError(f"screen case is not scored: {args.screen_case}")
+        timing_shapes = {screen_shape}
+        CURRENT_RESULT["target_screen_policy"] = {
+            "case": args.screen_case,
+            "repetitions": args.screen_repetitions,
+            "arms": ["incumbent", "candidate", "aa_control"],
+            "aggregate_score": False,
+            "promotion_rule": "A/A 95% CI inside [0.995,1.005] and candidate/incumbent speedup CI entirely above 1.0; then run the full 30-shape gate",
+            "early_reject_rule": "reject if reciprocal speedup CI shows candidate latency entirely above 1.05x incumbent",
+        }
     graphs, graph_inputs, graph_outputs = {}, {}, {}
-    for _, m in LOADS:
-        for layer in LAYERS:
-            data = reference.generate_input(
-                m, layer, seed=benchmark_seeds[(m, layer)], dist="normal", device="cuda")
-            for name in enabled:
-                arm_data = {"x": data["x"].clone(), "config": dict(data["config"])}
-                fn = lambda arm_data=arm_data, name=name: arms[name].kernel_fn(
-                    arm_data, arm_states[name])
-                print(f"capture {name} m={m} {layer}", flush=True)
-                graph, captured_output = capture_graph(fn, arm_data)
-                graphs[(name, m, layer)] = graph
-                graph_inputs[(name, m, layer)] = arm_data
-                graph_outputs[(name, m, layer)] = captured_output
+    for m, layer in sorted(timing_shapes):
+        data = reference.generate_input(
+            m, layer, seed=benchmark_seeds[(m, layer)], dist="normal", device="cuda")
+        capture_arms = [name for name in enabled if name != "sglang_contract"]
+        if not args.screen_case:
+            capture_arms = enabled
+        for name in capture_arms:
+            arm_data = {"x": data["x"].clone(), "config": dict(data["config"])}
+            fn = lambda arm_data=arm_data, name=name: arms[name].kernel_fn(
+                arm_data, arm_states[name])
+            print(f"capture {name} m={m} {layer}", flush=True)
+            graph, captured_output = capture_graph(fn, arm_data)
+            graphs[(name, m, layer)] = graph
+            graph_inputs[(name, m, layer)] = arm_data
+            graph_outputs[(name, m, layer)] = captured_output
 
     flush = torch.empty((L2_FLUSH_BYTES // 4,), dtype=torch.float32, device="cuda")
     flush.uniform_(-1.0, 1.0)
     flush = flush.view(-1, 1024)
     sink = torch.empty((1024,), dtype=torch.float32, device="cuda")
     torch.cuda.synchronize()
+    if args.screen_case:
+        required_screen_arms = ["incumbent", "candidate", "aa_control"]
+        if any(name not in enabled for name in required_screen_arms):
+            CURRENT_RESULT["screen_gate"] = {
+                "passed": False,
+                "reason": "incumbent, candidate, and A/A must all pass correctness before timing",
+            }
+            write_json(output, CURRENT_RESULT)
+            return 3
+        m, layer = screen_shape
+        seed = benchmark_seeds[screen_shape]
+        orders = balanced_arm_orders(required_screen_arms, args.screen_repetitions, seed)
+        raw_samples = {name: [] for name in required_screen_arms}
+        CURRENT_RESULT["screen_replay_correctness"] = {
+            "passed": True, "checked": 0, "failures": []}
+        for repetition, order in enumerate(orders):
+            fresh = reference.generate_input(
+                m, layer,
+                seed=seed * 1_000_003 + repetition * 97 + 20261102,
+                dist="normal", device="cuda")
+            for name in required_screen_arms:
+                graph_inputs[(name, m, layer)]["x"].copy_(fresh["x"])
+            for name in order:
+                key = (name, m, layer)
+                elapsed_us = event_time_us(graphs[key], flush, sink)
+                raw_samples[name].append(elapsed_us)
+                try:
+                    passed, detail = reference.check_implementation(
+                        graph_inputs[key], graph_outputs[key], weights)
+                except Exception as exc:
+                    passed, detail = False, f"{type(exc).__name__}: {exc}"
+                gate = record_replay_correctness(
+                    CURRENT_RESULT["screen_replay_correctness"], passed,
+                    name, m, layer, repetition, detail)
+                if not passed:
+                    write_json(output, CURRENT_RESULT)
+                    raise RuntimeError(f"screen graph replay correctness failed: {gate['failures'][-1]}")
+            CURRENT_RESULT["screen_raw_samples_us"] = raw_samples
+            write_json(output, CURRENT_RESULT)
+            print(f"screen replay {repetition + 1}/{len(orders)} m={m} {layer}: "
+                  + " ".join(f"{name}={raw_samples[name][-1]:.3f}us" for name in order),
+                  flush=True)
+
+        candidate_speedup = paired_ratio_summary(
+            raw_samples["incumbent"], raw_samples["candidate"], seed + 11)
+        candidate_vs_aa = paired_ratio_summary(
+            raw_samples["aa_control"], raw_samples["candidate"], seed + 23)
+        speed_interval = candidate_speedup["bootstrap_95"]
+        aa_interval = candidate_vs_aa["bootstrap_95"]
+        aa_passed = confidence_interval_within_bounds(aa_interval, 0.995, 1.005)
+        decision = classify_target_screen(speed_interval, aa_interval)
+        CURRENT_RESULT["screen_gate"] = {
+            "passed": decision["passed"],
+            "a_a_noise_gate": {
+                "ratio_candidate_over_aa": candidate_vs_aa["median_ratio"],
+                "bootstrap_95": aa_interval,
+                "required_interval": {"low": 0.995, "high": 1.005},
+                "passed": aa_passed,
+            },
+            "candidate_over_incumbent_speedup": {
+                "ratio": candidate_speedup["median_ratio"],
+                "bootstrap_95": speed_interval,
+            },
+            "candidate_over_incumbent_latency": {
+                "ratio": 1.0 / candidate_speedup["median_ratio"],
+                "bootstrap_95": decision["candidate_latency_interval"],
+            },
+            "decision": decision["decision"],
+            "interpretation": "target-shape diagnostic only; not an OKC score or promotion result",
+        }
+        CURRENT_RESULT["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        CURRENT_RESULT["elapsed_seconds"] = time.monotonic() - start
+        write_json(output, CURRENT_RESULT)
+        print("target_screen_summary:", json.dumps(CURRENT_RESULT["screen_gate"], sort_keys=True),
+              flush=True)
+        return 0
+
     overhead_reference_path = ROOT / "profiles/daytona_overhead_reference.json"
     overhead_reference = json.loads(overhead_reference_path.read_text(encoding="utf-8"))
     overhead_by_shape = {
@@ -944,13 +1056,11 @@ def main():
                             graph_inputs[key], graph_outputs[key], weights)
                     except Exception as exc:
                         passed, detail = False, f"{type(exc).__name__}: {exc}"
-                    gate = CURRENT_RESULT["replay_correctness"]
-                    gate["checked"] += 1
+                    gate = record_replay_correctness(
+                        CURRENT_RESULT["replay_correctness"], passed,
+                        name, m, layer, repetition, detail)
                     if not passed:
-                        failure = {"arm": name, "m": m, "layer": layer,
-                                   "repetition": repetition, "detail": str(detail)}
-                        gate["passed"] = False
-                        gate["failures"].append(failure)
+                        failure = gate["failures"][-1]
                         write_json(output, CURRENT_RESULT)
                         raise RuntimeError(f"captured replay correctness failed: {failure}")
                 base_us = timings["sglang_contract"]

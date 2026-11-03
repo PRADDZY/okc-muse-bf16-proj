@@ -55,6 +55,9 @@ REMOTE_JSON = f"{REMOTE_DIR}/daytona_full_benchmark.json"
 REMOTE_LOG = f"{REMOTE_DIR}/daytona_full_benchmark.log"
 REMOTE_EXIT = f"{REMOTE_DIR}/daytona_full_benchmark.exit"
 REMOTE_NCU = f"{REMOTE_DIR}/daytona_ncu.ncu-rep"
+REMOTE_NCU_LOG = f"{REMOTE_DIR}/daytona_ncu.log"
+REMOTE_NCU_READY = f"{REMOTE_DIR}/daytona_ncu.ready"
+REMOTE_NCU_TRIGGER = f"{REMOTE_DIR}/daytona_ncu.trigger"
 
 
 def require_env(name: str) -> str:
@@ -104,6 +107,10 @@ def main() -> int:
     parser.add_argument("--incumbent", default="submission.keell0renz_standalone.py")
     parser.add_argument("--require-ag-plan", default=None, help="require layer:m:mode AG plan and observed call")
     parser.add_argument("--candidate", default="submission.pilot_shared.py")
+    parser.add_argument("--screen-case", default=None,
+                        help="paired one-shape regression screen, formatted layer:m (requires --aa-control)")
+    parser.add_argument("--screen-repetitions", type=int, default=20,
+                        help="balanced graph replays for --screen-case")
     parser.add_argument("--baseline-contract", default="baseline.py", help="baseline source; alternatives are diagnostic only")
     parser.add_argument("--image", default=None,
                         help="Daytona image; defaults to the OKC image, or the pinned compatible SGLang release for --ans-probe")
@@ -139,11 +146,9 @@ def main() -> int:
                         help="profile selected candidate cases with Nsight Compute")
     parser.add_argument("--ans-probe", action="store_true",
                         help="run the deterministic unpooler M=256 probe under Compute Sanitizer synccheck")
-    parser.add_argument("--profile-case", choices=(
-        "qkv1", "o1", "pooler1", "unpooler1", "qkv8", "o8", "pooler8", "unpooler8",
-        "qkv16", "o16", "pooler16", "unpooler16", "router16",
-        "qkv32", "o32", "pooler32", "unpooler32", "router32",
-        "pooler128", "pooler256", "unpooler256", "qkv256"),
+    parser.add_argument("--profile-case", choices=tuple(
+        f"{layer}{m}" for m in (1, 16, 32, 8, 128, 256)
+        for layer in ("qkv", "o", "pooler", "unpooler", "router")),
                         action="append", default=None)
     args = parser.parse_args()
     if args.require_ag_plan and not re.fullmatch(r"[a-z_]+:[0-9]+:(?:tn|nn|rownn)", args.require_ag_plan):
@@ -154,6 +159,14 @@ def main() -> int:
         parser.error("--independent-candidate requires --aa-control and cannot use --freeze-to-incumbent")
     if args.independent_candidate and args.independent_composite:
         parser.error("choose only one independent candidate mode")
+    if args.screen_case:
+        if not re.fullmatch(r"(?:qkv_gate|o|pooler|unpooler|router):(1|8|16|32|128|256)",
+                            args.screen_case):
+            parser.error("--screen-case must be a scored layer:m case such as pooler:128")
+        if not args.aa_control or args.screen_repetitions < 6:
+            parser.error("--screen-case requires --aa-control and at least six repetitions")
+        if args.profile_ncu or args.probe_ncu or args.ans_probe or args.control:
+            parser.error("--screen-case cannot be combined with diagnostic or extra control modes")
     if args.image is None:
         args.image = ANS_PROBE_IMAGE if args.ans_probe else IMAGE
     try:
@@ -294,17 +307,35 @@ def main() -> int:
             )
             print("bundle_uploaded; probing Nsight Compute availability", flush=True)
         elif args.profile_ncu:
-            profile_cases = args.profile_case or ["pooler128", "pooler256", "unpooler256", "qkv256"]
+            profile_cases = args.profile_case or [
+                "pooler128", "qkv128", "unpooler128", "pooler1", "pooler8"]
             profile_args = " ".join(f"--case {case}" for case in profile_cases)
             command = (
-                f"bash -lc 'ncu --profile-from-start off --section SpeedOfLight "
-                f"--section ComputeWorkloadAnalysis --section LaunchStats --section Occupancy "
-                f"--section MemoryWorkloadAnalysis --csv -o {REMOTE_NCU} "
+                f"bash -lc 'set +e; "
                 f"python -u {REMOTE_DIR}/tools/daytona_ncu_cases.py --candidate {args.candidate} {profile_args} "
-                f"> {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
-                f"</dev/null >/dev/null 2>&1 & echo ncu_pid:$!"
+                f"--ready-file {REMOTE_NCU_READY} --trigger-file {REMOTE_NCU_TRIGGER} "
+                f"> {REMOTE_LOG} 2>&1 & target_pid=$!; "
+                f"for i in $(seq 1 240); do test -f {REMOTE_NCU_READY} && break; "
+                f"kill -0 $target_pid 2>/dev/null || break; sleep 1; done; "
+                f"if ! test -f {REMOTE_NCU_READY}; then wait $target_pid; status=$?; "
+                f"echo target_prepare_failed:$status; echo $status > {REMOTE_EXIT}; exit $status; fi; "
+                f"ncu --mode attach --process-id $target_pid --profile-from-start off "
+                f"--graph-profiling node --section SpeedOfLight "
+                f"--section ComputeWorkloadAnalysis --section LaunchStats --section Occupancy "
+                f"--section MemoryWorkloadAnalysis --section SchedulerStats "
+                f"--section WarpStateStats --section SourceCounters --csv -o {REMOTE_NCU} "
+                f"> {REMOTE_NCU_LOG} 2>&1 & ncu_pid=$!; attached=0; "
+                f"for i in $(seq 1 120); do grep -q Connected {REMOTE_NCU_LOG} && attached=1 && break; "
+                f"kill -0 $ncu_pid 2>/dev/null || break; sleep 0.25; done; "
+                f"if test $attached -ne 1; then cat {REMOTE_NCU_LOG}; kill $target_pid $ncu_pid 2>/dev/null; "
+                f"wait $target_pid 2>/dev/null; echo 70 > {REMOTE_EXIT}; exit 70; fi; "
+                f"touch {REMOTE_NCU_TRIGGER}; wait $ncu_pid; ncu_status=$?; "
+                f"wait $target_pid; target_status=$?; cat {REMOTE_NCU_LOG} >> {REMOTE_LOG}; "
+                f"if test $ncu_status -ne 0; then status=$ncu_status; else status=$target_status; fi; "
+                f"echo $status > {REMOTE_EXIT}; exit $status' "
+                f"</dev/null >/dev/null 2>&1 & echo ncu_attach_pid:$!"
             )
-            print("bundle_uploaded; starting correctness-gated Nsight Compute cases", flush=True)
+            print("bundle_uploaded; preparing routes, then attaching NCU after correctness and graph capture", flush=True)
         else:
             print("bundle_uploaded; starting full correctness-gated 30-shape CUDA-graph benchmark", flush=True)
             command = (
@@ -325,6 +356,8 @@ def main() -> int:
             f"{'--require-pooler128-gq ' if args.require_pooler128_gq else ''}"
             f"{'--require-qkv128-gqx ' if args.require_qkv128_gqx else ''}"
             f"{'--require-unpooler256-ans ' if args.require_unpooler256_ans else ''}"
+            f"{('--screen-case ' + args.screen_case + ' ') if args.screen_case else ''}"
+            f"{('--screen-repetitions ' + str(args.screen_repetitions) + ' ') if args.screen_case else ''}"
             f"--output {REMOTE_JSON} > {REMOTE_LOG} 2>&1; echo $? > {REMOTE_EXIT}' "
             f"</dev/null >/dev/null 2>&1 & echo benchmark_pid:$!"
             )
@@ -369,6 +402,13 @@ def main() -> int:
             if args.probe_ncu or args.profile_ncu:
                 probe = {"ncu_probe": True} if args.probe_ncu else {"ncu_profile": True}
                 if args.profile_ncu:
+                    probe.update({
+                        "candidate_source": args.candidate,
+                        "profile_cases": args.profile_case or [
+                            "pooler128", "qkv128", "unpooler128", "pooler1", "pooler8"],
+                        "attach_mode": "post_prepare_correctness_and_cuda_graph_capture",
+                        "graph_profiling": "node",
+                    })
                     try:
                         profile_data = sandbox.fs.download_file(REMOTE_NCU, 120)
                         if profile_data:
@@ -377,6 +417,12 @@ def main() -> int:
                             probe["ncu_report"] = str(profile_path)
                     except Exception as exc:
                         failure = failure or f"NCU report download failed: {type(exc).__name__}: {exc}"
+                    try:
+                        ncu_log = sandbox.fs.download_file(REMOTE_NCU_LOG, 120).decode(
+                            "utf-8", errors="replace")
+                        benchmark_logs += "\n--- Nsight Compute attach log ---\n" + ncu_log
+                    except Exception:
+                        pass
                 result_path.write_text(json.dumps(probe, indent=2) + "\n", encoding="utf-8")
                 benchmark_result = probe
             else:

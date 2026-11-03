@@ -6,7 +6,9 @@ import unittest
 
 from tools.daytona_benchmark_helpers import (
     ag_plan_activation_gate,
+    balanced_arm_orders,
     classify_raw_comparison,
+    classify_target_screen,
     compare_effective_manifests,
     compare_manifest_arms,
     confidence_interval_within_bounds,
@@ -19,6 +21,8 @@ from tools.daytona_benchmark_helpers import (
     module_route_selector_snapshot,
     primitive_call_arguments,
     project_overhead_samples,
+    paired_ratio_summary,
+    record_replay_correctness,
     required_enabled_arm,
     required_enabled_arms,
     rs128_activation_gate,
@@ -566,6 +570,69 @@ class DaytonaBenchmarkHelperTests(unittest.TestCase):
             {"low_95": 0.9949, "high_95": 1.001}, 0.995, 1.005))
         self.assertFalse(confidence_interval_within_bounds(
             {"low_95": 0.999, "high_95": 1.0051}, 0.995, 1.005))
+
+    def test_target_screen_orders_balance_each_arm_across_positions(self):
+        arms = ["incumbent", "candidate", "aa_control"]
+        orders = balanced_arm_orders(arms, 20, seed=1234)
+        self.assertEqual(orders, balanced_arm_orders(arms, 20, seed=1234))
+        self.assertEqual(len(orders), 20)
+        counts = {arm: [0, 0, 0] for arm in arms}
+        for order in orders:
+            self.assertEqual(set(order), set(arms))
+            for position, arm in enumerate(order):
+                counts[arm][position] += 1
+        for position_counts in counts.values():
+            self.assertLessEqual(max(position_counts) - min(position_counts), 1)
+
+    def test_paired_target_screen_rejects_clear_slow_candidate(self):
+        summary = paired_ratio_summary(
+            [10.0] * 20, [11.0] * 20, seed=5, resamples=200)
+        self.assertAlmostEqual(summary["median_ratio"], 10.0 / 11.0)
+        decision = classify_target_screen(
+            summary["bootstrap_95"], {"low_95": 0.999, "high_95": 1.001})
+        self.assertEqual(decision["decision"], "reject_candidate_latency_over_1_05x")
+        self.assertFalse(decision["passed"])
+
+    def test_target_screen_advances_tiny_repeatable_gain_and_blocks_biased_aa(self):
+        clean = classify_target_screen(
+            {"low_95": 1.001, "high_95": 1.004},
+            {"low_95": 0.999, "high_95": 1.001})
+        self.assertTrue(clean["passed"])
+        self.assertEqual(clean["decision"], "advance_to_full_30_shape_gate")
+        noisy = classify_target_screen(
+            {"low_95": 1.01, "high_95": 1.02},
+            {"low_95": 0.992, "high_95": 0.999})
+        self.assertFalse(noisy["passed"])
+        self.assertEqual(noisy["decision"], "inconclusive_a_a_noise_gate_failed")
+
+    def test_captured_graph_wrong_output_is_recorded_as_a_failure(self):
+        gate = {"passed": True, "checked": 0, "failures": []}
+        record_replay_correctness(
+            gate, False, "candidate", 128, "pooler", 7, "max error exceeded")
+        self.assertFalse(gate["passed"])
+        self.assertEqual(gate["checked"], 1)
+        self.assertEqual(gate["failures"], [{
+            "arm": "candidate", "m": 128, "layer": "pooler",
+            "repetition": 7, "detail": "max error exceeded",
+        }])
+
+    def test_target_screen_rejects_route_mismatch(self):
+        left = effective_manifest(
+            {"file": "incumbent.py", "sha256": "same"},
+            {"name": "kernel_fn", "sha256": "wrapper"},
+            {"per_shape_dispatch": {"scored:128:pooler:normal": [{"function": "rq_run"}]}},
+            {}, {},
+        )
+        right = effective_manifest(
+            {"file": "candidate.py", "sha256": "different"},
+            {"name": "kernel_fn", "sha256": "wrapper"},
+            {"per_shape_dispatch": {"scored:128:pooler:normal": [{"function": "fallback_run"}]}},
+            {}, {},
+        )
+        comparison = compare_effective_manifests(left, right)
+        self.assertFalse(comparison["equal"])
+        self.assertTrue(any("per_shape_dispatch" in item["path"]
+                            for item in comparison["differences"]))
 
 
 if __name__ == "__main__":

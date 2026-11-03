@@ -1340,7 +1340,19 @@ def confidence_interval_within_bounds(interval, lower, upper):
     )
 
 
-def unchanged_rq128_gate(incumbent, candidate, required=False, manifest=None):
+def rq_variant_names(module):
+    """Resolve the ordered compiled RQ variants from the backend's closure."""
+    try:
+        prepare = module._K["chenwainuo"]["prepare"]
+        prepare_vars = dict(zip(prepare.__code__.co_freevars, (c.cell_contents for c in prepare.__closure__)))
+        bake = prepare_vars["_rqbake"]
+        bake_vars = dict(zip(bake.__code__.co_freevars, (c.cell_contents for c in bake.__closure__)))
+        return list(bake_vars["RQPROD"])
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
+
+
+def unchanged_rq128_gate(incumbent, candidate, required=False, manifest=None, incumbent_names=None, candidate_names=None):
     """Check stable RQ selections without copying device-owned plan state."""
     if not required:
         return {"required": False, "passed": True, "failures": []}
@@ -1353,8 +1365,17 @@ def unchanged_rq128_gate(incumbent, candidate, required=False, manifest=None):
         a, b = left.get(key), right.get(key)
         if not isinstance(a, dict) or not isinstance(b, dict):
             failures.append(f"{key}: missing prepared route")
-        elif any(a.get(k) != b.get(k) for k in ("i", "KS", "n")):
-            failures.append(f"{key}: prepared route differs")
+        else:
+            try:
+                ai, bi = a["i"], b["i"]
+                if not isinstance(ai, int) or not isinstance(bi, int) or ai < 0 or bi < 0:
+                    raise ValueError("invalid variant index")
+                variants = (incumbent_names[ai], candidate_names[bi])
+            except (TypeError, IndexError, KeyError, ValueError):
+                failures.append(f"{key}: cannot resolve variant identity")
+                continue
+            if variants[0] != variants[1] or any(a.get(k) != b.get(k) for k in ("KS", "n")):
+                failures.append(f"{key}: prepared route differs")
     traces = (manifest or {}).get("effective", {}).get("per_shape_dispatch", {})
     for layer, m in keys:
         calls = traces.get(f"scored:{m}:{layer}:normal", [])

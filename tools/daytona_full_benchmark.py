@@ -25,6 +25,7 @@ import reference
 from tools.daytona_benchmark_helpers import (
     ag_plan_activation_gate,
     unchanged_rq128_gate,
+    rq_variant_names,
     classify_raw_comparison,
     compare_manifest_arms,
     dispatch_state_snapshot,
@@ -785,7 +786,7 @@ def main():
         candidate_manifest, required=bool(args.require_qkv128_gqx))
     CURRENT_RESULT["unpooler256_ans_activation_gate"] = unpooler256_ans_activation_gate(
         candidate_manifest, required=bool(args.require_unpooler256_ans))
-    CURRENT_RESULT["unchanged_rq128_gate"] = unchanged_rq128_gate(arm_states.get("incumbent"), arm_states.get("candidate"), args.require_unchanged_rq128, candidate_manifest)
+    CURRENT_RESULT["unchanged_rq128_gate"] = unchanged_rq128_gate(arm_states.get("incumbent"), arm_states.get("candidate"), args.require_unchanged_rq128, candidate_manifest, rq_variant_names(arms.get("incumbent")), rq_variant_names(arms.get("candidate")))
     timing_gate_failures = list(manifest_gate_failures)
     if not CURRENT_RESULT["unchanged_rq128_gate"]["passed"]:
         timing_gate_failures.append("unchanged_rq128_gate_failed")

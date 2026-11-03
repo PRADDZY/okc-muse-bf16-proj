@@ -514,3 +514,10 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 
 ## Iteration 56 setup: streamed pooler M1, eight rows / 256 threads
 - `submission.pooler1_stream8x256_forced.py` tests twice the output-row reuse of iteration 55 with identical streaming and correction, and forces the intended cgemv dispatch. Initial 4-row variants lost 4.89%-5.95% at the target cell. Full H200 gates and alternate-stack same-session comparison apply; no OKC quota.
+
+
+## Iteration 57: O M=32 TMA descriptor GEMM (rejected)
+- Candidate `submission.o32_tma.py` independently implements weight-first BF16 GEMM with TMA descriptors, 64x32x128 tiles, four warps and five stages. It differs from iteration 26's regular loads and four stages.
+- First run `profiles/daytona_full_20261103T061915Z.json` passed 39/39 correctness for each arm but was not timed: a wrapper produced extra route trace frames, causing dispatch gate rejection.
+- Second run `profiles/daytona_full_20261103T062351Z.json` used the alternate SGLang image and F.linear diagnostic baseline. All arms passed 39/39, route attestation, timing and A/A gates; candidate O M=32 10.27858 us versus incumbent 10.18181 us, 0.95% slower. Raw paired aggregate 0.9991083 (-0.08917%), 95% CI [0.9982083, 1.0002459], inconclusive. Reject target route; no replication because target regressed. Official 1.584574834x, delta 0%, no OKC quota.
+- Earlier iteration 56 `profiles/daytona_full_20261103T055120Z.json`: streamed pooler 8x256, 18.5501 vs 18.0207 us, aggregate 0.99877656 (-0.12234%), CI [0.99780457, 0.99973746]; reject.

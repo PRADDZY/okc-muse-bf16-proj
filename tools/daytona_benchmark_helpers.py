@@ -328,6 +328,12 @@ def compare_effective_manifests(left, right, allow_declared_treatments=False):
             return f"{shape}:128" in route_keys
         if isinstance(declared_dispatch_treatments, Mapping):
             treatment_keys = set(declared_dispatch_treatments)
+            if treatment_keys == {"o:32"} and declared_dispatch_treatments["o:32"] == {"kind": "o32_tma"}:
+                if path in ("effective.dispatch_state.dispatch_treatments", "effective.declared_treatments.dispatch_treatments") or path.startswith("effective.dispatch_state.dispatch_treatments.") or path.startswith("effective.declared_treatments.dispatch_treatments."):
+                    return True
+                if path == "effective.per_shape_dispatch.scored:32:o:normal":
+                    treatment_trace = difference.get(declared_dispatch_side) or []
+                    return any(call.get("function") == "_o32_run" for call in treatment_trace)
             portfolio_keys = {
                 key for key, treatment in declared_dispatch_treatments.items()
                 if isinstance(key, str) and isinstance(treatment, Mapping)

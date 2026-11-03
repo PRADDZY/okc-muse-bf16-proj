@@ -1,0 +1,616 @@
+flashinfer install:
+Requirement already satisfied: flashinfer-python in /usr/local/lib/python3.12/dist-packages (0.6.12)
+Collecting flashinfer-python
+  Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl.metadata (13 kB)
+Collecting apache-tvm-ffi<0.2,>=0.1.11 (from flashinfer-python)
+  Downloading apache_tvm_ffi-0.1.15.post2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Requirement already satisfied: click in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (8.4.2)
+Requirement already satisfied: cuda-python>=12.0 in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (13.2.0)
+Collecting cuda-tile>=1.4.0 (from flashinfer-python)
+  Downloading cuda_tile-1.7.0-cp312-cp312-manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: einops in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (0.8.2)
+Collecting nccl-extensions>=0.1.0 (from flashinfer-python)
+  Downloading nccl_extensions-0.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (4.8 kB)
+Collecting nccl4py>=0.4.1 (from flashinfer-python)
+  Downloading nccl4py-0.6.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+Requirement already satisfied: ninja in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (1.13.0)
+Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.3.5)
+Collecting nvidia-cudnn-frontend>=1.31.0 (from flashinfer-python)
+  Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting nvidia-cutlass-dsl>=4.6.2a0 (from flashinfer-python)
+  Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl.metadata (3.1 kB)
+Requirement already satisfied: nvidia-ml-py in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (13.610.43)
+Requirement already satisfied: packaging>=24.2 in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (26.2)
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.34.2)
+Requirement already satisfied: tabulate in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (0.10.0)
+Requirement already satisfied: torch in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (2.11.0+cu130)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from flashinfer-python) (4.68.3)
+Requirement already satisfied: typing-extensions>=4.13 in /usr/local/lib/python3.12/dist-packages (from apache-tvm-ffi<0.2,>=0.1.11->flashinfer-python) (4.15.0)
+Requirement already satisfied: cuda-bindings~=13.2.0 in /usr/local/lib/python3.12/dist-packages (from cuda-python>=12.0->flashinfer-python) (13.2.0)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.12/dist-packages (from cuda-python>=12.0->flashinfer-python) (1.5.5)
+Requirement already satisfied: cuda-core~=1.0 in /usr/local/lib/python3.12/dist-packages (from nccl-extensions>=0.1.0->flashinfer-python) (1.0.1)
+Collecting nvidia-cutlass-dsl-libs-base==4.8.1 (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu12==4.8.1 (from nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: protobuf>=4.21.12 in /usr/local/lib/python3.12/dist-packages (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python) (6.33.6)
+Collecting nvidia-cutlass-dsl-libs-core==4.8.1 (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.6.2a0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu13==4.8.1 (from nvidia-cutlass-dsl[cu13]>=4.8.0; sys_platform != "win32" or platform_machine != "ARM64"->nvidia-cudnn-frontend>=1.31.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (3.18)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (2.7.0)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.12/dist-packages (from requests->flashinfer-python) (2026.6.17)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.29.4)
+Requirement already satisfied: setuptools<82 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (2026.4.0)
+Requirement already satisfied: cuda-toolkit==13.0.2 in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.2)
+Requirement already satisfied: nvidia-cudnn-cu13==9.19.0.56 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (9.19.0.56)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.0 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (0.8.0)
+Requirement already satisfied: nvidia-nccl-cu13==2.28.9 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (2.28.9)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.4.5)
+Requirement already satisfied: triton==3.6.0 in /usr/local/lib/python3.12/dist-packages (from torch->flashinfer-python) (3.6.0)
+Requirement already satisfied: nvidia-cublas==13.1.0.3.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.1.0.3)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.0.0.61)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (12.6.3.3)
+Requirement already satisfied: nvidia-nvjitlink==13.0.88.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.88)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.88)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.12/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch->flashinfer-python) (13.0.85)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy>=1.13.3->torch->flashinfer-python) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->torch->flashinfer-python) (3.0.3)
+Downloading flashinfer_python-0.7.2.post1-py3-none-any.whl (62.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 MB 337.1 MB/s  0:00:00
+Downloading apache_tvm_ffi-0.1.15.post2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 301.4 MB/s  0:00:00
+Downloading cuda_tile-1.7.0-cp312-cp312-manylinux2014_x86_64.whl (426 kB)
+Downloading nccl_extensions-0.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (22.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.6/22.6 MB 334.2 MB/s  0:00:00
+Downloading nccl4py-0.6.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 367.9 MB/s  0:00:00
+Downloading nvidia_cudnn_frontend-1.32.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 269.7 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl (10 kB)
+Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 352.9 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 248.2 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (91.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 347.5 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp312-cp312-manylinux_2_28_x86_64.whl (92.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 330.8 MB/s  0:00:00
+Installing collected packages: cuda-tile, apache-tvm-ffi, nvidia-cutlass-dsl-libs-core, nccl4py, nvidia-cutlass-dsl-libs-base, nccl-extensions, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, nvidia-cutlass-dsl, nvidia-cudnn-frontend, flashinfer-python
+  Attempting uninstall: cuda-tile
+    Found existing installation: cuda-tile 1.3.0
+    Uninstalling cuda-tile-1.3.0:
+      Successfully uninstalled cuda-tile-1.3.0
+  Attempting uninstall: apache-tvm-ffi
+    Found existing installation: apache-tvm-ffi 0.1.9
+    Uninstalling apache-tvm-ffi-0.1.9:
+      Successfully uninstalled apache-tvm-ffi-0.1.9
+  Attempting uninstall: nvidia-cutlass-dsl-libs-base
+    Found existing installation: nvidia-cutlass-dsl-libs-base 4.5.2
+    Uninstalling nvidia-cutlass-dsl-libs-base-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-libs-base-4.5.2
+  Attempting uninstall: nvidia-cutlass-dsl-libs-cu13
+    Found existing installation: nvidia-cutlass-dsl-libs-cu13 4.5.2
+    Uninstalling nvidia-cutlass-dsl-libs-cu13-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-libs-cu13-4.5.2
+  Attempting uninstall: nvidia-cutlass-dsl
+    Found existing installation: nvidia-cutlass-dsl 4.5.2
+    Uninstalling nvidia-cutlass-dsl-4.5.2:
+      Successfully uninstalled nvidia-cutlass-dsl-4.5.2
+  Attempting uninstall: nvidia-cudnn-frontend
+    Found existing installation: nvidia-cudnn-frontend 1.25.0
+    Uninstalling nvidia-cudnn-frontend-1.25.0:
+      Successfully uninstalled nvidia-cudnn-frontend-1.25.0
+  Attempting uninstall: flashinfer-python
+    Found existing installation: flashinfer-python 0.6.12
+    Uninstalling flashinfer-python-0.6.12:
+      Successfully uninstalled flashinfer-python-0.6.12
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+sglang 0.5.14 requires apache-tvm-ffi==0.1.9, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+sglang 0.5.14 requires flashinfer_python[cu13]==0.6.12, but you have flashinfer-python 0.7.2.post1 which is incompatible.
+sglang 0.5.14 requires nvidia-cutlass-dsl[cu13]==4.5.2, but you have nvidia-cutlass-dsl 4.8.1 which is incompatible.
+sgl-deep-gemm 0.1.3 requires apache-tvm-ffi==0.1.9, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+tokenspeed-mla 0.1.7 requires apache-tvm-ffi<=0.1.11,>=0.1.5, but you have apache-tvm-ffi 0.1.15.post2 which is incompatible.
+Successfully installed apache-tvm-ffi-0.1.15.post2 cuda-tile-1.7.0 flashinfer-python-0.7.2.post1 nccl-extensions-0.1.0 nccl4py-0.6.0 nvidia-cudnn-frontend-1.32.1 nvidia-cutlass-dsl-4.8.1 nvidia-cutlass-dsl-libs-base-4.8.1 nvidia-cutlass-dsl-libs-core-4.8.1 nvidia-cutlass-dsl-libs-cu12-4.8.1 nvidia-cutlass-dsl-libs-cu13-4.8.1
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+{"python": "3.12.3", "torch": "2.11.0+cu130", "torch_cuda": "13.0", "gpu": "NVIDIA H200", "capability": [9, 0], "l2_flush_bytes": 1073741824, "source_hashes": {"submission": "12dca23f6ba700e199f8d6d75935559138aabcd7f8a4fcc7d4f83f1b8fd41523", "candidate": "06f81d40b82f6e495663d6957e5768e0dd0e5570e84d87517c0b310578ef5a69", "baseline_contract": "693797c73bc8151e509624a86cee9f7e69a5c52755e1fef17fd8b5a72bde876b", "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506", "benchmark_cases": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd", "benchmark_helpers": "c34282bfc45c9bacdb439e82faabda2bd76e24a1a486faed676bb6f0dcb657e6", "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36", "benchmark_harness": "7df0b6ad4f6f1a1f55b19ac4687c01b6e29fe24bccdca34eedae1638898eb454", "aa_control": "06f81d40b82f6e495663d6957e5768e0dd0e5570e84d87517c0b310578ef5a69"}}
+weights_ready_seconds=0.34
+prepare_start incumbent
+RT12 off: RT12 disabled
+PREP rq thread started at 3s
+PREP rq32 thread started at 3s
+BUILD pw57_flush 32.4s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   23.20 us   0.27 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    7.71 us   0.82 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   22.72 us   0.74 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB   10.30 us   1.63 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 4.86 us two_node 5.79 us overhead 3.94 us
+PREP flush+fixed done at 37s
+lt qkv_gate m128 heur 20864.00 best 0:66.80.1.0.0.0.35.0.5 19136.00 (585 tried, 2.5s)
+lt pooler m128 heur 29152.00 best 3:66.15.1.0.0.4.35.0.5 23136.00 (1002 tried, 5.5s)
+lt unpooler m128 heur 22752.00 best 3:66.18.1.0.0.7.35.0.5 22368.00 (699 tried, 7.5s)
+gv qkv_gate m8 v12 12832.00 best 1.1.1.2.16.8.1.1.2.1 6369.47 (ref 1.1.1.2.16.8.1.1.2.1 6369.47)
+  v12:12832.00 1.1.1.2.16.8.1.1.2.1:6369.47 1.1.2.1.8.16.1.1.0.1:9296.29 1.1.1.1.16.8.1.1.2.8193:7930.93 1.1.2.1.4.16.2.1.0.0:10786.28 1.1.2.1.4.16.2.1.0.1:10061.22 1.1.2.1.4.8.4.1.0.1:13804.22
+gv qkv_gate m32 v12 13376.00 best 1.4.1.1.4.16.2.1.2.1 12204.38 (ref v12 13376.00)
+  v12:13376.00 1.4.2.1.8.16.1.1.2.0:13669.28 1.4.2.1.8.16.1.1.2.1:13405.75 1.4.2.1.4.16.2.1.2.0:13154.10 1.4.2.1.4.16.2.1.2.1:12971.02 1.4.2.2.4.16.2.1.2.1:15399.34 1.4.1.1.4.8.4.1.2.0:18978.38 1.4.1.1.4.8.4.1.2.1:17318.54 1.4.2.1.4.8.4.1.2.1:18844.70 1.4.1.1.4.16.2.1.2.1:12204.38
+gv o m8 v12 5408.00 best 1.1.2.1.8.2.1.1.0.1 3196.32 (ref 1.1.2.1.8.2.1.1.0.1 3196.32)
+  v12:5408.00 1.1.2.1.8.2.1.1.0.1:3196.32 1.1.2.1.8.2.1.1.0.0:4627.48 1.1.2.2.4.4.1.1.0.1:5203.24 1.1.2.1.4.4.1.1.0.1:4995.02
+gv o m16 v12 5280.00 best 1.2.2.1.8.2.1.1.0.1 3597.72 (ref 1.2.2.1.8.2.1.1.0.1 3597.72)
+  v12:5280.00 1.2.2.1.8.2.1.1.0.1:3597.72 1.2.2.1.8.2.1.1.0.0:4928.98 1.2.2.1.8.2.1.1.2.1:6868.21 1.2.2.2.4.4.1.1.0.1:4784.65 1.2.2.2.4.4.1.1.2.1:5105.76 1.2.1.1.4.4.1.1.2.1:4772.39
+gv pooler m8 v12 19136.00 best 1.1.1.2.16.8.1.1.0.3 11360.28 (ref 1.1.1.2.16.8.1.1.0.3 11360.28)
+  v12:19136.00 1.1.1.2.16.8.1.1.0.3:11360.28 1.1.2.2.8.16.1.1.0.1:12673.96 1.1.2.2.8.16.1.1.0.0:12980.38 1.1.2.1.8.16.1.1.0.1:12900.73
+gv pooler m16 v12 19296.00 best 1.2.2.2.8.16.1.1.0.1 11986.01 (ref 1.2.2.2.8.16.1.1.0.1 11986.01)
+  v12:19296.00 1.2.2.2.8.16.1.1.0.1:11986.01 1.2.2.2.8.16.1.1.0.0:12672.59 1.2.2.1.8.16.1.1.2.1:13833.17 1.2.2.1.8.16.1.1.0.1:16516.77
+gv unpooler m8 v12 6144.00 best 1.1.2.1.16.4.1.1.0.1 1835.38 (ref 1.1.2.1.16.4.1.1.0.1 1835.38)
+  v12:6144.00 1.1.2.1.16.4.1.1.0.1:1835.38 1.1.2.1.16.4.1.1.0.0:3517.34 1.1.2.1.8.2.4.1.0.1:4781.53 1.1.2.1.8.4.2.1.0.1:5352.59 1.1.2.1.16.4.1.1.2.1:2600.36
+PREP r6 done in 59s
+PREP rq thread ready at 38s (bake starts at 59s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.30 at 59s
+BAKE pooler m=128 rq:d2s5hze 22.06 (ratio 1.0719 vs r6 23.30) at 59s
+BAKE pooler m=128 rq:d2s5hzwP 20.01 (ratio 1.0941 vs rq:d2s5hze 22.06) at 59s
+BAKE pooler m=128 rq:s4s5hzw 20.65 (ratio 1.0690 vs rq:d2s5hze 22.06) at 59s
+BAKE pooler m=128 rq:s4s5hzeEH 22.16 (ratio 0.9803 vs rq:d2s5hze 22.06) at 59s
+BAKE pooler m=128 rq:d2s6hze 22.69 (ratio 0.9632 vs rq:d2s5hze 22.06) at 59s
+PICK pooler m=128 rq:d2s5hzwP 20.16 (ref rq:d2s5hze 22.06)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0941)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 19.10 at 59s
+BAKE qkv_gate m=128 rq:d2s5hze 14.94 (ratio 1.2957 vs r6 19.10) at 59s
+BAKE qkv_gate m=128 rq:d2s5hzwP 15.53 (ratio 1.0425 vs rq:d2s5hze 14.94) at 59s
+BAKE qkv_gate m=128 rq:s4s5hzw 16.17 (ratio 1.0070 vs rq:d2s5hze 14.94) at 59s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 16.33 (ratio 0.9997 vs rq:d2s5hze 14.94) at 59s
+BAKE qkv_gate m=128 rq:d2s6hze 16.62 (ratio 0.9706 vs rq:d2s5hze 14.94) at 59s
+PICK qkv_gate m=128 rq:d2s5hzwP 14.33 (ref rq:d2s5hze 14.94)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0425)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 22.24 at 59s
+BAKE unpooler m=128 rq:d2s5hze 21.19 (ratio 1.0890 vs r6 22.24) at 59s
+BAKE unpooler m=128 rq:d2s5hzwP 20.69 (ratio 1.0284 vs rq:d2s5hze 21.19) at 59s
+BAKE unpooler m=128 rq:s4s5hzw 21.20 (ratio 1.0038 vs rq:d2s5hze 21.19) at 59s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.13 (ratio 1.0130 vs rq:d2s5hze 21.19) at 59s
+BAKE unpooler m=128 rq:s4s5hze 21.44 (ratio 0.9971 vs rq:d2s5hze 21.19) at 59s
+BAKE unpooler m=128 rq:d2s6hze 21.51 (ratio 1.0013 vs rq:d2s5hze 21.19) at 59s
+PICK unpooler m=128 rq:d2s5hzwP 20.60 (ref rq:d2s5hze 21.19)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0284)
+PREP phase rq done at 59s
+BAKE qkv_gate m=8 r6 12.93 (ref)
+BAKE qkv_gate m=8 q144k16 15.17 (ref r6 12.93)
+PICK qkv_gate m=8 r6 12.93 (ref r6 12.93)
+BAKE unpooler m=8 r6 8.32 (ref)
+BAKE unpooler m=8 uk-s4z 8.42 (ref r6 8.32)
+BAKE unpooler m=8 uk-s4x 8.00 (ref r6 8.32)
+BAKE unpooler m=8 uk-s4w4x 8.19 (ref r6 8.32)
+PICK unpooler m=8 uk-s4x 8.00 (ref uk-s4x 8.00)
+PROBE p1alt unpooler m=8 uk-s4x 7.97 r6=8.22 delta=-0.26
+PREP phase gx done at 60s
+PREP rq32 thread ready at 39s
+PREP rq32 bake starts at 60s
+BAKE pooler m=16 r6 17.54 at 60s
+BAKE pooler m=16 rq:t16s5hze-k4 18.91 (ratio 0.9493 vs r6 17.54) at 60s
+BAKE pooler m=16 rq:t16s4hze-k4 20.56 (ratio 0.8593 vs r6 17.54) at 60s
+BAKE pooler m=16 rq:t16s6hze-k4 19.29 (ratio 0.9222 vs r6 17.54) at 60s
+BAKE pooler m=16 rq:t16s7hze-k4 20.20 (ratio 0.8680 vs r6 17.54) at 60s
+BAKE pooler m=16 rq:h16s5hze2-k3 20.83 (ratio 0.8711 vs r6 17.54) at 60s
+BAKE pooler m=16 rq:h16s5hze2-k5 28.40 (ratio 0.6333 vs r6 17.54) at 60s
+PICK pooler m=16 r6 17.54 (ref r6 17.54)
+BAKE qkv_gate m=32 r6 18.05 at 60s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.51 vs r6 18.05)
+BAKE o m=16 r6 9.41 at 60s
+BAKE o m=16 rq:t16s5hze-k2 10.82 (ratio 0.8608 vs r6 9.41) at 60s
+BAKE o m=16 rq:t16s6hze-k2 10.99 (ratio 0.8300 vs r6 9.41) at 60s
+BAKE o m=16 rq:t16s5ze-k2 11.08 (ratio 0.8432 vs r6 9.41) at 60s
+BAKE o m=16 rq:h16s5hze2-k2 10.56 (ratio 0.8697 vs r6 9.41) at 60s
+PICK o m=16 r6 9.41 (ref r6 9.41)
+PREP phase rq32 done at 60s
+PREP phase router done at 60s
+PREP done in 60s
+[okc] tune qkv_gate m=1: cgemv=12.64 sk2=13.47 torch=18.4 -> cgemv
+[okc] tune o m=1: cgemv=8.8 sk2=9.34 torch=10.27 -> cgemv
+[okc] tune pooler m=1: cgemv=17.5 sk2=17.98 torch=25.54 -> cgemv
+[okc] tune unpooler m=1: cgemv=7.3 sgemv=7.58 sk2=8.06 torch=10.78 -> cgemv
+[okc] tune router m=1: rgemv=7.36 sk2=8.58 torch=19.71 -> rgemv
+[okc] tune qkv_gate m=16: sk2=13.44 torch=18.14 -> sk2
+[okc] tune unpooler m=16: sk2=18.11 torch=22.78 -> sk2
+[okc] tune o m=32: sk2=9.63 torch=10.46 -> sk2
+[okc] tune pooler m=32: sk2=19.01 torch=26.05 -> sk2
+[okc] tune unpooler m=32: sk2=19.04 torch=22.69 -> sk2
+[okc] tune router m=128: rk=10.08 wide=12.48 gemm=13.7 torch=21.66 -> rk
+[okc] tune router m=256: rk=10.75 wide=13.44 gemm=17.34 torch=22.08 -> rk
+[okc] disabled: []
+prepare_done incumbent: 58.60s
+prepare_start candidate
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   23.74 us   0.27 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    8.48 us   0.74 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   24.67 us   0.68 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB   10.46 us   1.60 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 5.10 us two_node 6.11 us overhead 4.10 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 20960.00 best 0:66.92.1.0.0.2.35.0.5 18944.00 (1100 tried, 2.4s)
+lt pooler m128 heur 28768.00 best 2:66.15.1.0.0.4.35.0.5 23968.00 (1028 tried, 5.5s)
+lt unpooler m128 heur 23552.00 best 3:66.18.1.0.0.6.35.0.5 22144.00 (713 tried, 7.5s)
+gv qkv_gate m8 v12 12896.00 best 1.1.1.2.16.8.1.1.2.1 6436.49 (ref 1.1.1.2.16.8.1.1.2.1 6436.49)
+  v12:12896.00 1.1.1.2.16.8.1.1.2.1:6436.49 1.1.2.1.8.16.1.1.0.1:9346.98 1.1.1.1.16.8.1.1.2.8193:8272.63 1.1.2.1.4.16.2.1.0.0:10743.02 1.1.2.1.4.16.2.1.0.1:10368.64 1.1.2.1.4.8.4.1.0.1:14010.18
+gv qkv_gate m32 v12 13312.00 best 1.4.1.1.4.16.2.1.2.1 12048.27 (ref v12 13312.00)
+  v12:13312.00 1.4.2.1.8.16.1.1.2.0:13529.06 1.4.2.1.8.16.1.1.2.1:13749.59 1.4.2.1.4.16.2.1.2.0:13634.34 1.4.2.1.4.16.2.1.2.1:13855.79 1.4.2.2.4.16.2.1.2.1:15382.31 1.4.1.1.4.8.4.1.2.0:18315.35 1.4.1.1.4.8.4.1.2.1:17631.73 1.4.2.1.4.8.4.1.2.1:18646.41 1.4.1.1.4.16.2.1.2.1:12048.27
+gv o m8 v12 5088.00 best 1.1.2.1.8.2.1.1.0.1 3042.03 (ref 1.1.2.1.8.2.1.1.0.1 3042.03)
+  v12:5088.00 1.1.2.1.8.2.1.1.0.1:3042.03 1.1.2.1.8.2.1.1.0.0:4444.28 1.1.2.2.4.4.1.1.0.1:5248.19 1.1.2.1.4.4.1.1.0.1:5332.17
+gv o m16 v12 5312.00 best 1.2.2.1.8.2.1.1.0.1 3674.57 (ref 1.2.2.1.8.2.1.1.0.1 3674.57)
+  v12:5312.00 1.2.2.1.8.2.1.1.0.1:3674.57 1.2.2.1.8.2.1.1.0.0:4453.13 1.2.2.1.8.2.1.1.2.1:7269.88 1.2.2.2.4.4.1.1.0.1:6063.87 1.2.2.2.4.4.1.1.2.1:4603.87 1.2.1.1.4.4.1.1.2.1:4708.29
+gv pooler m8 v12 19040.00 best 1.1.1.2.16.8.1.1.0.3 11362.10 (ref 1.1.1.2.16.8.1.1.0.3 11362.10)
+  v12:19040.00 1.1.1.2.16.8.1.1.0.3:11362.10 1.1.2.2.8.16.1.1.0.1:13331.16 1.1.2.2.8.16.1.1.0.0:13504.40 1.1.2.1.8.16.1.1.0.1:12932.74
+gv pooler m16 v12 19296.00 best 1.2.2.2.8.16.1.1.0.1 11163.87 (ref 1.2.2.2.8.16.1.1.0.1 11163.87)
+  v12:19296.00 1.2.2.2.8.16.1.1.0.1:11163.87 1.2.2.2.8.16.1.1.0.0:13575.97 1.2.2.1.8.16.1.1.2.1:13942.40 1.2.2.1.8.16.1.1.0.1:16744.29
+PAIR ov 4.10 clamped to 4.08 (times 8.16/11.30)
+gv unpooler m8 v12 6336.00 best 1.1.2.1.16.4.1.1.0.1 1545.86 (ref 1.1.2.1.16.4.1.1.0.1 1545.86)
+  v12:6336.00 1.1.2.1.16.4.1.1.0.1:1545.86 1.1.2.1.16.4.1.1.0.0:3216.19 1.1.2.1.8.2.4.1.0.1:4774.60 1.1.2.1.8.4.2.1.0.1:5160.26 1.1.2.1.16.4.1.1.2.1:2899.71
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.55 at 8s
+BAKE pooler m=128 rq:d2s5hze 22.21 (ratio 1.1021 vs r6 23.55) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 20.48 (ratio 1.0706 vs rq:d2s5hze 22.21) at 8s
+BAKE pooler m=128 rq:s4s5hzw 21.32 (ratio 1.0250 vs rq:d2s5hze 22.21) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.70 (ratio 1.0203 vs rq:d2s5hze 22.21) at 8s
+BAKE pooler m=128 rq:d2s6hze 21.78 (ratio 1.0063 vs rq:d2s5hze 22.21) at 8s
+PICK pooler m=128 rq:d2s5hzwP 20.75 (ref rq:d2s5hze 22.21)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0706)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 18.88 at 9s
+BAKE qkv_gate m=128 rq:d2s5hze 14.85 (ratio 1.3429 vs r6 18.88) at 9s
+BAKE qkv_gate m=128 rq:d2s5hzwP 15.39 (ratio 1.0481 vs rq:d2s5hze 14.85) at 9s
+BAKE qkv_gate m=128 rq:s4s5hzw 16.48 (ratio 0.9921 vs rq:d2s5hze 14.85) at 9s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 16.24 (ratio 1.0052 vs rq:d2s5hze 14.85) at 9s
+BAKE qkv_gate m=128 rq:d2s6hze 16.95 (ratio 0.9723 vs rq:d2s5hze 14.85) at 9s
+PICK qkv_gate m=128 rq:d2s5hzwP 14.16 (ref rq:d2s5hze 14.85)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0481)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 22.08 at 9s
+BAKE unpooler m=128 rq:d2s5hze 22.39 (ratio 1.0146 vs r6 22.08) at 9s
+BAKE unpooler m=128 rq:d2s5hzwP 20.81 (ratio 1.0858 vs r6 22.08) at 9s
+BAKE unpooler m=128 rq:s4s5hzw 21.28 (ratio 1.0557 vs r6 22.08) at 9s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.72 (ratio 1.0476 vs r6 22.08) at 9s
+BAKE unpooler m=128 rq:s4s5hze 21.77 (ratio 1.0274 vs r6 22.08) at 9s
+BAKE unpooler m=128 rq:d2s6hze 21.56 (ratio 1.0404 vs r6 22.08) at 9s
+PICK unpooler m=128 rq:d2s5hzwP 20.34 (ref r6 22.08)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0858)
+PREP phase rq done at 9s
+BAKE qkv_gate m=8 r6 13.79 (ref)
+BAKE qkv_gate m=8 q144k16 14.98 (ref r6 13.79)
+PICK qkv_gate m=8 r6 13.79 (ref r6 13.79)
+BAKE unpooler m=8 r6 8.29 (ref)
+BAKE unpooler m=8 uk-s4z 8.35 (ref r6 8.29)
+BAKE unpooler m=8 uk-s4x 8.06 (ref r6 8.29)
+BAKE unpooler m=8 uk-s4w4x 8.35 (ref r6 8.29)
+PICK unpooler m=8 uk-s4x 8.06 (ref uk-s4x 8.06)
+PROBE p1alt unpooler m=8 uk-s4x 7.94 r6=8.22 delta=-0.29
+PREP phase gx done at 9s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 9s
+BAKE pooler m=16 r6 17.76 at 9s
+BAKE pooler m=16 rq:t16s5hze-k4 19.69 (ratio 0.9070 vs r6 17.76) at 9s
+BAKE pooler m=16 rq:t16s4hze-k4 19.62 (ratio 0.9019 vs r6 17.76) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 19.15 (ratio 0.9189 vs r6 17.76) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 18.86 (ratio 0.9555 vs r6 17.76) at 10s
+BAKE pooler m=16 rq:h16s5hze2-k3 21.67 (ratio 0.8183 vs r6 17.76) at 10s
+BAKE pooler m=16 rq:h16s5hze2-k5 29.23 (ratio 0.6207 vs r6 17.76) at 10s
+PICK pooler m=16 r6 17.76 (ref r6 17.76)
+BAKE qkv_gate m=32 r6 17.73 at 10s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 12.64 vs r6 17.73)
+BAKE o m=16 r6 9.22 at 10s
+BAKE o m=16 rq:t16s5hze-k2 10.55 (ratio 0.8800 vs r6 9.22) at 10s
+BAKE o m=16 rq:t16s6hze-k2 11.93 (ratio 0.7832 vs r6 9.22) at 10s
+BAKE o m=16 rq:t16s5ze-k2 10.71 (ratio 0.8573 vs r6 9.22) at 10s
+BAKE o m=16 rq:h16s5hze2-k2 10.50 (ratio 0.8962 vs r6 9.22) at 10s
+PICK o m=16 r6 9.22 (ref r6 9.22)
+PREP phase rq32 done at 10s
+PREP phase router done at 10s
+PREP done in 10s
+[okc] tune qkv_gate m=1: cgemv=12.8 sk2=13.18 torch=18.34 -> cgemv
+[okc] tune o m=1: cgemv=8.9 sk2=9.25 torch=10.56 -> cgemv
+[okc] tune pooler m=1: cgemv=17.5 sk2=18.18 torch=25.73 -> cgemv
+[okc] tune unpooler m=1: cgemv=7.2 sgemv=7.58 sk2=8.19 torch=10.91 -> cgemv
+[okc] tune router m=1: rgemv=7.39 sk2=8.51 torch=19.62 -> rgemv
+[okc] tune qkv_gate m=16: sk2=13.31 torch=17.82 -> sk2
+[okc] tune unpooler m=16: sk2=17.95 torch=22.69 -> sk2
+[okc] tune o m=32: sk2=9.5 torch=10.46 -> sk2
+[okc] tune pooler m=32: sk2=19.04 torch=25.82 -> sk2
+[okc] tune unpooler m=32: sk2=19.1 torch=22.82 -> sk2
+[okc] tune router m=128: rk=9.82 wide=12.54 gemm=13.73 torch=21.02 -> rk
+[okc] tune router m=256: rk=10.82 wide=13.63 gemm=17.34 torch=22.46 -> rk
+[okc] disabled: []
+prepare_done candidate: 10.26s
+prepare_start aa_control
+RT12 off: RT12 disabled
+PREP rq thread started at 0s
+PREP rq32 thread started at 0s
+BUILD pw57_flush 0.0s
+FLUSH_VALIDATE probes 6.30 MB and 16.78 MB; cold must be <= 3.35 TB/s (pick on the larger probe)
+FLUSH_VALIDATE warm(no flush)     6.30 MB   19.90 us   0.32 TB/s
+FLUSH_VALIDATE read/128MB         6.30 MB    7.74 us   0.81 TB/s  COLD ok
+FLUSH_VALIDATE warm(no flush)    16.78 MB   19.17 us   0.88 TB/s
+FLUSH_VALIDATE read/128MB        16.78 MB   10.50 us   1.60 TB/s  COLD ok
+FLUSH_PICK read/128 ok
+FIXED_COST one_node 5.02 us two_node 6.38 us overhead 3.66 us
+PREP flush+fixed done at 0s
+lt qkv_gate m128 heur 21056.00 best 0:66.92.1.0.0.0.35.0.2 19008.00 (1076 tried, 2.4s)
+lt pooler m128 heur 28992.00 best 3:66.15.1.0.0.7.35.0.5 23776.00 (1028 tried, 5.5s)
+lt unpooler m128 heur 23200.00 best 3:66.18.1.0.0.0.35.0.2 22080.00 (723 tried, 7.4s)
+gv qkv_gate m8 v12 12736.00 best 1.1.1.2.16.8.1.1.2.1 6673.10 (ref 1.1.1.2.16.8.1.1.2.1 6673.10)
+  v12:12736.00 1.1.1.2.16.8.1.1.2.1:6673.10 1.1.2.1.8.16.1.1.0.1:9676.12 1.1.1.1.16.8.1.1.2.8193:8098.46 1.1.2.1.4.16.2.1.0.0:10579.79 1.1.2.1.4.16.2.1.0.1:10627.00 1.1.2.1.4.8.4.1.0.1:13847.55
+gv qkv_gate m32 v12 13152.00 best 1.4.1.1.4.16.2.1.2.1 12536.77 (ref v12 13152.00)
+  v12:13152.00 1.4.2.1.8.16.1.1.2.0:13720.63 1.4.2.1.8.16.1.1.2.1:13523.96 1.4.2.1.4.16.2.1.2.0:13732.51 1.4.2.1.4.16.2.1.2.1:13459.11 1.4.2.2.4.16.2.1.2.1:15969.61 1.4.1.1.4.8.4.1.2.0:18273.00 1.4.1.1.4.8.4.1.2.1:18376.62 1.4.2.1.4.8.4.1.2.1:18682.23 1.4.1.1.4.16.2.1.2.1:12536.77
+gv o m8 v12 5216.00 best 1.1.2.1.8.2.1.1.0.1 3477.47 (ref 1.1.2.1.8.2.1.1.0.1 3477.47)
+  v12:5216.00 1.1.2.1.8.2.1.1.0.1:3477.47 1.1.2.1.8.2.1.1.0.0:5072.53 1.1.2.2.4.4.1.1.0.1:4928.56 1.1.2.1.4.4.1.1.0.1:5419.40
+gv o m16 v12 5152.00 best 1.2.2.1.8.2.1.1.0.1 3565.82 (ref 1.2.2.1.8.2.1.1.0.1 3565.82)
+  v12:5152.00 1.2.2.1.8.2.1.1.0.1:3565.82 1.2.2.1.8.2.1.1.0.0:4872.94 1.2.2.1.8.2.1.1.2.1:7097.10 1.2.2.2.4.4.1.1.0.1:5021.37 1.2.2.2.4.4.1.1.2.1:4942.10 1.2.1.1.4.4.1.1.2.1:4629.84
+gv pooler m8 v12 19040.00 best 1.1.1.2.16.8.1.1.0.3 11275.69 (ref 1.1.1.2.16.8.1.1.0.3 11275.69)
+  v12:19040.00 1.1.1.2.16.8.1.1.0.3:11275.69 1.1.2.2.8.16.1.1.0.1:12679.19 1.1.2.2.8.16.1.1.0.0:13103.83 1.1.2.1.8.16.1.1.0.1:13280.04
+gv pooler m16 v12 19296.00 best 1.2.2.2.8.16.1.1.0.1 12380.03 (ref 1.2.2.2.8.16.1.1.0.1 12380.03)
+  v12:19296.00 1.2.2.2.8.16.1.1.0.1:12380.03 1.2.2.2.8.16.1.1.0.0:13554.04 1.2.2.1.8.16.1.1.2.1:14401.87 1.2.2.1.8.16.1.1.0.1:16496.87
+gv unpooler m8 v12 6432.00 best 1.1.2.1.16.4.1.1.0.1 1982.97 (ref 1.1.2.1.16.4.1.1.0.1 1982.97)
+  v12:6432.00 1.1.2.1.16.4.1.1.0.1:1982.97 1.1.2.1.16.4.1.1.0.0:3686.90 1.1.2.1.8.2.4.1.0.1:4627.49 1.1.2.1.8.4.2.1.0.1:5013.60 1.1.2.1.16.4.1.1.2.1:3419.47
+PREP r6 done in 8s
+PREP rq thread ready at 0s (bake starts at 8s)
+BAKE rq pooler esc2 slots max=3 ok
+BAKE pooler m=128 r6 23.71 at 8s
+BAKE pooler m=128 rq:d2s5hze 21.01 (ratio 1.1484 vs r6 23.71) at 8s
+BAKE pooler m=128 rq:d2s5hzwP 20.50 (ratio 1.0679 vs rq:d2s5hze 21.01) at 8s
+BAKE pooler m=128 rq:s4s5hzw 20.88 (ratio 1.0561 vs rq:d2s5hze 21.01) at 8s
+BAKE pooler m=128 rq:s4s5hzeEH 21.54 (ratio 1.0310 vs rq:d2s5hze 21.01) at 8s
+BAKE pooler m=128 rq:d2s6hze 22.26 (ratio 0.9877 vs rq:d2s5hze 21.01) at 8s
+PICK pooler m=128 rq:d2s5hzwP 19.68 (ref rq:d2s5hze 21.01)
+PICK pooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0679)
+BAKE rq qkv_gate esc2 slots max=3 ok
+BAKE qkv_gate m=128 r6 19.46 at 8s
+BAKE qkv_gate m=128 rq:d2s5hze 15.51 (ratio 1.2919 vs r6 19.46) at 8s
+BAKE qkv_gate m=128 rq:d2s5hzwP 15.83 (ratio 1.0408 vs rq:d2s5hze 15.51) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzw 16.29 (ratio 1.0078 vs rq:d2s5hze 15.51) at 8s
+BAKE qkv_gate m=128 rq:s4s5hzeEH 16.61 (ratio 0.9900 vs rq:d2s5hze 15.51) at 8s
+BAKE qkv_gate m=128 rq:d2s6hze 16.66 (ratio 0.9777 vs rq:d2s5hze 15.51) at 8s
+PICK qkv_gate m=128 rq:d2s5hzwP 14.90 (ref rq:d2s5hze 15.51)
+PICK qkv_gate m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0408)
+BAKE rq unpooler esc2 slots max=3 ok
+BAKE unpooler m=128 r6 22.37 at 8s
+BAKE unpooler m=128 rq:d2s5hze 21.45 (ratio 1.0500 vs r6 22.37) at 8s
+BAKE unpooler m=128 rq:d2s5hzwP 21.35 (ratio 1.0073 vs rq:d2s5hze 21.45) at 8s
+BAKE unpooler m=128 rq:s4s5hzw 21.54 (ratio 1.0117 vs rq:d2s5hze 21.45) at 8s
+BAKE unpooler m=128 rq:s4s5hzeEH 21.91 (ratio 0.9974 vs rq:d2s5hze 21.45) at 8s
+BAKE unpooler m=128 rq:s4s5hze 22.40 (ratio 0.9670 vs rq:d2s5hze 21.45) at 8s
+BAKE unpooler m=128 rq:d2s6hze 22.00 (ratio 0.9948 vs rq:d2s5hze 21.45) at 8s
+PICK unpooler m=128 rq:d2s5hze 21.45 (ref rq:d2s5hze 21.45)
+PICK unpooler m=128 rq:d2s5hzwP (forced: cursor + short apply, resident -0.26/-0.13/-0.32 us, bake ratio 1.0073)
+PREP phase rq done at 8s
+BAKE qkv_gate m=8 r6 13.02 (ref)
+BAKE qkv_gate m=8 q144k16 15.07 (ref r6 13.02)
+PICK qkv_gate m=8 r6 13.02 (ref r6 13.02)
+BAKE unpooler m=8 r6 8.58 (ref)
+BAKE unpooler m=8 uk-s4z 8.45 (ref r6 8.58)
+BAKE unpooler m=8 uk-s4x 8.19 (ref r6 8.58)
+BAKE unpooler m=8 uk-s4w4x 8.19 (ref r6 8.58)
+PICK unpooler m=8 uk-s4x 8.19 (ref uk-s4x 8.19)
+PROBE p1alt unpooler m=8 uk-s4x 8.16 r6=8.35 delta=-0.19
+PREP phase gx done at 9s
+PREP rq32 thread ready at 0s
+PREP rq32 bake starts at 9s
+BAKE pooler m=16 r6 17.92 at 9s
+BAKE pooler m=16 rq:t16s5hze-k4 19.35 (ratio 0.9209 vs r6 17.92) at 9s
+BAKE pooler m=16 rq:t16s4hze-k4 20.55 (ratio 0.8798 vs r6 17.92) at 9s
+BAKE pooler m=16 rq:t16s6hze-k4 19.35 (ratio 0.9230 vs r6 17.92) at 9s
+BAKE pooler m=16 rq:t16s7hze-k4 19.25 (ratio 0.9277 vs r6 17.92) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k3 21.42 (ratio 0.8308 vs r6 17.92) at 9s
+BAKE pooler m=16 rq:h16s5hze2-k5 28.93 (ratio 0.6195 vs r6 17.92) at 10s
+PICK pooler m=16 r6 17.92 (ref r6 17.92)
+BAKE qkv_gate m=32 r6 17.82 at 10s
+BAKE rq32 qkv_gate esc2 ks=7 slots max=3 ok
+PICK qkv_gate m=32 rq:t32s6hzw-k7 (forced: NT=32 cursor, resident -0.70..-1.38 us, bake 13.05 vs r6 17.82)
+BAKE o m=16 r6 9.44 at 10s
+BAKE o m=16 rq:t16s5hze-k2 11.00 (ratio 0.8406 vs r6 9.44) at 10s
+BAKE o m=16 rq:t16s6hze-k2 11.08 (ratio 0.8637 vs r6 9.44) at 10s
+BAKE o m=16 rq:t16s5ze-k2 10.93 (ratio 0.8549 vs r6 9.44) at 10s
+BAKE o m=16 rq:h16s5hze2-k2 10.89 (ratio 0.8525 vs r6 9.44) at 10s
+PICK o m=16 r6 9.44 (ref r6 9.44)
+PREP phase rq32 done at 10s
+PREP phase router done at 10s
+PREP done in 10s
+[okc] tune qkv_gate m=1: cgemv=12.77 sk2=13.28 torch=18.3 -> cgemv
+[okc] tune o m=1: cgemv=8.9 sk2=9.25 torch=10.4 -> cgemv
+[okc] tune pooler m=1: cgemv=17.54 sk2=18.18 torch=25.5 -> cgemv
+[okc] tune unpooler m=1: cgemv=7.2 sgemv=7.42 sk2=8.16 torch=11.1 -> cgemv
+[okc] tune router m=1: rgemv=7.39 sk2=8.42 torch=19.68 -> rgemv
+[okc] tune qkv_gate m=16: sk2=13.28 torch=18.21 -> sk2
+[okc] tune unpooler m=16: sk2=17.86 torch=22.53 -> sk2
+[okc] tune o m=32: sk2=9.54 torch=10.4 -> sk2
+[okc] tune pooler m=32: sk2=18.78 torch=26.11 -> sk2
+[okc] tune unpooler m=32: sk2=19.04 torch=22.72 -> sk2
+[okc] tune router m=128: rk=10.05 wide=12.42 gemm=13.66 torch=21.15 -> rk
+[okc] tune router m=256: rk=10.94 wide=13.63 gemm=17.38 torch=22.56 -> rk
+[okc] disabled: []
+prepare_done aa_control: 10.14s
+freeze_to_incumbent applied after all arm preparation/tuning and local plan rebuilds
+froze A/A control to candidate dispatch after local plan rebuilds
+correctness_start incumbent
+correctness incumbent: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness incumbent: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness incumbent: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness incumbent: extended m=5 unpooler: True relative L2 error 3.549e-03 (worst row 3.732e-03)
+correctness incumbent: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness incumbent: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness incumbent: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness incumbent: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness incumbent: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness incumbent: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness incumbent: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness incumbent: scored m=32 qkv_gate: True relative L2 error 3.993e-03 (worst row 4.358e-03); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 o: True relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness incumbent: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness incumbent: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 unpooler: True relative L2 error 3.001e-03 (worst row 3.774e-03); 3 probe rows exact to 0.0e+00
+correctness incumbent: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness incumbent: scored m=128 qkv_gate: True relative L2 error 4.151e-03 (worst row 4.357e-03); 12 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 pooler: True relative L2 error 3.391e-03 (worst row 3.708e-03); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness incumbent: scored m=128 router: True relative L2 error 2.656e-06 (worst row 3.063e-06); 20 probe rows exact to 2.6e-06
+correctness incumbent: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness incumbent: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.819e-06); 30 probe rows exact to 2.9e-06
+correctness_start candidate
+correctness candidate: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness candidate: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness candidate: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness candidate: extended m=5 unpooler: True relative L2 error 3.560e-03 (worst row 3.676e-03)
+correctness candidate: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness candidate: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness candidate: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness candidate: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness candidate: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness candidate: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness candidate: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness candidate: scored m=32 qkv_gate: True relative L2 error 3.978e-03 (worst row 4.398e-03); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 o: True relative L2 error 5.123e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness candidate: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness candidate: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 unpooler: True relative L2 error 2.929e-03 (worst row 3.614e-03); 3 probe rows exact to 0.0e+00
+correctness candidate: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness candidate: scored m=128 qkv_gate: True relative L2 error 4.147e-03 (worst row 4.510e-03); 12 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 pooler: True relative L2 error 3.386e-03 (worst row 3.664e-03); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness candidate: scored m=128 router: True relative L2 error 2.657e-06 (worst row 3.055e-06); 20 probe rows exact to 2.6e-06
+correctness candidate: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness candidate: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.822e-06); 30 probe rows exact to 2.9e-06
+correctness_start aa_control
+correctness aa_control: extended m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: extended m=7 pooler: True relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00
+correctness aa_control: extended m=33 o: True relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00
+correctness aa_control: extended m=130 unpooler: True relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00
+correctness aa_control: extended m=5 unpooler: True relative L2 error 3.549e-03 (worst row 3.666e-03)
+correctness aa_control: extended m=8 router: True relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06
+correctness aa_control: extended m=9 router: True relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06
+correctness aa_control: extended m=512 qkv_gate: True relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00
+correctness aa_control: extended m=1000 unpooler: True relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00
+correctness aa_control: scored m=1 qkv_gate: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 o: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 pooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 unpooler: True relative L2 error 0.000e+00 (worst row 0.000e+00)
+correctness aa_control: scored m=1 router: True relative L2 error 1.577e-07 (worst row 1.577e-07)
+correctness aa_control: scored m=16 qkv_gate: True relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 o: True relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 pooler: True relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 unpooler: True relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=16 router: True relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06
+correctness aa_control: scored m=32 qkv_gate: True relative L2 error 3.970e-03 (worst row 4.305e-03); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 o: True relative L2 error 5.123e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 pooler: True relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 unpooler: True relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00
+correctness aa_control: scored m=32 router: True relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06
+correctness aa_control: scored m=8 qkv_gate: True relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 o: True relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 pooler: True relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 unpooler: True relative L2 error 2.942e-03 (worst row 3.727e-03); 3 probe rows exact to 0.0e+00
+correctness aa_control: scored m=8 router: True relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06
+correctness aa_control: scored m=128 qkv_gate: True relative L2 error 4.139e-03 (worst row 4.363e-03); 12 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 o: True relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 pooler: True relative L2 error 3.383e-03 (worst row 3.720e-03); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 unpooler: True relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00
+correctness aa_control: scored m=128 router: True relative L2 error 2.657e-06 (worst row 3.059e-06); 20 probe rows exact to 2.6e-06
+correctness aa_control: scored m=256 qkv_gate: True relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 o: True relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 pooler: True relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 unpooler: True relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00
+correctness aa_control: scored m=256 router: True relative L2 error 3.240e-06 (worst row 3.819e-06); 30 probe rows exact to 2.9e-06
+dispatch_manifest candidate_vs_aa_control: equal; effective_differences=0; undeclared_differences=0
+dispatch_manifest candidate_vs_incumbent: undeclared differences; effective_differences=39; undeclared_differences=39
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:1000:unpooler:outliers", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:130:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "qkv_gate", "m": 1, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.extended:1:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "qkv_gate", "m": 1, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:33:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:512:qkv_gate:outliers", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:5:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:7:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:8:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.extended:9:router:outliers", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:128:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}], "path": "effective.per_shape_dispatch.scored:128:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}], "path": "effective.per_shape_dispatch.scored:128:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 128, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:128:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 128, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}], "path": "effective.per_shape_dispatch.scored:128:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:16:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:16:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 8192, "layer": "qkv_gate", "m": 16, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 8192, "layer": "qkv_gate", "m": 16, "n": 2304}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}], "path": "effective.per_shape_dispatch.scored:16:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 8192, "layer": "qkv_gate", "m": 16, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 8192, "layer": "qkv_gate", "m": 16, "n": 2304}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:16:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 4096, "layer": "unpooler", "m": 16, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 4096, "layer": "unpooler", "m": 16, "n": 8192}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}], "path": "effective.per_shape_dispatch.scored:16:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 4096, "layer": "unpooler", "m": 16, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 4096, "layer": "unpooler", "m": 16, "n": 8192}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 1024, "layer": "o", "m": 1, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:1:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 1024, "layer": "o", "m": 1, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "pooler", "m": 1, "n": 4096}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:1:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "pooler", "m": 1, "n": 4096}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "qkv_gate", "m": 1, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:1:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 8192, "layer": "qkv_gate", "m": 1, "n": 2304}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rgemv"], "k": 8192, "layer": "router", "m": 1, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:1:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rgemv"], "k": 8192, "layer": "router", "m": 1, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 4096, "layer": "unpooler", "m": 1, "n": 1024}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:1:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["cgemv"], "k": 4096, "layer": "unpooler", "m": 1, "n": 1024}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 8192}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 8192}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 4096}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 4096}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 2304}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 2304}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 256, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}], "path": "effective.per_shape_dispatch.scored:256:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["rk"], "k": 8192, "layer": "router", "m": 256, "n": 256}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 8192}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}], "path": "effective.per_shape_dispatch.scored:256:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967", "function": "nested_kernel_fn"}, {"arguments": {"n": 8192}, "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697", "function": "run"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 1024, "layer": "o", "m": 32, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 1024, "layer": "o", "m": 32, "n": 8192}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}], "path": "effective.per_shape_dispatch.scored:32:o:normal", "right": []}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 8192, "layer": "pooler", "m": 32, "n": 4096}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 8192, "layer": "pooler", "m": 32, "n": 4096}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}], "path": "effective.per_shape_dispatch.scored:32:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 8192, "layer": "pooler", "m": 32, "n": 4096}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 8192, "layer": "pooler", "m": 32, "n": 4096}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}], "path": "effective.per_shape_dispatch.scored:32:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255", "function": "_rqcall"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:32:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 4096, "layer": "unpooler", "m": 32, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 4096, "layer": "unpooler", "m": 32, "n": 8192}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}], "path": "effective.per_shape_dispatch.scored:32:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a", "function": "nested_kernel_fn"}, {"arguments": {"choice": ["sk2"], "k": 4096, "layer": "unpooler", "m": 32, "n": 8192}, "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050", "function": "_run"}, {"arguments": {"dbg": null, "dg": 0, "k": 4096, "layer": "unpooler", "m": 32, "n": 8192}, "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d", "function": "_run_sk2"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:8:o:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:8:pooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:8:qkv_gate:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:8:router:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a", "function": "nested_kernel_fn"}]}
+dispatch_manifest_difference candidate_vs_incumbent: {"left": [{"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}], "path": "effective.per_shape_dispatch.scored:8:unpooler:normal", "right": [{"arguments": {}, "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a", "function": "nested_kernel_fn"}, {"arguments": {}, "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a", "function": "nested_kernel_fn"}]}
+timing_skipped: required effective dispatch manifests are missing or differ

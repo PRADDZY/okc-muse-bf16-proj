@@ -1,0 +1,2074 @@
+{
+  "aa_control_arm_gate": {
+    "arm": "aa_control",
+    "enabled_after_correctness": false,
+    "passed": false,
+    "reason": "required arm aa_control did not pass correctness",
+    "required": true
+  },
+  "ag_plan_activation_gate": {
+    "passed": true,
+    "reason": null,
+    "required": false
+  },
+  "correctness": {
+    "aa_control": {
+      "passed": false,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.000e+00 > 0.01",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": false
+        }
+      ]
+    },
+    "candidate": {
+      "passed": false,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.000e+00 > 0.01",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": false
+        }
+      ]
+    },
+    "incumbent": {
+      "passed": true,
+      "results": [
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.364e-07 (worst row 9.689e-07); 1 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "pooler",
+          "m": 7,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.313e-05 (worst row 1.823e-04); 5 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "o",
+          "m": 33,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.337e-04 (worst row 2.436e-04); 21 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 130,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.615e-03 (worst row 3.705e-03)",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 5,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.428e-06 (worst row 2.686e-06); 2 probe rows exact to 2.7e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.505e-06 (worst row 2.764e-06); 5 probe rows exact to 2.5e-06",
+          "kind": "extended",
+          "layer": "router",
+          "m": 9,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.069e-04 (worst row 5.418e-04); 62 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "qkv_gate",
+          "m": 512,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.482e-04 (worst row 3.445e-04); 141 probe rows exact to 0.0e+00",
+          "kind": "extended",
+          "layer": "unpooler",
+          "m": 1000,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "o",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 0.000e+00 (worst row 0.000e+00)",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.577e-07 (worst row 1.577e-07)",
+          "kind": "scored",
+          "layer": "router",
+          "m": 1,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 6.727e-05 (worst row 1.814e-04); 2 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.007e-05 (worst row 4.493e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.216e-05 (worst row 6.914e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 9.814e-05 (worst row 2.003e-04); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.521e-06 (worst row 2.864e-06); 5 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 16,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.979e-03 (worst row 4.368e-03); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.690e-05 (worst row 1.675e-04); 4 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.404e-04 (worst row 2.821e-04); 7 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 8.537e-05 (worst row 1.978e-04); 6 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.472e-06 (worst row 2.747e-06); 4 probe rows exact to 2.4e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 32,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.586e-05 (worst row 4.140e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.681e-06 (worst row 1.083e-05); 1 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.258e-06 (worst row 1.508e-05); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.962e-03 (worst row 3.628e-03); 3 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.425e-06 (worst row 2.565e-06); 2 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 8,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.156e-03 (worst row 4.462e-03); 12 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 4.748e-05 (worst row 1.941e-04); 17 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.394e-03 (worst row 3.722e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.632e-03 (worst row 2.995e-03); 20 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.656e-06 (worst row 3.053e-06); 20 probe rows exact to 2.6e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 128,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.999e-04 (worst row 4.686e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "qkv_gate",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 5.372e-05 (worst row 2.406e-04); 35 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "o",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 2.103e-04 (worst row 4.768e-04); 29 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "pooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 1.450e-04 (worst row 2.939e-04); 36 probe rows exact to 0.0e+00",
+          "kind": "scored",
+          "layer": "unpooler",
+          "m": 256,
+          "passed": true
+        },
+        {
+          "detail": "relative L2 error 3.240e-06 (worst row 3.821e-06); 30 probe rows exact to 2.9e-06",
+          "kind": "scored",
+          "layer": "router",
+          "m": 256,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "cutlass_pooler256_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:256",
+    "unexpected_route_keys": []
+  },
+  "dispatch_freeze": {
+    "aa_control_frozen_to_candidate": true,
+    "accounting": {
+      "aa_control_from_candidate": {
+        "plan_rebuilds": [],
+        "selection": {
+          "copied": [
+            "routes"
+          ],
+          "nested": {
+            "vjeux": {
+              "copied": [
+                "choice",
+                "choice_alt",
+                "disabled",
+                "nsm",
+                "old_paths",
+                "sm90"
+              ],
+              "nested": {},
+              "preserved": [],
+              "removed": []
+            }
+          },
+          "preserved": [],
+          "removed": []
+        },
+        "workspace": {
+          "available": false
+        }
+      }
+    },
+    "requested_to_incumbent": false
+  },
+  "dispatch_manifest_comparisons": {
+    "candidate_vs_aa_control": {
+      "arms": [
+        "candidate",
+        "aa_control"
+      ],
+      "blocked": false,
+      "declared_differences": [],
+      "differences": [],
+      "equal": true,
+      "manifest_missing": [],
+      "required_equal": true,
+      "undeclared_differences": [],
+      "undeclared_equal": true
+    }
+  },
+  "dispatch_manifest_gate": {
+    "failures": [],
+    "missing_arms": {},
+    "passed": true,
+    "timing_allowed": true
+  },
+  "dispatch_manifests": {
+    "aa_control": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__ag_plans__": {
+            "o:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421318,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "pooler:128": {
+              "algorithm": [
+                64424509506,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "nn"
+            },
+            "pooler:256": {
+              "algorithm": [
+                77309411394,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            },
+            "qkv_gate:256": {
+              "algorithm": [
+                532575944770,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "unpooler:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            }
+          },
+          "__chen_selectors__": {
+            "rq": {
+              "pooler:128": {
+                "KS": 4,
+                "i": 5,
+                "n": 4096
+              },
+              "qkv_gate:128": {
+                "KS": 7,
+                "i": 5,
+                "n": 2304
+              },
+              "qkv_gate:32": {
+                "KS": 7,
+                "i": 0,
+                "n": 2304
+              },
+              "unpooler:128": {
+                "KS": 2,
+                "i": 5,
+                "n": 8192
+              }
+            },
+            "sel": {
+              "unpooler:8": [
+                98,
+                {
+                  "type": "torch.Tensor"
+                },
+                909522486,
+                1024
+              ]
+            }
+          },
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11638,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.pooler8_xshared.py",
+        "sha256": "0fac9563e2b22494bad3dfec90d4654da5d3e4c8ece62987b9dd3252ce30eefc"
+      }
+    },
+    "candidate": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__ag_plans__": {
+            "o:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421318,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "pooler:128": {
+              "algorithm": [
+                64424509506,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "nn"
+            },
+            "pooler:256": {
+              "algorithm": [
+                77309411394,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            },
+            "qkv_gate:256": {
+              "algorithm": [
+                532575944770,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "unpooler:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            }
+          },
+          "__chen_selectors__": {
+            "rq": {
+              "pooler:128": {
+                "KS": 4,
+                "i": 5,
+                "n": 4096
+              },
+              "qkv_gate:128": {
+                "KS": 7,
+                "i": 5,
+                "n": 2304
+              },
+              "qkv_gate:32": {
+                "KS": 7,
+                "i": 0,
+                "n": 2304
+              },
+              "unpooler:128": {
+                "KS": 2,
+                "i": 5,
+                "n": 8192
+              }
+            },
+            "sel": {
+              "unpooler:8": [
+                98,
+                {
+                  "type": "torch.Tensor"
+                },
+                909522486,
+                1024
+              ]
+            }
+          },
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11638,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.pooler8_xshared.py",
+        "sha256": "0fac9563e2b22494bad3dfec90d4654da5d3e4c8ece62987b9dd3252ce30eefc"
+      }
+    },
+    "incumbent": {
+      "effective": {
+        "declared_treatments": {},
+        "dispatch_state": {
+          "__ag_plans__": {
+            "o:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421318,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "pooler:128": {
+              "algorithm": [
+                64424509506,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "nn"
+            },
+            "pooler:256": {
+              "algorithm": [
+                77309411394,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            },
+            "qkv_gate:256": {
+              "algorithm": [
+                532575944770,
+                4294967331,
+                0,
+                562949953421312,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "tn"
+            },
+            "unpooler:256": {
+              "algorithm": [
+                85899345986,
+                4294967331,
+                0,
+                562949953421316,
+                558779540176897,
+                60129542158,
+                292058693646,
+                0
+              ],
+              "mode": "rownn"
+            }
+          },
+          "__chen_selectors__": {
+            "rq": {
+              "pooler:128": {
+                "KS": 4,
+                "i": 5,
+                "n": 4096
+              },
+              "qkv_gate:128": {
+                "KS": 7,
+                "i": 5,
+                "n": 2304
+              },
+              "qkv_gate:32": {
+                "KS": 7,
+                "i": 0,
+                "n": 2304
+              },
+              "unpooler:128": {
+                "KS": 2,
+                "i": 5,
+                "n": 8192
+              }
+            },
+            "sel": {
+              "unpooler:8": [
+                97,
+                {
+                  "type": "torch.Tensor"
+                },
+                909522486,
+                1024
+              ]
+            }
+          },
+          "__module_route_selectors__": {},
+          "routes": {
+            "members": []
+          }
+        },
+        "per_shape_dispatch": {
+          "extended:1000:unpooler:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:130:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "extended:33:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:512:qkv_gate:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:5:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:7:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "extended:9:router:outliers": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:128:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:128:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 128,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:128:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:16:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 16,
+                "n": 2304
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:16:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:16:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 16,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:1:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 1,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 1,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 8192,
+                "layer": "qkv_gate",
+                "m": 1,
+                "n": 2304
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rgemv"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 1,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:1:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "cgemv"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 1,
+                "n": 1024
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 4096
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 2304
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:256:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "rk"
+                ],
+                "k": 8192,
+                "layer": "router",
+                "m": 256,
+                "n": 256
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            }
+          ],
+          "scored:256:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "fc6ee8940c39ff3d8f2f0e135ede2654676250b18716a01f41a8b313f342c967",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "n": 8192
+              },
+              "code_sha256": "3f9aa00a961b7df46810bb9cf2e0d25da51b284313e00e38e6f3f2924efb2697",
+              "function": "run"
+            }
+          ],
+          "scored:32:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 1024,
+                "layer": "o",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 8192,
+                "layer": "pooler",
+                "m": 32,
+                "n": 4096
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:32:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "dbb4be27f530eddf5ae3c0f8487d390f3f07f38e0c07429cd8190d02afcc4255",
+              "function": "_rqcall"
+            }
+          ],
+          "scored:32:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:32:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "aa34a87cc45c529fb2224bf1bcf94789c5ef273ee810a1a68c76ddca28ea472a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {
+                "choice": [
+                  "sk2"
+                ],
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "461e97b32e6a3dbb727248aeb1dbd48fb591cdcf0e2a43c3d2567026eff74050",
+              "function": "_run"
+            },
+            {
+              "arguments": {
+                "dbg": null,
+                "dg": 0,
+                "k": 4096,
+                "layer": "unpooler",
+                "m": 32,
+                "n": 8192
+              },
+              "code_sha256": "13713989ec9a89e1e975a76cb15bbb5bc195293b3c768e26a7beccf143cfff9d",
+              "function": "_run_sk2"
+            }
+          ],
+          "scored:8:o:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:pooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:qkv_gate:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:router:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "1b4a91bad51b497055b195375918e55e25fa53866c4444aa62842f3c47e0694a",
+              "function": "nested_kernel_fn"
+            }
+          ],
+          "scored:8:unpooler:normal": [
+            {
+              "arguments": {},
+              "code_sha256": "1cc61dc65f830c1c42a7e6c34f8b7be4fd318cc1f8adbb8a5035c885eb682e4a",
+              "function": "nested_kernel_fn"
+            },
+            {
+              "arguments": {},
+              "code_sha256": "9e985931dd1588734f1062dcc98d5e4af85f870c57eb439a09b835da74a96d7a",
+              "function": "nested_kernel_fn"
+            }
+          ]
+        },
+        "plan_configs": {},
+        "unknown_plan_configs": []
+      },
+      "kernel_wrapper": {
+        "code_sha256": "55e85fe9f395eb4f6ffedf1278e2e1475f1a9e4af6b76c3a1f09e75f755509fd",
+        "first_line": 11627,
+        "name": "kernel_fn"
+      },
+      "source": {
+        "file": "submission.keell0renz_standalone.py",
+        "sha256": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539"
+      }
+    }
+  },
+  "dispatch_selection_state": {
+    "aa_control": {
+      "__ag_plans__": {
+        "o:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421318,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "pooler:128": {
+          "algorithm": [
+            64424509506,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "nn"
+        },
+        "pooler:256": {
+          "algorithm": [
+            77309411394,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        },
+        "qkv_gate:256": {
+          "algorithm": [
+            532575944770,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "unpooler:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        }
+      },
+      "__chen_selectors__": {
+        "rq": {
+          "pooler:128": {
+            "KS": 4,
+            "i": 5,
+            "n": 4096
+          },
+          "qkv_gate:128": {
+            "KS": 7,
+            "i": 5,
+            "n": 2304
+          },
+          "qkv_gate:32": {
+            "KS": 7,
+            "i": 0,
+            "n": 2304
+          },
+          "unpooler:128": {
+            "KS": 2,
+            "i": 5,
+            "n": 8192
+          }
+        },
+        "sel": {
+          "unpooler:8": [
+            98,
+            {
+              "type": "torch.Tensor"
+            },
+            909522486,
+            1024
+          ]
+        }
+      },
+      "routes": {
+        "members": []
+      }
+    },
+    "candidate": {
+      "__ag_plans__": {
+        "o:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421318,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "pooler:128": {
+          "algorithm": [
+            64424509506,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "nn"
+        },
+        "pooler:256": {
+          "algorithm": [
+            77309411394,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        },
+        "qkv_gate:256": {
+          "algorithm": [
+            532575944770,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "unpooler:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        }
+      },
+      "__chen_selectors__": {
+        "rq": {
+          "pooler:128": {
+            "KS": 4,
+            "i": 5,
+            "n": 4096
+          },
+          "qkv_gate:128": {
+            "KS": 7,
+            "i": 5,
+            "n": 2304
+          },
+          "qkv_gate:32": {
+            "KS": 7,
+            "i": 0,
+            "n": 2304
+          },
+          "unpooler:128": {
+            "KS": 2,
+            "i": 5,
+            "n": 8192
+          }
+        },
+        "sel": {
+          "unpooler:8": [
+            98,
+            {
+              "type": "torch.Tensor"
+            },
+            909522486,
+            1024
+          ]
+        }
+      },
+      "routes": {
+        "members": []
+      }
+    },
+    "incumbent": {
+      "__ag_plans__": {
+        "o:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421318,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "pooler:128": {
+          "algorithm": [
+            64424509506,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "nn"
+        },
+        "pooler:256": {
+          "algorithm": [
+            77309411394,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        },
+        "qkv_gate:256": {
+          "algorithm": [
+            532575944770,
+            4294967331,
+            0,
+            562949953421312,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "tn"
+        },
+        "unpooler:256": {
+          "algorithm": [
+            85899345986,
+            4294967331,
+            0,
+            562949953421316,
+            558779540176897,
+            60129542158,
+            292058693646,
+            0
+          ],
+          "mode": "rownn"
+        }
+      },
+      "__chen_selectors__": {
+        "rq": {
+          "pooler:128": {
+            "KS": 4,
+            "i": 5,
+            "n": 4096
+          },
+          "qkv_gate:128": {
+            "KS": 7,
+            "i": 5,
+            "n": 2304
+          },
+          "qkv_gate:32": {
+            "KS": 7,
+            "i": 0,
+            "n": 2304
+          },
+          "unpooler:128": {
+            "KS": 2,
+            "i": 5,
+            "n": 8192
+          }
+        },
+        "sel": {
+          "unpooler:8": [
+            97,
+            {
+              "type": "torch.Tensor"
+            },
+            909522486,
+            1024
+          ]
+        }
+      },
+      "routes": {
+        "members": []
+      }
+    }
+  },
+  "environment": {
+    "capability": [
+      9,
+      0
+    ],
+    "gpu": "NVIDIA H200",
+    "gpu_total_memory_bytes": 150111977472,
+    "python": "3.12.3",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0"
+  },
+  "kind": "offboard_daytona_h200_target_screen",
+  "notes": [
+    "SGLang arm imports and runs the bundled official baseline.py implementation.",
+    "This Daytona measurement is development-only and is not an OKC score or leaderboard result.",
+    "Every timed pair receives fresh activations from the public benchmark case seed; repetition seed derivation is local because the judge's derivation is private.",
+    "Per replay, a 1 GiB read reduction flushes L2; each baseline/candidate/A-A comparison uses identical activation contents.",
+    "The judge's private estimator remains unknown; archived official overhead-adjusted score is a local projection, same-session calibration is diagnostic, and values are never clamped."
+  ],
+  "official_okc_run": false,
+  "official_score": null,
+  "pooler128_gq_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "pooler:128"
+  },
+  "prepare_seconds": {
+    "aa_control": 9.771509007085115,
+    "candidate": 61.73490743758157,
+    "incumbent": 61.77120172511786
+  },
+  "qkv128_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:128"
+  },
+  "qkv256_gqx_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "qkv_gate:256",
+    "unexpected_route_keys": []
+  },
+  "required_correctness_arms_gate": {
+    "arms": {
+      "aa_control": {
+        "arm": "aa_control",
+        "enabled_after_correctness": false,
+        "passed": false,
+        "reason": "required arm aa_control did not pass correctness",
+        "required": true
+      },
+      "candidate": {
+        "arm": "candidate",
+        "enabled_after_correctness": false,
+        "passed": false,
+        "reason": "required arm candidate did not pass correctness",
+        "required": true
+      },
+      "incumbent": {
+        "arm": "incumbent",
+        "enabled_after_correctness": true,
+        "passed": true,
+        "reason": null,
+        "required": true
+      }
+    },
+    "failures": [
+      "candidate",
+      "aa_control"
+    ],
+    "passed": false,
+    "required_arms": [
+      "incumbent",
+      "candidate",
+      "aa_control"
+    ]
+  },
+  "rs128_activation_gate": {
+    "failures": [],
+    "passed": true,
+    "reason": null,
+    "required": false,
+    "routes": []
+  },
+  "scores": {},
+  "selected_choices": {
+    "aa_control": [],
+    "candidate": [],
+    "incumbent": []
+  },
+  "shapes": [],
+  "source_files": {
+    "aa_control": "submission.pooler8_xshared.py",
+    "baseline_contract": "baseline.py",
+    "benchmark_cases": "okc_muse_bf16_proj_benchmarks.json",
+    "benchmark_harness": "daytona_full_benchmark.py",
+    "benchmark_helpers": "daytona_benchmark_helpers.py",
+    "candidate": "submission.pooler8_xshared.py",
+    "overhead_reference": "daytona_overhead_reference.json",
+    "reference_oracle": "reference.py",
+    "submission": "submission.keell0renz_standalone.py"
+  },
+  "source_hashes": {
+    "aa_control": "0fac9563e2b22494bad3dfec90d4654da5d3e4c8ece62987b9dd3252ce30eefc",
+    "baseline_contract": "64ee98009c3ac9c2b4081f6f4a7e91bbf0c0e97bea35f8f53b3b4a276812dd40",
+    "benchmark_cases": "1f5653ae76a4cd93deb99e138bf52446fb9cfa8c4890fa440d1ea9c80712e7fd",
+    "benchmark_harness": "eeea82d6dcae1a3194ce38b30caf08e9889fd0b728f3e40ef450a07b2ca44847",
+    "benchmark_helpers": "192c23c9fdd2dbe7a6271d90c1380fc0d92dad698b75277231eb32a14874efa5",
+    "candidate": "0fac9563e2b22494bad3dfec90d4654da5d3e4c8ece62987b9dd3252ce30eefc",
+    "overhead_reference": "0c9e7dd045c8a41f533ad625615e086788026ca26b02e2b30723b2898ff41a36",
+    "reference_oracle": "b150486591bda5d394562c420cd1595af64c58699e4e4a88d66592c251c90506",
+    "submission": "a625933707969b64986734e3e69cc88eff523bbf9c4d8bf1227fdef976963539"
+  },
+  "started_utc": "2026-11-04T15:31:32.621326+00:00",
+  "timing_gate": {
+    "failures": [
+      "required_correctness_arms_not_enabled"
+    ],
+    "passed": false,
+    "timing_allowed": false
+  },
+  "timing_policy": {
+    "arm_order": "balanced permutations of all timed arms",
+    "clamp_adjusted_timing": false,
+    "l2_flush_bytes": 1073741824,
+    "nonpositive_projection": "invalidates the shape and any dependent score/comparison",
+    "overhead_adjustment": "archived official overhead is a sensitivity projection, not a Daytona calibration",
+    "paired_repetitions_per_shape": 20,
+    "primary_measurement": "same-session raw CUDA graph replay timing"
+  },
+  "timing_skipped_reason": "required correctness arms did not all pass: candidate, aa_control",
+  "unchanged_rq128_gate": {
+    "failures": [],
+    "passed": true,
+    "required": false
+  },
+  "unpooler256_ans_activation_gate": {
+    "failures": [],
+    "kernel_call_hits": 0,
+    "passed": true,
+    "reason": null,
+    "registered": false,
+    "required": false,
+    "route": "unpooler:256"
+  },
+  "daytona_image": "lmsysorg/sglang@sha256:8cfc5a72cb296771f5f8a4a4688cb6d05685610a830cbb616fa4ab0eb7bb2b0a",
+  "daytona_gpu_diagnostics": "NVIDIA H200, GPU-4d4318cd-f4bc-3e7d-6d67-a78e85c31006, 143771 MiB, 595.91.07, 700.00 W, 345 MHz, 3201 MHz",
+  "flashinfer_installed_by_runner": false
+}

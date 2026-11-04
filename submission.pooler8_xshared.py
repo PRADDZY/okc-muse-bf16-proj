@@ -2625,8 +2625,13 @@ int64_t gvregs(int64_t inst, torch::Tensor W, torch::Tensor W2, torch::Tensor x,
                     forced = next((p for p in cands if GVI[p[0]] == target), None)
                     if forced is None:
                         raise RuntimeError("pooler M=8 XS=1 candidate failed _gvok or was not compiled")
+                    fallback_name = PROVEN_GV[("pooler", 8)]
+                    fallback = next((p for p in cands if _name(p[0]) == fallback_name), None)
+                    if fallback is None:
+                        raise RuntimeError("pooler M=7 fallback did not pass _gvok")
+                    st["gv_pooler_m7_fallback"] = fallback
                     st["gv"][(layer, bm)] = forced
-                    print("ROUTE_ATTEST pooler m8 " + _name(forced[0]) + " XS=1 validated=1", flush=True)
+                    print("ROUTE_ATTEST pooler m8 " + _name(forced[0]) + " XS=1 validated=1; m7=" + fallback_name, flush=True)
                 elif best[1] is not None:
                     st["gv"][(layer, bm)] = best[1]
                 if P1ALT and hl and bm == 1 and best[1] is not None and best[1][0] >= 1001:  # P1: the rr pick vs r6's rr0, alternated
@@ -4821,6 +4826,13 @@ int64_t rwrun(int64_t v, torch::Tensor x, torch::Tensor hi, torch::Tensor lo, to
         if "cpu" in state:
             w = state["raw"][layer]
             return x.float() @ w[:n].float().t() if layer == "router" else x @ w[:n].t()
+        if layer == "pooler" and _bk(x.shape[0]) == 8 and x.shape[0] != 8:
+            p = state.get("gv_pooler_m7_fallback")
+            if p is not None and p[4] == n:
+                out = torch.empty((x.shape[0], n), dtype=torch.bfloat16, device=x.device)
+                if _gvcall(state, p, x.contiguous(), out) != 0:
+                    raise RuntimeError("pooler M<8 fallback launch failed")
+                return out
         rp = state.get("rq", {}).get((layer, x.shape[0]))  # rs128: m exactly 128 / 256, picked in the bake
         if rp is not None and rp["n"] == n:
             out = torch.empty((x.shape[0], n), dtype=torch.bfloat16, device=x.device)

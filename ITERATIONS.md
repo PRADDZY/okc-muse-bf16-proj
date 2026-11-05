@@ -630,7 +630,13 @@ Protected incumbent: `submission.py`, SHA-256 `de35de7bc19593a043665f6fe96084f39
 - Read-only leaderboard after the check at 2026-11-05 07:17 UTC: PRADDZY rank 139, fifth place 1.6835x, protected best unchanged. CLI showed 17 scored runs and 37 checks remaining; it listed the closing time as 2026-11-04 11:59 pm PT (2026-11-05 07:59 UTC). No scored submission was made. Full per-shape profile and raw timings: `profiles/submission.output_col_m256.f0bc4cfc62bf4e92.json`.
 - A read-only Daytona API capacity check at 2026-11-05 07:22 UTC reported H200 on-demand=0 and spot=0; no sandbox was created. The eight-plan cuBLASLt search and paired H200 screen were not run. Do not spend another OKC check on this route without independent positive timing evidence.
 
-## Iteration 68 setup: verify32 O projection column-major output probe
+## Iteration 69 setup: verify32 O projection column-major output probe
 - Candidate `submission.verify32_lt_autotune.py` is based on the protected best `submission.keell0renz_standalone.py` and keeps the existing route table.
 - The only active runtime change is a second cuBLASLt plan for O at M=256 using the existing O pin configuration (algo 66, tile 20, custom option 6, cluster 2), with C stored row-major as `[N,M]` and exposed as a transposed `[M,N]` view. `prepare()` validates this output against FP32 reference before making it the O/M=256 route.
-- Rationale: directly exercise a physically different C layout for the weak verify32 O case while holding GEMM algorithm configuration and input layout constant. This has not yet been benchmarked; keep the protected best unless the official check shows a gain.
+- Rationale: directly exercise a physically different C layout for the weak verify32 O case while holding GEMM algorithm configuration and input layout constant. Result below; retain the protected best because the aggregate did not improve.
+
+## Iteration 69 result: no aggregate gain; retain protected best
+- Candidate `submission.verify32_lt_autotune.py`, commit `0e562ce`, passed syntax compilation. The H200 prepare log confirms its O/M=256 output-layout self-test passed (relative error 1.66e-3). OKC check `ef6bcd7ea9944cec` passed 9/9 at 1.5780542649x / 3061.2382 us (95% CI [1.5543835, 1.6017251]).
+- Per-shape comparison must use the scored benchmark median: O/verify32/M=256 was 9.1110 us for this candidate versus 9.1095 us in protected best job `1adad13d7d3447a9`, effectively unchanged. The separate 7.9 us profiler trace is not comparable to the scored median and is not evidence of a gain.
+- Per user's instruction, the passing source was submitted as official job `03718b11dd874ab5`; it passed 9/9 at 1.5799466342x / 3057.5716 us (95% CI [1.5562474, 1.6036458]). Against protected best 1.5845748341x / 3048.6411 us, this point result is 8.9305 us slower (-0.2921% speedup); intervals overlap. Do not promote this candidate.
+- Live `okc show muse_bf16_proj --json` at 2026-11-05 08:51 UTC reported `kernels.open=false`, closing at 2026-11-05 00:00 PT (08:00 UTC). No further kernel submission is allowed for this track. Profiles: `profiles/submission.verify32_lt_autotune.03718b11dd874ab5.{json,log}`.

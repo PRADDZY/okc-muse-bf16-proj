@@ -16,15 +16,29 @@ approval; no script here can consume OKC quota.
 - Personal has two on-demand GPU slots. Capacity responses expose `availableSandboxes`:
   dozens of H200 units were reported, but no eight-H200 allocation was available.
   Do not infer whole-node capacity from the total unit count.
+- Pratik declined requesting a quota increase. Full-model Daytona testing therefore
+  remains blocked. Use one H200 for component readiness and component measurements;
+  these cannot validate TP8 collectives, full-model correctness, memory, or serving score.
 - The persistent `okc-serving-v0523` volume was created. A marker survived deletion of
   the writer and was read by a second CPU sandbox. Both sandboxes were deleted and
   reconciliation found zero remaining sandboxes for the test. Earlier failures are retained.
 - This organization rejects the `queue_timeout` create option. Bound SDK calls and reconcile
   run-labelled allocations instead; do not set that unsupported option.
-- No GPUs were allocated; no official quota was used; no serving speedup has been measured.
+- Both notification modes encountered stalled CPU attempts. The SDK timeout alone did
+  not reliably bound the Windows controller. `supervisor.py` now runs each allocation
+  workflow in a separate process, enforces phase and total deadlines, and reconciles
+  only that run's labels after terminating a stalled worker. A deliberate blocking-worker
+  test verifies termination. All 22 local tests pass.
+- Model staging is incomplete: the final CPU retry was stopped before reporting a
+  ready sandbox, and API reconciliation found zero remaining sandboxes. Do not repeat
+  the full 543 GB prefetch while full-model hardware is unavailable.
+- Component GPU evidence is recorded separately in `results/component-smoke-20261112.json`.
+  No official quota was used; no serving speedup has been measured.
 
-Live evidence is in `results/preflight-20261112.json` and
-`results/storage-smoke-20261112-final.json`. These snapshots must be refreshed before use.
+Latest static evidence is in `results/preflight-20261112-latest.json`; storage evidence
+is in `results/storage-smoke-20261112-final.json`. Earlier snapshots are preserved.
+`settings.json` selects the model-cache result used by static preflight. These snapshots
+must be refreshed before use.
 
 ## Static checks (Windows controller)
 
@@ -57,7 +71,8 @@ The scripts use cached credentials in memory and never include them in reports.
 Hugging Face model approval is distinct from login. Verify access to the target before
 downloading large files or allocating eight GPUs.
 
-Use one on-demand eight-H200 sandbox, with 128 vCPU, 1536 GiB RAM, and 2048 GiB disk.
+If full-model access becomes available, use one on-demand eight-H200 sandbox, with
+128 vCPU, 1536 GiB RAM, and 2048 GiB disk.
 Stock requests 160 decimal GB of HiCache per rank: roughly 1.28 TB across TP8. Require
 quota >=8, an available eight-GPU slot, adequate existing GPU credits, and working
 NVLink/NVSwitch. No automatic top-ups, substitute GPUs, or multi-host fallback.
@@ -69,7 +84,24 @@ reconcile only its unique run labels on timeout. Keep a persistent volume mounte
 deletes two short-lived default sandboxes and preserves the volume. It may consume CPU
 credits. It is not part of the read-only preflight.
 
+For the currently permitted single-H200 component readiness check:
+
+```powershell
+.venv-serving/Scripts/python.exe -m serving.component_smoke --output serving/results/component-smoke.json
+```
+
+This script allocates **one H200** in the pinned image, requests 16 vCPU/96 GiB RAM/
+128 GiB disk, enforces a 30-minute lifetime cap, and deletes its allocation. It checks
+device identity, runtime imports, exact SGLang version, and compilation/execution of
+readable CUDA source. It requires no model weights. GPU capacity/quota checks run first;
+there is no alternate-GPU fallback. Multi-GPU and stock-model checks remain UNTESTED.
+This is a paid readiness check, not a performance benchmark.
+
 ## Model staging (CPU sandbox, after access is approved)
+
+Deferred while the eight-GPU quota is unavailable. The controller command is
+`python -m serving.prefetch_models --output serving/results/model-prefetch.json`.
+It applies independent process deadlines in addition to sandbox TTL and SDK timeouts.
 
 Upload `model_cache.py` and `snapshots/models.json` to the CPU preparation sandbox;
 provide the Hugging Face credential privately, not in command lines or reports.
@@ -84,6 +116,11 @@ SHA256 hashes, and writes completion markers only after verification. The two re
 total about 543 GB, excluding image/build caches. Stage the files onto local GPU-node disk
 at `/opt/okc-models` and run `--verify-only` there. Do not benchmark model loading through
 the FUSE volume or store credentials on it. Confirm completion markers before allocating GPUs.
+
+Daytona's FUSE volume rejected Hugging Face `snapshot_download(local_dir=...)` file locks.
+The cache tool therefore streams files directly without filesystem locks, verifies the
+download hash, and rereads stored files for final integrity checks. Interrupted files
+have no completion marker; retries verify and reuse complete files.
 
 ## GPU and stock checks (not yet run)
 

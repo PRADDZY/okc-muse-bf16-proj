@@ -98,7 +98,8 @@ def daytona_get(path):
 
 def daytona_client():
     from daytona import Daytona, DaytonaConfig
-    return Daytona(DaytonaConfig(**daytona_credentials()))
+    return Daytona(DaytonaConfig(**daytona_credentials(),
+                                use_deprecated_polling=settings().get("daytona_polling_only", False)))
 
 
 def safe_error(exc):

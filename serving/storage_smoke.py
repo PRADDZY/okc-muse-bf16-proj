@@ -10,8 +10,19 @@ from serving.common import ROOT, daytona_client, now, safe_error, settings, writ
 
 def cleanup_run(client, run_id):
     def active():
-        return [s for s in client.list(ListSandboxesQuery(labels={"okc-run": run_id}))
-                if getattr(s.state, "value", s.state) != "destroyed"]
+        live = []
+        for entry in client.list(ListSandboxesQuery(labels={"okc-run": run_id}), request_timeout=30):
+            if getattr(entry.state, "value", entry.state) == "destroyed":
+                continue
+            # List pages may briefly retain a deleted sandbox; verify by ID before counting it.
+            try:
+                sandbox = client.get(entry.id, request_timeout=30)
+                if getattr(sandbox.state, "value", sandbox.state) != "destroyed":
+                    live.append(sandbox)
+            except Exception as exc:
+                if getattr(exc, "status_code", None) != 404:
+                    raise
+        return live
     for sandbox in active():
         try:
             sandbox.delete(timeout=120, wait=True)

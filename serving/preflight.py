@@ -132,7 +132,7 @@ def static_checks(report, args):
     models = json.loads((ROOT / "snapshots/models.json").read_text(encoding="utf-8"))["models"]
     for model in models:
         try:
-            metadata = get_hf_file_metadata(hf_hub_url(model["repository"], "config.json", revision=model["revision"]), token=token)
+            metadata = get_hf_file_metadata(hf_hub_url(model["repository"], "config.json", revision=model["revision"]), token=token, timeout=60)
             report.add("model_access." + model["repository"], "PASS", {"revision": metadata.commit_hash, "config_bytes": metadata.size})
         except Exception as exc:
             report.add("model_access." + model["repository"], "BLOCKED",
@@ -163,6 +163,13 @@ def static_checks(report, args):
                    {k: result.get(k) for k in ("observed_at", "marker_verified_after_writer_deletion", "remaining_sandboxes")})
     else:
         report.add("storage.lifecycle", "UNTESTED", "Run the CPU storage persistence smoke test")
+    cache = ROOT / cfg.get("cache_report", "results/model-prefetch.json")
+    if cache.exists():
+        result = json.loads(cache.read_text(encoding="utf-8"))
+        status = result["status"] if result["status"] in ("PASS", "FAIL", "BLOCKED") else "UNTESTED"
+        report.add("storage.model_cache", status, {"prefetch_status": result["status"], "observed_at": result["observed_at"]})
+    else:
+        report.add("storage.model_cache", "UNTESTED", "Pinned model files have not been staged and verified")
 
 
 def gpu_checks(report, args):

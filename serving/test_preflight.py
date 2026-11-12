@@ -3,11 +3,33 @@ from pathlib import Path
 import tempfile
 import unittest
 from serving.common import ROOT, version, contract_identity
-from serving.model_cache import verify_files
+from serving.model_cache import verify_files, download_files
 from serving.preflight import Check, Report, allocation_checks
 from serving.validate import parse_flags, validate_flags, validate_patch
 
 CONTRACT = json.loads((ROOT / "snapshots/contract.json").read_text(encoding="utf-8"))["contract"]
+
+
+def stuck_worker(output, run_id):
+    import time
+    from serving.common import write_json
+    write_json(output, {"status": "RUNNING", "phase": "stuck", "run_id": run_id})
+    time.sleep(60)
+
+
+class DeadlineTests(unittest.TestCase):
+    def test_stuck_sdk_worker_is_killed_and_never_passes(self):
+        from serving.supervisor import supervise
+        import time
+        with tempfile.TemporaryDirectory() as tmp:
+            started = time.monotonic()
+            result = supervise(stuck_worker, Path(tmp) / "report.json", "test-deadline",
+                               {"stuck": 0.1}, total_seconds=10, reconcile=False)
+            self.assertEqual(result["status"], "FAIL")
+            self.assertIn("deadline", result["error"].lower())
+            self.assertLess(time.monotonic() - started, 15)
+
+
 PATCH = b'''diff --git a/python/sglang/example.py b/python/sglang/example.py
 index 3367afd..b926d53 100644
 --- a/python/sglang/example.py
@@ -102,6 +124,34 @@ class ResourceTests(unittest.TestCase):
 
 
 class IntegrityTests(unittest.TestCase):
+    def test_streaming_download_validates_bytes_without_file_locks(self):
+        from unittest.mock import MagicMock, patch
+        import hashlib
+        model = {"repository": "owner/model", "revision": "revision", "files": [
+            {"path": "weights.bin", "size": 3, "sha256": hashlib.sha256(b"abc").hexdigest()}]}
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.iter_content.return_value = iter((b"a", b"bc"))
+        with tempfile.TemporaryDirectory() as tmp, patch("requests.get", return_value=response) as get:
+            root = Path(tmp)
+            download_files(root, model, None)
+            self.assertEqual((root / "weights.bin").read_bytes(), b"abc")
+            self.assertEqual(verify_files(root, model), 1)
+            download_files(root, model, None)
+            self.assertEqual(get.call_count, 1, "Verified file should be reused without another download")
+
+    def test_streaming_download_rejects_corrupt_content(self):
+        from unittest.mock import MagicMock, patch
+        import hashlib
+        model = {"repository": "owner/model", "revision": "revision", "files": [
+            {"path": "weights.bin", "size": 3, "sha256": hashlib.sha256(b"abc").hexdigest()}]}
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.iter_content.return_value = iter((b"bad",))
+        with tempfile.TemporaryDirectory() as tmp, patch("requests.get", return_value=response):
+            with self.assertRaisesRegex(RuntimeError, "checksum mismatch"):
+                download_files(Path(tmp), model, None)
+
     def test_corrupt_and_missing_model_files(self):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:
@@ -127,7 +177,7 @@ class IntegrityTests(unittest.TestCase):
         from types import SimpleNamespace
         from serving.storage_smoke import cleanup_run
         class Client:
-            def list(self, query):
+            def list(self, query, request_timeout=None):
                 return iter([SimpleNamespace(state="destroyed")])
         self.assertEqual(cleanup_run(Client(), "fixture"), 0)
 

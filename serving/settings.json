@@ -1,0 +1,16 @@
+{
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "daytona_version": "0.231.1",
+  "ssh": ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-p", "2222", "ibssh_4k2hwrbnaudu347utaqhtkdaxu@ssh.instabox.sh"],
+  "okc": "/data/home/.okc/bin/okc",
+  "remote_workspace": "/data/workspace/okc-serving",
+  "model_repositories": ["meta-models/Muse-Spark-Open-816B-A42B-NVFP4", "RadixArk/Muse-Spark-Open-DFlash2"],
+  "volume": "okc-serving-v0523",
+  "volume_mount": "/mnt/okc",
+  "gpu_resources": {"cpu": 128, "memory": 1536, "disk": 2048, "gpu": 8},
+  "component_resources": {"cpu": 16, "memory": 96, "disk": 128, "gpu": 1},
+  "session_minutes": 240,
+  "queue_timeout_minutes": 30,
+  "official_runs_require_user_approval": true
+}

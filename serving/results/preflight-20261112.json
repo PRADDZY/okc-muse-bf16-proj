@@ -1,0 +1,220 @@
+{
+  "observed_at": "2026-11-12T06:49:19.899119+00:00",
+  "stage": "static",
+  "status": "BLOCKED",
+  "official_quota_consumed": 0,
+  "gpu_allocations": 0,
+  "checks": [
+    {
+      "name": "official.contract",
+      "status": "PASS",
+      "detail": {
+        "matching_snapshot": true,
+        "critical_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9"
+      },
+      "required": true
+    },
+    {
+      "name": "official.schedule",
+      "status": "PASS",
+      "detail": {
+        "kernels": {
+          "open": false,
+          "closes": "2026-11-05T00:00:00-08:00"
+        },
+        "serving": {
+          "open": false,
+          "opens": "2026-11-12T09:00:00-08:00",
+          "closes": "2026-11-20T00:00:00-08:00"
+        },
+        "ends": "2026-11-20T00:00:00-08:00",
+        "launch": "2026-10-22T11:00:00-07:00",
+        "phase": "between",
+        "note": "The kernel track has closed. The serving track opens Nov 12 at 9 am PT."
+      },
+      "required": false
+    },
+    {
+      "name": "okc.version",
+      "status": "PASS",
+      "detail": {
+        "installed": "0.8.0",
+        "minimum": "0.8.0"
+      },
+      "required": true
+    },
+    {
+      "name": "okc.authentication",
+      "status": "PASS",
+      "detail": {
+        "limits": {
+          "scored": {
+            "per_day": 1,
+            "used": 0,
+            "left": 1
+          },
+          "checks": {
+            "per_day": 3,
+            "used": 0,
+            "left": 3
+          }
+        },
+        "serving_priority": false,
+        "resets_at": "2026-11-13T00:00:00Z"
+      },
+      "required": true
+    },
+    {
+      "name": "sglang.base_commit",
+      "status": "PASS",
+      "detail": {
+        "expected": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+        "actual": "297e54fd105e974cdf401e5b4d20253a22c16f90"
+      },
+      "required": true
+    },
+    {
+      "name": "sglang.checkout_clean",
+      "status": "PASS",
+      "detail": "Clean pinned checkout required for applying candidate patches",
+      "required": true
+    },
+    {
+      "name": "instabox.docker",
+      "status": "PASS",
+      "detail": "29.8.2",
+      "required": true
+    },
+    {
+      "name": "daytona.cli",
+      "status": "PASS",
+      "detail": {
+        "installed": "0.231.1",
+        "required": "0.231.1"
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.sdk",
+      "status": "PASS",
+      "detail": "0.231.1",
+      "required": true
+    },
+    {
+      "name": "daytona.authentication",
+      "status": "PASS",
+      "detail": {
+        "authenticated": true,
+        "suspended": false
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.gpu_quota",
+      "status": "BLOCKED",
+      "detail": {
+        "required": 8,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 128
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 1536,
+        "maximum": 1536
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 2048,
+        "maximum": 4096
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "BLOCKED",
+      "detail": {
+        "observed_at": "2026-11-12T06:49:13.389Z",
+        "gpu_count": 8,
+        "on_demand_nodes": 0,
+        "total_h200_units": 46
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.credit_balance",
+      "status": "UNTESTED",
+      "detail": "Check existing GPU-credit balance in Wallet before allocation; no top-ups",
+      "required": true
+    },
+    {
+      "name": "huggingface.login",
+      "status": "PASS",
+      "detail": "Credential available",
+      "required": true
+    },
+    {
+      "name": "model_access.meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "status": "PASS",
+      "detail": {
+        "revision": "6b5fa7bb2d5bcf422a01852ae562a8f7f52b55c3",
+        "config_bytes": 48677
+      },
+      "required": true
+    },
+    {
+      "name": "model_access.RadixArk/Muse-Spark-Open-DFlash2",
+      "status": "PASS",
+      "detail": {
+        "revision": "46c90f412549c472941a68382d91a99e5e6372a0",
+        "config_bytes": 1423
+      },
+      "required": true
+    },
+    {
+      "name": "candidate.flags",
+      "status": "PASS",
+      "detail": {
+        "overrides": {}
+      },
+      "required": true
+    },
+    {
+      "name": "candidate.patch",
+      "status": "UNTESTED",
+      "detail": "No candidate requested; stock preparation only",
+      "required": false
+    },
+    {
+      "name": "stock.full_model_validation",
+      "status": "UNTESTED",
+      "detail": "Run GPU stage, startup smoke and stock A/A benchmark",
+      "required": true
+    },
+    {
+      "name": "storage.lifecycle",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-12T06:43:50.235557+00:00",
+        "marker_verified_after_writer_deletion": true,
+        "remaining_sandboxes": 0
+      },
+      "required": true
+    }
+  ]
+}

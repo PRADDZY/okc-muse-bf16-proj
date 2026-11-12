@@ -1,0 +1,164 @@
+{
+  "observed_at": "2026-11-12T18:06:46.786643+00:00",
+  "status": "PASS",
+  "run_id": "e465b23fa7be",
+  "scope": "single-H200 component readiness",
+  "official_quota_consumed": 0,
+  "gpu_allocations_confirmed": 1,
+  "requested_base_image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-12T18:06:47.502Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 106,
+        "total_h200_units": 106
+      },
+      "required": true
+    }
+  ],
+  "sandbox_id": "6be394c0-0383-480d-8389-15a2c864dc11",
+  "probe": {
+    "checks": [
+      {
+        "name": "gpu.devices",
+        "status": "PASS",
+        "detail": [
+          {
+            "name": "NVIDIA H200",
+            "bytes": 150111977472,
+            "capability": [
+              9,
+              0
+            ]
+          }
+        ],
+        "required": true
+      },
+      {
+        "name": "runtime.torch",
+        "status": "PASS",
+        "detail": {
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0"
+        },
+        "required": true
+      },
+      {
+        "name": "gpu.peer_access",
+        "status": "PASS",
+        "detail": [
+          [
+            true
+          ]
+        ],
+        "required": true
+      },
+      {
+        "name": "gpu.nvlink_topology",
+        "status": "UNTESTED",
+        "detail": "\t\u001b[4mGPU0\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \t0-23\t0\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n",
+        "required": false
+      },
+      {
+        "name": "host.memory",
+        "status": "PASS",
+        "detail": {
+          "available_bytes": 102687514624,
+          "minimum_before_load": 8589934592
+        },
+        "required": true
+      },
+      {
+        "name": "host.disk",
+        "status": "PASS",
+        "detail": {
+          "free_bytes": 137418289152
+        },
+        "required": true
+      },
+      {
+        "name": "runtime.imports",
+        "status": "PASS",
+        "detail": {
+          "sglang": "0.5.23",
+          "triton": "3.8.0",
+          "flashinfer": "0.7.2"
+        },
+        "required": true
+      },
+      {
+        "name": "runtime.sglang_version",
+        "status": "PASS",
+        "detail": "0.5.23",
+        "required": true
+      },
+      {
+        "name": "gpu.nccl",
+        "status": "UNTESTED",
+        "detail": "Requires the separate eight-H200 test",
+        "required": false
+      },
+      {
+        "name": "runtime.native_build",
+        "status": "PASS",
+        "detail": "CUDA source compilation and execution passed",
+        "required": true
+      },
+      {
+        "name": "stock.model_startup",
+        "status": "UNTESTED",
+        "detail": "Separate full-model smoke run required",
+        "required": false
+      },
+      {
+        "name": "stock.repeatability",
+        "status": "UNTESTED",
+        "detail": "Two stock runs across 1/4/16/32 users required",
+        "required": false
+      }
+    ]
+  },
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-12T18:12:30.774700+00:00",
+  "supervised_elapsed_seconds": 344.67728770000394
+}

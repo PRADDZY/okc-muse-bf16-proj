@@ -7,6 +7,8 @@ approval; no script here can consume OKC quota.
 
 ## Current state (2026-11-12)
 
+- The serving track is open, as verified at 18:07 UTC. The pinned contract is unchanged;
+  the account has all one scored run and three checks remaining for the UTC day.
 - Windows Daytona CLI: 0.231.1, release checksum verified. The separate `.venv-serving`
   environment pins SDK 0.231.1 and the Hugging Face client; old experiment environments are preserved.
 - Instabox OKC: 0.8.0. Official `okc serve init` completed at `/data/workspace/okc-serving`.
@@ -32,8 +34,12 @@ approval; no script here can consume OKC quota.
 - Model staging is incomplete: the final CPU retry was stopped before reporting a
   ready sandbox, and API reconciliation found zero remaining sandboxes. Do not repeat
   the full 543 GB prefetch while full-model hardware is unavailable.
-- Component GPU evidence is recorded separately in `results/component-smoke-20261112.json`.
-  No official quota was used; no serving speedup has been measured.
+- The one-H200 component readiness check **passed at 18:12 UTC** in 345 seconds including
+  allocation/build/cleanup. The pinned image reported SGLang 0.5.23, Torch 2.14.1+cu130,
+  Triton 3.8.0 and FlashInfer 0.7.2; native CUDA compilation and execution passed. One
+  H200 was allocated and deleted; reconciliation confirmed zero remaining sandboxes.
+  Evidence: `results/component-smoke-20261112.json`. No official quota was used;
+  no serving speedup has been measured.
 
 Latest static evidence is in `results/preflight-20261112-latest.json`; storage evidence
 is in `results/storage-smoke-20261112-final.json`. Earlier snapshots are preserved.

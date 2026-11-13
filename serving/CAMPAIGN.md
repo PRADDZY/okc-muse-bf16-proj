@@ -16,11 +16,13 @@ Ask Pratik before every official check and every scored submission.
 
 - [x] Pin source, image, rules, credentials and H200 runtime readiness.
 - [ ] Build paired whole-stage comparison, route proof and exact correctness checks.
-- [ ] S001: fuse expert-ID mapping; preserve sentinels, dtypes, strides and CPU fallback.
-- [ ] Local-count alignment ablation, separately from sorted-prefix scheduling.
-- [ ] Certified sorted-prefix EP specialization, producer metadata and both C++ guards.
-- [ ] Pre-expert norm overlap with the existing router stream, without duplicate norm.
-- [ ] Paired DFlash candidate gather, verified on two H200s.
+- [x] Implement S001 mapping fusion; helper correctness and launch reduction observed.
+- [x] Implement isolated S002 local-count alignment ablation.
+- [x] Implement S003 certified sorted-prefix EP specialization and both C++ guards.
+- [x] Implement S004 same-norm overlap on the existing router stream.
+- [x] Implement S005 paired DFlash candidate gather with exact-ID bounds and fallback.
+- [ ] Complete two-process H200 whole-stage validation for all five families.
+- [ ] Complete two-H200 DFlash collective validation.
 - [ ] Official candidate checks, each after individual user approval.
 - [ ] Scored candidate, combined-winner validation and protected best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
@@ -60,3 +62,33 @@ precision. Official correctness remains pending even when component screening pa
   expert IDs, unlike actual top-k routing; fix this before performance conclusions.
   No whole-stage timing, no official result; cleanup remaining=0. Preserve the evidence,
   require exact mapping/route-table checks and separately characterize stock variability.
+- S001-run2: with unique concentrated routes, mapping remained exact but the local floating
+  envelope also failed. Candidate/stock max=0.00390625, mean=4.196e-7; stock/stock
+  max=0.00390625, mean=6.618e-7. No whole-stage timing or official gain. The duplicate
+  fixture was not the source of stock variability. Next: compare against identical route
+  tables to isolate arithmetic; do not keep loosening a scalar relative tolerance.
+  One H200 deleted; remaining=0, official quota=0, leaderboard delta=unmeasured.
+
+## Official gates and deadline procedure
+
+- As of 2026-11-13 18:14 UTC, read-only OKC status reports 3/3 checks and 1/1 scored
+  run left, reset 00:00 UTC. No serving priority. The track remains open.
+- `python -m serving.report_experiment serving/results/<run>.json` reports per-shape
+  paired deltas and labels official delta unmeasured. A stock-relative component ratio
+  is never copied into the leaderboard score field.
+- Only a candidate with two completed process reports, resolved correctness, repeatable
+  gains and no established regression is eligible for official staging. Use
+  `python -m serving.prepare_official <candidate> --evidence <run.json>` to upload the
+  exact hash to Instabox and verify clean-base application. It does not call OKC.
+- Ask Pratik for the specific prepared check: users16 for Marlin/norm, users1 for DFlash.
+  Then the opposite load, after separate permission; reserve the third check for a
+  justified repeat/high-risk combined winner. Each scored submission also needs permission.
+- Preserve official response, artifact hash, selected flags and per-load ratios before
+  promoting a best. If there is no scored result, protected serving best remains none.
+- Combine only observed survivors, re-run local pair comparisons, then official-check
+  the combination. Never infer additivity from separate component results.
+- Deadline from live API: 2026-11-20 08:00 UTC /13:30 IST. Freeze by 2026-11-20
+  02:00 UTC /07:30 IST (six hours early). At freeze, stop unvalidated changes and
+  stage the strongest already validated artifact for the final individually approved run.
+- No background submission has been scheduled. These future actions depend on measurements
+  and explicit user permission; they are not completed by writing this procedure.

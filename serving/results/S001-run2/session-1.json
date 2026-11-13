@@ -1,0 +1,465 @@
+{
+  "status": "FAIL",
+  "family": "mapping",
+  "seed": 1301,
+  "official_score": null,
+  "scope": "synthetic local EP rank, not end-to-end serving",
+  "cases": [],
+  "device": "NVIDIA H200",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "mapping_correctness_cases": 50,
+  "mapping_profile": {
+    "stock": {
+      "cuda_activities": 6,
+      "names": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul>)",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1} const&)::{lambda(int)#1})"
+      ]
+    },
+    "candidate": {
+      "cuda_activities": 1,
+      "names": [
+        "_map_local_experts_kernel"
+      ]
+    }
+  },
+  "helper": {
+    "stock_us": 10.40725113071321,
+    "candidate_us": 3.4404878731768447,
+    "speedup_percent": 200.93780842780092,
+    "paired_bootstrap_95_percent": [
+      194.84174327501114,
+      207.86729522295497
+    ],
+    "pairs": [
+      {
+        "stock": 10.406897276695435,
+        "candidate": 3.620059574560524
+      },
+      {
+        "candidate": 3.4759477530111815,
+        "stock": 10.40718764122194
+      },
+      {
+        "stock": 10.404379896167493,
+        "candidate": 3.4119030616802877
+      },
+      {
+        "candidate": 3.3427634496706604,
+        "stock": 10.406740994870773
+      },
+      {
+        "stock": 10.406830679326973,
+        "candidate": 3.313318533160389
+      },
+      {
+        "candidate": 3.357512102890725,
+        "stock": 10.406666405818093
+      },
+      {
+        "stock": 10.406852878449794,
+        "candidate": 3.35345254930038
+      },
+      {
+        "candidate": 3.3734599527256006,
+        "stock": 10.406740994870773
+      },
+      {
+        "stock": 10.40788114181888,
+        "candidate": 3.9004618007155547
+      },
+      {
+        "candidate": 3.692640494589921,
+        "stock": 10.407493101151962
+      },
+      {
+        "stock": 10.407470902029141,
+        "candidate": 3.490562323529405
+      },
+      {
+        "candidate": 3.4247077377148845,
+        "stock": 10.407061550204315
+      },
+      {
+        "stock": 10.408431680064849,
+        "candidate": 3.325564235282344
+      },
+      {
+        "candidate": 3.3873446160854574,
+        "stock": 10.407478893713357
+      },
+      {
+        "stock": 10.40784384729254,
+        "candidate": 3.3375120251760357
+      },
+      {
+        "candidate": 3.445467469412521,
+        "stock": 10.406666405818093
+      },
+      {
+        "stock": 10.407039351081494,
+        "candidate": 3.3228677078332316
+      },
+      {
+        "candidate": 3.9356203274575914,
+        "stock": 10.4076200801345
+      },
+      {
+        "stock": 10.407411408379978,
+        "candidate": 3.351314773772682
+      },
+      {
+        "candidate": 3.3457505636375044,
+        "stock": 10.407314620204478
+      },
+      {
+        "stock": 10.406890172976134,
+        "candidate": 3.8959775779056374
+      },
+      {
+        "candidate": 3.6609237198501106,
+        "stock": 10.407382105537854
+      },
+      {
+        "stock": 10.408349987292867,
+        "candidate": 3.5381006350952378
+      },
+      {
+        "candidate": 3.414219762137926,
+        "stock": 10.410673791469808
+      },
+      {
+        "stock": 10.300900905047937,
+        "candidate": 3.4355082769411682
+      },
+      {
+        "candidate": 3.506830506706593,
+        "stock": 10.406309443923126
+      },
+      {
+        "stock": 10.407463798309838,
+        "candidate": 3.4918287834863646
+      },
+      {
+        "candidate": 3.6508826126155465,
+        "stock": 10.407441599187017
+      },
+      {
+        "stock": 10.407501092836178,
+        "candidate": 3.5527820249731534
+      },
+      {
+        "candidate": 3.554405890807537,
+        "stock": 10.407090853046439
+      }
+    ],
+    "repeats_per_block": 4296,
+    "blocks": 30,
+    "local_correctness_pass": true,
+    "correctness_comparisons": [
+      {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    ],
+    "correctness_gate": "exact"
+  },
+  "numerical_checks": [
+    {
+      "tokens": 1,
+      "routing": "mixed",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 1,
+      "routing": "local",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 1,
+      "routing": "remote",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 1,
+      "routing": "concentrated",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 7,
+      "routing": "mixed",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 7,
+      "routing": "local",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 7,
+      "routing": "remote",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 7,
+      "routing": "concentrated",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 32,
+      "routing": "mixed",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 32,
+      "routing": "local",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 32,
+      "routing": "remote",
+      "stock_candidate": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      },
+      "stock_stock": {
+        "exact": true,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 0,
+        "max_abs": 0.0,
+        "mean_abs": 0.0
+      }
+    },
+    {
+      "tokens": 32,
+      "routing": "concentrated",
+      "stock_candidate": {
+        "exact": false,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 120,
+        "max_abs": 0.00390625,
+        "mean_abs": 4.19557181885466e-07
+      },
+      "stock_stock": {
+        "exact": false,
+        "expected_finite": true,
+        "actual_finite": true,
+        "unequal_elements": 149,
+        "max_abs": 0.00390625,
+        "mean_abs": 4.261335107003106e-07
+      }
+    }
+  ],
+  "correctness_failure": {
+    "tokens": 32,
+    "routing": "concentrated",
+    "stock_candidate": {
+      "exact": false,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 120,
+      "max_abs": 0.00390625,
+      "mean_abs": 4.19557181885466e-07
+    },
+    "stock_stock": {
+      "exact": false,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 131,
+      "max_abs": 0.00390625,
+      "mean_abs": 6.618136012548348e-07
+    },
+    "stock_stock_again": {
+      "exact": false,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 48,
+      "max_abs": 0.00390625,
+      "mean_abs": 1.4139709492155816e-07
+    },
+    "mapping_equal": true,
+    "duplicate_routes": false
+  },
+  "error": "AssertionError: (32, 'concentrated')"
+}

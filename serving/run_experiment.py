@@ -78,7 +78,7 @@ def worker(output, run_id):
         sandbox.process.create_session(session)
         for index in range(2):
             prefix = "/tmp/okc/session-" + str(index + 1)
-            script = {"norm": "bench_norm.py", "dflash": "bench_dflash.py"}.get(manifest["family"], "bench_moe.py")
+            script = {"norm": "bench_norm.py", "combined": "bench_norm.py", "dflash": "bench_dflash.py"}.get(manifest["family"], "bench_moe.py")
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
                                   "--stock-root", "/tmp/okc/stock", "--family", manifest["family"],
@@ -106,7 +106,7 @@ def worker(output, run_id):
                 data = {"status": "FAIL", "error": safe_error(exc)}
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
-            if manifest["family"] in ("norm", "dflash") and data["status"] == "PASS":
+            if manifest["family"] in ("norm", "combined", "dflash") and data["status"] == "PASS":
                 (artifacts / ("session-" + str(index + 1) + ".trace.json")).write_bytes(
                     sandbox.fs.download_file(prefix + ".trace.json", 30))
             write_json(output, result)

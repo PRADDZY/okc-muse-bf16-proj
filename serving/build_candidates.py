@@ -30,13 +30,17 @@ def replace_once(text, before, after):
 def export(name, family, updates):
     patch, entries = [], []
     for path, updated in sorted(updates.items()):
-        original = stock(path)
+        exists = subprocess.run(["git", "-C", str(SOURCE), "cat-file", "-e", BASE + ":" + path],
+                                capture_output=True).returncode == 0
+        original = stock(path) if exists else ""
         if original == updated:
             raise ValueError("Empty candidate edit: " + path)
         patch.append("diff --git a/" + path + " b/" + path + "\n")
+        if not exists:
+            patch.append("new file mode 100644\n")
         patch.extend(difflib.unified_diff(original.splitlines(True), updated.splitlines(True),
-                                         fromfile="a/" + path, tofile="b/" + path))
-        entries.append({"path": path, "stock_sha256": hashlib.sha256(original.encode()).hexdigest(),
+                                         fromfile="a/" + path if exists else "/dev/null", tofile="b/" + path))
+        entries.append({"path": path, "stock_sha256": hashlib.sha256(original.encode()).hexdigest() if exists else None,
                         "candidate_sha256": hashlib.sha256(updated.encode()).hexdigest()})
     data = "".join(patch).encode()
     rules = json.loads((ROOT / "snapshots/contract.json").read_text())["contract"]["rules"]

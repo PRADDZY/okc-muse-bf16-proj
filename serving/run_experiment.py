@@ -43,7 +43,14 @@ def worker(output, run_id):
         checks = allocation_checks(daytona_get("/organizations/" + org + "/gpu-capacity"),
                                     daytona_get("/organizations/" + org + "/usage"), resources)
         result["resource_checks"] = [vars(c) for c in checks]
-        if any(c.status != "PASS" for c in checks):
+        admission_limit = cfg.get("observed_allocation_gpu_limit")
+        admission_blocked = admission_limit is not None and resources["gpu"] > admission_limit
+        if admission_limit is not None:
+            result["resource_checks"].append({"name": "daytona.observed_admission_limit", "required": True,
+                "status": "BLOCKED" if admission_blocked else "PASS",
+                "detail": {"maximum": admission_limit, "required": resources["gpu"],
+                           "evidence": cfg.get("observed_allocation_limit_evidence")}})
+        if any(c.status != "PASS" for c in checks) or admission_blocked:
             result["status"] = "BLOCKED"
             return
         phase("allocation")

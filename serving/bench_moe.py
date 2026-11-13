@@ -38,6 +38,15 @@ def emit(record):
     print(json.dumps(record), flush=True)
 
 
+def difference(expected, actual):
+    delta = (expected.float() - actual.float()).abs()
+    return {"exact": torch.equal(expected, actual),
+            "expected_finite": bool(torch.isfinite(expected).all()),
+            "actual_finite": bool(torch.isfinite(actual).all()),
+            "unequal_elements": int((expected != actual).sum()),
+            "max_abs": float(delta.max()), "mean_abs": float(delta.mean())}
+
+
 def bootstrap(values):
     rng = random.Random(913)
     samples = sorted(statistics.median(rng.choices(values, k=len(values))) for _ in range(2000))
@@ -211,7 +220,19 @@ def main():
                 x, scores, ids = make_inputs(m, mode)
                 expected = stage(x, scores, ids, False)
                 actual = stage(x, scores, ids, True)
-                assert torch.isfinite(expected).all() and torch.equal(expected, actual), (m, mode)
+                if not (torch.isfinite(expected).all() and torch.equal(expected, actual)):
+                    repeated = stage(x, scores, ids, False)
+                    repeated_again = stage(x, scores, ids, False)
+                    report["correctness_failure"] = {
+                        "tokens": m, "routing": mode,
+                        "stock_candidate": difference(expected, actual),
+                        "stock_stock": difference(expected, repeated),
+                        "stock_stock_again": difference(repeated, repeated_again),
+                        "mapping_equal": torch.equal(stock_map(ids, layer._expert_map), candidate_map(ids, layer._expert_map)),
+                        "duplicate_routes": bool((ids.sort(dim=-1).values.diff(dim=-1) == 0).any())}
+                    save()
+                    emit(report["correctness_failure"])
+                    raise AssertionError((m, mode))
         report["local_moe_correctness_cases"] = 16
         for m in (1, 4, 8, 16, 17, 32, 64, 128, 256, 511, 1024, 4096, 16384):
             x, scores, ids = make_inputs(m, "mixed")

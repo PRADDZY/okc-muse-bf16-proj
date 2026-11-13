@@ -39,7 +39,7 @@ def worker(output, run_id):
         phase("allocation")
         client = daytona_client()
         sandbox = client.create(CreateSandboxFromImageParams(
-            name="okc-" + result["candidate"].lower() + "-" + run_id,
+            name="okc-" + result["candidate"].lower()[:10] + "-" + run_id,
             image=Image.base(cfg["image"]), resources=Resources(**cfg["component_resources"], gpu_type=GpuType.H200),
             labels={"okc-purpose": "serving-component-experiment", "okc-run": run_id},
             env_vars={"MAX_JOBS": "4", "OMP_NUM_THREADS": "8", "PYTHONUNBUFFERED": "1"},

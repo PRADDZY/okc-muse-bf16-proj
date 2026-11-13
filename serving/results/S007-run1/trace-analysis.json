@@ -1,0 +1,31 @@
+{
+  "scope": "Eager profiler path proof at M16384; separate from graph timing. No profiler-based speedup estimate.",
+  "reports": [
+    {
+      "trace": "serving\\results\\S007-run1\\session-1.trace.json",
+      "cuda_kernels": 14,
+      "mapping_kernels": 1,
+      "norm_kernels": 1,
+      "norm_stream": 7,
+      "norm_duration_us": 119.873,
+      "router_overlap_us": 83.90478515625,
+      "marlin_signatures": [
+        "void sglang::device::marlin_moe::Marlin<__nv_bfloat16, 562949953487106l, 2814749767172868l, 128, 4, 8, 4, false, 4, 1, false, true, false, true, false, true",
+        "void sglang::device::marlin_moe::Marlin<__nv_bfloat16, 562949953487106l, 2814749767172868l, 128, 4, 8, 4, false, 4, 1, false, true, false, true, false, true"
+      ]
+    },
+    {
+      "trace": "serving\\results\\S007-run1\\session-2.trace.json",
+      "cuda_kernels": 14,
+      "mapping_kernels": 1,
+      "norm_kernels": 1,
+      "norm_stream": 7,
+      "norm_duration_us": 122.816,
+      "router_overlap_us": 86.01611328125,
+      "marlin_signatures": [
+        "void sglang::device::marlin_moe::Marlin<__nv_bfloat16, 562949953487106l, 2814749767172868l, 128, 4, 8, 4, false, 4, 1, false, true, false, true, false, true",
+        "void sglang::device::marlin_moe::Marlin<__nv_bfloat16, 562949953487106l, 2814749767172868l, 128, 4, 8, 4, false, 4, 1, false, true, false, true, false, true"
+      ]
+    }
+  ]
+}

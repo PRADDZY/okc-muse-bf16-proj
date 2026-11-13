@@ -24,7 +24,7 @@ Ask Pratik before every official check and every scored submission.
 | S004 norm/router overlap | Two processes; exact checks; stream overlap observed | Survivor |
 | S005b paired DFlash gather | Source checks only; two-GPU admission blocked | Unvalidated, defer |
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
-| S007 mapping + norm + repaired prefix | Combined run in progress | No result yet |
+| S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -159,6 +159,20 @@ arithmetic precision. Official token agreement remains pending after component s
 - With three isolated survivors now established, prioritize a single S007 combination
   over testing the intermediate S006 first. S006 remains an untested fallback artifact;
   do not infer its performance. S007 must compare all three changes against stock.
+
+- S007-run1: LOCAL SURVIVOR. The combined patch passed two fresh processes with
+  50 exact mapping checks and 11 identical-route stage checks each. All 22 paired
+  95% intervals are positive. Full router/projection/local-MoE stage gains:
+  M1 +14.86/+14.69%, M8 +9.49/+9.67%, M16 +10.06/+10.29%, M32 +6.91/+6.83%,
+  M64 +6.42/+6.29%, M128 +7.01/+6.96%, M256 +10.30/+10.32%, M1024 +11.61/+11.50%,
+  M4096 +11.60/+11.73%, M16384 +12.07/+11.38%. Traces show one fused mapping kernel,
+  one norm overlapping the router, and both sorted-prefix EP GEMMs. Exact patch SHA256:
+  8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2.
+  Promote only to strongest local candidate, not official best. Stage for a users16 check,
+  replacing the earlier mapping-only recommendation; individual permission still required.
+  Run took 754s including build, tests and cleanup. Remaining sandboxes=0; OKC quota=0;
+  leaderboard delta=unmeasured. S006 need not run unless this combined candidate fails
+  official validation and an ablation is justified.
 
 ## Official gates and deadline procedure
 

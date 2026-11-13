@@ -108,6 +108,12 @@ arithmetic precision. Official token agreement remains pending after component s
   run under the existing tier. User already declined a quota increase: do not ask again,
   rent external GPUs, or retry this unchanged. Zero GPUs allocated, remaining=0,
   official quota=0, leaderboard delta=unmeasured. The patch remains unvalidated.
+- S005b replaces the untested DFlash draft for future validation: quantized heads use
+  the global padded vocabulary bound for exact FP32 ID transport; if that bound is
+  unavailable, keep the original two gathers. Dense heads retain the original bound.
+  This prevents padded -inf columns at the 2^24 boundary from violating exact ID
+  transport or causing ranks to choose different collective layouts. Static patch
+  checks only; real two-GPU correctness/performance remain blocked by the same tier.
 - S004-run2: LOCAL SURVIVOR, two complete processes after normal router Parameter
   construction. Eleven identical-route exact cases each; no input mutation; CUDA
   traces retained. Router+projection+local-MoE stage speedups: M1 +5.69/+5.80%,

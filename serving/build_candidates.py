@@ -150,7 +150,7 @@ def norm():
     export("S004-norm-overlap", "norm", {MODEL: updated})
 
 
-def dflash():
+def dflash_updates():
     original = stock(DFLASH)
     updated = replace_once(original, """    gathered_vals = tensor_model_parallel_all_gather(vals.float(), dim=-1)
     gathered_ids = tensor_model_parallel_all_gather(global_ids, dim=-1)""", """    if int(lm_head.org_vocab_size) <= 2**24:
@@ -164,12 +164,31 @@ def dflash():
     else:
         gathered_vals = tensor_model_parallel_all_gather(vals.float(), dim=-1)
         gathered_ids = tensor_model_parallel_all_gather(global_ids, dim=-1)""")
-    export("S005-dflash-pair", "dflash", {DFLASH: updated})
+    return {DFLASH: updated}
+
+
+def dflash():
+    export("S005-dflash-pair", "dflash", dflash_updates())
+
+
+def dflash_safe():
+    updates = dflash_updates()
+    updates[DFLASH] = replace_once(updates[DFLASH],
+        "    if int(lm_head.org_vocab_size) <= 2**24:\n",
+        "    # Quantized heads may retain padded -inf columns. Use a global bound\n"
+        "    # so all TP ranks choose the same collective shape and dtype.\n"
+        "    id_bound = (\n"
+        "        getattr(lm_head, \"num_embeddings_padded\", None)\n"
+        "        if use_quant_head\n"
+        "        else lm_head.org_vocab_size\n"
+        "    )\n"
+        "    if id_bound is not None and int(id_bound) <= 2**24:\n")
+    export("S005b-dflash-safe", "dflash", updates)
 
 
 if __name__ == "__main__":
     choices = {"alignment": alignment, "prefix": prefix, "prefix-stable": prefix_stable,
-               "norm": norm, "dflash": dflash}
+               "norm": norm, "dflash": dflash, "dflash-safe": dflash_safe}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=choices)
     args = parser.parse_args()

@@ -15,20 +15,18 @@ Ask Pratik before every official check and every scored submission.
 
 ## Current candidate decisions (2026-11-14 IST)
 
-TIMING AUDIT UPDATE: initial calibration did not enforce the stated20ms minimum
-after input mutation. S001/S003b/S004/S007 are temporarily HOLD_TIMING_PROTOCOL,
-superseding survivor labels below. Their raw gains and exact checks are preserved.
-S007-run2 will repeat the unchanged patch with every paired block duration enforced;
-no official check may proceed until the repaired protocol passes.
-
+TIMING AUDIT UPDATE: S007-run2 now passes the enforced 20 ms protocol in both
+processes. S001/S003b/S004 remain held as isolated candidates until one corrected
+validation run each; their earlier raw gains and exact checks are preserved.
+No official run has been authorized or started.
 
 | Candidate | Local evidence | Decision |
 |---|---|---|
-| S001 mapping fusion | Two processes; exact mapping/arithmetic; six launches become one | Survivor; staged, official permission pending |
+| S001 mapping fusion | Two processes; exact mapping/arithmetic; six launches become one | Exact checks passed; isolated timing recheck pending |
 | S002 local expert-count alignment | Two processes; small-batch regressions | Reject |
 | S003 original sorted EP prefix | Identical-route arithmetic mismatch | Hold; repaired separately as S003b |
-| S003b stable-grid sorted EP prefix | Two processes; exact checks; every measured interval positive | Survivor; staged backup |
-| S004 norm/router overlap | Two processes; exact checks; stream overlap observed | Survivor |
+| S003b stable-grid sorted EP prefix | Two processes; exact checks; every measured interval positive | Exact checks passed; isolated timing recheck pending |
+| S004 norm/router overlap | Two processes; exact checks; stream overlap observed | Isolated timing recheck pending |
 | S005b paired DFlash gather | Source checks only; two-GPU admission blocked | Unvalidated, defer |
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
@@ -48,7 +46,7 @@ multi-GPU validation are pending.
 - [x] Implement S005 paired DFlash candidate gather with exact-ID bounds and fallback.
 - [ ] Complete two-process H200 whole-stage validation for all five families.
 - [ ] Complete two-H200 DFlash collective validation.
-- [ ] Validate the combination under the fully enforced timing protocol (run1 exact checks passed; run2 pending).
+- [x] Validate the combination under the fully enforced timing protocol (S007-run2).
 - [ ] Official candidate checks, each after individual user approval.
 - [ ] Scored candidate and protected official best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
@@ -191,6 +189,16 @@ arithmetic precision. Official token agreement remains pending after component s
   Staging now independently checks all30pairs per shape satisfy20ms. Four CPU regression
   tests cover route-cost changes, cross-rank minimum synchronization, invalid timers,
   bounded nonconvergence, and rejection of old short blocks. Revalidate exact S007 first.
+
+- S007-run2: corrected-duration validation PASS. Same source patch as run1; two
+  fresh processes, 50 exact mapping and 11 exact stage cases each. All 22 paired
+  confidence intervals positive; all 1320 accepted stock/candidate blocks meet
+  20 ms (minimum 20.006559 ms). Gains: M1 +14.80%/+14.77%, M8 +9.52%/+9.56%, M128 +7.02%/+7.12%, M1024 +11.69%/+11.12%, M16384 +12.51%/+12.30%.
+  Source identity unchanged; cleanup remaining=0; OKC quota=0; leaderboard delta
+  unmeasured. This resolves S007's timing hold and restores local-survivor status.
+- Complete the same correction for retained isolated candidates with one run each:
+  S001-run4, S003b-run2, S004-run3. This bounded validation round changes the timing
+  protocol, not candidate parameters. Keep rejected S002 and failed original S003 closed.
 
 ## Official gates and deadline procedure
 

@@ -1,12 +1,12 @@
 {
-  "observed_at": "2026-11-13T19:27:36.948018+00:00",
+  "observed_at": "2026-11-13T19:41:18.675370+00:00",
   "candidate": "S007-map-norm-prefix",
   "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
-  "decision": "HOLD_TIMING_PROTOCOL",
-  "evidence": "results/S007-run1.json",
-  "reason": "Exact correctness and measured gains retained, but routing mutation shortened some blocks below20ms. Revalidate the unchanged combined candidate with enforced per-pair duration before official use.",
+  "decision": "LOCAL_SURVIVOR",
+  "evidence": "results/S007-run2.json",
+  "reason": "Two fresh processes passed exact checks and all 22 timing intervals are positive. Every one of 1320 accepted timing blocks meets the 20 ms minimum.",
   "official_score": null,
   "leaderboard_delta": "unmeasured",
-  "previous_decision": "LOCAL_SURVIVOR",
-  "timing_audit": "results/timing-protocol-audit-20261113.json"
+  "previous_decision": "HOLD_TIMING_PROTOCOL",
+  "timing_audit": "results/S007-run2/duration-audit.json"
 }

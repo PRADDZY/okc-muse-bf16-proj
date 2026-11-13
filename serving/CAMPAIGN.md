@@ -86,6 +86,16 @@ arithmetic precision. Official token agreement remains pending after component s
   uses `cudaFuncGetAttributes().numRegs` to choose blocks/SM, which changes the FP32
   reduction partition. This is a specific unproven explanation for S003's mismatch,
   not a measured gain. Preserve S003's failed artifact; test S003b separately.
+- S001-run3: LOCAL SURVIVOR. Both fresh processes completed, 50 exact mapping checks
+  and 16 exact identical-route stage checks each; profiler confirms six mapping launches
+  become one. Whole-stage speedup per process: M1 +11.50/+11.51%, M8 +5.84/+5.57%,
+  M32 +3.24/+3.11%, M128 +1.53/+1.51%, M256 +1.12/+1.14%, M1024 +1.17/+1.12%.
+  M4096/16384 small or inconclusive; no established regression. The M1 upper confidence
+  tails are wide, so retain both raw paired traces; medians and lower bounds are positive.
+  Local warm graph replay does not predict a serving score. Official token agreement and
+  throughput remain unmeasured. Patch SHA256: 1101ee53a62c0cb74aba3e9d4f03871e05f6e9e37aff5097f18a473c48a7f81e.
+  Stage this exact candidate for a separately approved users16 check. GPU deleted;
+  remaining=0; official quota=0; leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure
 

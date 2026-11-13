@@ -37,11 +37,12 @@ strided/ragged cases and local/remote routing. Record profiler path evidence sep
 Stop a family after three valid comparable misses; bugs and platform failures are recorded
 separately. No unchanged retry after a platform failure without evidence of recovery.
 
-After S001-diagnostic, floating stage outputs are screened with a documented local BF16
-envelope (rtol=1/64, atol=1e-4), with exactness/error statistics retained and stock A/A
-comparisons. This is not the official token-agreement gate. Mapping and route topology
-remain exact checks. Synthetic top-k routes must be unique. No candidate changes arithmetic
-precision. Official correctness remains pending even when component screening passes.
+S001-run2 disproved the usefulness of an elementwise BF16 envelope under cancellation.
+The harness now uses identical valid route tables for correctness-only arithmetic checks,
+plus independent exact mapping/route-topology checks. Timings restore live routing and
+retain all output differences and stock A/A controls; finite live outputs alone are not a
+correctness certificate. Synthetic top-k routes must be unique. No candidate changes
+arithmetic precision. Official token agreement remains pending after component screening.
 
 ## Experiments
 

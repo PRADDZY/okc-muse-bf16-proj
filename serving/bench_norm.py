@@ -61,14 +61,15 @@ def main():
         candidate = model.MuseSpark1xMoE._forward_experts
         # Router split threshold reads only the topology, not collectives in this local stage.
         with get_parallel().override(tp_size=8):
-            for m in (1, 4, 8, 16, 32, 64, 128, 256, 1024):
+            for m in (1, 4, 8, 16, 32, 64, 128, 256, 1024, 4096, 16384):
                 x = torch.randn((m, 8192), dtype=torch.bfloat16, device="cuda")
                 before = x.clone()
-                old, new = stock(moe, x), candidate(moe, x)
+                with bench.identical_routes():
+                    old, new = stock(moe, x), candidate(moe, x)
                 assert torch.equal(x, before), "Router input was mutated"
-                assert bench.stage_close(old, new), m
+                assert torch.equal(old, new) and bench.finite_stage(old, new), m
                 case = bench.compare(lambda: stock(moe, x), lambda: candidate(moe, x),
-                                     30, 20, lambda: x.normal_(), validator=bench.stage_close)
+                                     30, 20, lambda: x.normal_(), validator=bench.finite_stage)
                 case.update(tokens=m, measurement="CUDA graph router plus full local MoE stage")
                 report["cases"].append(case)
                 bench.emit({k: v for k, v in case.items() if k != "pairs"})

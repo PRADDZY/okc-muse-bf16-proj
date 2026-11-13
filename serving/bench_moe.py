@@ -5,7 +5,7 @@ The stock implementations are read from the original source saved before patchin
 """
 import argparse
 import ast
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 import importlib
 import json
 import math
@@ -85,12 +85,39 @@ def elapsed_ms(graph, count):
     return start.elapsed_time(end)
 
 
-def stage_close(left, right):
-    # A local diagnostic envelope, NOT the official output-token correctness gate.
-    # Marlin's stock route sorting/reduction is not bit-repeatable. Integer mappings
-    # and routing tables have their own exact checks; no arithmetic is approximated.
-    return bool(torch.isfinite(left).all() and torch.isfinite(right).all()
-                and torch.allclose(left, right, rtol=1 / 64, atol=1e-4))
+@contextmanager
+def identical_routes():
+    """Correctness-only control for stock's nondeterministic route scatter order.
+
+    Never used for timing. Independently validated route topology may have multiple
+    valid within-expert orders, which can change Marlin's FP32 reduction partition.
+    Feeding both paths the same table isolates the changed arithmetic/dispatch.
+    """
+    from sglang.srt.layers.moe import fused_moe_triton as routing
+    original = routing.moe_align_block_size
+    saved = None
+    saved_ids = None
+    saved_block = None
+    def align(ids, block, experts, *args, **kwargs):
+        nonlocal saved, saved_ids, saved_block
+        if saved is None:
+            kwargs["return_inactive_prefix_count"] = True
+            saved = original(ids, block, experts, *args, **kwargs)
+            saved_ids, saved_block = ids.clone(), block
+        else:
+            assert block == saved_block and torch.equal(ids, saved_ids)
+        return saved
+    routing.moe_align_block_size = align
+    try:
+        yield
+    finally:
+        routing.moe_align_block_size = original
+
+
+def finite_stage(left, right):
+    # Timings preserve live sorting. Exact arithmetic is checked separately using
+    # identical valid route tables; live output differences are always reported.
+    return bool(torch.isfinite(left).all() and torch.isfinite(right).all())
 
 
 def compare(stock, candidate, blocks, block_ms, mutate, validator=same_output):
@@ -120,7 +147,7 @@ def compare(stock, candidate, blocks, block_ms, mutate, validator=same_output):
             "speedup_percent": statistics.median(gains), "paired_bootstrap_95_percent": bootstrap(gains),
             "pairs": pairs, "repeats_per_block": repeats, "blocks": blocks,
             "local_correctness_pass": True, "correctness_comparisons": correctness,
-            "correctness_gate": "exact" if validator is same_output else "BF16 local diagnostic envelope"}
+            "correctness_gate": "exact" if validator is same_output else "finite live outputs; separate exact fixed-route checks"}
 
 
 def mapping_correctness(stock, candidate):
@@ -285,7 +312,12 @@ def main():
                 report["numerical_checks"].append({"tokens": m, "routing": mode,
                     "stock_candidate": difference(expected, actual), "stock_stock": difference(expected, repeat)})
                 save()
-                if not stage_close(expected, actual):
+                with identical_routes():
+                    fixed_stock = stage(x, scores, ids, False)
+                    fixed_candidate = stage(x, scores, ids, True)
+                fixed_equal = torch.equal(fixed_stock, fixed_candidate)
+                report["numerical_checks"][-1]["identical_route_tables_exact"] = fixed_equal
+                if not (finite_stage(expected, actual) and fixed_equal):
                     repeated = stage(x, scores, ids, False)
                     repeated_again = stage(x, scores, ids, False)
                     report["correctness_failure"] = {
@@ -299,13 +331,14 @@ def main():
                     emit(report["correctness_failure"])
                     raise AssertionError((m, mode))
         report["local_moe_correctness_cases"] = 16
+        report["fixed_route_exact_cases"] = 16
         for m in (1, 4, 8, 16, 17, 32, 64, 128, 256, 511, 1024, 4096, 16384):
             x, scores, ids = make_inputs(m, "mixed")
             def mutate():
                 x.normal_()
                 ids.copy_(torch.rand((m, 256), device="cuda").topk(8, dim=-1).indices)
             case = compare(lambda: stage(x, scores, ids, False), lambda: stage(x, scores, ids, True),
-                           args.blocks, args.block_ms, mutate, validator=stage_close)
+                           args.blocks, args.block_ms, mutate, validator=finite_stage)
             case.update(tokens=m, routing="mixed", measurement="CUDA graph local MoE stage")
             report["cases"].append(case)
             emit({"phase": "timed_case", **{k: v for k, v in case.items() if k != "pairs"}})

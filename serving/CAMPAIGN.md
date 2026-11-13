@@ -96,6 +96,12 @@ arithmetic precision. Official token agreement remains pending after component s
   throughput remain unmeasured. Patch SHA256: 1101ee53a62c0cb74aba3e9d4f03871e05f6e9e37aff5097f18a473c48a7f81e.
   Stage this exact candidate for a separately approved users16 check. GPU deleted;
   remaining=0; official quota=0; leaderboard delta=unmeasured.
+- S004-run1: incomplete due to a harness bug, not a candidate failure. M1/M4/M8
+  whole router+local-MoE stage measured +5.77/+4.18/+2.99% with exact live outputs.
+  At M16 stock's router accesses weight._version; synthetic weights had been created
+  under inference_mode and lacked that counter. Construct router weights normally,
+  as model loading does, then repeat the complete matrix. Partial gains are not a
+  validated survivor. Cleanup remaining=0, official quota=0, leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure
 

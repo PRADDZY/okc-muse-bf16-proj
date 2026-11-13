@@ -1,0 +1,23 @@
+{"stock_us": 90.13020020186133, "candidate_us": 85.27698025682965, "speedup_percent": 5.767056581189434, "paired_bootstrap_95_percent": [5.676980122199127, 10.048687339580686], "repeats_per_block": 233, "blocks": 30, "local_correctness_pass": true, "correctness_comparisons": [{"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}], "correctness_gate": "finite live outputs; separate exact fixed-route checks", "tokens": 1, "measurement": "CUDA graph router plus full local MoE stage"}
+{"stock_us": 133.9085351175337, "candidate_us": 128.62089498719172, "speedup_percent": 4.179446990633052, "paired_bootstrap_95_percent": [3.9555928467001067, 4.280079506011736], "repeats_per_block": 134, "blocks": 30, "local_correctness_pass": true, "correctness_comparisons": [{"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}], "correctness_gate": "finite live outputs; separate exact fixed-route checks", "tokens": 4, "measurement": "CUDA graph router plus full local MoE stage"}
+{"stock_us": 173.62643139702934, "candidate_us": 168.52957010269165, "speedup_percent": 2.9898640720716796, "paired_bootstrap_95_percent": [2.465921257179382, 3.1504986708024596], "repeats_per_block": 112, "blocks": 30, "local_correctness_pass": true, "correctness_comparisons": [{"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}], "correctness_gate": "finite live outputs; separate exact fixed-route checks", "tokens": 8, "measurement": "CUDA graph router plus full local MoE stage"}
+Traceback (most recent call last):
+  File "/tmp/okc/bench_norm.py", line 93, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_norm.py", line 68, in main
+    old, new = stock(moe, x), candidate(moe, x)
+               ^^^^^^^^^^^^^
+  File "/tmp/okc/stock/python/sglang/srt/models/muse_spark.py", line 832, in _forward_experts
+    self.gate.forward_split2(hidden_states)
+  File "/sgl-workspace/sglang/python/sglang/srt/models/muse_spark.py", line 241, in forward_split2
+    self._build_split2()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/muse_spark.py", line 231, in _build_split2
+    key = (w.data_ptr(), w.shape, w._version)
+                                  ^^^^^^^^^^
+RuntimeError: Inference tensors do not track version counter.

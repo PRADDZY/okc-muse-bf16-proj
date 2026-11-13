@@ -80,6 +80,7 @@ def main():
                 candidate(moe, x)
                 torch.cuda.synchronize()
             prof.export_chrome_trace(str(args.output.with_suffix(".trace.json")))
+        report["fixed_route_exact_cases"] = len(report["cases"])
         report["status"] = "PASS"
     except Exception as exc:
         report.update(status="FAIL", error=type(exc).__name__ + ": " + str(exc)[-2000:])

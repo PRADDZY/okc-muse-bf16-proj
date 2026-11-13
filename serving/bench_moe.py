@@ -239,13 +239,17 @@ def alignment_correctness():
 
 
 def mapping_profile(stock, candidate, ids, mapping):
+    return profile_calls(lambda: stock(ids, mapping), lambda: candidate(ids, mapping))
+
+
+def profile_calls(stock, candidate):
     counts = {}
     for name, fn in (("stock", stock), ("candidate", candidate)):
         for _ in range(3):
-            fn(ids, mapping)
+            fn()
         torch.cuda.synchronize()
         with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA]) as prof:
-            fn(ids, mapping)
+            fn()
             torch.cuda.synchronize()
         events = [e.name for e in prof.events() if str(e.device_type).endswith("CUDA")]
         counts[name] = {"cuda_activities": len(events), "names": events}
@@ -332,6 +336,9 @@ def main():
                     raise AssertionError((m, mode))
         report["local_moe_correctness_cases"] = 16
         report["fixed_route_exact_cases"] = 16
+        report["stage_profile"] = profile_calls(lambda: stage(x, scores, ids, False),
+                                                 lambda: stage(x, scores, ids, True))
+        save()
         for m in (1, 4, 8, 16, 17, 32, 64, 128, 256, 511, 1024, 4096, 16384):
             x, scores, ids = make_inputs(m, "mixed")
             def mutate():

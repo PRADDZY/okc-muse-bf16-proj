@@ -18,7 +18,8 @@ def summarize(path):
                          "ci95": case["paired_bootstrap_95_percent"],
                          "correctness_gate": case.get("correctness_gate", "unknown")})
     sessions = run.get("sessions", [])
-    reproducible = len(sessions) == 2 and all(s["status"] == "PASS" for s in sessions)
+    reproducible = (run["status"] == "PASS" and run.get("remaining_sandboxes") == 0
+                    and len(sessions) == 2 and all(s["status"] == "PASS" for s in sessions))
     gain = any(row["ci95"][0] > 0 for row in rows)
     regression = any(row["ci95"][1] < 0 for row in rows)
     decision = ("LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK" if reproducible and gain and not regression

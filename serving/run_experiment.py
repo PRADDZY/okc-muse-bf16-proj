@@ -1,5 +1,6 @@
 """Allocate one H200, run paired component comparisons, persist evidence, delete it."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,11 @@ def worker(output, run_id):
     manifest = json.loads((candidate / "manifest.json").read_text())
     result["patch_sha256"] = manifest["patch_sha256"]
     result["family"] = manifest["family"]
+    result["image"] = cfg["image"]
+    result["base_commit"] = cfg["base_commit"]
+    result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                                for name in ("run_experiment.py", "setup_experiment.py", "bench_moe.py",
+                                             "bench_norm.py", "bench_dflash.py")}
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)

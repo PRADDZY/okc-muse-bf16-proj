@@ -74,6 +74,13 @@ arithmetic precision. Official token agreement remains pending after component s
   M1 speedup=-4.83%/-4.54%, M4=-3.77%/-3.98%, M32=-0.80%/-0.94%, M64=-1.11%/-1.14%.
   M128+ mostly within noise or <0.1% gains. Sequential allocation worked. No official
   check warranted; leaderboard delta=unmeasured, OKC quota=0, remaining sandboxes=0.
+- S003-run1: C++ specialization compiled and 144 producer tests passed, but exact
+  arithmetic failed at M1 all-local routes even with identical route tables. Four
+  live output elements differed, max=0.001953125; stock repeats were exact. HOLD/FAIL
+  local correctness gate, no performance conclusion, not submission-ready. Do not
+  conflate this with the earlier stock sorting variability. Schedule/compiled-kernel
+  changes require diagnosis before reopening. Cleanup remaining=0; OKC quota=0;
+  leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure
 

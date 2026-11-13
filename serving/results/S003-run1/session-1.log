@@ -1,0 +1,14 @@
+{"phase": "mapping_correctness", "cases": 50}
+{"phase": "alignment_correctness", "cases": 144}
+{"phase": "weight_preparation"}
+{"phase": "local_moe_correctness"}
+{"tokens": 1, "routing": "local", "stock_candidate": {"exact": false, "expected_finite": true, "actual_finite": true, "unequal_elements": 4, "max_abs": 0.001953125, "mean_abs": 1.0281801223754883e-06}, "stock_stock": {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, "stock_stock_again": {"exact": true, "expected_finite": true, "actual_finite": true, "unequal_elements": 0, "max_abs": 0.0, "mean_abs": 0.0}, "mapping_equal": true, "duplicate_routes": false}
+Traceback (most recent call last):
+  File "/tmp/okc/bench_moe.py", line 364, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_moe.py", line 336, in main
+    raise AssertionError((m, mode))
+AssertionError: (1, 'local')

@@ -1,0 +1,85 @@
+{
+  "observed_at": "2026-11-13T18:24:43.690084+00:00",
+  "status": "FAIL",
+  "run_id": "a4a1edfaf8b5",
+  "candidate": "S003-ep-prefix",
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "08f248edd3a52e513d3400f9a6b9d3b6b39daa4333489f6ae27f3b0f0faecc2b",
+  "family": "prefix",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "harness_sha256": {
+    "run_experiment.py": "4ec39724dbf088ca2c5ce4f38fad2f8359d9b281eb52e4e53eb8c617aaf1bec5",
+    "setup_experiment.py": "9d2e9ace17d562a15e3198cde589bb663d4da9cdc843b995590c7bab58e527e8",
+    "bench_moe.py": "374a75e648d30e6b5d17d5b601b35f48aab5b7b8cfc97d63702dbb59a86a4068",
+    "bench_norm.py": "c20feb63e35e67ccb8e85aa53079a006b32c38504dc0e9e1e0d8f0f646c3823b",
+    "bench_dflash.py": "be7b1983e85e0b0fbabae99ccc6a0f50286e06f9d2038f5ff915216923a7b274"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 1,
+      "status": "FAIL",
+      "cases": 0
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-13T18:24:44.810Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 102,
+        "total_h200_units": 102
+      },
+      "required": true
+    }
+  ],
+  "sandbox_id": "b81b26de-c68d-4703-8179-e3b64e29e50e",
+  "setup_exit_code": 0,
+  "active_session": 1,
+  "error": "RuntimeError",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-13T18:32:15.664278+00:00",
+  "supervised_elapsed_seconds": 451.9553727998864
+}

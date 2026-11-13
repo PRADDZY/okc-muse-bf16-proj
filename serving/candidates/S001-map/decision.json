@@ -1,12 +1,12 @@
 {
-  "observed_at": "2026-11-13T19:27:36.928732+00:00",
+  "observed_at": "2026-11-13T19:47:59.152641+00:00",
   "candidate": "S001-map",
   "patch_sha256": "1101ee53a62c0cb74aba3e9d4f03871e05f6e9e37aff5097f18a473c48a7f81e",
-  "decision": "HOLD_TIMING_PROTOCOL",
-  "evidence": "results/S001-run3.json",
-  "reason": "Exact correctness and measured gains retained, but routing mutation shortened some blocks below20ms. Revalidate the unchanged combined candidate with enforced per-pair duration before official use.",
+  "decision": "LOCAL_SURVIVOR",
+  "evidence": "results/S001-run4.json",
+  "reason": "Both corrected-duration processes passed 50 mapping and 16 exact stage checks; repeated small/medium-batch gains, large batches small or inconclusive, no established regression.",
   "official_score": null,
   "leaderboard_delta": "unmeasured",
-  "previous_decision": "LOCAL_SURVIVOR",
-  "timing_audit": "results/timing-protocol-audit-20261113.json"
+  "previous_decision": "HOLD_TIMING_PROTOCOL",
+  "timing_audit": "results/S001-run4/duration-audit.json"
 }

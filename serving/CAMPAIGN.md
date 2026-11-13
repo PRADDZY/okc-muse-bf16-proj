@@ -16,13 +16,13 @@ Ask Pratik before every official check and every scored submission.
 ## Current candidate decisions (2026-11-14 IST)
 
 TIMING AUDIT UPDATE: S007-run2 now passes the enforced 20 ms protocol in both
-processes. S001/S003b/S004 remain held as isolated candidates until one corrected
+processes. S003b/S004 remain held as isolated candidates until one corrected
 validation run each; their earlier raw gains and exact checks are preserved.
 No official run has been authorized or started.
 
 | Candidate | Local evidence | Decision |
 |---|---|---|
-| S001 mapping fusion | Two processes; exact mapping/arithmetic; six launches become one | Exact checks passed; isolated timing recheck pending |
+| S001 mapping fusion | S001-run4: corrected-duration two-process validation; exact mapping/arithmetic; six launches become one | Local survivor; S007 remains official recommendation |
 | S002 local expert-count alignment | Two processes; small-batch regressions | Reject |
 | S003 original sorted EP prefix | Identical-route arithmetic mismatch | Hold; repaired separately as S003b |
 | S003b stable-grid sorted EP prefix | Two processes; exact checks; every measured interval positive | Exact checks passed; isolated timing recheck pending |
@@ -199,6 +199,14 @@ arithmetic precision. Official token agreement remains pending after component s
 - Complete the same correction for retained isolated candidates with one run each:
   S001-run4, S003b-run2, S004-run3. This bounded validation round changes the timing
   protocol, not candidate parameters. Keep rejected S002 and failed original S003 closed.
+
+- S001-run4: corrected-duration mapping validation PASS. Both fresh processes passed
+  50 exact mapping and 16 exact stage checks; all 1560 accepted timing blocks meet
+  20 ms (minimum 20.003712 ms). Whole local MoE gains: M1 +11.52/+12.10%,
+  M8 +5.88/+5.79%, M128 +1.54/+1.47%, M1024 +1.11/+1.09%. Larger batches small or
+  inconclusive; no established regression. M1 intervals retain wide upper tails;
+  these are local-rank measurements, not serving gains. Timing hold cleared.
+  Cleanup remaining=0; OKC quota=0; leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure
 

@@ -108,6 +108,13 @@ arithmetic precision. Official token agreement remains pending after component s
   run under the existing tier. User already declined a quota increase: do not ask again,
   rent external GPUs, or retry this unchanged. Zero GPUs allocated, remaining=0,
   official quota=0, leaderboard delta=unmeasured. The patch remains unvalidated.
+- S004-run2: LOCAL SURVIVOR, two complete processes after normal router Parameter
+  construction. Eleven identical-route exact cases each; no input mutation; CUDA
+  traces retained. Router+projection+local-MoE stage speedups: M1 +5.69/+5.80%,
+  M8 +2.96/+2.86%, M32 +1.97/+1.88%, M128 +0.83/+0.85%, M256 +0.53/+0.57%.
+  Large batches small/no established regression. Official correctness/score unmeasured.
+  Combine with S001 only through a new stock-versus-combination test. Cleanup=0;
+  official quota=0; leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure
 

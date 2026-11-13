@@ -1,0 +1,66 @@
+{
+  "observed_at": "2026-11-13T18:06:16.538583+00:00",
+  "status": "FAIL",
+  "run_id": "107d916234b0",
+  "candidate": "S002-local-align",
+  "gpu_allocations_confirmed": 0,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "f47b18a2a5ec3270d871aa597fe48888f3232aa2d58a2d7e743d2f02f145ed44",
+  "family": "alignment",
+  "sessions": [],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-13T18:06:15.656Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 104,
+        "total_h200_units": 104
+      },
+      "required": true
+    }
+  ],
+  "error": "DaytonaBadRequestError HTTP 400",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-13T18:06:23.499647+00:00",
+  "supervised_elapsed_seconds": 6.947242799913511
+}

@@ -44,3 +44,7 @@ separately. No unchanged retry after a platform failure without evidence of reco
 - S002-run1: Daytona HTTP 400 before allocation while S001 held an H200. No measurement,
   no candidate conclusion. Resource admission diagnosis required before retry.
   Remaining run-labelled sandboxes=0; official quota=0; leaderboard delta=unmeasured.
+- S002-run2: same HTTP 400 before allocation after shortening the sandbox name.
+  That disproves the name-length hypothesis. Stop concurrent allocations; retry only
+  after the first sandbox is deleted, with sanitized API rejection detail recorded.
+  No GPU allocated and no timing; official quota=0; leaderboard delta=unmeasured.

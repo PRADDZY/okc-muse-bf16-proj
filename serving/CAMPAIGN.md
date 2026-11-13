@@ -37,4 +37,10 @@ separately. No unchanged retry after a platform failure without evidence of reco
 
 ## Experiments
 
-No optimization experiment has completed. Record each run here before starting another.
+- S001-run1: correctness failure at M=32 concentrated routing; no whole-stage timing.
+  Mapping passed 50 exact checks; profiler six launches -> one; helper roughly 10.4 ->
+  3.5 us. This is NOT a serving gain. Stock repeatability has not yet been diagnosed.
+  GPU deleted, remaining=0. Official quota=0, leaderboard delta=unmeasured.
+- S002-run1: Daytona HTTP 400 before allocation while S001 held an H200. No measurement,
+  no candidate conclusion. Resource admission diagnosis required before retry.
+  Remaining run-labelled sandboxes=0; official quota=0; leaderboard delta=unmeasured.

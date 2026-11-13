@@ -1,0 +1,166 @@
+{
+  "status": "FAIL",
+  "family": "mapping",
+  "seed": 1301,
+  "official_score": null,
+  "scope": "synthetic local EP rank, not end-to-end serving",
+  "cases": [],
+  "device": "NVIDIA H200",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "mapping_correctness_cases": 50,
+  "mapping_profile": {
+    "stock": {
+      "cuda_activities": 6,
+      "names": [
+        "void at::native::vectorized_elementwise_kernel<8, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::compare_scalar_kernel<int>(at::TensorIteratorBase&, at::native::(anonymous namespace)::OpType, int)::{lambda(int)#1}, std::array<char*, 2ul>)",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>, false>(int, at::native::(anonymous namespace)::launch_clamp_scalar(at::TensorIteratorBase&, c10::Scalar, c10::Scalar, at::native::detail::ClampLimits)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(int)#1}, std::array<char*, 2ul>)",
+        "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#4}::operator()() const::{lambda(long)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+        "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)",
+        "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1}>(at::TensorIteratorBase&, at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda(bool, unsigned int, unsigned int)#1} const&)::{lambda(int)#1})"
+      ]
+    },
+    "candidate": {
+      "cuda_activities": 1,
+      "names": [
+        "_map_local_experts_kernel"
+      ]
+    }
+  },
+  "helper": {
+    "stock_us": 10.346012451241194,
+    "candidate_us": 3.310055708357179,
+    "speedup_percent": 212.81618075211588,
+    "paired_bootstrap_95_percent": [
+      209.97208583120033,
+      216.34473953748892
+    ],
+    "pairs": [
+      {
+        "stock": 10.315593435708804,
+        "candidate": 3.337430926901857
+      },
+      {
+        "candidate": 3.333360616758694,
+        "stock": 10.316284456962485
+      },
+      {
+        "stock": 10.308361540864233,
+        "candidate": 3.3275638365867395
+      },
+      {
+        "candidate": 3.2847337868997553,
+        "stock": 10.379992717372497
+      },
+      {
+        "stock": 10.316774020609294,
+        "candidate": 3.1935855923966208
+      },
+      {
+        "candidate": 3.296908704074251,
+        "stock": 10.384045697829048
+      },
+      {
+        "stock": 10.369889510077282,
+        "candidate": 3.1095422986283485
+      },
+      {
+        "candidate": 3.1294581701916635,
+        "stock": 10.34737499785112
+      },
+      {
+        "stock": 10.32369831351649,
+        "candidate": 3.316006831050528
+      },
+      {
+        "candidate": 3.3041045856638296,
+        "stock": 10.325824449442788
+      },
+      {
+        "stock": 10.314411767702898,
+        "candidate": 3.2307461267977122
+      },
+      {
+        "candidate": 3.2772652335223795,
+        "stock": 10.37852077711583
+      },
+      {
+        "stock": 10.32435250918612,
+        "candidate": 3.4247996250652983
+      },
+      {
+        "candidate": 3.3362679424643313,
+        "stock": 10.385499225293689
+      },
+      {
+        "stock": 10.338853124459314,
+        "candidate": 3.3572560883868086
+      },
+      {
+        "candidate": 3.265798938064532,
+        "stock": 10.354153071527518
+      },
+      {
+        "stock": 10.3784124665745,
+        "candidate": 3.318023844106437
+      },
+      {
+        "candidate": 3.498830150840365,
+        "stock": 10.522166549448666
+      },
+      {
+        "stock": 10.382265072529592,
+        "candidate": 3.318678039776067
+      },
+      {
+        "candidate": 3.2694151562631704,
+        "stock": 10.317483454655003
+      },
+      {
+        "stock": 10.42235080387564,
+        "candidate": 3.360345375801879
+      },
+      {
+        "candidate": 3.156279380317441,
+        "stock": 10.348519840272973
+      },
+      {
+        "stock": 10.321771468986238,
+        "candidate": 3.369921652313527
+      },
+      {
+        "candidate": 3.2602566876647012,
+        "stock": 10.527291804264378
+      },
+      {
+        "stock": 10.309324421576653,
+        "candidate": 3.002384993787654
+      },
+      {
+        "candidate": 3.044433853695299,
+        "stock": 10.344649904631268
+      },
+      {
+        "stock": 10.419243374444896,
+        "candidate": 3.417167522770515
+      },
+      {
+        "candidate": 3.2845883799980204,
+        "stock": 10.320808588273819
+      },
+      {
+        "stock": 10.32727797690743,
+        "candidate": 3.4394640600322526
+      },
+      {
+        "candidate": 3.485474107212671,
+        "stock": 10.368490137883304
+      }
+    ],
+    "repeats_per_block": 1761,
+    "blocks": 30,
+    "correct": true
+  },
+  "error": "AssertionError: (32, 'concentrated')"
+}

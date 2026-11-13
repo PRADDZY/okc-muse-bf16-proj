@@ -1,10 +1,12 @@
 {
-  "observed_at": "2026-11-13T19:19:27.045678+00:00",
+  "observed_at": "2026-11-13T19:27:36.948018+00:00",
   "candidate": "S007-map-norm-prefix",
   "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
-  "decision": "LOCAL_SURVIVOR",
+  "decision": "HOLD_TIMING_PROTOCOL",
   "evidence": "results/S007-run1.json",
-  "reason": "Two fresh processes passed 50 mapping checks and11 identical-route stage checks each; all22 timing intervals positive. Trace confirms mapping fusion, norm overlap and sorted EP kernels. Official validation pending.",
+  "reason": "Exact correctness and measured gains retained, but routing mutation shortened some blocks below20ms. Revalidate the unchanged combined candidate with enforced per-pair duration before official use.",
   "official_score": null,
-  "leaderboard_delta": "unmeasured"
+  "leaderboard_delta": "unmeasured",
+  "previous_decision": "LOCAL_SURVIVOR",
+  "timing_audit": "results/timing-protocol-audit-20261113.json"
 }

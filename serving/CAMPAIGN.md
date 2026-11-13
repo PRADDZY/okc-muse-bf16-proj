@@ -15,6 +15,13 @@ Ask Pratik before every official check and every scored submission.
 
 ## Current candidate decisions (2026-11-14 IST)
 
+TIMING AUDIT UPDATE: initial calibration did not enforce the stated20ms minimum
+after input mutation. S001/S003b/S004/S007 are temporarily HOLD_TIMING_PROTOCOL,
+superseding survivor labels below. Their raw gains and exact checks are preserved.
+S007-run2 will repeat the unchanged patch with every paired block duration enforced;
+no official check may proceed until the repaired protocol passes.
+
+
 | Candidate | Local evidence | Decision |
 |---|---|---|
 | S001 mapping fusion | Two processes; exact mapping/arithmetic; six launches become one | Survivor; staged, official permission pending |
@@ -41,7 +48,7 @@ multi-GPU validation are pending.
 - [x] Implement S005 paired DFlash candidate gather with exact-ID bounds and fallback.
 - [ ] Complete two-process H200 whole-stage validation for all five families.
 - [ ] Complete two-H200 DFlash collective validation.
-- [x] Validate the combination of the three observed survivors against stock in two processes.
+- [ ] Validate the combination under the fully enforced timing protocol (run1 exact checks passed; run2 pending).
 - [ ] Official candidate checks, each after individual user approval.
 - [ ] Scored candidate and protected official best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
@@ -174,6 +181,16 @@ arithmetic precision. Official token agreement remains pending after component s
   Run took 754s including build, tests and cleanup. Remaining sandboxes=0; OKC quota=0;
   leaderboard delta=unmeasured. S006 need not run unless this combined candidate fails
   official validation and an ablation is justified.
+
+- Completion audit found shorter-than20ms blocks after random route mutation.
+  S007-run1 minimum was9.617ms; S001-run3 reached4.793ms. This is a timing-protocol
+  defect, not a candidate-code change or numerical failure. One initial calibration
+  cannot guarantee later block length as the number of locally routed experts changes.
+  The corrected harness retries both sides of the same paired input/order based only
+  on elapsed duration, with a bounded retry count, and records every accepted duration.
+  Staging now independently checks all30pairs per shape satisfy20ms. Four CPU regression
+  tests cover route-cost changes, cross-rank minimum synchronization, invalid timers,
+  bounded nonconvergence, and rejection of old short blocks. Revalidate exact S007 first.
 
 ## Official gates and deadline procedure
 

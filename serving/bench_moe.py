@@ -17,6 +17,7 @@ import time
 from types import SimpleNamespace
 
 import torch
+from paired_timing import timed_pair
 
 
 STANDARD = "python/sglang/srt/layers/moe/token_dispatcher/standard.py"
@@ -135,17 +136,19 @@ def compare(stock, candidate, blocks, block_ms, mutate, validator=same_output):
             raise AssertionError("Captured output mismatch after input mutation")
     trial = max(min(elapsed_ms(old, 10) / 10, elapsed_ms(new, 10) / 10), 0.001)
     repeats = max(1, math.ceil(block_ms / SYNC_TRIAL(trial)))
-    pairs = []
+    pairs, timing_blocks = [], []
     for i in range(blocks):
         mutate()
         order = (("stock", old), ("candidate", new)) if i % 2 == 0 else (("candidate", new), ("stock", old))
-        times = {name: elapsed_ms(graph, repeats) * 1000 / repeats for name, graph in order}
+        times, timing = timed_pair(order, repeats, block_ms, elapsed_ms, SYNC_TRIAL)
         pairs.append(times)
+        timing_blocks.append(timing)
     gains = [100 * (p["stock"] / p["candidate"] - 1) for p in pairs]
     return {"stock_us": statistics.median(p["stock"] for p in pairs),
             "candidate_us": statistics.median(p["candidate"] for p in pairs),
             "speedup_percent": statistics.median(gains), "paired_bootstrap_95_percent": bootstrap(gains),
-            "pairs": pairs, "repeats_per_block": repeats, "blocks": blocks,
+            "pairs": pairs, "initial_repeats_per_block": repeats, "blocks": blocks,
+            "timing_blocks": timing_blocks, "block_ms_target": block_ms,
             "local_correctness_pass": True, "correctness_comparisons": correctness,
             "correctness_gate": "exact" if validator is same_output else "finite live outputs; separate exact fixed-route checks"}
 

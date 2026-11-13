@@ -26,7 +26,7 @@ def worker(output, run_id):
     result["base_commit"] = cfg["base_commit"]
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ("run_experiment.py", "setup_experiment.py", "bench_moe.py",
-                                             "bench_norm.py", "bench_dflash.py")}
+                                             "bench_norm.py", "bench_dflash.py", "paired_timing.py")}
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -66,7 +66,7 @@ def worker(output, run_id):
         sandbox.process.exec("mkdir -p /tmp/okc", timeout=30)
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
                              *((ROOT / name, name) for name in
-                               ("setup_experiment.py", "bench_moe.py", "bench_norm.py", "bench_dflash.py"))):
+                               ("setup_experiment.py", "bench_moe.py", "bench_norm.py", "bench_dflash.py", "paired_timing.py"))):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
         setup = sandbox.process.exec("python /tmp/okc/setup_experiment.py", timeout=120)
         (artifacts / "setup.log").write_text(setup.result, encoding="utf-8")

@@ -1,10 +1,12 @@
 {
-  "observed_at": "2026-11-13T18:49:31.033151+00:00",
+  "observed_at": "2026-11-13T19:27:36.928732+00:00",
   "candidate": "S001-map",
   "patch_sha256": "1101ee53a62c0cb74aba3e9d4f03871e05f6e9e37aff5097f18a473c48a7f81e",
-  "decision": "LOCAL_SURVIVOR",
+  "decision": "HOLD_TIMING_PROTOCOL",
   "evidence": "results/S001-run3.json",
-  "reason": "Two-process stage gains; official users16 check awaits individual permission.",
+  "reason": "Exact correctness and measured gains retained, but routing mutation shortened some blocks below20ms. Revalidate the unchanged combined candidate with enforced per-pair duration before official use.",
   "official_score": null,
-  "leaderboard_delta": "unmeasured"
+  "leaderboard_delta": "unmeasured",
+  "previous_decision": "LOCAL_SURVIVOR",
+  "timing_audit": "results/timing-protocol-audit-20261113.json"
 }

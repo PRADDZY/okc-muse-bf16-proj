@@ -1,7 +1,31 @@
 """Summarize paired component measurements without inventing an official score."""
 import argparse
 import json
+import math
 from pathlib import Path
+
+
+def timing_protocol(case):
+    pairs = case.get("pairs", [])
+    blocks = case.get("timing_blocks")
+    if len(pairs) != 30 or case.get("blocks") != 30:
+        return False, None
+    if blocks is None:
+        repeats = case.get("repeats_per_block", 0)
+        durations = [pair[key] * repeats / 1000 for pair in pairs for key in ("stock", "candidate")]
+    else:
+        if len(blocks) != len(pairs):
+            return False, None
+        durations = []
+        for pair, block in zip(pairs, blocks):
+            for key in ("stock", "candidate"):
+                ms = block["elapsed_ms"][key]
+                if not math.isclose(pair[key] * block["repeats"] / 1000, ms, rel_tol=1e-10):
+                    return False, None
+                durations.append(ms)
+            durations.append(block["synchronized_minimum_ms"])
+    valid = all(math.isfinite(ms) and ms >= 20 for ms in durations)
+    return valid, min(durations)
 
 
 def summarize(path):
@@ -12,17 +36,21 @@ def summarize(path):
             continue
         data = json.loads(session.read_text())
         for case in data.get("cases", []):
+            timing_valid, minimum_ms = timing_protocol(case)
             rows.append({"session": session.stem, "tokens": case["tokens"],
                          "stock_us": case["stock_us"], "candidate_us": case["candidate_us"],
                          "speedup_percent": case["speedup_percent"],
                          "ci95": case["paired_bootstrap_95_percent"],
+                         "timing_protocol_pass": timing_valid, "minimum_block_ms": minimum_ms,
                          "correctness_gate": case.get("correctness_gate", "unknown")})
     sessions = run.get("sessions", [])
     reproducible = (run["status"] == "PASS" and run.get("remaining_sandboxes") == 0
                     and len(sessions) == 2 and all(s["status"] == "PASS" for s in sessions))
     gain = any(row["ci95"][0] > 0 for row in rows)
     regression = any(row["ci95"][1] < 0 for row in rows)
-    decision = ("LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK" if reproducible and gain and not regression
+    timing_valid = bool(rows) and all(row["timing_protocol_pass"] for row in rows)
+    decision = ("REVIEW_TIMING_PROTOCOL" if reproducible and not timing_valid
+                else "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK" if reproducible and gain and not regression
                 else "REVIEW_MIXED_COMPONENT_RESULTS" if reproducible
                 else "INCOMPLETE_COMPONENT_VALIDATION")
     return {"candidate": run["candidate"], "patch_sha256": run.get("patch_sha256"),

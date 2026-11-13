@@ -1,9 +1,34 @@
-# OKC serving preflight
+# OKC serving campaign and preflight
 
 Preparation targets SGLang v0.5.23 at the exact commit and image in `settings.json`.
-This directory contains off-board tooling, not a candidate performance improvement.
-The BF16 incumbent is unchanged. All official checks and submissions require Pratik's
+This directory contains isolated candidate source patches and off-board validation tools.
+Current implementation, experiment decisions and next gates are in [CAMPAIGN.md](CAMPAIGN.md).
+The dated preflight snapshot below remains historical evidence. Official checks and submissions require Pratik's
 approval; no script here can consume OKC quota.
+
+## Candidate workflow
+
+```powershell
+.venv-serving/Scripts/python.exe -m unittest serving.test_candidates -v
+.venv-serving/Scripts/python.exe -m serving.run_experiment S003-ep-prefix --output serving/results/UNIQUE-RUN.json
+.venv-serving/Scripts/python.exe -m serving.report_experiment serving/results/UNIQUE-RUN.json
+```
+
+Use a fresh result path. Experiments allocate and delete one H200 (two for DFlash),
+verify the pinned image source hashes, run two separate Python processes and preserve
+the raw paired measurements. Use sequential allocations after the concurrent admission
+failures documented in the campaign. The test scope is a synthetic component, not the
+816B model or the hidden judge. Official score and leaderboard delta remain unmeasured.
+
+`candidates/*/patch.diff` are readable, independent patches against the official base.
+Each manifest binds the patch and changed source files to SHA-256 identities. The
+`build_candidates` tool regenerates S002-S005 from the pinned upstream checkout; S001
+is exported with `export_candidate`. Do not regenerate an artifact after attaching
+measurements without verifying that its hash is unchanged.
+
+`prepare_official` stages a tested survivor on Instabox, checks its remote hash and
+patch application, then prints the exact check command for individual approval.
+It never invokes that command. See the campaign for load selection and deadline buffers.
 
 ## Current state (2026-11-12)
 

@@ -41,8 +41,9 @@ multi-GPU validation are pending.
 - [x] Implement S005 paired DFlash candidate gather with exact-ID bounds and fallback.
 - [ ] Complete two-process H200 whole-stage validation for all five families.
 - [ ] Complete two-H200 DFlash collective validation.
+- [x] Validate the combination of the three observed survivors against stock in two processes.
 - [ ] Official candidate checks, each after individual user approval.
-- [ ] Scored candidate, combined-winner validation and protected best.
+- [ ] Scored candidate and protected official best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
 
 ## Measurement contract
@@ -178,6 +179,10 @@ arithmetic precision. Official token agreement remains pending after component s
 
 - As of 2026-11-13 18:14 UTC, read-only OKC status reports 3/3 checks and 1/1 scored
   run left, reset 00:00 UTC. No serving priority. The track remains open.
+- Refreshed 19:19:57 UTC: contract unchanged; still 3/3 checks and 1/1 scored left.
+  Exact S007 hash and clean-base application verified on Instabox. A new permission
+  question requests ONE users16 S007 check and replaces the earlier S001-only proposal.
+  No reply or official run yet. Do not submit either candidate without the required approval.
 - `python -m serving.report_experiment serving/results/<run>.json` reports per-shape
   paired deltas and labels official delta unmeasured. A stock-relative component ratio
   is never copied into the leaderboard score field.

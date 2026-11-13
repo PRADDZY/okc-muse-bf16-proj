@@ -24,6 +24,8 @@ failures documented in the campaign. The test scope is a synthetic component, no
 
 `candidates/*/patch.diff` are readable, independent patches against the official base.
 Each manifest binds the patch and changed source files to SHA-256 identities. The
+manifest's initial status describes artifact creation; `decision.json` records the
+current measured verdict, with its evidence path. The
 `build_candidates` tool regenerates S002-S005 from the pinned upstream checkout; S001
 is exported with `export_candidate`. Do not regenerate an artifact after attaching
 measurements without verifying that its hash is unchanged.

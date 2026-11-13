@@ -69,6 +69,11 @@ arithmetic precision. Official token agreement remains pending after component s
   fixture was not the source of stock variability. Next: compare against identical route
   tables to isolate arithmetic; do not keep loosening a scalar relative tolerance.
   One H200 deleted; remaining=0, official quota=0, leaderboard delta=unmeasured.
+- S002-run3: completed two fresh processes and 26 timing cells. 144 exact producer checks
+  plus 16 exact identical-route stage checks per process. REJECT local-count alignment:
+  M1 speedup=-4.83%/-4.54%, M4=-3.77%/-3.98%, M32=-0.80%/-0.94%, M64=-1.11%/-1.14%.
+  M128+ mostly within noise or <0.1% gains. Sequential allocation worked. No official
+  check warranted; leaderboard delta=unmeasured, OKC quota=0, remaining sandboxes=0.
 
 ## Official gates and deadline procedure
 

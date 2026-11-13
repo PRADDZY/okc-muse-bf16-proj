@@ -1,0 +1,41 @@
+{
+  "scope": "Eager profiler path proof at M16384, separate from graph timing. Profiler durations are not speedup estimates.",
+  "reports": [
+    {
+      "trace": "serving\\results\\S004-run2\\session-1.trace.json",
+      "norm_stream": 7,
+      "norm_duration_us": 122.304,
+      "overlap_us": 82.9443359375,
+      "overlapping_kernels": [
+        {
+          "name": "nvjet_sm90_tss_128x256_64x4_2x1_v_bz_coopA_NNN",
+          "stream": 13,
+          "overlap_us": 78.080078125
+        },
+        {
+          "name": "nvjet_sm90_tss_128x256_64x4_2x1_v_bz_coopA_NNN",
+          "stream": 13,
+          "overlap_us": 4.8642578125
+        }
+      ]
+    },
+    {
+      "trace": "serving\\results\\S004-run2\\session-2.trace.json",
+      "norm_stream": 7,
+      "norm_duration_us": 121.886,
+      "overlap_us": 84.31884765625,
+      "overlapping_kernels": [
+        {
+          "name": "nvjet_sm90_tss_128x256_64x4_2x1_v_bz_coopA_NNN",
+          "stream": 13,
+          "overlap_us": 79.48681640625
+        },
+        {
+          "name": "nvjet_sm90_tss_128x256_64x4_2x1_v_bz_coopA_NNN",
+          "stream": 13,
+          "overlap_us": 4.83203125
+        }
+      ]
+    }
+  ]
+}

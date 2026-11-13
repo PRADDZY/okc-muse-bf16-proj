@@ -2,7 +2,8 @@
 
 Accepted objective: maximize the verified full-track serving score, targeting top five
 and then first. The board is hidden. No serving score exists yet; BF16 results are not
-the serving baseline. Existing Daytona credits only; at most two on-demand H200s.
+the serving baseline. Existing Daytona credits only. The usage API reports a two-GPU
+quota, but allocation admission currently enforces one GPU; use sequential H200 runs.
 Ask Pratik before every official check and every scored submission.
 
 ## Protected state
@@ -15,7 +16,7 @@ Ask Pratik before every official check and every scored submission.
 ## Implementation and evidence checklist
 
 - [x] Pin source, image, rules, credentials and H200 runtime readiness.
-- [ ] Build paired whole-stage comparison, route proof and exact correctness checks.
+- [x] Build paired whole-stage comparison, route proof and exact correctness checks.
 - [x] Implement S001 mapping fusion; helper correctness and launch reduction observed.
 - [x] Implement isolated S002 local-count alignment ablation.
 - [x] Implement S003 certified sorted-prefix EP specialization and both C++ guards.
@@ -121,6 +122,14 @@ arithmetic precision. Official token agreement remains pending after component s
   Large batches small/no established regression. Official correctness/score unmeasured.
   Combine with S001 only through a new stock-versus-combination test. Cleanup=0;
   official quota=0; leaderboard delta=unmeasured.
+- S004-run2 trace audit: both saved eager CUDA traces show the same BF16 norm on
+  main stream 7 overlapping router GEMMs on side stream 13 (82.94/84.32 us overlap
+  at M16384). This proves the intended path executed. Profiler durations are not
+  speedup estimates; paired graph measurements above remain the timing evidence.
+- S006-map-norm combines only the two local survivors, preserving their exact patches.
+  Its comparison toggles both the mapping helper and model method against stock.
+  SHA256: d929b0e13af0987d8c94253ece90b2f19d34a3b7b52bbf7be63989120e39dfa9.
+  UNTESTED until its own two-process run completes; separate gains do not prove additivity.
 
 ## Official gates and deadline procedure
 

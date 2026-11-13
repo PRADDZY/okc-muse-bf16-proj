@@ -13,6 +13,23 @@ Ask Pratik before every official check and every scored submission.
 - Source patch plus flags are the submission interface. No precision changes or omitted work.
 - Full-model cache and external GPU rentals remain deferred. Sessions have a four-hour cap.
 
+## Current candidate decisions (2026-11-14 IST)
+
+| Candidate | Local evidence | Decision |
+|---|---|---|
+| S001 mapping fusion | Two processes; exact mapping/arithmetic; six launches become one | Survivor; staged, official permission pending |
+| S002 local expert-count alignment | Two processes; small-batch regressions | Reject |
+| S003 original sorted EP prefix | Identical-route arithmetic mismatch | Hold; repaired separately as S003b |
+| S003b stable-grid sorted EP prefix | Two processes; exact checks; every measured interval positive | Survivor; staged backup |
+| S004 norm/router overlap | Two processes; exact checks; stream overlap observed | Survivor |
+| S005b paired DFlash gather | Source checks only; two-GPU admission blocked | Unvalidated, defer |
+| S006 mapping + norm | Built before prefix repair completed | Untested fallback |
+| S007 mapping + norm + repaired prefix | Combined run in progress | No result yet |
+
+All gains are local component measurements. There is no official serving score or
+known leaderboard position. The plan remains incomplete while official gates and
+multi-GPU validation are pending.
+
 ## Implementation and evidence checklist
 
 - [x] Pin source, image, rules, credentials and H200 runtime readiness.
@@ -136,7 +153,7 @@ arithmetic precision. Official token agreement remains pending after component s
   passed 144 producer checks and 16 identical-route arithmetic checks; profiler names
   confirm sorted-prefix EP kernels executed. Whole local MoE-stage gains: M1 +3.01/+3.16%,
   M8 +3.92/+4.00%, M128 +5.00/+4.87%, M256 +8.86/+8.85%, M1024 +10.44/+10.36%,
-  M4096 +12.64/+12.54%, M16384 +14.31/+13.96%. Every paired 95% interval is positive.
+  M4096 +12.64/+12.54%, M16384 +14.30/+13.96%. Every paired 95% interval is positive.
   These are component gains, not a serving score. Cleanup remaining=0; OKC quota=0;
   leaderboard delta=unmeasured. Preserve both failed original S003 and this repair.
 - With three isolated survivors now established, prioritize a single S007 combination

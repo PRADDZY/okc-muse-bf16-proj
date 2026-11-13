@@ -10,11 +10,13 @@ approval; no script here can consume OKC quota.
 
 ```powershell
 .venv-serving/Scripts/python.exe -m unittest serving.test_candidates -v
-.venv-serving/Scripts/python.exe -m serving.run_experiment S003-ep-prefix --output serving/results/UNIQUE-RUN.json
+.venv-serving/Scripts/python.exe -m serving.run_experiment CANDIDATE --output serving/results/UNIQUE-RUN.json
 .venv-serving/Scripts/python.exe -m serving.report_experiment serving/results/UNIQUE-RUN.json
 ```
 
-Use a fresh result path. Experiments allocate and delete one H200 (two for DFlash),
+Use a fresh result path and a candidate chosen from the campaign decisions. Experiments
+allocate and delete one H200; DFlash requires two and is blocked by actual admission,
+despite the usage API's reported quota of two. Experiments
 verify the pinned image source hashes, run two separate Python processes and preserve
 the raw paired measurements. Use sequential allocations after the concurrent admission
 failures documented in the campaign. The test scope is a synthetic component, not the
@@ -26,8 +28,9 @@ Each manifest binds the patch and changed source files to SHA-256 identities. Th
 is exported with `export_candidate`. Do not regenerate an artifact after attaching
 measurements without verifying that its hash is unchanged.
 
-`prepare_official` stages a tested survivor on Instabox, checks its remote hash and
-patch application, then prints the exact check command for individual approval.
+`prepare_official` refreshes the live contract and account quota, stages a tested survivor
+on Instabox, and checks its remote hash, pinned clean base and patch application.
+It then prints the exact check command for individual approval.
 It never invokes that command. See the campaign for load selection and deadline buffers.
 
 ## Current state (2026-11-12)

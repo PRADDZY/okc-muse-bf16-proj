@@ -131,6 +131,18 @@ arithmetic precision. Official token agreement remains pending after component s
   SHA256: d929b0e13af0987d8c94253ece90b2f19d34a3b7b52bbf7be63989120e39dfa9.
   UNTESTED until its own two-process run completes; separate gains do not prove additivity.
 
+- S003b-run1: LOCAL SURVIVOR. Generic-EP register counts for launch selection
+  resolved the observed exact-arithmetic failure in this test matrix. Both processes
+  passed 144 producer checks and 16 identical-route arithmetic checks; profiler names
+  confirm sorted-prefix EP kernels executed. Whole local MoE-stage gains: M1 +3.01/+3.16%,
+  M8 +3.92/+4.00%, M128 +5.00/+4.87%, M256 +8.86/+8.85%, M1024 +10.44/+10.36%,
+  M4096 +12.64/+12.54%, M16384 +14.31/+13.96%. Every paired 95% interval is positive.
+  These are component gains, not a serving score. Cleanup remaining=0; OKC quota=0;
+  leaderboard delta=unmeasured. Preserve both failed original S003 and this repair.
+- With three isolated survivors now established, prioritize a single S007 combination
+  over testing the intermediate S006 first. S006 remains an untested fallback artifact;
+  do not infer its performance. S007 must compare all three changes against stock.
+
 ## Official gates and deadline procedure
 
 - As of 2026-11-13 18:14 UTC, read-only OKC status reports 3/3 checks and 1/1 scored

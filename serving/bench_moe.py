@@ -5,6 +5,7 @@ The stock implementations are read from the original source saved before patchin
 """
 import argparse
 import ast
+from contextlib import nullcontext
 import importlib
 import json
 import math
@@ -53,13 +54,24 @@ def bootstrap(values):
     return [samples[49], samples[1949]]
 
 
+CAPTURE_CONTEXT = nullcontext
+SYNC_TRIAL = lambda trial: trial
+
+
+def same_output(left, right):
+    if isinstance(left, (tuple, list)):
+        return all(same_output(a, b) for a, b in zip(left, right))
+    return left is right if left is None else torch.equal(left, right)
+
+
 def graph_of(fn):
     for _ in range(3):
         fn()
     torch.cuda.synchronize()
     graph = torch.cuda.CUDAGraph()
-    with torch.cuda.graph(graph):
-        output = fn()
+    with CAPTURE_CONTEXT():
+        with torch.cuda.graph(graph):
+            output = fn()
     return graph, output
 
 
@@ -81,10 +93,10 @@ def compare(stock, candidate, blocks, block_ms, mutate):
         old.replay()
         new.replay()
         torch.cuda.synchronize()
-        if not torch.equal(old_out, new_out):
+        if not same_output(old_out, new_out):
             raise AssertionError("Captured output mismatch after input mutation")
-    trial = max(elapsed_ms(old, 10) / 10, elapsed_ms(new, 10) / 10, 0.001)
-    repeats = max(1, math.ceil(block_ms / trial))
+    trial = max(min(elapsed_ms(old, 10) / 10, elapsed_ms(new, 10) / 10), 0.001)
+    repeats = max(1, math.ceil(block_ms / SYNC_TRIAL(trial)))
     pairs = []
     for i in range(blocks):
         mutate()
@@ -155,6 +167,36 @@ def make_inputs(m, mode, size=4096):
     return x, scores, ids.to(torch.int32)
 
 
+def alignment_correctness():
+    """Certify the actual producer's tables against independent CPU routing counts."""
+    from sglang.srt.layers.moe.fused_moe_triton import moe_align_block_size
+    checked = 0
+    for experts in (32, 256):
+        for block in (8, 16, 32, 64):
+            for m in (0, 1, 7, 17, 129, 1024):
+                for mode in ("mixed", "remote", "local"):
+                    _, _, global_ids = make_inputs(m, mode)
+                    ids = torch.where((global_ids >= 64) & (global_ids < 96), global_ids - 64, -1)
+                    tokens, blocks, metadata = moe_align_block_size(ids, block, experts, return_inactive_prefix_count=True)
+                    assert metadata.dtype == torch.int32 and metadata.numel() == 2 and metadata.data_ptr() % 8 == 0
+                    padded, inactive = metadata.cpu().tolist()
+                    flat = ids.cpu().flatten()
+                    counts = torch.bincount(flat.long() + 1, minlength=experts + 1)
+                    padded_counts = (counts + block - 1) // block
+                    assert padded == int(padded_counts.sum()) * block
+                    assert inactive == int(padded_counts[0])
+                    used_blocks = blocks[:padded // block].cpu()
+                    reference_blocks = torch.repeat_interleave(torch.arange(-1, experts), padded_counts)
+                    assert torch.equal(used_blocks, reference_blocks)
+                    used_tokens = tokens[:padded].cpu().long()
+                    live = used_tokens < flat.numel()
+                    assert torch.equal(used_tokens[live].sort().values, torch.arange(flat.numel()))
+                    expanded = used_blocks.repeat_interleave(block)
+                    assert torch.equal(flat[used_tokens[live]], expanded[live])
+                    checked += 1
+    return checked
+
+
 def mapping_profile(stock, candidate, ids, mapping):
     counts = {}
     for name, fn in (("stock", stock), ("candidate", candidate)):
@@ -197,6 +239,10 @@ def main():
         assert "H200" in report["device"]
         report["mapping_correctness_cases"] = mapping_correctness(stock_map, candidate_map)
         emit({"phase": "mapping_correctness", "cases": report["mapping_correctness_cases"]})
+        if args.family in ("alignment", "prefix"):
+            report["alignment_correctness_cases"] = alignment_correctness()
+            emit({"phase": "alignment_correctness", "cases": report["alignment_correctness_cases"]})
+            save()
         if args.family == "mapping":
             ids = torch.randint(-1, 256, (128, 8), dtype=torch.int32, device="cuda")
             mapping = torch.arange(256, dtype=torch.int32, device="cuda")

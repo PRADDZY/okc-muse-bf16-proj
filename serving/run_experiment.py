@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 import shlex
 import time
 import uuid
@@ -24,6 +25,9 @@ def worker(output, run_id):
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
     client = sandbox = None
+    resources = dict(cfg["component_resources"])
+    if manifest["family"] == "dflash":
+        resources["gpu"] = 2
     def phase(name):
         result["phase"] = name
         write_json(output, result)
@@ -31,7 +35,7 @@ def worker(output, run_id):
     try:
         org = daytona_credentials()["organization_id"]
         checks = allocation_checks(daytona_get("/organizations/" + org + "/gpu-capacity"),
-                                    daytona_get("/organizations/" + org + "/usage"), cfg["component_resources"])
+                                    daytona_get("/organizations/" + org + "/usage"), resources)
         result["resource_checks"] = [vars(c) for c in checks]
         if any(c.status != "PASS" for c in checks):
             result["status"] = "BLOCKED"
@@ -40,15 +44,16 @@ def worker(output, run_id):
         client = daytona_client()
         sandbox = client.create(CreateSandboxFromImageParams(
             name="okc-" + result["candidate"].lower()[:10] + "-" + run_id,
-            image=Image.base(cfg["image"]), resources=Resources(**cfg["component_resources"], gpu_type=GpuType.H200),
+            image=Image.base(cfg["image"]), resources=Resources(**resources, gpu_type=GpuType.H200),
             labels={"okc-purpose": "serving-component-experiment", "okc-run": run_id},
             env_vars={"MAX_JOBS": "4", "OMP_NUM_THREADS": "8", "PYTHONUNBUFFERED": "1"},
             auto_delete_interval=0, ttl_minutes=240), timeout=900)
-        result.update(sandbox_id=sandbox.id, gpu_allocations_confirmed=1)
+        result.update(sandbox_id=sandbox.id, gpu_allocations_confirmed=resources["gpu"])
         phase("setup")
         sandbox.process.exec("mkdir -p /tmp/okc", timeout=30)
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
-                             (ROOT / "setup_experiment.py", "setup_experiment.py"), (ROOT / "bench_moe.py", "bench_moe.py")):
+                             *((ROOT / name, name) for name in
+                               ("setup_experiment.py", "bench_moe.py", "bench_norm.py", "bench_dflash.py"))):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
         setup = sandbox.process.exec("python /tmp/okc/setup_experiment.py", timeout=120)
         (artifacts / "setup.log").write_text(setup.result, encoding="utf-8")
@@ -60,7 +65,9 @@ def worker(output, run_id):
         sandbox.process.create_session(session)
         for index in range(2):
             prefix = "/tmp/okc/session-" + str(index + 1)
-            command = shlex.join(["timeout", "--kill-after=30s", "5400s", "python", "/tmp/okc/bench_moe.py",
+            script = {"norm": "bench_norm.py", "dflash": "bench_dflash.py"}.get(manifest["family"], "bench_moe.py")
+            launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
+            command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
                                   "--stock-root", "/tmp/okc/stock", "--family", manifest["family"],
                                   "--seed", str(1301 + index), "--output", prefix + ".json"])
             sandbox.process.execute_session_command(session, SessionExecuteRequest(
@@ -86,12 +93,22 @@ def worker(output, run_id):
                 data = {"status": "FAIL", "error": safe_error(exc)}
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
+            if manifest["family"] in ("norm", "dflash") and data["status"] == "PASS":
+                (artifacts / ("session-" + str(index + 1) + ".trace.json")).write_bytes(
+                    sandbox.fs.download_file(prefix + ".trace.json", 30))
             write_json(output, result)
             if code or data["status"] != "PASS":
                 raise RuntimeError("Benchmark failed; see saved session log")
         result["status"] = "PASS"
     except Exception as exc:
         result.update(status="FAIL", error=safe_error(exc))
+        if type(exc).__name__ == "DaytonaBadRequestError":
+            detail = str(exc)
+            for key in ("api_key", "jwt_token"):
+                credential = daytona_credentials().get(key)
+                if credential:
+                    detail = detail.replace(credential, "[redacted]")
+            result["admission_error"] = re.sub(r"https?://\S+", "[URL]", detail)[:1200]
     finally:
         phase("cleanup")
         try:

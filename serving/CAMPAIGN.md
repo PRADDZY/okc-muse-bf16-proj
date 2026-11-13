@@ -48,3 +48,9 @@ separately. No unchanged retry after a platform failure without evidence of reco
   That disproves the name-length hypothesis. Stop concurrent allocations; retry only
   after the first sandbox is deleted, with sanitized API rejection detail recorded.
   No GPU allocated and no timing; official quota=0; leaderboard delta=unmeasured.
+- S001-diagnostic: stock itself is not bit-repeatable on the concentrated synthetic case.
+  Candidate/stock max error=0.001953125, mean=2.154e-7; stock/stock max=0.00390625,
+  means=1.836e-7 and 2.709e-7. Mapped IDs are exactly equal. Generator included duplicate
+  expert IDs, unlike actual top-k routing; fix this before performance conclusions.
+  No whole-stage timing, no official result; cleanup remaining=0. Preserve the evidence,
+  require exact mapping/route-table checks and separately characterize stock variability.

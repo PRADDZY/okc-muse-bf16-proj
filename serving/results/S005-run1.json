@@ -1,0 +1,76 @@
+{
+  "observed_at": "2026-11-13T18:45:12.273198+00:00",
+  "status": "FAIL",
+  "run_id": "3140b385fda3",
+  "candidate": "S005-dflash-pair",
+  "gpu_allocations_confirmed": 0,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "a17f47092df1e179f67705444031b6ab05e1b58774a51bd46a03f3c0449226c0",
+  "family": "dflash",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "harness_sha256": {
+    "run_experiment.py": "4ec39724dbf088ca2c5ce4f38fad2f8359d9b281eb52e4e53eb8c617aaf1bec5",
+    "setup_experiment.py": "9d2e9ace17d562a15e3198cde589bb663d4da9cdc843b995590c7bab58e527e8",
+    "bench_moe.py": "374a75e648d30e6b5d17d5b601b35f48aab5b7b8cfc97d63702dbb59a86a4068",
+    "bench_norm.py": "9cfd160bdd4c279bc8d234462056d652dab8aca7af3861c37594950ececa0d9c",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a"
+  },
+  "sessions": [],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 2,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 32
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 384
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 1024
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-13T18:45:10.324Z",
+        "gpu_count": 2,
+        "on_demand_nodes": 9,
+        "total_h200_units": 105
+      },
+      "required": true
+    }
+  ],
+  "error": "DaytonaBadRequestError HTTP 400",
+  "admission_error": "Failed to create sandbox: Total GPU limit exceeded. Maximum allowed: 1.\nTo increase concurrency limits, upgrade your organization's Tier by visiting [URL]",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-13T18:45:19.995316+00:00",
+  "supervised_elapsed_seconds": 7.706445799907669
+}

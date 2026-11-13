@@ -102,6 +102,12 @@ arithmetic precision. Official token agreement remains pending after component s
   under inference_mode and lacked that counter. Construct router weights normally,
   as model loading does, then repeat the complete matrix. Partial gains are not a
   validated survivor. Cleanup remaining=0, official quota=0, leaderboard delta=unmeasured.
+- S005-run1: BLOCKED before allocation. Although usage reports GPU quota2, the creation
+  API explicitly says `Total GPU limit exceeded. Maximum allowed: 1.` This also explains
+  the earlier concurrent single-GPU rejections. Two-H200 collective validation cannot
+  run under the existing tier. User already declined a quota increase: do not ask again,
+  rent external GPUs, or retry this unchanged. Zero GPUs allocated, remaining=0,
+  official quota=0, leaderboard delta=unmeasured. The patch remains unvalidated.
 
 ## Official gates and deadline procedure
 

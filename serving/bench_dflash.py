@@ -4,6 +4,7 @@ from datetime import timedelta
 import json
 import os
 from pathlib import Path
+import subprocess
 from types import SimpleNamespace
 
 import torch
@@ -33,6 +34,8 @@ def main():
     report = {"status": "RUNNING", "family": "dflash", "seed": args.seed, "cases": [],
               "official_score": None, "device": torch.cuda.get_device_name(), "tp_size": 2,
               "scope": "two-rank candidate_topk including LM head; official TP8 remains untested"}
+    if rank == 0:
+        report["topology"] = subprocess.check_output(["nvidia-smi", "topo", "-m"], text=True)
     def save():
         if rank == 0:
             args.output.write_text(json.dumps(report, indent=2))

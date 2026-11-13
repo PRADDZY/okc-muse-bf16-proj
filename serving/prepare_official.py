@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import shlex
+import subprocess
 
 from serving.common import ROOT, now, remote, settings, write_json
 from serving.report_experiment import summarize
@@ -32,16 +33,20 @@ def main():
     cfg = settings()
     folder = cfg["remote_workspace"] + "/candidates/" + args.candidate
     target = folder + "/patch.diff"
-    commands = [(shlex.join(["mkdir", "-p", folder]), None),
-                ("cat > " + shlex.quote(target), patch.decode()),
-                (shlex.join(["git", "-C", cfg["remote_workspace"] + "/sglang", "apply", "--check", target]), None)]
-    for command, data in commands:
-        proc = remote(command, input=data)
-        if proc.returncode:
-            raise SystemExit(proc.stderr)
+    mkdir = remote(shlex.join(["mkdir", "-p", folder]))
+    if mkdir.returncode:
+        raise SystemExit(mkdir.stderr)
+    # Windows subprocess text mode translates LF to CRLF on stdin. Transfer exact bytes.
+    upload = subprocess.run(cfg["ssh"] + ["cat > " + shlex.quote(target)], input=patch,
+                            capture_output=True, timeout=60)
+    if upload.returncode:
+        raise SystemExit(upload.stderr.decode(errors="replace"))
     checksum = remote(shlex.join(["sha256sum", target]))
     if checksum.returncode or checksum.stdout.split()[0] != manifest["patch_sha256"]:
         raise SystemExit("Remote artifact hash mismatch")
+    apply = remote(shlex.join(["git", "-C", cfg["remote_workspace"] + "/sglang", "apply", "--check", target]))
+    if apply.returncode:
+        raise SystemExit(apply.stderr)
     users = 1 if manifest["family"] == "dflash" else 16
     record = {"prepared_at": now(), "candidate": args.candidate, "patch_sha256": manifest["patch_sha256"],
               "remote_path": target, "evidence": str(args.evidence), "users": users,

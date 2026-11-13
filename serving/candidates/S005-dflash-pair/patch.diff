@@ -1,0 +1,23 @@
+diff --git a/python/sglang/srt/models/dflash.py b/python/sglang/srt/models/dflash.py
+--- a/python/sglang/srt/models/dflash.py
++++ b/python/sglang/srt/models/dflash.py
+@@ -144,8 +144,17 @@
+     if tp:
+         return ids.long(), vals, lse
+     global_ids = ids.long() + int(lm_head.shard_indices.org_vocab_start_index)
+-    gathered_vals = tensor_model_parallel_all_gather(vals.float(), dim=-1)
+-    gathered_ids = tensor_model_parallel_all_gather(global_ids, dim=-1)
++    if int(lm_head.org_vocab_size) <= 2**24:
++        # All legal IDs are exactly representable as FP32; logits remain FP32.
++        # Rank-major packing preserves the existing top-k input and tie order.
++        payload = torch.cat((vals.float(), global_ids.float()), dim=-1)
++        gathered = tensor_model_parallel_all_gather(payload, dim=-1)
++        gathered = gathered.reshape(*vals.shape[:-1], -1, 2, k)
++        gathered_vals = gathered[..., 0, :].flatten(-2)
++        gathered_ids = gathered[..., 1, :].flatten(-2)
++    else:
++        gathered_vals = tensor_model_parallel_all_gather(vals.float(), dim=-1)
++        gathered_ids = tensor_model_parallel_all_gather(global_ids, dim=-1)
+     top_vals, sel = torch.topk(gathered_vals, k, dim=-1)
+     if lse is not None:
+         lse = torch.logsumexp(

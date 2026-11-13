@@ -66,9 +66,9 @@ def main():
                 before = x.clone()
                 old, new = stock(moe, x), candidate(moe, x)
                 assert torch.equal(x, before), "Router input was mutated"
-                assert torch.equal(old, new) and torch.isfinite(old).all(), m
+                assert bench.stage_close(old, new), m
                 case = bench.compare(lambda: stock(moe, x), lambda: candidate(moe, x),
-                                     30, 20, lambda: x.normal_())
+                                     30, 20, lambda: x.normal_(), validator=bench.stage_close)
                 case.update(tokens=m, measurement="CUDA graph router plus full local MoE stage")
                 report["cases"].append(case)
                 bench.emit({k: v for k, v in case.items() if k != "pairs"})

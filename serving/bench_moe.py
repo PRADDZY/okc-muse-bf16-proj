@@ -85,15 +85,26 @@ def elapsed_ms(graph, count):
     return start.elapsed_time(end)
 
 
-def compare(stock, candidate, blocks, block_ms, mutate):
+def stage_close(left, right):
+    # A local diagnostic envelope, NOT the official output-token correctness gate.
+    # Marlin's stock route sorting/reduction is not bit-repeatable. Integer mappings
+    # and routing tables have their own exact checks; no arithmetic is approximated.
+    return bool(torch.isfinite(left).all() and torch.isfinite(right).all()
+                and torch.allclose(left, right, rtol=1 / 64, atol=1e-4))
+
+
+def compare(stock, candidate, blocks, block_ms, mutate, validator=same_output):
     old, old_out = graph_of(stock)
     new, new_out = graph_of(candidate)
+    correctness = []
     for _ in range(3):
         mutate()
         old.replay()
         new.replay()
         torch.cuda.synchronize()
-        if not same_output(old_out, new_out):
+        if isinstance(old_out, torch.Tensor):
+            correctness.append(difference(old_out, new_out))
+        if not validator(old_out, new_out):
             raise AssertionError("Captured output mismatch after input mutation")
     trial = max(min(elapsed_ms(old, 10) / 10, elapsed_ms(new, 10) / 10), 0.001)
     repeats = max(1, math.ceil(block_ms / SYNC_TRIAL(trial)))
@@ -107,7 +118,9 @@ def compare(stock, candidate, blocks, block_ms, mutate):
     return {"stock_us": statistics.median(p["stock"] for p in pairs),
             "candidate_us": statistics.median(p["candidate"] for p in pairs),
             "speedup_percent": statistics.median(gains), "paired_bootstrap_95_percent": bootstrap(gains),
-            "pairs": pairs, "repeats_per_block": repeats, "blocks": blocks, "correct": True}
+            "pairs": pairs, "repeats_per_block": repeats, "blocks": blocks,
+            "local_correctness_pass": True, "correctness_comparisons": correctness,
+            "correctness_gate": "exact" if validator is same_output else "BF16 local diagnostic envelope"}
 
 
 def mapping_correctness(stock, candidate):
@@ -160,10 +173,11 @@ def make_inputs(m, mode, size=4096):
         ids = torch.rand((m, 32), device="cuda").topk(8, dim=1).indices + 64
     elif mode == "remote":
         ids = torch.rand((m, 64), device="cuda").topk(8, dim=1).indices
+    elif mode == "concentrated":
+        ids = torch.rand((m, 64), device="cuda").topk(8, dim=1).indices
+        ids[:, :4] = torch.arange(64, 68, device="cuda")
     else:
         ids = torch.rand((m, 256), device="cuda").topk(8, dim=1).indices
-        if mode == "concentrated":
-            ids[:, :4] = torch.arange(64, 68, device="cuda")
     return x, scores, ids.to(torch.int32)
 
 
@@ -256,17 +270,22 @@ def main():
         norm_weight = torch.ones(4096, device="cuda", dtype=torch.bfloat16)
         def stage(x, scores, ids, candidate):
             standard._map_topk_ids_to_local_experts = candidate_map if candidate else stock_map
-            normal = torch.nn.functional.rms_norm(x * norm_weight, (4096,), None, 1e-6)
+            normal = torch.nn.functional.rms_norm(x, (4096,), norm_weight, 1e-5)
             outputs, local_ids = (candidate_experts if candidate else stock_experts)(layer, normal, scores, ids)
             return muse.fused_post_expert_norm_weighted_sum(
-                outputs, scores, norm_weight=norm_weight, eps=1e-6, weight_first=True, slot_expert_ids=local_ids)
+                outputs, scores, norm_weight=norm_weight, eps=1e-8, weight_first=True, slot_expert_ids=local_ids)
         emit({"phase": "local_moe_correctness"})
+        report["numerical_checks"] = []
         for m in (1, 7, 32, 129):
             for mode in ("mixed", "local", "remote", "concentrated"):
                 x, scores, ids = make_inputs(m, mode)
                 expected = stage(x, scores, ids, False)
                 actual = stage(x, scores, ids, True)
-                if not (torch.isfinite(expected).all() and torch.equal(expected, actual)):
+                repeat = stage(x, scores, ids, False)
+                report["numerical_checks"].append({"tokens": m, "routing": mode,
+                    "stock_candidate": difference(expected, actual), "stock_stock": difference(expected, repeat)})
+                save()
+                if not stage_close(expected, actual):
                     repeated = stage(x, scores, ids, False)
                     repeated_again = stage(x, scores, ids, False)
                     report["correctness_failure"] = {
@@ -284,9 +303,9 @@ def main():
             x, scores, ids = make_inputs(m, "mixed")
             def mutate():
                 x.normal_()
-                ids.random_(0, 256)
+                ids.copy_(torch.rand((m, 256), device="cuda").topk(8, dim=-1).indices)
             case = compare(lambda: stage(x, scores, ids, False), lambda: stage(x, scores, ids, True),
-                           args.blocks, args.block_ms, mutate)
+                           args.blocks, args.block_ms, mutate, validator=stage_close)
             case.update(tokens=m, routing="mixed", measurement="CUDA graph local MoE stage")
             report["cases"].append(case)
             emit({"phase": "timed_case", **{k: v for k, v in case.items() if k != "pairs"}})

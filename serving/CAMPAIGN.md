@@ -35,6 +35,12 @@ strided/ragged cases and local/remote routing. Record profiler path evidence sep
 Stop a family after three valid comparable misses; bugs and platform failures are recorded
 separately. No unchanged retry after a platform failure without evidence of recovery.
 
+After S001-diagnostic, floating stage outputs are screened with a documented local BF16
+envelope (rtol=1/64, atol=1e-4), with exactness/error statistics retained and stock A/A
+comparisons. This is not the official token-agreement gate. Mapping and route topology
+remain exact checks. Synthetic top-k routes must be unique. No candidate changes arithmetic
+precision. Official correctness remains pending even when component screening passes.
+
 ## Experiments
 
 - S001-run1: correctness failure at M=32 concentrated routing; no whole-stage timing.

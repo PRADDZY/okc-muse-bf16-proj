@@ -1,0 +1,40 @@
+# Serving campaign - 2026-11-13
+
+Accepted objective: maximize the verified full-track serving score, targeting top five
+and then first. The board is hidden. No serving score exists yet; BF16 results are not
+the serving baseline. Existing Daytona credits only; at most two on-demand H200s.
+Ask Pratik before every official check and every scored submission.
+
+## Protected state
+
+- Parent: serving preflight commit `4c87038`, official SGLang base `297e54fd105e974cdf401e5b4d20253a22c16f90`.
+- Official serving best: none. Component results cannot promote an official best.
+- Source patch plus flags are the submission interface. No precision changes or omitted work.
+- Full-model cache and external GPU rentals remain deferred. Sessions have a four-hour cap.
+
+## Implementation and evidence checklist
+
+- [x] Pin source, image, rules, credentials and H200 runtime readiness.
+- [ ] Build paired whole-stage comparison, route proof and exact correctness checks.
+- [ ] S001: fuse expert-ID mapping; preserve sentinels, dtypes, strides and CPU fallback.
+- [ ] Local-count alignment ablation, separately from sorted-prefix scheduling.
+- [ ] Certified sorted-prefix EP specialization, producer metadata and both C++ guards.
+- [ ] Pre-expert norm overlap with the existing router stream, without duplicate norm.
+- [ ] Paired DFlash candidate gather, verified on two H200s.
+- [ ] Official candidate checks, each after individual user approval.
+- [ ] Scored candidate, combined-winner validation and protected best.
+- [ ] Final-day freeze and queued submission with deadline buffer.
+
+## Measurement contract
+
+Use the pinned stock implementations and the complete changed local stage. Mapping and
+Marlin tests use valid synthetic NVFP4 weights and one EP rank with 32 local experts;
+these are component evidence, not a full-model score. Use 30 alternating paired timing
+blocks of at least 20 ms, two fresh processes, graph replay with changed inputs,
+strided/ragged cases and local/remote routing. Record profiler path evidence separately.
+Stop a family after three valid comparable misses; bugs and platform failures are recorded
+separately. No unchanged retry after a platform failure without evidence of recovery.
+
+## Experiments
+
+No optimization experiment has completed. Record each run here before starting another.

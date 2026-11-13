@@ -1,0 +1,83 @@
+diff --git a/python/sglang/kernels/ops/moe/map_local_experts.py b/python/sglang/kernels/ops/moe/map_local_experts.py
+new file mode 100644
+index 0000000000..ed8a390acb
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/map_local_experts.py
+@@ -0,0 +1,54 @@
++"""Fuse global-to-local expert mapping while preserving dropped routes."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _map_local_experts_kernel(
++    ids,
++    mapping,
++    output,
++    count,
++    width: tl.constexpr,
++    row_stride: tl.constexpr,
++    col_stride: tl.constexpr,
++    map_stride: tl.constexpr,
++    map_size: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    present = offset < count
++    expert = tl.load(
++        ids + (offset // width) * row_stride + (offset % width) * col_stride,
++        mask=present,
++        other=-1,
++    )
++    valid = present & (expert >= 0)
++    in_range = expert < map_size
++    tl.device_assert(~valid | in_range, "global expert ID exceeds mapping size")
++    local = tl.load(mapping + expert * map_stride, mask=valid & in_range, other=-1)
++    tl.store(output + offset, local, mask=present)
++
++
++def map_local_experts(ids: torch.Tensor, mapping: torch.Tensor) -> torch.Tensor:
++    output = torch.empty(ids.shape, dtype=mapping.dtype, device=ids.device)
++    count = ids.numel()
++    if count:
++        with torch.cuda.device(ids.device):
++            _map_local_experts_kernel[(triton.cdiv(count, 256),)](
++                ids,
++                mapping,
++                output,
++                count,
++                ids.shape[1],
++                ids.stride(0),
++                ids.stride(1),
++                mapping.stride(0),
++                mapping.numel(),
++                BLOCK=256,
++                num_warps=4,
++                debug=True,
++            )
++    return output
+diff --git a/python/sglang/srt/layers/moe/token_dispatcher/standard.py b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+index 9da5e46088..18eaeef527 100644
+--- a/python/sglang/srt/layers/moe/token_dispatcher/standard.py
++++ b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+@@ -95,6 +95,18 @@ def _map_topk_ids_to_local_experts(
+     topk_ids: torch.Tensor, local_expert_mapping: torch.Tensor
+ ) -> torch.Tensor:
+     """Map global expert ids while preserving the ``-1`` drop sentinel."""
++    if (
++        topk_ids.is_cuda
++        and topk_ids.ndim == 2
++        and local_expert_mapping.ndim == 1
++        and local_expert_mapping.numel() > 0
++        and local_expert_mapping.device == topk_ids.device
++        and topk_ids.dtype in (torch.int32, torch.int64)
++        and local_expert_mapping.dtype in (torch.int32, torch.int64)
++    ):
++        from sglang.kernels.ops.moe.map_local_experts import map_local_experts
++
++        return map_local_experts(topk_ids, local_expert_mapping)
+     return torch.where(
+         topk_ids < 0,
+         -1,

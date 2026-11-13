@@ -1,0 +1,125 @@
+"""Allocate one H200, run paired component comparisons, persist evidence, delete it."""
+import argparse
+import json
+from pathlib import Path
+import shlex
+import time
+import uuid
+
+from daytona import CreateSandboxFromImageParams, GpuType, Image, Resources, SessionExecuteRequest
+from serving.common import ROOT, daytona_client, daytona_credentials, daytona_get, now, safe_error, settings, write_json
+from serving.preflight import allocation_checks
+from serving.storage_smoke import cleanup_run
+from serving.supervisor import read_report, supervise
+
+
+def worker(output, run_id):
+    cfg = settings()
+    result = read_report(output)
+    candidate = ROOT / "candidates" / result["candidate"]
+    manifest = json.loads((candidate / "manifest.json").read_text())
+    result["patch_sha256"] = manifest["patch_sha256"]
+    result["family"] = manifest["family"]
+    result["sessions"] = []
+    artifacts = Path(output).with_suffix("")
+    artifacts.mkdir(parents=True, exist_ok=True)
+    client = sandbox = None
+    def phase(name):
+        result["phase"] = name
+        write_json(output, result)
+    phase("resources")
+    try:
+        org = daytona_credentials()["organization_id"]
+        checks = allocation_checks(daytona_get("/organizations/" + org + "/gpu-capacity"),
+                                    daytona_get("/organizations/" + org + "/usage"), cfg["component_resources"])
+        result["resource_checks"] = [vars(c) for c in checks]
+        if any(c.status != "PASS" for c in checks):
+            result["status"] = "BLOCKED"
+            return
+        phase("allocation")
+        client = daytona_client()
+        sandbox = client.create(CreateSandboxFromImageParams(
+            name="okc-" + result["candidate"].lower() + "-" + run_id,
+            image=Image.base(cfg["image"]), resources=Resources(**cfg["component_resources"], gpu_type=GpuType.H200),
+            labels={"okc-purpose": "serving-component-experiment", "okc-run": run_id},
+            env_vars={"MAX_JOBS": "4", "OMP_NUM_THREADS": "8", "PYTHONUNBUFFERED": "1"},
+            auto_delete_interval=0, ttl_minutes=240), timeout=900)
+        result.update(sandbox_id=sandbox.id, gpu_allocations_confirmed=1)
+        phase("setup")
+        sandbox.process.exec("mkdir -p /tmp/okc", timeout=30)
+        for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
+                             (ROOT / "setup_experiment.py", "setup_experiment.py"), (ROOT / "bench_moe.py", "bench_moe.py")):
+            sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
+        setup = sandbox.process.exec("python /tmp/okc/setup_experiment.py", timeout=120)
+        (artifacts / "setup.log").write_text(setup.result, encoding="utf-8")
+        result["setup_exit_code"] = setup.exit_code
+        if setup.exit_code:
+            raise RuntimeError("Pinned source setup failed; see setup.log")
+        phase("benchmark")
+        session = "bench-" + run_id
+        sandbox.process.create_session(session)
+        for index in range(2):
+            prefix = "/tmp/okc/session-" + str(index + 1)
+            command = shlex.join(["timeout", "--kill-after=30s", "5400s", "python", "/tmp/okc/bench_moe.py",
+                                  "--stock-root", "/tmp/okc/stock", "--family", manifest["family"],
+                                  "--seed", str(1301 + index), "--output", prefix + ".json"])
+            sandbox.process.execute_session_command(session, SessionExecuteRequest(
+                command=command + " > " + prefix + ".log 2>&1; code=$?; echo $code > " + prefix + ".exit", run_async=True))
+            started = time.monotonic()
+            result["active_session"] = index + 1
+            write_json(output, result)
+            while time.monotonic() - started < 5500:
+                try:
+                    code = int(sandbox.fs.download_file(prefix + ".exit", 30).decode().strip())
+                    break
+                except Exception as exc:
+                    if getattr(exc, "status_code", None) != 404:
+                        raise
+                time.sleep(15)
+            else:
+                raise TimeoutError("Benchmark process exceeded bounded runtime")
+            (artifacts / ("session-" + str(index + 1) + ".log")).write_bytes(sandbox.fs.download_file(prefix + ".log", 30))
+            try:
+                data = json.loads(sandbox.fs.download_file(prefix + ".json", 30))
+                write_json(artifacts / ("session-" + str(index + 1) + ".json"), data)
+            except Exception as exc:
+                data = {"status": "FAIL", "error": safe_error(exc)}
+            result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
+                                       "cases": len(data.get("cases", []))})
+            write_json(output, result)
+            if code or data["status"] != "PASS":
+                raise RuntimeError("Benchmark failed; see saved session log")
+        result["status"] = "PASS"
+    except Exception as exc:
+        result.update(status="FAIL", error=safe_error(exc))
+    finally:
+        phase("cleanup")
+        try:
+            result["remaining_sandboxes"] = cleanup_run(client or daytona_client(), run_id)
+            if result["remaining_sandboxes"]:
+                result["status"] = "FAIL"
+        except Exception as exc:
+            result.update(status="FAIL", cleanup_error=safe_error(exc))
+        phase("finished")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("candidate")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit("Preserve prior evidence: choose a new result path")
+    run_id = uuid.uuid4().hex[:12]
+    write_json(args.output, {"observed_at": now(), "status": "RUNNING", "run_id": run_id,
+                            "candidate": args.candidate, "gpu_allocations_confirmed": 0,
+                            "official_quota_consumed": 0, "official_score": None})
+    result = supervise(worker, args.output, run_id,
+                       {"resources": 120, "allocation": 960, "setup": 600, "benchmark": 11200, "cleanup": 180},
+                       total_seconds=240 * 60)
+    print(json.dumps(result))
+    return 0 if result["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

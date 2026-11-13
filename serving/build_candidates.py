@@ -1,5 +1,6 @@
 """Build isolated source candidates from the pinned upstream commit."""
 import difflib
+import argparse
 import hashlib
 import json
 import subprocess
@@ -64,7 +65,7 @@ def alignment():
     export("S002-local-align", "alignment", {MUSE: updated})
 
 
-def prefix():
+def prefix_updates():
     original = stock(MUSE)
     start, end = original.index("    def _marlin_expert_outputs("), original.index("    def _forward_marlin(")
     method = original[start:end]
@@ -92,7 +93,30 @@ def prefix():
                             'static_assert(!kIsEP || !kExpertIdsAreSorted || kHasInactivePrefixCount,\n'
                             '                "Sorted EP requires certified inactive-prefix metadata");')
         updates[path] = text
-    export("S003-ep-prefix", "prefix", updates)
+    return updates
+
+
+def prefix():
+    export("S003-ep-prefix", "prefix", prefix_updates())
+
+
+def prefix_stable():
+    updates = prefix_updates()
+    path = CXX + "moe_wna16_marlin.cuh"
+    text = updates[path]
+    start = text.index("exec_config_t determine_exec_config(")
+    end = text.index("  return exec_cfg;", start)
+    body = text[start:end]
+    body = replace_once(body,
+        "get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted, kZeroInactiveOutput, kHasInactivePrefixCount>(",
+        "get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted && !kIsEP,\n"
+        "                          kZeroInactiveOutput, kHasInactivePrefixCount && !kIsEP>(")
+    body = replace_once(body, "    auto kernel =\n",
+        "    // Keep EP reduction partitioning stable when adding sorted metadata.\n"
+        "    // Kernel register counts otherwise change the persistent grid and FP32 sums.\n"
+        "    auto kernel =\n")
+    updates[path] = text[:start] + body + text[end:]
+    export("S003b-ep-prefix-stable", "prefix", updates)
 
 
 def norm():
@@ -140,7 +164,13 @@ def dflash():
 
 
 if __name__ == "__main__":
-    alignment()
-    prefix()
-    norm()
-    dflash()
+    choices = {"alignment": alignment, "prefix": prefix, "prefix-stable": prefix_stable,
+               "norm": norm, "dflash": dflash}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", choices=choices)
+    args = parser.parse_args()
+    if args.only:
+        choices[args.only]()
+    else:
+        for build in (alignment, prefix, norm, dflash):
+            build()

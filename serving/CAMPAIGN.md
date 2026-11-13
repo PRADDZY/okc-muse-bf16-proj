@@ -81,6 +81,11 @@ arithmetic precision. Official token agreement remains pending after component s
   conflate this with the earlier stock sorting variability. Schedule/compiled-kernel
   changes require diagnosis before reopening. Cleanup remaining=0; OKC quota=0;
   leaderboard delta=unmeasured.
+- S003b is prepared, UNTESTED: use the generic EP kernel's register count for launch
+  selection while executing the sorted-prefix kernel. Source evidence: `determine_exec_config`
+  uses `cudaFuncGetAttributes().numRegs` to choose blocks/SM, which changes the FP32
+  reduction partition. This is a specific unproven explanation for S003's mismatch,
+  not a measured gain. Preserve S003's failed artifact; test S003b separately.
 
 ## Official gates and deadline procedure
 

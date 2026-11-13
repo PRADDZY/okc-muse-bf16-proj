@@ -48,7 +48,10 @@ def main():
         moe.pre_expert_norm = MuseSpark1xRMSNorm(4096, eps=1e-5).cuda().bfloat16()
         moe.pre_expert_norm.weight.fill_(1)
         moe.router_in_fp32 = True
-        moe.gate = model.MuseSpark1xRouter(8192, 256, dtype=torch.float32).cuda()
+        # Model loading constructs normal Parameters before inference starts;
+        # the stock split-router cache explicitly reads their version counter.
+        with torch.inference_mode(False):
+            moe.gate = model.MuseSpark1xRouter(8192, 256, dtype=torch.float32).cuda()
         moe.gate.weight.normal_(std=0.01)
         moe.top_k, moe.route_scale, moe.route_eps = 8, 1.0, 1e-15
         moe.router_multiplier = 0.17677669529663687

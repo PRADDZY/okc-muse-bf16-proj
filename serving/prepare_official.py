@@ -50,7 +50,7 @@ def main():
     users = 1 if manifest["family"] == "dflash" else 16
     record = {"prepared_at": now(), "candidate": args.candidate, "patch_sha256": manifest["patch_sha256"],
               "remote_path": target, "evidence": str(args.evidence), "users": users,
-              "check_command": shlex.join([cfg["okc"], "serve", "check", target, "--users", str(users)]),
+              "check_command": shlex.join([cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"]),
               "status": "AWAITING_INDIVIDUAL_USER_PERMISSION", "official_quota_consumed": 0}
     write_json(directory / "official-prepared.json", record)
     print(json.dumps(record, indent=2))

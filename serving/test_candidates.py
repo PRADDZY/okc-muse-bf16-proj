@@ -25,8 +25,10 @@ class CandidateArtifacts(unittest.TestCase):
                         target = root / entry["path"]
                         target.parent.mkdir(parents=True, exist_ok=True)
                         target.write_bytes(data)
-                subprocess.run(["git", "apply", "--check", "-"], input=patch, cwd=root, check=True, capture_output=True)
-                subprocess.run(["git", "apply", "-"], input=patch, cwd=root, check=True, capture_output=True)
+                # Match Linux application; the developer workstation defaults to CRLF.
+                command = ["git", "-c", "core.autocrlf=false", "apply"]
+                subprocess.run(command + ["--check", "-"], input=patch, cwd=root, check=True, capture_output=True)
+                subprocess.run(command + ["-"], input=patch, cwd=root, check=True, capture_output=True)
                 for entry in manifest["files"]:
                     data = (root / entry["path"]).read_bytes()
                     self.assertEqual(hashlib.sha256(data).hexdigest(), entry["candidate_sha256"])

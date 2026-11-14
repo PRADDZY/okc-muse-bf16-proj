@@ -9,14 +9,14 @@ diff --git a/python/sglang/kernels/ops/attention/muse_spark_qk_norm_rope_store.p
 +
 +@triton.jit
 +def _torch_fp8_e4m3fn(x):
-+    # Match pinned Torch 2.14.1: round-to-nearest-even, finite/Inf saturation,
-+    # signed NaNs. Triton's minnum/maxnum clamp alone discards NaNs.
++    # Match pinned Torch 2.14.1 CUDA13: round-to-nearest-even, finite/Inf
++    # saturation, canonical positive NaN. The CPU header preserves NaN sign,
++    # but CUDA Copy.cu uses __nv_cvt_bfloat16raw_to_fp8 on Hopper.
 +    bits = x.to(tl.float32).to(tl.uint32, bitcast=True)
 +    finite = tl.minimum(tl.maximum(x, -448.0), 448.0)
 +    encoded = finite.to(tl.float8e4nv).to(tl.uint8, bitcast=True)
 +    nan = (bits & 0x7FFFFFFF) > 0x7F800000
-+    nan_bits = ((bits >> 24) & 0x80) | 0x7F
-+    encoded = tl.where(nan, nan_bits, encoded).to(tl.uint8)
++    encoded = tl.where(nan, 0x7F, encoded).to(tl.uint8)
 +    return encoded.to(tl.float8e4nv, bitcast=True)
  
  

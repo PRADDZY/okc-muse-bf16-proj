@@ -54,16 +54,31 @@ def load_stock(root):
     return module
 
 
-def cast_gate():
+def cast_gate(record):
     values = torch.arange(65536, device="cuda", dtype=torch.int32).to(torch.uint16).view(torch.bfloat16)
     expected = values.to(FP8)
     actual = torch.empty_like(expected)
     cast_probe[(triton.cdiv(values.numel(), 256),)](values, actual, values.numel(), 256)
     torch.cuda.synchronize()
     mismatches = (expected.view(torch.uint8) != actual.view(torch.uint8)).nonzero().flatten()
-    assert mismatches.numel() == 0, f"BF16-to-FP8 bit mismatches: {mismatches[:16].tolist()}"
-    return {"patterns": 65536, "exact": True, "reference": "CUDA torch.Tensor.to(float8_e4m3fn)",
-            "includes": "signed zero, subnormals, halfway ties, overflow, infinities, all signed NaN payloads"}
+    indices = mismatches.tolist()
+    expected_bytes = expected.view(torch.uint8).cpu().tolist()
+    actual_bytes = actual.view(torch.uint8).cpu().tolist()
+    def hex_row(index):
+        return {"input_bf16": f"0x{index:04x}", "expected_fp8": f"0x{expected_bytes[index]:02x}",
+                "actual_fp8": f"0x{actual_bytes[index]:02x}"}
+    result = {"patterns": 65536, "exact": not indices,
+              "reference": "CUDA torch.Tensor.to(float8_e4m3fn)",
+              "mismatch_count": len(indices), "mismatches": [hex_row(i) for i in indices],
+              "nan_samples": [hex_row(i) for i in (0x7F81, 0x7FC0, 0x7FFF, 0xFF81, 0xFFC0, 0xFFFF)],
+              "includes": "signed zero, subnormals, halfway ties, overflow, infinities, all signed NaN payloads"}
+    # Save every mismatching input/expected/actual byte before raising; the
+    # failure report must survive an early gate failure without timing output.
+    record(result)
+    bench.emit({"cast_mismatch_count": len(indices), "first_mismatches": result["mismatches"][:16],
+                "nan_samples": result["nan_samples"]})
+    assert not indices, f"BF16-to-FP8 bit mismatches ({len(indices)}): {result['mismatches'][:16]}"
+    return result
 
 
 def default_policy_gate(stock):
@@ -413,7 +428,10 @@ def main():
         assert "H200" in report["device"]
         assert torch.__version__.split("+")[0] == "2.14.1", "Conversion policy is pinned to Torch 2.14.1"
         assert triton.__version__.split("+")[0] == "3.8.0"
-        report["correctness"]["bf16_cast"] = cast_gate()
+        def record_cast(result):
+            report["correctness"]["bf16_cast"] = result
+            save()
+        cast_gate(record_cast)
         report["correctness"]["unchanged_default_policy_cases"] = default_policy_gate(stock)
         save()
         count = 0

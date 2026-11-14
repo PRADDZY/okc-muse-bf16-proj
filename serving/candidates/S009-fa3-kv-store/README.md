@@ -1,6 +1,9 @@
 # S009: FA3 FP8 cache-store fusion
 
-Status: **UNTESTED on GPU. No serving score or performance claim.**
+Status: **Revised source awaits GPU validation. No serving score or performance claim.**
+Run S009-run1 stopped at the exhaustive cast gate before any timing: its
+first recorded mismatches were negative BF16 NaNs `0xff81` through `0xff90`.
+The failed source and manifest are preserved under `results/S009-run1`.
 
 This independent patch targets stock SGLang commit
 `297e54fd105e974cdf401e5b4d20253a22c16f90`. It changes only the Muse attention
@@ -30,7 +33,7 @@ and writes K/V to the actual physical full or SWA cache slots. It preserves
 the BF16 rounding before and after RoPE and leaves the returned BF16 K
 unclamped. The launch configuration uses the original QK row count so adding
 V rows cannot cross a stock normalization configuration threshold. FP8 uses
-round-to-nearest-even saturation plus explicit signed-NaN preservation;
+round-to-nearest-even saturation plus explicit canonical positive NaN;
 the intended reference is the pinned CUDA Torch conversion, not a tolerance.
 
 The public pool getter is retained, including its HiCache layer-transfer
@@ -73,4 +76,10 @@ prove full-server throughput, TTFT, eight-rank behavior, or HiCache overlap
 performance; those remain separate gates.
 
 Reference conversion implementation:
-[Torch v2.14.1 Float8_e4m3fn](https://github.com/pytorch/pytorch/blob/v2.14.1/torch/headeronly/util/Float8_e4m3fn.h#L171-L242).
+[Torch v2.14.1 CUDA Copy.cu](https://github.com/pytorch/pytorch/blob/v2.14.1/aten/src/ATen/native/cuda/Copy.cu#L71-L89).
+CUDA 13 on Hopper uses `__nv_cvt_bfloat16raw_to_fp8` with SATFINITE; it bypasses
+the generic CPU header's signed-NaN implementation. The one permitted repair
+changes only NaN sign canonicalization. All finite/Inf conversion, arithmetic,
+launch configurations, and admission guards remain unchanged. The revised
+cast gate persists every mismatching BF16/expected-FP8/actual-FP8 hex row
+before asserting, and records positive and negative NaN samples even on success.

@@ -4,6 +4,7 @@ Uses the pinned helper, worker append, pool setters and context FC/RMSNorm.
 Synthetic weights and inputs cannot establish a serving leaderboard score.
 """
 import argparse
+from collections import Counter
 import importlib.util
 import json
 from pathlib import Path
@@ -125,6 +126,22 @@ def mutate(inputs):
     if loc_2d is not None:
         loc_2d.copy_(loc.reshape(loc_2d.shape))
         commits.random_(0, 9)
+
+
+def trace_launches(path):
+    """Count GPU kernels enclosed by synchronized profiler stage annotations."""
+    events = json.loads(path.read_text())["traceEvents"]
+    ranges = [event for event in events
+              if event.get("ph") == "X" and event.get("name", "").startswith("S010_")]
+    kernels = [event for event in events if event.get("cat") == "kernel"]
+    result = {}
+    for span in ranges:
+        start, end = span["ts"], span["ts"] + span["dur"]
+        names = Counter(event["name"] for event in kernels
+                        if start <= event.get("ts", -1) < end)
+        result[span["name"]] = {"kernel_launches": sum(names.values()),
+                                "kernels": dict(names)}
+    return result
 
 
 @torch.inference_mode()
@@ -269,14 +286,38 @@ def main():
                 case = bench.compare(lambda: invoke(old, inputs, enclosing),
                                      lambda: invoke(new, inputs, enclosing),
                                      30, 20, lambda: mutate(inputs))
-                case.update(tokens=tokens, prefix=prefix,
+                stage = "append" if enclosing else "materialize"
+                case.update(name=stage + ("-prefix" if prefix else "-ordinary"),
+                    tokens=tokens, prefix=prefix,
                     measurement="FC/RMSNorm plus complete KV materialize/cache write" if enclosing
                                 else "complete KV projection/norm/RoPE/cache write",
-                    stage="append" if enclosing else "materialize")
+                    stage=stage)
                 report["cases"].append(case)
                 bench.emit({key: value for key, value in case.items()
                             if key not in ("pairs", "timing_blocks")})
                 save()
+
+        # Profile separately from paired timing, after both variants are warm.
+        # Synchronizing inside each annotation makes its GPU launch accounting
+        # unambiguous without changing the benchmarked graph measurements.
+        profile_inputs = {False: make_inputs(128, True),
+                          True: make_inputs(128, True, target=True)}
+        for enclosing, inputs in profile_inputs.items():
+            inputs[4].fill_(8)
+            invoke(old, inputs, enclosing)
+            invoke(new, inputs, enclosing)
+        torch.cuda.synchronize()
+        with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,
+                                                torch.profiler.ProfilerActivity.CUDA]) as prof:
+            for enclosing, inputs in profile_inputs.items():
+                stage = "APPEND" if enclosing else "MATERIALIZE"
+                for variant, worker in (("STOCK", old), ("CANDIDATE", new)):
+                    with torch.profiler.record_function("S010_" + variant + "_" + stage):
+                        invoke(worker, inputs, enclosing)
+                        torch.cuda.synchronize()
+        trace_path = args.output.with_suffix(".trace.json")
+        prof.export_chrome_trace(str(trace_path))
+        report["trace_launch_counts"] = trace_launches(trace_path)
         report["status"] = "PASS"
     except Exception as exc:
         report.update(status="FAIL", error=type(exc).__name__ + ": " + str(exc)[-2000:])

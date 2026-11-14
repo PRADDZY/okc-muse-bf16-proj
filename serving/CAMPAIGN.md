@@ -234,11 +234,13 @@ arithmetic precision. Official token agreement remains pending after component s
 
 ## Official gates and deadline procedure
 
-- Current closeout, 2026-11-14 03:03 UTC: no official jobs and zero experiment sandboxes.
-  S007 is restaged against corrected S007-run2 evidence; source hash and clean-base
-  application pass. Contract unchanged, 3 checks and 1 scored run available, reset
-  2026-11-15 00:00 UTC. The individual 16-user S007 approval request is unanswered.
-  No further local repeats are planned; DFlash requires unavailable two-GPU capacity.
+- Current official state, 2026-11-14 14:02 UTC: the approved 16-user S007 check is
+  queued as `c8d9794b97264d9f`. The CLI reports that it is waiting for an eight-H200
+  node and scored runs have priority. No startup log or result is available yet.
+  Exactly one check was submitted; 2 checks and 1 scored run remain for this UTC day.
+  Monitor the existing job without resubmitting it. Other official runs still require
+  individual approval. No further local repeats are planned; DFlash requires
+  unavailable two-GPU capacity. The earlier approval requests below are historical.
 - As of 2026-11-13 18:14 UTC, read-only OKC status reports 3/3 checks and 1/1 scored
   run left, reset 00:00 UTC. No serving priority. The track remains open.
 - Refreshed 19:19:57 UTC: contract unchanged; still 3/3 checks and 1/1 scored left.

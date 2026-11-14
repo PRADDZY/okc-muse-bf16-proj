@@ -1,0 +1,432 @@
+{
+  "candidate": "S010b-prefix-kv-store",
+  "patch_sha256": "9fdd2b09ec8e7df0fd0b1c6e571e27fd1046bad7c70681e6e7eaded4e372f4c1",
+  "run_status": "PASS",
+  "decision": "REVIEW_MIXED_COMPONENT_RESULTS",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "materialize-ordinary",
+      "stock_us": 13.535941218977925,
+      "candidate_us": 13.736568311897228,
+      "speedup_percent": -1.4510899078225725,
+      "ci95": [
+        -1.5407604079382076,
+        -1.4251476388618511
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.988767623901367,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "materialize-prefix",
+      "stock_us": 15.229124355729766,
+      "candidate_us": 9.61922241518992,
+      "speedup_percent": 58.47477892340699,
+      "ci95": [
+        58.36116929837105,
+        58.603018824598934
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.988224029541016,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "materialize-prefix",
+      "stock_us": 16.234853993291438,
+      "candidate_us": 10.290439826958195,
+      "speedup_percent": 57.71963396784601,
+      "ci95": [
+        57.6127155820696,
+        57.7845942287046
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.991743087768555,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "materialize-prefix",
+      "stock_us": 18.526044740400373,
+      "candidate_us": 12.479013409501485,
+      "speedup_percent": 48.30518778001371,
+      "ci95": [
+        48.0618041776531,
+        48.736695958744214
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.947904586791992,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 512,
+      "case": "materialize-prefix",
+      "stock_us": 32.29980321434455,
+      "candidate_us": 24.54560449144522,
+      "speedup_percent": 31.555358778115426,
+      "ci95": [
+        31.212261630178027,
+        31.6404201762028
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.905120849609375,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1024,
+      "case": "materialize-ordinary",
+      "stock_us": 46.8696039446853,
+      "candidate_us": 46.96086919367738,
+      "speedup_percent": -0.10747693156787363,
+      "ci95": [
+        -0.4290912742911157,
+        -0.047120134407824255
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.000383377075195,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "materialize-ordinary",
+      "stock_us": 149.566261135802,
+      "candidate_us": 149.38329190624003,
+      "speedup_percent": 0.06662778343005105,
+      "ci95": [
+        0.006192221900247485,
+        0.12054559494775186
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.634464263916016,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "append-ordinary",
+      "stock_us": 177.92128747509372,
+      "candidate_us": 177.97560845651935,
+      "speedup_percent": -0.028778057456502193,
+      "ci95": [
+        -0.06089499941203669,
+        -0.004789299267510261
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.038272857666016,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "append-prefix",
+      "stock_us": 182.58119047733777,
+      "candidate_us": 176.6937490095172,
+      "speedup_percent": 3.3479227837980075,
+      "ci95": [
+        3.317517725146968,
+        3.361678072265206
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.038944244384766,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "append-prefix",
+      "stock_us": 187.11582390037742,
+      "candidate_us": 180.5540892454955,
+      "speedup_percent": 3.631026640610291,
+      "ci95": [
+        3.585994894097355,
+        3.658066002174909
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.028799057006836,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "append-prefix",
+      "stock_us": 218.94791661476603,
+      "candidate_us": 211.38236960586238,
+      "speedup_percent": 3.4609969815283637,
+      "ci95": [
+        3.267674555960054,
+        3.651458970919552
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.01260757446289,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 512,
+      "case": "append-prefix",
+      "stock_us": 564.3797673677143,
+      "candidate_us": 555.0884196632787,
+      "speedup_percent": 1.6618221737823236,
+      "ci95": [
+        1.6137907653449357,
+        1.7723968774676857
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.798336029052734,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1024,
+      "case": "append-ordinary",
+      "stock_us": 1085.2681864862857,
+      "candidate_us": 1085.5860917464547,
+      "speedup_percent": 0.011676587273645733,
+      "ci95": [
+        -0.039531647039658946,
+        0.07470349593923231
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.757888793945312,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "append-ordinary",
+      "stock_us": 4254.458745320638,
+      "candidate_us": 4236.84803644816,
+      "speedup_percent": 0.2113805038036376,
+      "ci95": [
+        -0.022802133251476064,
+        0.5782780511955465
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 25.134048461914062,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "materialize-ordinary",
+      "stock_us": 13.536531253641089,
+      "candidate_us": 13.704944507368962,
+      "speedup_percent": -1.2262992378814508,
+      "ci95": [
+        -1.2504050862343963,
+        -1.2121688431311228
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.986783981323242,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "materialize-prefix",
+      "stock_us": 15.409691204763831,
+      "candidate_us": 9.54759229548324,
+      "speedup_percent": 61.400127514364144,
+      "ci95": [
+        61.26620815945773,
+        61.858065386118184
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.994400024414062,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "materialize-prefix",
+      "stock_us": 16.260539501815614,
+      "candidate_us": 10.280836742456488,
+      "speedup_percent": 58.18138972860072,
+      "ci95": [
+        58.050489052428624,
+        58.2416702895742
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.986848831176758,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "materialize-prefix",
+      "stock_us": 18.540079058057145,
+      "candidate_us": 12.492263491937166,
+      "speedup_percent": 48.52772624180197,
+      "ci95": [
+        48.33218722270523,
+        48.95590432841583
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.934368133544922,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 512,
+      "case": "materialize-prefix",
+      "stock_us": 32.34925976815594,
+      "candidate_us": 24.62599243320014,
+      "speedup_percent": 31.637205613479292,
+      "ci95": [
+        31.436331232920256,
+        31.863743615611206
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.026559829711914,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1024,
+      "case": "materialize-ordinary",
+      "stock_us": 47.04202112477175,
+      "candidate_us": 47.17302974756906,
+      "speedup_percent": -0.36458898454170274,
+      "ci95": [
+        -0.42238877258305996,
+        -0.24542176103508617
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.002399444580078,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4096,
+      "case": "materialize-ordinary",
+      "stock_us": 149.6686805673197,
+      "candidate_us": 149.60457029796783,
+      "speedup_percent": 0.11454430770223567,
+      "ci95": [
+        -0.03468971243592023,
+        0.233939981223652
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.620864868164062,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "append-ordinary",
+      "stock_us": 177.9651641845703,
+      "candidate_us": 178.03419020868117,
+      "speedup_percent": -0.06468888541464324,
+      "ci95": [
+        -0.07295307686276953,
+        0.03102874068947603
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.036800384521484,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "append-prefix",
+      "stock_us": 182.59046173095703,
+      "candidate_us": 176.7145004272461,
+      "speedup_percent": 3.3172788242284423,
+      "ci95": [
+        3.2953165917827376,
+        3.334958655608844
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.061983108520508,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "append-prefix",
+      "stock_us": 187.2354627729536,
+      "candidate_us": 180.67401164286846,
+      "speedup_percent": 3.637153720555053,
+      "ci95": [
+        3.5976897861592194,
+        3.6654876003764048
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.042207717895508,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "append-prefix",
+      "stock_us": 218.98480415344238,
+      "candidate_us": 211.84176445007324,
+      "speedup_percent": 3.616297760302878,
+      "ci95": [
+        3.409431493157611,
+        3.794101242749881
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.445823669433594,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 512,
+      "case": "append-prefix",
+      "stock_us": 568.626603414846,
+      "candidate_us": 556.1570234076921,
+      "speedup_percent": 1.7244774765432735,
+      "ci95": [
+        1.6359294798741764,
+        2.104437243345303
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.404895782470703,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1024,
+      "case": "append-ordinary",
+      "stock_us": 1086.0236624012823,
+      "candidate_us": 1086.36939007303,
+      "speedup_percent": -0.010627401067564435,
+      "ci95": [
+        -0.05989598104513272,
+        0.04741488489033996
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.882816314697266,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4096,
+      "case": "append-ordinary",
+      "stock_us": 4261.591911315918,
+      "candidate_us": 4252.511978149414,
+      "speedup_percent": -0.007631801232332869,
+      "ci95": [
+        -0.058523106648000756,
+        0.22794610067597976
+      ],
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 25.132095336914062,
+      "correctness_gate": "exact"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0
+}

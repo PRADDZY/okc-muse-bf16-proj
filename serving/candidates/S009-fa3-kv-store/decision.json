@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-14T15:17:41.293085+00:00",
+  "candidate": "S009-fa3-kv-store",
+  "patch_sha256": "d570d853e445de0ef83e2785f24f9ca3b75e4c37e057afb07824d18527edac1d",
+  "decision": "REJECT_CORRECTNESS",
+  "evidence": "results/S009-run2.json",
+  "reason": "One repair resolves all65536 BF16 casts, but exact pre-attention Q/K/cache comparison still fails. No timing. Stop this family for this round; failing geometry and tensor are unknown.",
+  "official_score": null,
+  "leaderboard_delta": "unmeasured"
+}

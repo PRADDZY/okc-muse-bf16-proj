@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-14T15:21:47.907647+00:00",
+  "candidate": "S010b-prefix-kv-store",
+  "patch_sha256": "9fdd2b09ec8e7df0fd0b1c6e571e27fd1046bad7c70681e6e7eaded4e372f4c1",
+  "decision": "REJECT_REGRESSION",
+  "evidence": "results/S010b-run1.json",
+  "reason": "Both fresh processes pass exactness and repeat prefix gains, but ordinary fallback materialization regresses at1 and1024tokens. No further candidate iteration this round. Parent controller cleanup recovered after Windows transient read lock; both GPU processes completed before interruption, artifacts retained, run-owned cleanup verified0.",
+  "official_score": null,
+  "leaderboard_delta": "unmeasured"
+}

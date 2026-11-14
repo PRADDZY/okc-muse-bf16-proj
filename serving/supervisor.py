@@ -10,10 +10,16 @@ from serving.common import ROOT, now, safe_error, write_json
 
 
 def read_report(path):
-    try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+    for attempt in range(6):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8"))
+        except PermissionError:
+            # Atomic replacement can briefly deny a concurrent Windows reader.
+            if attempt == 5:
+                raise
+            time.sleep(0.05)
+        except (FileNotFoundError, json.JSONDecodeError):
+            return {}
 
 
 def _entry(worker, output, run_id):
@@ -48,10 +54,13 @@ def supervise(worker, output, run_id, phase_limits, total_seconds, *, reconcile=
     started = phase_started = time.monotonic()
     phase = None
     failure = None
+    report = {}
     try:
         while process.is_alive():
-            report = read_report(output)
-            current = report.get("phase", "initializing")
+            observed = read_report(output)
+            if observed:
+                report = observed
+            current = report.get("phase", phase or "initializing")
             if current != phase:
                 phase, phase_started = current, time.monotonic()
                 print("phase=" + phase, flush=True)
@@ -64,6 +73,9 @@ def supervise(worker, output, run_id, phase_limits, total_seconds, *, reconcile=
             process.join(timeout=0.25)
     except KeyboardInterrupt:
         failure = "Controller interrupted"
+    except Exception as exc:
+        # Observation errors must still reach run-label cleanup below.
+        failure = "Controller observation failed: " + safe_error(exc)
     finally:
         if process.is_alive():
             process.terminate()
@@ -71,7 +83,10 @@ def supervise(worker, output, run_id, phase_limits, total_seconds, *, reconcile=
             if process.is_alive():
                 process.kill()
                 process.join(timeout=10)
-    report = read_report(output)
+    try:
+        report = read_report(output) or report
+    except Exception as exc:
+        failure = failure or "Final report read failed: " + safe_error(exc)
     if failure or process.exitcode != 0 or report.get("status") not in ("PASS", "FAIL", "BLOCKED"):
         report.update(status="FAIL", error=failure or "Worker exited without a completed report")
     # A worker can die after create succeeds but before its response is saved.
@@ -85,7 +100,10 @@ def supervise(worker, output, run_id, phase_limits, total_seconds, *, reconcile=
             cleanup.join(timeout=10)
             report["cleanup_error"] = "Independent cleanup deadline reached; check run label manually"
         else:
-            report.update(read_report(cleanup_output) or {"cleanup_error": "Cleanup produced no report"})
+            try:
+                report.update(read_report(cleanup_output) or {"cleanup_error": "Cleanup produced no report"})
+            except Exception as exc:
+                report["cleanup_error"] = "Cleanup report unreadable: " + safe_error(exc)
         if report.get("remaining_sandboxes") != 0 or report.get("cleanup_error"):
             report["status"] = "FAIL"
     report.update(finished_at=now(), supervised_elapsed_seconds=time.monotonic() - started)

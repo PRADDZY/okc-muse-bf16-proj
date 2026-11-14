@@ -32,6 +32,7 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
 | S009 target FA3 cache-store fusion | Repaired cast passes all65536 encodings, but S009-run2 still fails exact attention-stage comparison before timing | Reject this round; one repair exhausted |
 | S010 draft cache-store fusion | S010-run2 passes exactness, but large ordinary prefill regresses; prefix append gains +3.05–3.64% | Reject broad admission; one prefix-only variant justified by measured mode split |
+| S010b prefix-only draft cache-store | Exactness passes; prefix append +3.32–3.64%, but ordinary fallback still regresses | Reject this round; do not stage |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -90,7 +91,7 @@ official check or scored run.
 - [x] Durable receipt-bound observer and separate future preparation records; tests pass.
 - [x] S008 two-process exact/RNG/timing validation and profiler proof; exact artifact staged.
 - [x] S009 bounded correctness repair and fresh GPU evidence: reject unresolved exactness.
-- [ ] S010 reviewed writer semantics and two-process GPU evidence, then accept or reject.
+- [x] S010 reviewed writer semantics and two-process evidence; broad and narrowed versions fail no-regression gate.
 - [ ] Record final local decisions and update repository/Obsidian reports.
 - [ ] Observe S007 to its terminal result and extract official metrics/failure reason.
 - [ ] Any further official check or scored submission, only after separate approval.
@@ -282,6 +283,22 @@ arithmetic precision. Official token agreement remains pending after component s
   scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
+
+- S010b-run1 (2026-11-14 15:17 UTC GPU completion; cleanup recovered later): both
+  processes pass exactness and all1680 timing blocks reach20ms. Prefix enclosing
+  append gains +3.348/+3.317% at8 tokens, +3.631/+3.637% at32, +3.461/+3.616% at128,
+  and +1.662/+1.724% at512. Five prefix-cache kernels are removed in both traces.
+  Ordinary1 materialize regresses -1.451/-1.226%, ordinary1024 -0.107/-0.365%;
+  ordinary1 append has a tiny negative interval in process1. Reject the narrowed
+  artifact too; close this local family without another iteration. Its ordinary
+  callback path still invokes the modified generic kernel with DIRECT_STORE=False;
+  it is not an entirely unmodified compiled stock path. No measured cause is claimed.
+  Both GPU processes exited0 and JSON/log/trace files were downloaded before a
+  Windows transient report-read PermissionError terminated the controller during
+  cleanup. Preserved the interrupted snapshot, recovered run-label deletion and
+  verified remaining=0. Controller now retries transient sharing errors and always
+  reconciles allocations after observation failure; three regression tests pass.
+  No benchmark rerun or new official quota; leaderboard delta=unmeasured.
 
 - S010-run2 (2026-11-14 15:12 UTC): both processes PASS exactness:26 ordinary/prefix
   cache cases,4 fragmented high-address cases, forced-JIT and scale fallbacks,

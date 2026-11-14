@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-14T15:17:41.296369+00:00",
+  "candidate": "S010-draft-kv-store",
+  "patch_sha256": "1e5d2d992206cfee47623262e855d432bb0ab51bd6a590a15f98bc80cf3b750e",
+  "decision": "REJECT_REGRESSION",
+  "evidence": "results/S010-run2.json",
+  "reason": "Exactness passes both processes and prefix-mode gains are repeatable, but ordinary4096 materialization regresses. Broad artifact cannot promote; one prefix-only admission variant is separately under validation.",
+  "official_score": null,
+  "leaderboard_delta": "unmeasured"
+}

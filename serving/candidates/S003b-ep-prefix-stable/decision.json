@@ -1,12 +1,12 @@
 {
-  "observed_at": "2026-11-13T19:27:36.937915+00:00",
+  "observed_at": "2026-11-14T02:55:24.322888+00:00",
   "candidate": "S003b-ep-prefix-stable",
   "patch_sha256": "fc94317f0c33f51a84725d9dd868b16f8a94790fb5405ab4fc030d47300ed82b",
-  "decision": "HOLD_TIMING_PROTOCOL",
-  "evidence": "results/S003b-run1.json",
-  "reason": "Exact correctness and measured gains retained, but routing mutation shortened some blocks below20ms. Revalidate the unchanged combined candidate with enforced per-pair duration before official use.",
+  "decision": "LOCAL_SURVIVOR",
+  "evidence": "results/S003b-run2.json",
+  "reason": "Both corrected-duration processes passed 144 producer and 16 exact stage checks. Every paired confidence interval is positive; official validation remains pending.",
   "official_score": null,
   "leaderboard_delta": "unmeasured",
-  "previous_decision": "LOCAL_SURVIVOR",
-  "timing_audit": "results/timing-protocol-audit-20261113.json"
+  "previous_decision": "HOLD_TIMING_PROTOCOL",
+  "timing_audit": "results/S003b-run2/duration-audit.json"
 }

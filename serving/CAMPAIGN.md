@@ -16,7 +16,7 @@ Ask Pratik before every official check and every scored submission.
 ## Current candidate decisions (2026-11-14 IST)
 
 TIMING AUDIT UPDATE: S007-run2 now passes the enforced 20 ms protocol in both
-processes. S003b/S004 remain held as isolated candidates until one corrected
+processes. S004 remains held as an isolated candidate until one corrected
 validation run each; their earlier raw gains and exact checks are preserved.
 No official run has been authorized or started.
 
@@ -25,7 +25,7 @@ No official run has been authorized or started.
 | S001 mapping fusion | S001-run4: corrected-duration two-process validation; exact mapping/arithmetic; six launches become one | Local survivor; S007 remains official recommendation |
 | S002 local expert-count alignment | Two processes; small-batch regressions | Reject |
 | S003 original sorted EP prefix | Identical-route arithmetic mismatch | Hold; repaired separately as S003b |
-| S003b stable-grid sorted EP prefix | Two processes; exact checks; every measured interval positive | Exact checks passed; isolated timing recheck pending |
+| S003b stable-grid sorted EP prefix | S003b-run2: corrected-duration two-process validation; exact checks; every measured interval positive | Local survivor; S007 remains official recommendation |
 | S004 norm/router overlap | Two processes; exact checks; stream overlap observed | Isolated timing recheck pending |
 | S005b paired DFlash gather | Source checks only; two-GPU admission blocked | Unvalidated, defer |
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
@@ -206,6 +206,13 @@ arithmetic precision. Official token agreement remains pending after component s
   M8 +5.88/+5.79%, M128 +1.54/+1.47%, M1024 +1.11/+1.09%. Larger batches small or
   inconclusive; no established regression. M1 intervals retain wide upper tails;
   these are local-rank measurements, not serving gains. Timing hold cleared.
+  Cleanup remaining=0; OKC quota=0; leaderboard delta=unmeasured.
+
+- S003b-run2: corrected-duration prefix validation PASS. Both fresh processes passed
+  144 producer and 16 exact stage checks; all 1560 accepted timing blocks meet
+  20 ms (minimum 20.004128 ms). All 26 paired confidence intervals are positive.
+  Whole local MoE gains: M1 +3.27/+3.18%, M8 +3.90/+3.92%, M128 +5.02/+4.85%,
+  M1024 +10.93/+10.41%, M16384 +13.73/+14.05%. Timing hold cleared.
   Cleanup remaining=0; OKC quota=0; leaderboard delta=unmeasured.
 
 ## Official gates and deadline procedure

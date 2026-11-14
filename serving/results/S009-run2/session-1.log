@@ -1,0 +1,14 @@
+{"cast_mismatch_count": 0, "first_mismatches": [], "nan_samples": [{"input_bf16": "0x7f81", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}, {"input_bf16": "0x7fc0", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}, {"input_bf16": "0x7fff", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}, {"input_bf16": "0xff81", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}, {"input_bf16": "0xffc0", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}, {"input_bf16": "0xffff", "expected_fp8": "0x7f", "actual_fp8": "0x7f"}]}
+Traceback (most recent call last):
+  File "/tmp/okc/bench_fa3.py", line 545, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_fa3.py", line 446, in main
+    case.check(attention=False)
+  File "/tmp/okc/bench_fa3.py", line 209, in check
+    assert self.exact(old, new), "Stock/candidate Q, K, FA3 output or cache mismatch"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stock/candidate Q, K, FA3 output or cache mismatch

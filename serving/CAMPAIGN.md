@@ -30,7 +30,7 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
-| S009 target FA3 cache-store fusion | S009-run1 failed the exact negative-NaN conversion gate before timing | One correctness repair underway |
+| S009 target FA3 cache-store fusion | Repaired cast passes all65536 encodings, but S009-run2 still fails exact attention-stage comparison before timing | Reject this round; one repair exhausted |
 | S010 draft cache-store fusion | Source and independent review; ordinary/prefix slot-zero and bounds corrections pending before GPU | GPU unvalidated |
 
 All gains are local component measurements. There is no official serving score or
@@ -89,7 +89,7 @@ official check or scored run.
 - [x] Independent source candidates and paired whole-stage harnesses for S008/S009/S010.
 - [x] Durable receipt-bound observer and separate future preparation records; tests pass.
 - [x] S008 two-process exact/RNG/timing validation and profiler proof; exact artifact staged.
-- [ ] S009 bounded correctness repair, then accept or reject from fresh GPU evidence.
+- [x] S009 bounded correctness repair and fresh GPU evidence: reject unresolved exactness.
 - [ ] S010 reviewed writer semantics and two-process GPU evidence, then accept or reject.
 - [ ] Record final local decisions and update repository/Obsidian reports.
 - [ ] Observe S007 to its terminal result and extract official metrics/failure reason.
@@ -282,6 +282,14 @@ arithmetic precision. Official token agreement remains pending after component s
   scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
+
+- S009-run2 (2026-11-14 15:04 UTC): repaired conversion passes all65536 BF16
+  encodings, including both NaN signs mapping to0x7f; eight unchanged default
+  policy cases pass. The following stock/candidate exact attention-stage check
+  still fails before timing. The report does not identify which tensor/geometry
+  differed, so do not invent a narrower diagnosis. The one correctness repair is
+  exhausted: reject S009 this round, with no further GPU iteration. Cleanup
+  remaining=0; OKC quota=0; performance and leaderboard delta unmeasured.
 
 - S009-run1 (2026-11-14 14:57 UTC): exact CUDA BF16-to-FP8 encoding gate FAIL
   before timing. Mismatches start at input indices65409..65424 (negative BF16 NaNs,

@@ -1,0 +1,42 @@
+{
+  "prepared_at": "2026-11-14T14:55:47.162528+00:00",
+  "candidate": "S008-selector-output",
+  "patch_sha256": "21a6aeb9f7936dde7c3caca978e6d887ae5803e1bdfa66016729b87b0e82f53e",
+  "remote_path": "/data/workspace/okc-serving/prepared/S008-selector-output/local-survivor-20261114/patch.diff",
+  "evidence": "serving\\results\\S008-run2.json",
+  "users": 1,
+  "attempt": "local-survivor-20261114",
+  "working_directory": "/data/workspace/okc-serving/prepared/S008-selector-output/local-survivor-20261114",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "critical_contract_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 1,
+        "left": 2
+      }
+    },
+    "resets_at": "2026-11-15T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S008-selector-output/local-survivor-20261114/patch.diff",
+    "--users",
+    "1",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S008-selector-output/local-survivor-20261114 && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S008-selector-output/local-survivor-20261114/patch.diff --users 1 --no-wait",
+  "status": "AWAITING_INDIVIDUAL_USER_PERMISSION",
+  "official_quota_consumed": 0
+}

@@ -268,6 +268,13 @@ arithmetic precision. Official token agreement remains pending after component s
 
 ## Official gates and deadline procedure
 
+- 2026-11-14 14:55 UTC: S008's exact local-survivor artifact was staged and its
+  patch/flags hashes and clean-base application verified on Instabox. Preparation
+  `candidates/S008-selector-output/preparations/local-survivor-20261114.json`
+  specifies users1 and a separate remote folder. It does not submit an official
+  check. S007's users16 receipt remains intact. Account still has2 checks/1 scored
+  run left; no additional permission has been requested or granted.
+
 - S008-run2 (2026-11-14 14:52 UTC): both fresh H200 processes PASS. Each passes
   61 exact walk cases, 5 invalid-output checks, 3 CPU checks and 5 graph RNG checks.
   All 1920 accepted stock/candidate timing blocks across walk and full TP1 sampler

@@ -29,6 +29,9 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S005b paired DFlash gather | Source checks only; two-GPU admission blocked | Unvalidated, defer |
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
+| S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16 | Local timing survivor; profiler audit and official gate pending |
+| S009 target FA3 cache-store fusion | Source and independent review; guard refinements before first GPU run | GPU unvalidated |
+| S010 draft cache-store fusion | Source and independent review; ordinary/prefix slot-zero semantics corrected before GPU | GPU unvalidated |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -264,6 +267,18 @@ arithmetic precision. Official token agreement remains pending after component s
   scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
+
+- S008-run2 (2026-11-14 14:52 UTC): both fresh H200 processes PASS. Each passes
+  61 exact walk cases, 5 invalid-output checks, 3 CPU checks and 5 graph RNG checks.
+  All 1920 accepted stock/candidate timing blocks across walk and full TP1 sampler
+  meet 20 ms (minimum 20.062592 ms). Walk speedup is 45.2–59.7%; complete TP1
+  sampler gains are batch1 +0.217/+0.198%, batch4 +0.076/+0.077%, batch8
+  +0.223/+0.288%, batch16 +0.608/+0.618%, batch31 +0.485/+0.308%.
+  Batch32 and47 confidence intervals cross zero; no established regression.
+  Scope includes the real LM head, lattice and sampler with synthetic BF16 weights;
+  it excludes the transformer and TP8 collectives. Keep as a local timing survivor,
+  pending profiler audit and official gates. Candidate source hash unchanged from
+  run1. Cleanup remaining=0; OKC quota=0; leaderboard delta=unmeasured.
 
 - S008-run1 (2026-11-14 14:48 UTC): stopped before any timings because the new
   benchmark compared an empty view's null `data_ptr()` with its nonempty backing

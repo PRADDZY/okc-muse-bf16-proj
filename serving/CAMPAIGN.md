@@ -31,7 +31,7 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
 | S009 target FA3 cache-store fusion | Repaired cast passes all65536 encodings, but S009-run2 still fails exact attention-stage comparison before timing | Reject this round; one repair exhausted |
-| S010 draft cache-store fusion | S010-run2 passes exactness, but large ordinary prefill regresses; prefix append gains +3.05–3.64% | Reject broad admission; one prefix-only variant justified by measured mode split |
+| S010 draft cache-store fusion | S010-run2 passes exactness, but large ordinary prefill regresses; prefix append gains +3.05–3.64% | Reject; narrowed variant also failed promotion |
 | S010b prefix-only draft cache-store | Exactness passes; prefix append +3.32–3.64%, but ordinary fallback still regresses | Reject this round; do not stage |
 
 All gains are local component measurements. There is no official serving score or
@@ -92,7 +92,7 @@ official check or scored run.
 - [x] S008 two-process exact/RNG/timing validation and profiler proof; exact artifact staged.
 - [x] S009 bounded correctness repair and fresh GPU evidence: reject unresolved exactness.
 - [x] S010 reviewed writer semantics and two-process evidence; broad and narrowed versions fail no-regression gate.
-- [ ] Record final local decisions and update repository/Obsidian reports.
+- [x] Record final local decisions and update repository reports; Obsidian capture follows the saved evidence.
 - [ ] Observe S007 to its terminal result and extract official metrics/failure reason.
 - [ ] Any further official check or scored submission, only after separate approval.
 

@@ -1,0 +1,48 @@
+{
+  "prepared_at": "2026-11-14T17:03:28.469926+00:00",
+  "candidate": "S007-map-norm-prefix",
+  "kind": "scored",
+  "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "flag_overrides": {},
+  "working_directory": "/data/workspace/okc-serving/prepared/S007-map-norm-prefix/pending-opposite-load-20261114",
+  "remote_path": "/data/workspace/okc-serving/prepared/S007-map-norm-prefix/pending-opposite-load-20261114/patch.diff",
+  "argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "submit",
+    "/data/workspace/okc-serving/prepared/S007-map-norm-prefix/pending-opposite-load-20261114/patch.diff",
+    "--no-wait"
+  ],
+  "command": "cd /data/workspace/okc-serving/prepared/S007-map-norm-prefix/pending-opposite-load-20261114 && /data/home/.okc/bin/okc serve submit /data/workspace/okc-serving/prepared/S007-map-norm-prefix/pending-opposite-load-20261114/patch.diff --no-wait",
+  "rungs": [
+    {
+      "concurrency": 1,
+      "reps": 3,
+      "conversations_per_slot": 2
+    },
+    {
+      "concurrency": 4,
+      "reps": 3,
+      "conversations_per_slot": 2
+    },
+    {
+      "concurrency": 16,
+      "reps": 3,
+      "conversations_per_slot": 2
+    },
+    {
+      "concurrency": 32,
+      "reps": 1,
+      "conversations_per_slot": 1
+    }
+  ],
+  "critical_contract_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9",
+  "local_evidence": "results/S007-run2.json",
+  "existing_check_job": "c8d9794b97264d9f",
+  "existing_check_result": null,
+  "submission_attempts": 0,
+  "status": "AWAITING_EXPLICIT_SCORED_APPROVAL",
+  "official_quota_consumed": 0,
+  "reason": "Scored jobs have priority over queued checks; one daily scored attempt remains. Full-model agreement and performance are still unverified."
+}

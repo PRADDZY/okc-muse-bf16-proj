@@ -30,8 +30,8 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S006 mapping + norm | Built before prefix repair completed | Untested fallback |
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
-| S009 target FA3 cache-store fusion | Source and independent review; guard refinements before first GPU run | GPU unvalidated |
-| S010 draft cache-store fusion | Source and independent review; ordinary/prefix slot-zero semantics corrected before GPU | GPU unvalidated |
+| S009 target FA3 cache-store fusion | S009-run1 failed the exact negative-NaN conversion gate before timing | One correctness repair underway |
+| S010 draft cache-store fusion | Source and independent review; ordinary/prefix slot-zero and bounds corrections pending before GPU | GPU unvalidated |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -83,6 +83,21 @@ official check or scored run.
 - Block verification is a no-op for greedy requests; suggested HiCache flags are
   already defaults; flag-only TBO/EPLB are incompatible. KPERM3 is not a direct port.
   No quota is budgeted to those suggestions in this round.
+
+### Extension completion gates
+
+- [x] Independent source candidates and paired whole-stage harnesses for S008/S009/S010.
+- [x] Durable receipt-bound observer and separate future preparation records; tests pass.
+- [x] S008 two-process exact/RNG/timing validation and profiler proof; exact artifact staged.
+- [ ] S009 bounded correctness repair, then accept or reject from fresh GPU evidence.
+- [ ] S010 reviewed writer semantics and two-process GPU evidence, then accept or reject.
+- [ ] Record final local decisions and update repository/Obsidian reports.
+- [ ] Observe S007 to its terminal result and extract official metrics/failure reason.
+- [ ] Any further official check or scored submission, only after separate approval.
+
+Source implementation is not completion of the validation gates. An unresolved
+official queue has no score; a rejected local candidate can complete its bounded
+experiment without being a usable improvement.
 
 ## Measurement contract (all component rounds)
 

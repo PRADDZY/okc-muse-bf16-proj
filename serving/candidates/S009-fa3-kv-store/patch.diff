@@ -1,0 +1,331 @@
+diff --git a/python/sglang/kernels/ops/attention/muse_spark_qk_norm_rope_store.py b/python/sglang/kernels/ops/attention/muse_spark_qk_norm_rope_store.py
+--- a/python/sglang/kernels/ops/attention/muse_spark_qk_norm_rope_store.py
++++ b/python/sglang/kernels/ops/attention/muse_spark_qk_norm_rope_store.py
+@@ -25,6 +25,19 @@
+ from sglang.kernels.spec import CapabilityRequirement, KernelBackend
+ 
+ FP8_E4M3_MAX = 448.0
++
++
++@triton.jit
++def _torch_fp8_e4m3fn(x):
++    # Match pinned Torch 2.14.1: round-to-nearest-even, finite/Inf saturation,
++    # signed NaNs. Triton's minnum/maxnum clamp alone discards NaNs.
++    bits = x.to(tl.float32).to(tl.uint32, bitcast=True)
++    finite = tl.minimum(tl.maximum(x, -448.0), 448.0)
++    encoded = finite.to(tl.float8e4nv).to(tl.uint8, bitcast=True)
++    nan = (bits & 0x7FFFFFFF) > 0x7F800000
++    nan_bits = ((bits >> 24) & 0x80) | 0x7F
++    encoded = tl.where(nan, nan_bits, encoded).to(tl.uint8)
++    return encoded.to(tl.float8e4nv, bitcast=True)
+ 
+ 
+ @triton.jit
+@@ -49,6 +62,7 @@
+     HAS_ROPE: tl.constexpr,
+     HAS_KV_STORE: tl.constexpr,
+     FP8_KV_STORE: tl.constexpr,
++    TORCH_FP8_CAST: tl.constexpr = False,
+     USE_PDL: tl.constexpr = False,
+     FP8_MAX: tl.constexpr = FP8_E4M3_MAX,
+ ):
+@@ -106,23 +120,35 @@
+         x = x.to(QKV.dtype.element_ty).to(tl.float32)
+     if HAS_KV_STORE:
+         x = tl.where(is_v[:, None], raw.to(tl.float32), x)
+-        if FP8_KV_STORE:
+-            x = tl.minimum(tl.maximum(x, -FP8_MAX), FP8_MAX)
++        if TORCH_FP8_CAST:
++            cache_x = _torch_fp8_e4m3fn(x)
++        else:
++            if FP8_KV_STORE:
++                x = tl.minimum(tl.maximum(x, -FP8_MAX), FP8_MAX)
++            cache_x = x
+         loc = tl.load(CACHE_LOC + token, mask=row_mask, other=0).to(tl.int64)
++        if TORCH_FP8_CAST:
++            tl.device_assert(
++                ~row_mask | ((loc >= 0) & (loc < kv_capacity)),
++                "KV cache slot out of bounds",
++            )
+         # Slot zero is reserved for CUDA-graph padding.
+         kv_mask = mask & (loc != 0)[:, None]
++        if TORCH_FP8_CAST:
++            kv_mask = kv_mask & (loc > 0)[:, None] & (loc < kv_capacity)[:, None]
+         kv_head = tl.where(is_v, head - NUM_Q_HEADS - NUM_KV_HEADS, head - NUM_Q_HEADS)
+         kv_dst = loc * (NUM_KV_HEADS * D) + kv_head * D
+         tl.store(
+-            K_CACHE + kv_dst[:, None] + cols[None, :], x, mask=kv_mask & is_k[:, None]
++            K_CACHE + kv_dst[:, None] + cols[None, :], cache_x, mask=kv_mask & is_k[:, None]
+         )
+         tl.store(
+-            V_CACHE + kv_dst[:, None] + cols[None, :], x, mask=kv_mask & is_v[:, None]
++            V_CACHE + kv_dst[:, None] + cols[None, :], cache_x, mask=kv_mask & is_v[:, None]
+         )
+ 
+     q_dst = tl.where(is_q, (token * NUM_Q_HEADS + head) * D, 0)
+     k_dst = tl.where(is_k, (token * NUM_KV_HEADS + head - NUM_Q_HEADS) * D, 0)
+-    tl.store(Q_OUT + q_dst[:, None] + cols[None, :], x, mask=mask & is_q[:, None])
++    q_value = _torch_fp8_e4m3fn(x) if TORCH_FP8_CAST else x
++    tl.store(Q_OUT + q_dst[:, None] + cols[None, :], q_value, mask=mask & is_q[:, None])
+     tl.store(K_OUT + k_dst[:, None] + cols[None, :], x, mask=mask & is_k[:, None])
+ 
+ 
+@@ -177,6 +203,7 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Per-head norm of q and k, optionally with interleaved rope and a
+         KV-cache store of the final k and the raw v at ``cache_loc``.
+@@ -196,10 +223,10 @@
+         if positions is not None:
+             normed = list(self._rope_native(normed, positions, cos_sin_cache))
+         if kv_store is not None:
+-            self._store_kv(qkv, normed, kv_store)
++            self._store_kv(qkv, normed, kv_store, torch_fp8_cast)
+         return normed[0], normed[1]
+ 
+-    def _store_kv(self, qkv, normed: list, kv_store) -> None:
++    def _store_kv(self, qkv, normed: list, kv_store, torch_fp8_cast=False) -> None:
+         """Reference KV-cache write; an FP8 pool saturates as the kernel does.
+ 
+         Rewrites ``normed[0]`` to FP8 for an FP8 pool, as the kernel does.
+@@ -213,7 +240,7 @@
+         fp8 = k_cache.dtype == torch.float8_e4m3fn
+ 
+         def cast(value):
+-            if fp8:
++            if fp8 and not torch_fp8_cast:
+                 value = value.float().clamp(-FP8_E4M3_MAX, FP8_E4M3_MAX)
+             return value.to(k_cache.dtype)
+ 
+@@ -233,6 +260,7 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """``forward_native`` with the per-head norm on sgl-kernel.
+ 
+@@ -240,7 +268,7 @@
+         which is where the remaining CPU work for this op is.
+         """
+         if qkv.dtype not in (torch.bfloat16, torch.float16):
+-            return self.forward_native(qkv, positions, cos_sin_cache, kv_store)
++            return self.forward_native(qkv, positions, cos_sin_cache, kv_store, torch_fp8_cast)
+ 
+         q, k = self._slices(qkv)
+         d = self._head_dim
+@@ -253,7 +281,7 @@
+         if positions is not None:
+             normed = list(self._rope_native(normed, positions, cos_sin_cache))
+         if kv_store is not None:
+-            self._store_kv(qkv, normed, kv_store)
++            self._store_kv(qkv, normed, kv_store, torch_fp8_cast)
+         return normed[0], normed[1]
+ 
+     def _rope_native(self, normed, positions, cos_sin_cache):
+@@ -276,8 +304,16 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> bool:
+         if not super().backend_eligible(backend, qkv):
++            return False
++        if torch_fp8_cast and not (
++            backend is KernelBackend.TRITON
++            and qkv.dtype == torch.bfloat16
++            and kv_store is not None
++            and kv_store[0].dtype == torch.float8_e4m3fn
++        ):
+             return False
+         if backend is KernelBackend.HELION:
+             return self._helion_eligible(qkv, positions, cos_sin_cache, kv_store)
+@@ -306,8 +342,9 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+-        return self._forward_triton(qkv, positions, cos_sin_cache, kv_store)
++        return self._forward_triton(qkv, positions, cos_sin_cache, kv_store, torch_fp8_cast)
+ 
+     def _forward_triton(
+         self,
+@@ -315,6 +352,7 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Run the Triton implementation without model-specific dispatch."""
+ 
+@@ -333,9 +371,17 @@
+         has_kv = kv_store is not None
+         heads = self._num_q_heads + self._num_kv_heads * (2 if has_kv else 1)
+         n_rows = tokens * heads
+-        block_m, num_warps = _triton_config(n_rows)
++        # Preserve stock's QK normalization reduction layout at every threshold.
++        config_rows = tokens * (self._num_q_heads + self._num_kv_heads)
++        block_m, num_warps = _triton_config(config_rows if torch_fp8_cast else n_rows)
++        if torch_fp8_cast:
++            assert fp8_kv and qkv.dtype == torch.bfloat16
++
+         has_rope = positions is not None
+         pdl = {"USE_PDL": True, "launch_pdl": True} if is_arch_support_pdl() else {}
++        if torch_fp8_cast:
++            pdl["debug"] = True  # Keep the stock cache writer bounds assertion.
++
+         if has_rope:
+             assert cos_sin_cache.is_contiguous() and positions.is_contiguous()
+         if has_kv:
+@@ -363,6 +409,7 @@
+             HAS_ROPE=has_rope,
+             HAS_KV_STORE=has_kv,
+             FP8_KV_STORE=fp8_kv,
++            TORCH_FP8_CAST=torch_fp8_cast,
+             num_warps=num_warps,
+             **pdl,
+         )
+@@ -374,11 +421,13 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> bool:
+         from sglang.kernels.jit.utils.helion_runtime import helion_supported
+ 
+         return (
+-            helion_supported(qkv)
++            not torch_fp8_cast
++            and helion_supported(qkv)
+             and (kv_store is None or kv_store[0].dtype == qkv.dtype)
+             and qkv.shape[0] > 0
+             and qkv.dtype == torch.bfloat16
+@@ -402,6 +451,7 @@
+         positions: Optional[torch.Tensor] = None,
+         cos_sin_cache: Optional[torch.Tensor] = None,
+         kv_store: Optional[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = None,
++        torch_fp8_cast: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Run Helion behind the existing fused operation boundary."""
+ 
+diff --git a/python/sglang/srt/layers/attention/flashattention_backend.py b/python/sglang/srt/layers/attention/flashattention_backend.py
+--- a/python/sglang/srt/layers/attention/flashattention_backend.py
++++ b/python/sglang/srt/layers/attention/flashattention_backend.py
+@@ -1438,9 +1438,20 @@
+             k_rope = k_rope.to(self.kv_cache_dtype) if k_rope is not None else None
+         return q, q_rope, k_rope, k_descale, v_descale
+ 
+-    def get_fused_kv_write_buffers(self, layer, forward_batch):
++    def get_fused_kv_write_buffers(self, layer, forward_batch, *, allow_fp8=False):
++        fp8 = allow_fp8 and self.kv_cache_dtype == torch.float8_e4m3fn
++        if fp8 and (
++            self.fa_impl_ver != 3
++            or self.kv_cache_dtype_str == "auto"
++            or self.kv_cache_is_mxfp8
++            or layer.k_scale is not None
++            or layer.v_scale is not None
++            or layer.head_dim > 256
++            or layer.v_head_dim != layer.head_dim
++        ):
++            return None
+         if (
+-            self.kv_cache_dtype != torch.bfloat16
++            (self.kv_cache_dtype != torch.bfloat16 and not fp8)
+             or self.use_mla
+             or layer.is_cross_attention
+             or self.kv_index_translator.is_translating
+@@ -1471,6 +1482,16 @@
+         for buffer, shape in zip(buffers, shapes):
+             if buffer.shape[1:] != shape or buffer.stride()[-2:] != (shape[-1], 1):
+                 return None
++            if fp8 and (not buffer.is_contiguous() or buffer.dtype != self.kv_cache_dtype):
++                return None
++        if fp8 and (
++            locations.ndim != 1
++            or locations.dtype not in (torch.int32, torch.int64)
++            or locations.device != buffers[0].device
++            or buffers[0].device != buffers[1].device
++            or buffers[0].shape[0] != buffers[1].shape[0]
++        ):
++            return None
+         return (*buffers, locations)
+ 
+     def forward_extend(
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -48,6 +48,7 @@
+ from sglang.srt.distributed import tensor_model_parallel_all_reduce
+ from sglang.srt.environ import envs
+ from sglang.srt.layers import layernorm_sp
++from sglang.srt.layers.attention.flashattention_backend import FlashAttentionBackend
+ from sglang.srt.layers.attention.trtllm_mha_backend import TRTLLMHAAttnBackend
+ from sglang.srt.layers.aux_hidden_states import pack_aux_hidden_states
+ from sglang.srt.layers.communication.muse_spark_gemm_ag import (
+@@ -368,7 +369,7 @@
+         )
+ 
+     def _fused_kv_store(
+-        self, forward_batch: ForwardBatch
++        self, forward_batch: ForwardBatch, qkv: Optional[torch.Tensor] = None
+     ) -> Optional[Tuple[torch.Tensor, torch.Tensor, torch.Tensor]]:
+         # Unified pools interleave layers in each token row. Reuse the prefill
+         # path, whose attention-backend cache writer supports these strides.
+@@ -376,6 +377,30 @@
+             return None
+         backend = get_attn_backend()
+         pool = get_token_to_kv_pool()
++        if isinstance(backend, FlashAttentionBackend):
++            if not (
++                backend.fa_impl_ver == 3
++                and torch.__version__.split("+")[0] == "2.14.1"
++                and qkv is not None
++                and qkv.dtype == torch.bfloat16
++                and qkv.dim() == 2
++                and qkv.stride(-1) == 1
++                and self.head_dim == 64
++                and backend.kv_cache_dtype == torch.float8_e4m3fn
++                and pool.dtype == torch.float8_e4m3fn
++                and (
++                    forward_batch.forward_mode.is_decode()
++                    or forward_batch.forward_mode.is_target_verify()
++                )
++            ):
++                return None
++            buffers = backend.get_fused_kv_write_buffers(
++                self.attn, forward_batch, allow_fp8=True
++            )
++            if buffers is None or buffers[2].numel() < qkv.shape[0]:
++                return None
++            k_cache, v_cache, cache_loc = buffers
++            return k_cache.view(k_cache.shape[0], -1), v_cache.view(v_cache.shape[0], -1), cache_loc
+         if not (
+             isinstance(backend, TRTLLMHAAttnBackend)
+             and backend.data_type in (torch.bfloat16, torch.float8_e4m3fn)
+@@ -418,17 +443,19 @@
+             o_gate = None
+         fuse_rope = self._fused_qk_norm is not None and self.rotary_emb is not None
+         kv_store = (
+-            self._fused_kv_store(forward_batch)
++            self._fused_kv_store(forward_batch, qkv)
+             if self._fused_qk_norm is not None
+             and (self.rotary_emb is None or fuse_rope)
+             else None
+         )
++        torch_fp8_cast = kv_store is not None and isinstance(get_attn_backend(), FlashAttentionBackend)
+         if fuse_rope:
+             q, k = self._fused_qk_norm(
+-                qkv, positions, self.rotary_emb.cos_sin_cache, kv_store=kv_store
++                qkv, positions, self.rotary_emb.cos_sin_cache, kv_store=kv_store,
++                torch_fp8_cast=torch_fp8_cast,
+             )
+         elif self._fused_qk_norm is not None:
+-            q, k = self._fused_qk_norm(qkv, kv_store=kv_store)
++            q, k = self._fused_qk_norm(qkv, kv_store=kv_store, torch_fp8_cast=torch_fp8_cast)
+         if self.rotary_emb is not None and not fuse_rope:
+             q, k = self.rotary_emb(positions, q, k)
+         output = self.attn(q, k, v, forward_batch, save_kv_cache=kv_store is None)

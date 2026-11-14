@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_selector.py", line 315, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_selector.py", line 245, in main
+    report["exact_walk_checks"] = output_correctness(stock_walk, kernels.selector_walk_triton)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_selector.py", line 97, in output_correctness
+    assert new[0].data_ptr() == buf[0].data_ptr()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

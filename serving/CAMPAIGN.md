@@ -265,6 +265,13 @@ arithmetic precision. Official token agreement remains pending after component s
 
 ## Official gates and deadline procedure
 
+- S008-run1 (2026-11-14 14:48 UTC): stopped before any timings because the new
+  benchmark compared an empty view's null `data_ptr()` with its nonempty backing
+  buffer. Correct the harness to compare the requested live views. Candidate
+  source is unchanged; this is not a numerical or performance result. Evidence
+  retained in `results/S008-run1*`; allocation deleted, remaining=0, OKC quota=0,
+  leaderboard delta=unmeasured. Continue the same candidate with a new result ID.
+
 - Current official state, 2026-11-14 14:02 UTC: the approved 16-user S007 check is
   queued as `c8d9794b97264d9f`. The CLI reports that it is waiting for an eight-H200
   node and scored runs have priority. No startup log or result is available yet.

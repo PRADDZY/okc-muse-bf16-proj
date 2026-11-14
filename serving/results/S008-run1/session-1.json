@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "family": "selector",
+  "seed": 1301,
+  "cases": [],
+  "walk_cases": [],
+  "official_score": null,
+  "device": "NVIDIA H200",
+  "scope": "real TP1 LM head + lattice + selector sampler, synthetic BF16 weights; no draft transformer or TP8",
+  "micro_scope": "actual pinned selector walk plus all three output copies",
+  "dimensions": {
+    "vocab": 202048,
+    "hidden": 8192,
+    "rank": 256,
+    "top_k": 16,
+    "block": 8
+  },
+  "error": "AssertionError: "
+}

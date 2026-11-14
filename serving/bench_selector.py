@@ -94,8 +94,11 @@ def output_correctness(stock, candidate):
                 buf = buffers(batch, slots, top_k)
                 new = candidate(**data, **arguments(buf, batch))
                 assert bench.same_output(old, new), (batch, slots, top_k, mode, "outputs")
-                assert new[0].data_ptr() == buf[0].data_ptr()
-                assert new[1].data_ptr() == buf[1].data_ptr()
+                # Empty views have data_ptr()==0 even when their backing storage
+                # is nonempty. Compare the requested live view, not its parent.
+                live = views(buf, batch)
+                assert new[0].data_ptr() == live[0].data_ptr()
+                assert new[1].data_ptr() == live[1].data_ptr()
                 assert torch.equal(buf[2][:batch], data["candidate_ids"])
                 check_tails(buf, batch)
                 checks += 1

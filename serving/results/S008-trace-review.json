@@ -1,0 +1,663 @@
+{
+  "candidate": "S008-selector-output",
+  "run": "S008-run2",
+  "review_status": "PASS",
+  "method": "GPU events matched through correlation IDs to CUDA runtime/driver launches enclosed in each CPU S008 user_annotation range; CPU aten::copy_ calls independently counted in the same ranges.",
+  "scope": "One H200, real TP1 LM head/lattice/sampler with synthetic BF16 weights. Profiles batch47, slots7, top_k16. No draft transformer, TP8 collective, server throughput or leaderboard measurement.",
+  "interpretation": "Exactly three DtoD copy-engine launches are removed in both walk and full sampler. Compute-kernel counts remain unchanged. Profile durations are not performance estimates.",
+  "cleanup": {
+    "exit_code": 0,
+    "source": "Parent controller confirmation after both process reports passed"
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "status": "PASS",
+      "seed": 1301,
+      "trace_sha256": "592db1853967279d1a07918fdcb6fea1b232a00900d7570be2e121e5015b5f2f",
+      "report_sha256": "70dfb2a2978101ff60bd1ceb27523b445bc73c2aca03eb8e6a8a909c1d47a325",
+      "correctness": {
+        "exact_walk_checks": 61,
+        "invalid_output_checks": 5,
+        "cpu_checks": 3,
+        "rng_graph_checks": 5
+      },
+      "ranges": {
+        "S008_STOCK_WALK": {
+          "compute_kernel_launches": 1,
+          "gpu_memcpy_launches": 3,
+          "gpu_memset_launches": 0,
+          "aten_copy_calls": 3,
+          "copy_bytes": [
+            2632,
+            42112,
+            21056
+          ],
+          "copy_total_bytes": 65800,
+          "copy_runtime_correlation_ids": [
+            36,
+            44,
+            52
+          ],
+          "copy_aten_external_ids": [
+            10,
+            11,
+            12
+          ],
+          "selector": {
+            "correlation": 24,
+            "registers per thread": 24,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_CANDIDATE_WALK": {
+          "compute_kernel_launches": 1,
+          "gpu_memcpy_launches": 0,
+          "gpu_memset_launches": 0,
+          "aten_copy_calls": 0,
+          "copy_bytes": [],
+          "copy_total_bytes": 0,
+          "copy_runtime_correlation_ids": [],
+          "copy_aten_external_ids": [],
+          "selector": {
+            "correlation": 81,
+            "registers per thread": 30,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_STOCK_FULL": {
+          "compute_kernel_launches": 17,
+          "gpu_memcpy_launches": 3,
+          "gpu_memset_launches": 2,
+          "aten_copy_calls": 6,
+          "copy_bytes": [
+            2632,
+            42112,
+            21056
+          ],
+          "copy_total_bytes": 65800,
+          "copy_runtime_correlation_ids": [
+            339,
+            350,
+            361
+          ],
+          "copy_aten_external_ids": [
+            101,
+            104,
+            107
+          ],
+          "selector": {
+            "correlation": 333,
+            "registers per thread": 24,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_CANDIDATE_FULL": {
+          "compute_kernel_launches": 17,
+          "gpu_memcpy_launches": 0,
+          "gpu_memset_launches": 2,
+          "aten_copy_calls": 3,
+          "copy_bytes": [],
+          "copy_total_bytes": 0,
+          "copy_runtime_correlation_ids": [],
+          "copy_aten_external_ids": [],
+          "selector": {
+            "correlation": 601,
+            "registers per thread": 30,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "benchmark_cases": [
+        {
+          "stage": "full_sampler",
+          "batch": 1,
+          "stock_us": 891.2487030029297,
+          "candidate_us": 889.4093969593878,
+          "speedup_percent": 0.21741145710640897,
+          "paired_bootstrap_95_percent": [
+            0.1795863583909707,
+            0.2487093384287098
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 4,
+          "stock_us": 929.0072701194069,
+          "candidate_us": 928.0865409157493,
+          "speedup_percent": 0.07646766235032132,
+          "paired_bootstrap_95_percent": [
+            0.005169949966921106,
+            0.17560804826586285
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 7,
+          "stock_us": 964.4731339954194,
+          "candidate_us": 961.9824999854678,
+          "speedup_percent": 0.2599947506265021,
+          "paired_bootstrap_95_percent": [
+            0.21560128737433404,
+            0.3017348935000719
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 8,
+          "stock_us": 968.0503209431967,
+          "candidate_us": 965.5298959641229,
+          "speedup_percent": 0.22287977491933786,
+          "paired_bootstrap_95_percent": [
+            0.18199810259638127,
+            0.2649800265530078
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 16,
+          "stock_us": 1032.2453635079519,
+          "candidate_us": 1024.972234453474,
+          "speedup_percent": 0.6083676676593819,
+          "paired_bootstrap_95_percent": [
+            0.5053900195400973,
+            0.7731935083314379
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 31,
+          "stock_us": 1463.2550477981567,
+          "candidate_us": 1453.8390040397644,
+          "speedup_percent": 0.4848415282669549,
+          "paired_bootstrap_95_percent": [
+            0.13791209619384848,
+            0.8470727353307783
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 32,
+          "stock_us": 1458.4749937057495,
+          "candidate_us": 1452.7429938316345,
+          "speedup_percent": 0.20130937020412798,
+          "paired_bootstrap_95_percent": [
+            -0.12354353718279643,
+            0.7421828945242903
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 47,
+          "stock_us": 2112.264719876376,
+          "candidate_us": 2102.631222118031,
+          "speedup_percent": 0.1024231165548839,
+          "paired_bootstrap_95_percent": [
+            -0.09999566338615984,
+            0.18100632853670362
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 1,
+          "stock_us": 7.924743045465782,
+          "candidate_us": 4.960992290578538,
+          "speedup_percent": 59.73957789114548,
+          "paired_bootstrap_95_percent": [
+            59.66741653349388,
+            59.85008682345774
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 4,
+          "stock_us": 9.153374573042367,
+          "candidate_us": 6.116942635135277,
+          "speedup_percent": 49.64722332084346,
+          "paired_bootstrap_95_percent": [
+            49.54139266209846,
+            49.854332302086604
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 7,
+          "stock_us": 9.190485009907515,
+          "candidate_us": 6.1885102320455285,
+          "speedup_percent": 48.36860703471257,
+          "paired_bootstrap_95_percent": [
+            47.42408521050643,
+            48.47052122011589
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 8,
+          "stock_us": 9.089147044109925,
+          "candidate_us": 6.259617006871919,
+          "speedup_percent": 45.21126248301641,
+          "paired_bootstrap_95_percent": [
+            45.03888529593269,
+            45.24369521717853
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 16,
+          "stock_us": 9.222133226128689,
+          "candidate_us": 6.260415263060656,
+          "speedup_percent": 47.30638107731029,
+          "paired_bootstrap_95_percent": [
+            47.29891755959932,
+            47.361562776068524
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 31,
+          "stock_us": 9.637115258964704,
+          "candidate_us": 6.331303548469817,
+          "speedup_percent": 52.193136312240554,
+          "paired_bootstrap_95_percent": [
+            52.04928511733927,
+            52.35360280519936
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 32,
+          "stock_us": 9.607376321388857,
+          "candidate_us": 6.423946297081718,
+          "speedup_percent": 49.557303281204646,
+          "paired_bootstrap_95_percent": [
+            49.49973390008828,
+            49.629204854834285
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 47,
+          "stock_us": 9.679854017940514,
+          "candidate_us": 6.260990214469966,
+          "speedup_percent": 54.60545152516376,
+          "paired_bootstrap_95_percent": [
+            54.4785027934522,
+            54.66177604865008
+          ]
+        }
+      ],
+      "kernel_name_multisets_equal_stock_vs_candidate": true
+    },
+    {
+      "session": 2,
+      "status": "PASS",
+      "seed": 1302,
+      "trace_sha256": "904e86d09d4dd523057e33b5f0be0eba492f3b5b3bd6b328737977d6484f6809",
+      "report_sha256": "fc54e26cfacf917f61f37d2fd8b6e4f45888941e047554a0c7f1f9176eeddf3b",
+      "correctness": {
+        "exact_walk_checks": 61,
+        "invalid_output_checks": 5,
+        "cpu_checks": 3,
+        "rng_graph_checks": 5
+      },
+      "ranges": {
+        "S008_STOCK_WALK": {
+          "compute_kernel_launches": 1,
+          "gpu_memcpy_launches": 3,
+          "gpu_memset_launches": 0,
+          "aten_copy_calls": 3,
+          "copy_bytes": [
+            2632,
+            42112,
+            21056
+          ],
+          "copy_total_bytes": 65800,
+          "copy_runtime_correlation_ids": [
+            36,
+            44,
+            52
+          ],
+          "copy_aten_external_ids": [
+            10,
+            11,
+            12
+          ],
+          "selector": {
+            "correlation": 24,
+            "registers per thread": 24,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_CANDIDATE_WALK": {
+          "compute_kernel_launches": 1,
+          "gpu_memcpy_launches": 0,
+          "gpu_memset_launches": 0,
+          "aten_copy_calls": 0,
+          "copy_bytes": [],
+          "copy_total_bytes": 0,
+          "copy_runtime_correlation_ids": [],
+          "copy_aten_external_ids": [],
+          "selector": {
+            "correlation": 81,
+            "registers per thread": 30,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_STOCK_FULL": {
+          "compute_kernel_launches": 17,
+          "gpu_memcpy_launches": 3,
+          "gpu_memset_launches": 2,
+          "aten_copy_calls": 6,
+          "copy_bytes": [
+            2632,
+            42112,
+            21056
+          ],
+          "copy_total_bytes": 65800,
+          "copy_runtime_correlation_ids": [
+            339,
+            350,
+            361
+          ],
+          "copy_aten_external_ids": [
+            101,
+            104,
+            107
+          ],
+          "selector": {
+            "correlation": 333,
+            "registers per thread": 24,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        },
+        "S008_CANDIDATE_FULL": {
+          "compute_kernel_launches": 17,
+          "gpu_memcpy_launches": 0,
+          "gpu_memset_launches": 2,
+          "aten_copy_calls": 3,
+          "copy_bytes": [],
+          "copy_total_bytes": 0,
+          "copy_runtime_correlation_ids": [],
+          "copy_aten_external_ids": [],
+          "selector": {
+            "correlation": 601,
+            "registers per thread": 30,
+            "grid": [
+              47,
+              1,
+              1
+            ],
+            "block": [
+              32,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "benchmark_cases": [
+        {
+          "stage": "full_sampler",
+          "batch": 1,
+          "stock_us": 891.5735327679179,
+          "candidate_us": 889.4337363865064,
+          "speedup_percent": 0.19792658615126468,
+          "paired_bootstrap_95_percent": [
+            0.16842644746920543,
+            0.2567878155113723
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 4,
+          "stock_us": 928.9185350591486,
+          "candidate_us": 928.309830752286,
+          "speedup_percent": 0.07708985118477507,
+          "paired_bootstrap_95_percent": [
+            0.013235755370855085,
+            0.11353087382025562
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 7,
+          "stock_us": 966.630118233817,
+          "candidate_us": 963.3927572341192,
+          "speedup_percent": 0.26939788696732636,
+          "paired_bootstrap_95_percent": [
+            0.15688531492793478,
+            0.2987407567807021
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 8,
+          "stock_us": 970.1668421427408,
+          "candidate_us": 967.2304789225261,
+          "speedup_percent": 0.2880292767711401,
+          "paired_bootstrap_95_percent": [
+            0.2337068290519384,
+            0.36705613976559803
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 16,
+          "stock_us": 1034.3451727004276,
+          "candidate_us": 1027.6815323602586,
+          "speedup_percent": 0.6176920216061088,
+          "paired_bootstrap_95_percent": [
+            0.45740607787282395,
+            0.7506101413162658
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 31,
+          "stock_us": 1468.2580947875977,
+          "candidate_us": 1463.477389017741,
+          "speedup_percent": 0.3083470390024101,
+          "paired_bootstrap_95_percent": [
+            0.05994950221658302,
+            0.5795183996270326
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 32,
+          "stock_us": 1456.5888086954753,
+          "candidate_us": 1459.4772974650064,
+          "speedup_percent": 0.10852516899300113,
+          "paired_bootstrap_95_percent": [
+            -0.13844127652440918,
+            0.3191075622918649
+          ]
+        },
+        {
+          "stage": "full_sampler",
+          "batch": 47,
+          "stock_us": 2110.5003356933594,
+          "candidate_us": 2107.342546636408,
+          "speedup_percent": 0.11686831193291614,
+          "paired_bootstrap_95_percent": [
+            -0.07937376971485777,
+            0.37118174192167785
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 1,
+          "stock_us": 7.903257113767636,
+          "candidate_us": 4.982867516315672,
+          "speedup_percent": 58.61815235822616,
+          "paired_bootstrap_95_percent": [
+            58.45868085146593,
+            58.93455856446481
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 4,
+          "stock_us": 9.149163226345394,
+          "candidate_us": 6.0842241610056895,
+          "speedup_percent": 50.30016469370119,
+          "paired_bootstrap_95_percent": [
+            49.824621268446975,
+            51.49444752309276
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 7,
+          "stock_us": 9.171128707560207,
+          "candidate_us": 6.150365109079738,
+          "speedup_percent": 49.1142126320358,
+          "paired_bootstrap_95_percent": [
+            48.99682999262905,
+            49.20552380739019
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 8,
+          "stock_us": 9.076591664789909,
+          "candidate_us": 6.240052086643776,
+          "speedup_percent": 45.40578296497115,
+          "paired_bootstrap_95_percent": [
+            45.03507664339777,
+            46.211793893420435
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 16,
+          "stock_us": 9.222797760326225,
+          "candidate_us": 6.200713505819612,
+          "speedup_percent": 48.65772203608676,
+          "paired_bootstrap_95_percent": [
+            48.56866898704128,
+            48.75974402051274
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 31,
+          "stock_us": 9.637290793518888,
+          "candidate_us": 6.314019181471453,
+          "speedup_percent": 52.56052145728213,
+          "paired_bootstrap_95_percent": [
+            52.44472991476013,
+            52.62038480680964
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 32,
+          "stock_us": 9.607269886530322,
+          "candidate_us": 6.354046666549872,
+          "speedup_percent": 51.17408106133355,
+          "paired_bootstrap_95_percent": [
+            51.11624549730611,
+            51.23905613175177
+          ]
+        },
+        {
+          "stage": "walk_plus_copies",
+          "batch": 47,
+          "stock_us": 9.66348683871942,
+          "candidate_us": 6.352149977737964,
+          "speedup_percent": 52.24208746917462,
+          "paired_bootstrap_95_percent": [
+            52.071380347666285,
+            52.31912454797744
+          ]
+        }
+      ],
+      "kernel_name_multisets_equal_stock_vs_candidate": true
+    }
+  ],
+  "removed_transfers": [
+    {
+      "output": "tokens",
+      "elements": 329,
+      "element_bytes": 8,
+      "bytes": 2632
+    },
+    {
+      "output": "candidate_ids",
+      "elements": 5264,
+      "element_bytes": 8,
+      "bytes": 42112
+    },
+    {
+      "output": "q",
+      "elements": 5264,
+      "element_bytes": 4,
+      "bytes": 21056
+    }
+  ],
+  "all_assertions_passed": true
+}

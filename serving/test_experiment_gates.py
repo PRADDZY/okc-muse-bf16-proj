@@ -10,7 +10,7 @@ from serving.run_experiment import benchmark_spec
 
 class ExperimentGates(unittest.TestCase):
     def test_local_draft_changes_do_not_request_two_gpus(self):
-        for family in ("selector", "draft_kv", "fa3"):
+        for family in ("selector", "draft_kv", "draft_kv_prefix", "fa3"):
             self.assertEqual(benchmark_spec(family)[1], 1)
         self.assertEqual(benchmark_spec("dflash")[1], 2)
         with self.assertRaises(ValueError):

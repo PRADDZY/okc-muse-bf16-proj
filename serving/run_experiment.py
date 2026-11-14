@@ -25,6 +25,7 @@ BENCHMARKS = {
     "selector": ("bench_selector.py", 1, True),
     "fa3": ("bench_fa3.py", 1, True),
     "draft_kv": ("bench_draft_kv.py", 1, True),
+    "draft_kv_prefix": ("bench_draft_kv.py", 1, True),
 }
 
 

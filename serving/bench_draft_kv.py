@@ -152,7 +152,7 @@ def trace_launches(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock-root", type=Path, required=True)
-    parser.add_argument("--family", default="draft_kv", choices=["draft_kv"])
+    parser.add_argument("--family", default="draft_kv", choices=["draft_kv", "draft_kv_prefix"])
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -213,6 +213,11 @@ def main():
             "Ordinary direct-store benchmark requires the stock JIT writer"
         report["ordinary_jit_writer_available"] = True
         report["ordinary_bounds_assertion"] = "source-wiring checked; invalid-address GPU trap not exercised"
+        ordinary_probe = make_inputs(129, False, True)
+        ordinary_direct = new._direct_draft_kv_store(
+            ordinary_probe[0], ordinary_probe[2], None, None) is not None
+        assert ordinary_direct == (args.family == "draft_kv")
+        report["ordinary_direct_store_admitted"] = ordinary_direct
 
         checks = []
         for prefix in (False, True):

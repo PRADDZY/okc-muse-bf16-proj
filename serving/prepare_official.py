@@ -37,7 +37,7 @@ def main():
     record_path = preparation_path(directory, attempt)
     manifest = json.loads((directory / "manifest.json").read_text())
     users = args.users if args.users is not None else (1 if manifest["family"] in
-                                                      ("dflash", "selector", "draft_kv") else 16)
+                                                      ("dflash", "selector", "draft_kv", "draft_kv_prefix") else 16)
     patch = (directory / "patch.diff").read_bytes()
     if hashlib.sha256(patch).hexdigest() != manifest["patch_sha256"]:
         raise SystemExit("Candidate hash mismatch")

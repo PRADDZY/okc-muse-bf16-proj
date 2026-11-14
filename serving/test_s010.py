@@ -41,7 +41,8 @@ class S010AdmissionTests(unittest.TestCase):
         node = next(node for node in worker.body if isinstance(node, ast.FunctionDef)
                     and node.name == "_direct_draft_kv_store")
         torch = SimpleNamespace(bfloat16="bf16", uint64="u64", int32="i32", int64="i64")
-        scope = {"torch": torch, "MHATokenToKVPool": Pool}
+        cls.memory_pool = SimpleNamespace(can_use_store_cache=lambda *args: True)
+        scope = {"torch": torch, "MHATokenToKVPool": Pool, "memory_pool": cls.memory_pool}
         exec(compile(ast.Module(body=[node], type_ignores=[]), WORKER, "exec"), scope)
         cls.guard = staticmethod(scope[node.name])
 
@@ -49,6 +50,7 @@ class S010AdmissionTests(unittest.TestCase):
         device = SimpleNamespace(type="cuda", index=0)
         pool = Pool()
         pool.dtype = pool.store_dtype = "bf16"
+        pool.size, pool.page_size = 896, 128
         pool.kv_cache_layout, pool.use_hnd = "nhd", False
         pool.is_quantized_kv_cache = False
         pool.head_num, pool.head_dim, pool.v_head_dim, pool.start_layer = 1, 128, 128, 0
@@ -122,6 +124,30 @@ class S010AdmissionTests(unittest.TestCase):
             worker = deepcopy(self.worker)
             setattr(worker._fused_kv_helper, attribute, value)
             self.assertIsNone(self.admitted(worker), attribute)
+
+    def test_unavailable_jit_rejects_ordinary_but_retains_prefix(self):
+        old = self.memory_pool.can_use_store_cache
+        try:
+            self.memory_pool.can_use_store_cache = lambda *args: False
+            self.assertIsNone(self.admitted(prefix=False))
+            self.assertIsNotNone(self.admitted(prefix=True))
+        finally:
+            self.memory_pool.can_use_store_cache = old
+
+    def test_ordinary_assert_and_zero_skip_are_separate_from_prefix(self):
+        tree = ast.parse(self.changed[KERNEL])
+        kernel = next(node for node in tree.body if isinstance(node, ast.FunctionDef)
+                      and node.name == "_fused_norm_rope_kernel_stacked")
+        direct = next(node for node in kernel.body if isinstance(node, ast.If)
+                      and isinstance(node.test, ast.Name) and node.test.id == "DIRECT_STORE")
+        prefix = direct.body[0]
+        self.assertEqual(ast.unparse(prefix.test), "PREFIX_WIDTH")
+        self.assertNotIn("device_assert", ast.unparse(prefix.body))
+        ordinary = ast.unparse(prefix.orelse)
+        self.assertIn("tl.device_assert(in_bounds", ordinary)
+        self.assertIn("slot == 0", ordinary)
+        self.assertIn("CACHE_CAPACITY", ordinary)
+        self.assertIn("debug=not bool(prefix_width)", self.changed[KERNEL])
 
     def test_numerical_body_unchanged(self):
         start, end = "    offs = tl.arange(0, BLOCK_HD)", "\n\ndef _fused_norm_rope_stacked("

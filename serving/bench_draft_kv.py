@@ -106,12 +106,14 @@ def invoke(worker, inputs, enclosing=False):
     return cache_tensors(worker)
 
 
-def check_untouched(worker, inputs):
+def check_untouched(worker, inputs, ordinary_skip_zero=True):
     _, _, loc, loc_2d, commits = inputs
     selected = loc
     if loc_2d is not None:
         valid = torch.arange(8, device="cuda")[None, :] < commits[:, None]
         selected = loc_2d[valid]
+    elif ordinary_skip_zero:
+        selected = selected[selected != 0]
     touched = torch.zeros(SLOTS + PAGE, device="cuda", dtype=torch.bool)
     touched[selected] = True
     for buf in cache_tensors(worker):
@@ -122,7 +124,9 @@ def mutate(inputs):
     hidden, positions, loc, loc_2d, commits = inputs
     hidden.normal_()
     positions.random_(0, 8192)
-    loc.copy_(torch.randperm(loc.numel(), device="cuda", dtype=loc.dtype))
+    # Ordinary timing represents real tokens, not an all-padding slot-zero case.
+    loc.copy_(torch.randperm(loc.numel(), device="cuda", dtype=loc.dtype)
+              + (1 if loc_2d is None else 0))
     if loc_2d is not None:
         loc_2d.copy_(loc.reshape(loc_2d.shape))
         commits.random_(0, 9)
@@ -174,6 +178,7 @@ def main():
         from sglang.srt.models.dflash import DFlashDraftModel
         from sglang.srt.layers.layernorm import RMSNorm
         from sglang.srt.layers.rotary_embedding.base import RotaryEmbedding
+        from sglang.srt.mem_cache import memory_pool
 
         stock = load_stock(args.stock_root / KERNEL)
         stock_append = bench.original_function(args.stock_root / WORKER,
@@ -204,6 +209,10 @@ def main():
         new = make_worker(candidate.FusedKVMaterializeHelper, layers, rotary, fc, norm,
                           DFlashDraftModel.project_target_hidden,
                           cls._append_target_hidden_fused, cls._direct_draft_kv_store)
+        assert memory_pool.can_use_store_cache(HEADS * HEAD_DIM * 2, HEADS * HEAD_DIM * 2), \
+            "Ordinary direct-store benchmark requires the stock JIT writer"
+        report["ordinary_jit_writer_available"] = True
+        report["ordinary_bounds_assertion"] = "source-wiring checked; invalid-address GPU trap not exercised"
 
         checks = []
         for prefix in (False, True):
@@ -221,6 +230,56 @@ def main():
                                    "exact_cache": True, "untouched_rows": True})
         report["correctness_cases"] = checks
         report["prefix_commit_lengths_tested"] = list(range(9))
+        high_checks = []
+        for prefix in (False, True):
+            for strided in (False, True):
+                inputs = make_inputs(256, prefix, strided)
+                # Keep zero, both sides of page boundaries, and the last valid
+                # address, then sample unique fragmented addresses across the pool.
+                fixed = torch.tensor([0, 127, 128, 129, 255, 256, SLOTS + PAGE - 1],
+                                     dtype=torch.int64, device="cuda")
+                available = torch.ones(SLOTS + PAGE, dtype=torch.bool, device="cuda")
+                available[fixed] = False
+                rest = torch.arange(SLOTS + PAGE, device="cuda")[available]
+                random_rest = rest[torch.randperm(rest.numel(), device="cuda")[:256 - fixed.numel()]]
+                destinations = torch.cat((fixed, random_rest))
+                destinations = destinations[torch.randperm(256, device="cuda")]
+                inputs[2].copy_(destinations)
+                if prefix:
+                    inputs[3].copy_(destinations.reshape(inputs[3].shape))
+                    inputs[4].fill_(8)
+                reset_cache(old)
+                reset_cache(new)
+                invoke(old, inputs)
+                invoke(new, inputs)
+                assert exact_cache(cache_tensors(old), cache_tensors(new))
+                check_untouched(new, inputs)
+                if prefix:
+                    assert any(bool((buf[0] != -7.25).any()) for buf in cache_tensors(new))
+                else:
+                    assert all(bool((buf[0] == -7.25).all()) for buf in cache_tensors(new))
+                high_checks.append({"prefix": prefix, "strided": strided,
+                                    "last_valid_slot": SLOTS + PAGE - 1,
+                                    "unique_destinations": 256, "exact_cache": True})
+        report["fragmented_high_address_cases"] = high_checks
+
+        # If JIT cannot load, stock takes the naive setter and writes slot zero.
+        # Force that environment for both sides; direct admission must reject it.
+        fallback_inputs = make_inputs(129, False, True)
+        original_can_use = memory_pool.can_use_store_cache
+        try:
+            memory_pool.can_use_store_cache = lambda *args, **kwargs: False
+            assert new._direct_draft_kv_store(fallback_inputs[0], fallback_inputs[2], None, None) is None
+            reset_cache(old)
+            reset_cache(new)
+            invoke(old, fallback_inputs)
+            invoke(new, fallback_inputs)
+            assert exact_cache(cache_tensors(old), cache_tensors(new))
+            check_untouched(new, fallback_inputs, ordinary_skip_zero=False)
+            assert any(bool((buf[0] != -7.25).any()) for buf in cache_tensors(new))
+        finally:
+            memory_pool.can_use_store_cache = original_can_use
+        report["forced_jit_unavailable_fallback_cases"] = 1
         invalid_suffix = make_inputs(72, True, True)
         valid = torch.arange(8, device="cuda")[None, :] < invalid_suffix[4][:, None]
         invalid_suffix[3][~valid] = -123
@@ -276,6 +335,8 @@ def main():
                 # Keep timed prefix cases nonempty; each mutation samples 0..8.
                 if prefix:
                     inputs[4].fill_(8)
+                else:
+                    inputs[2].add_(1)
                 reset_cache(old)
                 reset_cache(new)
                 before = inputs[0].clone()

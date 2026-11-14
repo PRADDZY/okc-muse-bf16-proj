@@ -18,6 +18,7 @@ def updates():
     LOC_ROW_STRIDE: tl.constexpr = 0,
     LOC_COL_STRIDE: tl.constexpr = 0,
     COMMIT_STRIDE: tl.constexpr = 0,
+    CACHE_CAPACITY: tl.constexpr = 0,
 """)
     begin = kernel.index("    k_write = (\n")
     end = kernel.index("\n    offs = tl.arange", begin)
@@ -34,8 +35,13 @@ def updates():
             ).to(tl.int64)
         else:
             slot = tl.load(write_loc_ptr + ctx_id * LOC_ROW_STRIDE).to(tl.int64)
+            # The ordinary JIT setter always asserts bounds and skips slot 0.
+            in_bounds = (slot >= 0) & (slot < CACHE_CAPACITY)
+            tl.device_assert(in_bounds, "DFLASH ordinary cache slot out of bounds")
+            if (~in_bounds) | (slot == 0):
+                return
         # These are existing pool pointer tables, indexed by local layer.
-        # Locations are already physical, including padding slot zero.
+        # Prefix writes retain committed slot zero; locations are physical.
         k_pool = tl.load(k_out_ptr + layer_id).to(tl.pointer_type(kv_ptr.dtype.element_ty))
         v_pool = tl.load(v_out_ptr + layer_id).to(tl.pointer_type(kv_ptr.dtype.element_ty))
         k_write = k_pool + slot * k_out_stride_ctx + head_id * k_out_stride_head
@@ -48,7 +54,7 @@ def updates():
         "        direct_store: Optional[tuple] = None,\n")
     kernel = build.replace_once(kernel,
         "        tmp_k = self._k_workspace[:, :total_ctx]\n", """        if direct_store is not None:
-            k_ptrs, v_ptrs, write_loc, commit_lens = direct_store
+            k_ptrs, v_ptrs, write_loc, commit_lens, capacity = direct_store
             prefix_width = write_loc.shape[1] if write_loc.ndim == 2 else 0
             _fused_norm_rope_kernel_stacked[
                 (total_ctx, self.num_kv_heads, self.n_layers)
@@ -65,11 +71,19 @@ def updates():
                 LOC_ROW_STRIDE=write_loc.stride(0),
                 LOC_COL_STRIDE=write_loc.stride(1) if prefix_width else 0,
                 COMMIT_STRIDE=commit_lens.stride(0) if prefix_width else 0,
+                CACHE_CAPACITY=capacity,
+                # Keep the ordinary setter's device assertion enabled even
+                # when TRITON_DEBUG and async diagnostics are disabled.
+                debug=not bool(prefix_width),
             )
             return
         tmp_k = self._k_workspace[:, :total_ctx]
 """)
     worker = build.stock(WORKER)
+    worker = build.replace_once(worker,
+        "from sglang.srt.mem_cache.kv_loc_plan import KVLocPlan",
+        "from sglang.srt.mem_cache import memory_pool\n"
+        "from sglang.srt.mem_cache.kv_loc_plan import KVLocPlan")
     worker = build.replace_once(worker,
         "from sglang.srt.mem_cache.memory_pool import KVWriteLoc",
         "from sglang.srt.mem_cache.memory_pool import KVWriteLoc, MHATokenToKVPool")
@@ -139,8 +153,14 @@ def updates():
                 return None
         elif loc.ndim != 1:
             return None
+        if cache_loc_2d is None:
+            row_bytes = helper.num_kv_heads * helper.head_dim * 2
+            if not memory_pool.can_use_store_cache(row_bytes, row_bytes):
+                # The naive fallback writes slot zero instead of skipping it.
+                return None
         return (pool.k_data_ptrs, pool.v_data_ptrs, loc,
-                commit_lens if cache_loc_2d is not None else None)
+                commit_lens if cache_loc_2d is not None else None,
+                pool.size + pool.page_size)
 
 '''
     worker = build.replace_once(worker, before, guard + before)

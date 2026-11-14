@@ -1,7 +1,7 @@
 diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/python/sglang/kernels/ops/speculative/fused_kv_materialize.py
 --- a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py
 +++ b/python/sglang/kernels/ops/speculative/fused_kv_materialize.py
-@@ -50,6 +50,13 @@
+@@ -50,6 +50,14 @@
      rotary_dim: tl.constexpr,
      half_rotary_dim: tl.constexpr,
      BLOCK_HD: tl.constexpr,
@@ -12,10 +12,11 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
 +    LOC_ROW_STRIDE: tl.constexpr = 0,
 +    LOC_COL_STRIDE: tl.constexpr = 0,
 +    COMMIT_STRIDE: tl.constexpr = 0,
++    CACHE_CAPACITY: tl.constexpr = 0,
  ):
      """Fused RMSNorm(K) + RoPE(K) materialization. Grid: (total_ctx, num_kv_heads, n_layers)."""
      ctx_id = tl.program_id(0)
-@@ -63,18 +70,37 @@
+@@ -63,18 +71,42 @@
      kv_base = kv_ptr + ctx_id * kv_stride_ctx + layer_id * kv_stride_layer
      k_base = kv_base + head_id * head_dim
      v_base = kv_base + kv_size + head_id * head_dim
@@ -43,8 +44,13 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
 +            ).to(tl.int64)
 +        else:
 +            slot = tl.load(write_loc_ptr + ctx_id * LOC_ROW_STRIDE).to(tl.int64)
++            # The ordinary JIT setter always asserts bounds and skips slot 0.
++            in_bounds = (slot >= 0) & (slot < CACHE_CAPACITY)
++            tl.device_assert(in_bounds, "DFLASH ordinary cache slot out of bounds")
++            if (~in_bounds) | (slot == 0):
++                return
 +        # These are existing pool pointer tables, indexed by local layer.
-+        # Locations are already physical, including padding slot zero.
++        # Prefix writes retain committed slot zero; locations are physical.
 +        k_pool = tl.load(k_out_ptr + layer_id).to(tl.pointer_type(kv_ptr.dtype.element_ty))
 +        v_pool = tl.load(v_out_ptr + layer_id).to(tl.pointer_type(kv_ptr.dtype.element_ty))
 +        k_write = k_pool + slot * k_out_stride_ctx + head_id * k_out_stride_head
@@ -65,7 +71,7 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
  
      offs = tl.arange(0, BLOCK_HD)
      mask_hd = offs < head_dim
-@@ -391,6 +417,7 @@
+@@ -391,6 +423,7 @@
          ctx_hidden: torch.Tensor,
          positions: torch.Tensor,
          write_layer_kv: Callable[[int, torch.Tensor, torch.Tensor], None],
@@ -73,12 +79,12 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
      ) -> None:
          """Materialize KV cache for all layers using batched projection."""
          total_ctx = ctx_hidden.shape[0]
-@@ -439,6 +466,26 @@
+@@ -439,6 +472,30 @@
              proj_out_2d = torch.mm(ctx_hidden, self.flat_kv_weight_t)
  
          proj_out = proj_out_2d.view(total_ctx, self.n_layers, self.layer_out_dim)
 +        if direct_store is not None:
-+            k_ptrs, v_ptrs, write_loc, commit_lens = direct_store
++            k_ptrs, v_ptrs, write_loc, commit_lens, capacity = direct_store
 +            prefix_width = write_loc.shape[1] if write_loc.ndim == 2 else 0
 +            _fused_norm_rope_kernel_stacked[
 +                (total_ctx, self.num_kv_heads, self.n_layers)
@@ -95,6 +101,10 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
 +                LOC_ROW_STRIDE=write_loc.stride(0),
 +                LOC_COL_STRIDE=write_loc.stride(1) if prefix_width else 0,
 +                COMMIT_STRIDE=commit_lens.stride(0) if prefix_width else 0,
++                CACHE_CAPACITY=capacity,
++                # Keep the ordinary setter's device assertion enabled even
++                # when TRITON_DEBUG and async diagnostics are disabled.
++                debug=not bool(prefix_width),
 +            )
 +            return
          tmp_k = self._k_workspace[:, :total_ctx]
@@ -103,16 +113,18 @@ diff --git a/python/sglang/kernels/ops/speculative/fused_kv_materialize.py b/pyt
 diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py
 --- a/python/sglang/srt/speculative/dflash_worker_v2.py
 +++ b/python/sglang/srt/speculative/dflash_worker_v2.py
-@@ -31,7 +31,7 @@
+@@ -30,8 +30,9 @@
+ from sglang.srt.managers.schedule_batch import ScheduleBatch
  from sglang.srt.managers.scheduler import GenerationBatchResult
  from sglang.srt.managers.tp_worker import TpModelWorker
++from sglang.srt.mem_cache import memory_pool
  from sglang.srt.mem_cache.kv_loc_plan import KVLocPlan
 -from sglang.srt.mem_cache.memory_pool import KVWriteLoc
 +from sglang.srt.mem_cache.memory_pool import KVWriteLoc, MHATokenToKVPool
  from sglang.srt.model_executor.cuda_graph_config import Backend
  from sglang.srt.model_executor.forward_batch_info import (
      CaptureHiddenMode,
-@@ -108,7 +108,9 @@
+@@ -108,7 +109,9 @@
      draft_pp_context,
      draft_tp_context,
  )
@@ -123,7 +135,7 @@ diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/s
  
  _is_npu = is_npu()
  
-@@ -2037,6 +2039,69 @@
+@@ -2037,6 +2040,75 @@
                  attn.attn.v_scale,
              )
  
@@ -187,13 +199,19 @@ diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/s
 +                return None
 +        elif loc.ndim != 1:
 +            return None
++        if cache_loc_2d is None:
++            row_bytes = helper.num_kv_heads * helper.head_dim * 2
++            if not memory_pool.can_use_store_cache(row_bytes, row_bytes):
++                # The naive fallback writes slot zero instead of skipping it.
++                return None
 +        return (pool.k_data_ptrs, pool.v_data_ptrs, loc,
-+                commit_lens if cache_loc_2d is not None else None)
++                commit_lens if cache_loc_2d is not None else None,
++                pool.size + pool.page_size)
 +
      def _append_target_hidden_fused(
          self,
          ctx_hidden: torch.Tensor,
-@@ -2076,10 +2141,20 @@
+@@ -2076,10 +2148,20 @@
                      attn.v_scale,
                  )
  

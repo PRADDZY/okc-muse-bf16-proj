@@ -252,6 +252,23 @@ def guard_gate(case, stock_root):
         memory.enable_unified_memory = False
         assert attention._fused_kv_store(batch, case.qkv.float()) is None
         count += 2
+        for obj, key, value in ((backend, "fa_impl_ver", 4),
+                                (attention, "head_dim", 128),
+                                (backend, "kv_cache_dtype", torch.bfloat16)):
+            previous = getattr(obj, key)
+            setattr(obj, key, value)
+            try:
+                assert attention._fused_kv_store(batch, case.qkv) is None, key
+                count += 1
+            finally:
+                setattr(obj, key, previous)
+        with patch.object(torch, "__version__", "2.14.0+cu130"):
+            assert attention._fused_kv_store(batch, case.qkv) is None
+            count += 1
+        assert attention._fused_kv_store(batch, case.qkv[:, ::2]) is None
+        assert attention._fused_kv_store(batch, case.qkv.flatten()) is None
+        assert attention._fused_kv_store(batch) is None
+        count += 3
     # Invoke the original and patched model methods on the same TRT backend.
     trt = model.TRTLLMHAAttnBackend.__new__(model.TRTLLMHAAttnBackend)
     trt.data_type, trt.is_xqa_impl = FP8, False
@@ -278,32 +295,47 @@ def restore_gate(case):
     for pool, counter in zip(case.pools, counters):
         pool.layer_transfer_counter = counter
     case.check()  # consumer=-1, ordinary idle getter path
-    transfer = torch.cuda.Stream()
-    ready = torch.cuda.Event()
-    ready.record()
     destinations = [case.buffers(side) for side in (0, 1)]
     source = torch.randint(0, 64, (8, KH, D), dtype=torch.uint8, pin_memory=True)
     start = int(case.tables[case.layer_id][0, 0]) * PAGE
-    with torch.cuda.stream(transfer):
-        transfer.wait_event(ready)
-        torch.cuda._sleep(2_000_000)
-        for buffers, counter in zip(destinations, counters):
+    for buffers in destinations:
+        for buffer in buffers:
+            buffer.view(torch.uint8)[start:start + 8].copy_(source)
+    case.check()
+    expected = tuple(t.clone() for t in case.stage(False))
+    torch.cuda.synchronize()
+    transfer = torch.cuda.Stream()
+    # Test each side independently: a preceding stock wait must not hide a
+    # missing candidate wait by draining the common transfer stream first.
+    for side in (0, 1):
+        buffers, counter = destinations[side], counters[side]
+        for buffer in buffers:
+            buffer.view(torch.uint8)[start:start + 8].zero_()
+        poisoned = case.stage(bool(side))
+        assert not bench.same_output(expected, poisoned), "Restore fixture did not affect attention output"
+        ready = torch.cuda.Event()
+        ready.record()
+        with torch.cuda.stream(transfer):
+            transfer.wait_event(ready)
+            torch.cuda._sleep(2_000_000)
             index = counter.update_producer()
             counter.set_consumer(index)
             for buffer in buffers:
                 buffer.view(torch.uint8)[start:start + 8].copy_(source, non_blocking=True)
             for layer in (0, 1):
                 counter.events[index].complete(layer)
-    # No synchronize: the public getter must insert the event dependency.
-    old, new = case.stage(False), case.stage(True)
-    torch.cuda.synchronize()
-    assert case.exact(old, new), "Active HiCache restore raced the fused writer/FA3 reader"
+        # No synchronize: the public getter must insert the event dependency.
+        actual = case.stage(bool(side))
+        torch.cuda.synchronize()
+        assert case.exact(expected, actual), "Active HiCache restore raced the fused writer/FA3 reader"
+        counter.reset()
     for buffers in destinations:
         for buffer in buffers:
             assert torch.equal(buffer.view(torch.uint8)[start:start + 8].cpu(), source)
     for pool in case.pools:
         pool.layer_transfer_counter = None
-    return {"idle": True, "active": True, "counter": "stock LayerDoneCounter",
+    return {"idle": True, "active": True, "independently_delayed": ["stock", "candidate"],
+            "counter": "stock LayerDoneCounter",
             "transfer": "asynchronous pinned-host prefix restore", "overlap_throughput_measured": False}
 
 
@@ -415,14 +447,21 @@ def main():
             for swa in (False, True):
                 case = AttentionCase(stock, batch, query, context, swa=swa)
                 case.check()
-                result = bench.compare(lambda: case.stage(False), lambda: case.stage(True),
-                                       30, 20, case.mutate, validator=case.exact)
-                result.update(tokens=case.tokens, batch=batch, query_tokens=query, context=context,
-                    sliding_window=2048 if swa else None, measurement="CUDA graph full attention stage",
-                    correctness_gate="exact Q bytes, BF16 K bytes, full KV cache bytes, and real FA3 output")
-                report["cases"].append(result)
-                bench.emit({k: v for k, v in result.items() if k not in ("pairs", "timing_blocks")})
-                save()
+                for attention in (False, True):
+                    result = bench.compare(lambda: case.stage(False, attention),
+                                           lambda: case.stage(True, attention),
+                                           30, 20, case.mutate, validator=case.exact)
+                    scope = "attention" if attention else "qk-cast-cache"
+                    window = "swa2048" if swa else "full"
+                    result.update(name=f"fa3-b{batch}-q{query}-ctx{context}-{window}-{scope}",
+                        tokens=case.tokens, batch=batch, query_tokens=query, context=context,
+                        sliding_window=2048 if swa else None,
+                        measurement="CUDA graph " + ("full attention stage" if attention else "QK/cast/cache stage"),
+                        correctness_gate="exact Q bytes, BF16 K bytes, full KV cache bytes"
+                                         + (", and real FA3 output" if attention else ""))
+                    report["cases"].append(result)
+                    bench.emit({k: v for k, v in result.items() if k not in ("pairs", "timing_blocks")})
+                    save()
         # Profiles are separate from timings. Include both sides for launch-count proof.
         for candidate, label in ((False, "stock"), (True, "candidate")):
             with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,

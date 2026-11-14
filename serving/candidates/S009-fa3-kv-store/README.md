@@ -12,7 +12,7 @@ The eligible path is BF16 Muse projection, head dimension 64, FA3, FP8 E4M3
 cache, decode/target verification, and pinned Torch 2.14.1. The existing
 accessor excludes translated/unified or sharded pools, MLA, cross attention,
 CP, DCP masks, skipped caches, and unequal head geometry. The new opt-in
-additionally rejects nonunity scaling and noncontiguous cache buffers.
+additionally rejects explicit K/V scales and noncontiguous cache buffers.
 Other paths retain stock behavior, including the default TRT conversion.
 
 For eligible calls, the existing QK normalization kernel also converts Q/K/V
@@ -48,10 +48,13 @@ exact Q/K/full-cache bytes, normalization configuration boundaries,
 changing graph inputs and locations, full/SWA physical maps, padding,
 device bounds assertions in isolated child processes, unchanged default
 policies, and real FA3 outputs. Restore tests use the stock LayerDoneCounter
-and asynchronous pinned-host prefix copies in both idle and active cases.
+and asynchronous pinned-host prefix copies in both idle and active cases;
+each side receives an independently delayed copy so a stock wait cannot
+mask a missing candidate wait.
 
-Only after those gates pass does it measure the whole local attention stage
-with 30 alternating stock/candidate pairs, each member at least 20 ms.
+Only after those gates pass does it measure both the QK/cast/cache stage and
+the enclosing real FA3 stage with 30 alternating stock/candidate pairs, each
+member at least 20 ms. All 24 cases have stable geometry-and-scope names.
 The report and separate stock/candidate profiler traces are required. Run
 two fresh processes with different seeds before promoting. Reject on any
 byte/output mismatch, unexpected fallback, missing launch-count evidence,

@@ -1,9 +1,11 @@
 # Serving resource-audit implementation round — 2026-11-14
 
 The bounded local round is complete. S008 is the sole new local survivor. S007's
-previously approved 16-user official check is still queued, last verified at
-15:22:59 UTC /20:52 IST. Official validation is not complete and no serving
-leaderboard score has been established. Its read-only observer remains active.
+previously approved 16-user official check remains intact. The user subsequently
+approved scoring the unchanged S007 patch: job `dbdc45f15a7f4581` was accepted
+at 17:15:33 UTC (22:45 IST) and remains queued as of 17:18:50 UTC.
+Official validation is not complete and no serving leaderboard score has been
+established. Both accepted jobs have read-only observers.
 
 | Candidate | Whole enclosing-stage evidence | Decision |
 |---|---|---|
@@ -16,7 +18,9 @@ Every completed timing run has two fresh processes,30 alternating pairs per case
 and every accepted stock/candidate block is at least20ms. These synthetic single-
 H200 measurements do not establish TP8, full-model token agreement, TTFT, or score.
 All seven run-owned allocations were deleted and each result records remaining=0.
-No additional OKC quota was consumed. Official and leaderboard deltas are unmeasured.
+The local round consumed no additional OKC quota. The separately approved S007
+scored submission subsequently used today's one scored attempt; two checks remain.
+Official and leaderboard deltas are unmeasured.
 
 The failed S008 first attempt was an empty-view assertion in the benchmark; its
 source stayed unchanged. S010's first attempt stopped on an incorrect helper import,
@@ -32,12 +36,15 @@ per-attempt official staging with explicit load and exact patch/flags hashes;
 single-H200 family routing; matching two-process coverage and gain gates. Watcher
 and preparation tests pass. Git history preserves every artifact, failure and repair.
 
-Next required action is to observe job `c8d9794b97264d9f` to a terminal result,
-preserve metrics or the failure reason, and decide the next official gate from that
-evidence. Further checks and scored runs need individual permission under the
+The running observers preserve terminal metrics or failure reasons for check job
+`c8d9794b97264d9f` and scored job `dbdc45f15a7f4581`. The scored run covers all
+four official loads, with unchanged patch and flags. Its receipt records exactly
+one submission; API mode `run` denotes scoring. The broader goal remains
+user-paused. Further checks and scored runs need individual permission under the
 accepted campaign. No automatic resubmission or cancellation is scheduled.
 
 Evidence: `S008-run2.json`, `S008-run2-summary.json`, `S008-trace-review.json`,
 `S009-run2/postmortem.md`, `S010-run2-summary.json`, `S010b-run1-summary.json`, and
-`official/S007-check16-20261114/`. Candidate `decision.json` files are the local
+`official/S007-check16-20261114/`, and `official/S007-scored-20261114/`.
+Candidate `decision.json` files are the local
 promotion record; `../CAMPAIGN.md` is the campaign record.

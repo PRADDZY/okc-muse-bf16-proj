@@ -17,7 +17,14 @@ Ask Pratik before every official check and every scored submission.
 
 TIMING AUDIT RESOLVED: S001-run4, S003b-run2, S004-run3 and S007-run2 all pass
 the enforced 20 ms protocol in two fresh processes. The bounded revalidation round
-is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No official result yet.
+is complete. The approved 16-user S007 check `c8d9794b97264d9f` remains intact.
+After explicit approval to "submit for score", the unchanged S007 patch was accepted
+as scored job `dbdc45f15a7f4581` on November 14 at 17:15:33 UTC (22:45 IST).
+It is queued as of 17:18:50 UTC; no official result or serving score exists yet.
+The scored run covers concurrency 1/4/16/32. Today's quota is now scored 0 left,
+checks 2 left. Its receipt-bound observer polls every 60 seconds. The broader goal
+remains user-paused; no automatic further submissions or retries are authorized.
+Submission evidence: `results/official/S007-scored-20261114/`.
 
 | Candidate | Local evidence | Decision |
 |---|---|---|
@@ -51,7 +58,8 @@ multi-GPU validation are pending.
 - [ ] Complete two-H200 DFlash collective validation.
 - [x] Validate the combination under the fully enforced timing protocol (S007-run2).
 - [ ] Official candidate checks, each after individual user approval.
-- [ ] Scored candidate and protected official best.
+- [x] Submit unchanged S007 for scoring after explicit individual approval.
+- [ ] Obtain a scored result and establish the protected official best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
 
 ## Approved extension: 2026-11-14 resource audit
@@ -93,8 +101,9 @@ official check or scored run.
 - [x] S009 bounded correctness repair and fresh GPU evidence: reject unresolved exactness.
 - [x] S010 reviewed writer semantics and two-process evidence; broad and narrowed versions fail no-regression gate.
 - [x] Record final local decisions and update repository reports; Obsidian capture follows the saved evidence.
-- [ ] Observe S007 to its terminal result and extract official metrics/failure reason.
-- [ ] Any further official check or scored submission, only after separate approval.
+- [ ] Observe S007 check and scored jobs to terminal results and extract official metrics/failure reasons.
+- [x] Submit unchanged S007 for scoring after separate approval on November 14.
+- [ ] Any subsequent official check or scored submission, only after separate approval.
 
 Source implementation is not completion of the validation gates. An unresolved
 official queue has no score; a rejected local candidate can complete its bounded

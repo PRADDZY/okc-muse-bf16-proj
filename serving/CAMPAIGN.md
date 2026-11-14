@@ -50,7 +50,38 @@ multi-GPU validation are pending.
 - [ ] Scored candidate and protected official best.
 - [ ] Final-day freeze and queued submission with deadline buffer.
 
-## Measurement contract
+## Approved extension: 2026-11-14 resource audit
+
+Pratik approved implementation of the resource-audit plan while S007's existing
+official check waits. This supersedes the earlier pause on new local component
+experiments for these three new mechanisms only; it does not approve another
+official check or scored run.
+
+- S008-selector-output: write selector tokens, candidate IDs and probabilities
+  directly into persistent outputs, preserving RNG and mixed sampling behavior.
+- S009-fa3-kv-store: admit narrow FA3 decode/verify norm/RoPE-to-FP8 cache fusion,
+  retaining both BF16 rounding points, exact cast semantics, HiCache waits and
+  resolved full/SWA locations. Exhaust all 65536 BF16 input encodings for the cast.
+- S010-draft-kv-store: direct BF16 materialization into the plain draft MHA pool,
+  preserving physical addressing, per-request prefix commits and fallback paths.
+- Implementation is isolated in separate worktrees; GPU allocations are sequential
+  single-H200 runs. Two fresh processes and the existing 30-pair/20ms timing gate
+  remain mandatory. Permit one evidence-backed correctness repair per family;
+  reject unresolved arithmetic or valid nonpositive stage results without a sweep.
+- Keep S007 and historical candidates intact. Combine only measured survivors;
+  official validation remains separate and cannot be inferred from local gains.
+- `python -m serving.watch_official results-directory` observes an accepted request
+  every 60s without a total observation cutoff. It has an exclusive writer lock,
+  validates job identity, parses nonzero-exit JSON, backs off transport errors,
+  and preserves immutable terminal evidence. It cannot submit/cancel/withdraw.
+- `prepare_official --users 1|4|16|32 --attempt unique-id` now writes a distinct
+  preparation record and remote folder. It preserves previously submitted receipts
+  and includes the exact flags and required working directory.
+- Block verification is a no-op for greedy requests; suggested HiCache flags are
+  already defaults; flag-only TBO/EPLB are incompatible. KPERM3 is not a direct port.
+  No quota is budgeted to those suggestions in this round.
+
+## Measurement contract (all component rounds)
 
 Use the pinned stock implementations and the complete changed local stage. Mapping and
 Marlin tests use valid synthetic NVFP4 weights and one EP rank with 32 local experts;

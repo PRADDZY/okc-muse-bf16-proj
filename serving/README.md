@@ -35,6 +35,23 @@ on Instabox, and checks its remote hash, pinned clean base and patch application
 It then prints the exact check command for individual approval.
 It never invokes that command. See the campaign for load selection and deadline buffers.
 
+Observe an already accepted official request independently of GPU work:
+
+```powershell
+.venv-serving/Scripts/python.exe -m serving.watch_official serving/results/official/S007-check16-20261114
+```
+
+The observer polls every 60 seconds until a documented terminal response, waiting
+for the result payload if success is published first. It never submits or cancels.
+Transport failures retain the last valid response and back off to five minutes.
+Only one observer may write an evidence directory. After an interruption, restart
+this command for the same receipt; a completed terminal record is preserved.
+
+Future staging can select `--users 1|4|16|32` and `--attempt unique-id`.
+Preparations are separate files under the candidate's `preparations/` directory,
+and separate remote folders; the original submitted receipt is never overwritten.
+Each prepared command still requires its own user approval.
+
 ## Current state (2026-11-12)
 
 - The serving track is open, as verified at 18:07 UTC. The pinned contract is unchanged;

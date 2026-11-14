@@ -17,7 +17,7 @@ Ask Pratik before every official check and every scored submission.
 
 TIMING AUDIT RESOLVED: S001-run4, S003b-run2, S004-run3 and S007-run2 all pass
 the enforced 20 ms protocol in two fresh processes. The bounded revalidation round
-is complete. No official run has been authorized or started.
+is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No official result yet.
 
 | Candidate | Local evidence | Decision |
 |---|---|---|
@@ -221,6 +221,16 @@ arithmetic precision. Official token agreement remains pending after component s
   M1024 +0.46/+0.45%. Both traces prove one norm overlapping router kernels.
   Last retained isolated timing hold cleared. Cleanup remaining=0; OKC quota=0;
   leaderboard delta=unmeasured. Bounded revalidation round complete.
+
+- 2026-11-14 13:46 UTC: Pratik approved ONE 16-user S007 check. Source hash,
+  no-overrides flags, pinned base and current contract were revalidated. OKC accepted
+  job `c8d9794b97264d9f`; initial status queued, result null. Exactly one submission
+  attempt was made and one check consumed; 2 checks and 1 scored run remain today.
+  Local patch SHA256 remains 8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2;
+  record the separate server content hash from the API without treating it as the
+  local file digest. Evidence: `results/official/S007-check16-20261114/`.
+  Monitor this job; do not resubmit on a polling timeout. Further checks and any
+  scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
 

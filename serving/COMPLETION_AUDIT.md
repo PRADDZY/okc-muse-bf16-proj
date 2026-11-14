@@ -1,6 +1,6 @@
 # Serving plan completion audit
 
-Observed 2026-11-14 03:03 UTC (08:33 IST). The full plan is **not complete**.
+Observed 2026-11-14 13:46 UTC (19:16 IST). The full plan is **not complete**.
 This audit preserves the accepted scope; a component speedup does not establish a
 serving score, token agreement, memory compliance, TTFT compliance or leaderboard rank.
 
@@ -17,7 +17,7 @@ serving score, token agreement, memory compliance, TTFT compliance or leaderboar
 | Two fresh processes, 30 AB/BA pairs per shape, 20 ms minimum after input mutation | `results/retained-candidate-audit-20261114.json`, raw paired timings, duration audits, four timing regression tests | Passed for all three retained changes and S007: 5760 accepted blocks meet 20 ms. Earlier deficient runs remain preserved and superseded |
 | Combine only observed mechanisms; test all changes against stock | S007 `parents.json`, unchanged source hash, `bench_norm.py` toggling stock helper/model/expert methods | S007-run2 exact checks, both path traces and corrected-duration timing passed |
 | Report every run and compare with official score | `CAMPAIGN.md`, per-run JSON/logs, `report_experiment.py` | Local outcomes retained, including failures; official delta explicitly unmeasured |
-| Official full-model checks at primary and opposite loads | `results/closeout-20261114.json`, S007 `official-prepared.json`: no jobs; 3 checks/1 scored available | Not started. One 16-user S007 permission request remains pending; local prerequisites now pass |
+| Official full-model checks at primary and opposite loads | `results/official/S007-check16-20261114/`: accepted job `c8d9794b97264d9f`, queued, result null; 2 checks/1 scored available | One approved 16-user check started; its result and the opposite-load gate remain pending |
 | Scored submission and protected official best | Live jobs/account state | Not started; no serving score or protected official best |
 | Final-day freeze and buffered final submission | Campaign procedure; live deadline 2026-11-20 08:00 UTC | Future requirement, not completed or scheduled. Freeze target 02:00 UTC; submission needs individual permission |
 | Reports, milestones and cleanup | Git milestone commits, Obsidian session/project/daily/board, `results/closeout-20261114.json` | Reports saved; completed runs remaining=0 and live query finds zero experiment sandboxes |
@@ -29,7 +29,7 @@ authorize an official check or change the user-approved resource limits.
 
 The bounded local revalidation round is complete. S007 is independently validated
 as a combination, with all 1320 measured blocks meeting 20 ms and all 22 paired
-confidence intervals positive. Its next official check still requires the pending
-individual approval. DFlash needs a genuine two-GPU allocation, which the existing
+confidence intervals positive. Its approved 16-user official check is queued as `c8d9794b97264d9f`; monitor that
+job without submitting it again. Further official runs require separate approval. DFlash needs a genuine two-GPU allocation, which the existing
 tier rejected; the user declined a quota increase. Do not retry rejected experiments
 or claim full plan completion while these requirements remain unmet.

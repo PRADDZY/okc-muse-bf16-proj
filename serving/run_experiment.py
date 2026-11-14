@@ -15,6 +15,26 @@ from serving.storage_smoke import cleanup_run
 from serving.supervisor import read_report, supervise
 
 
+BENCHMARKS = {
+    "mapping": ("bench_moe.py", 1, False),
+    "alignment": ("bench_moe.py", 1, False),
+    "prefix": ("bench_moe.py", 1, False),
+    "norm": ("bench_norm.py", 1, True),
+    "combined": ("bench_norm.py", 1, True),
+    "dflash": ("bench_dflash.py", 2, True),
+    "selector": ("bench_selector.py", 1, True),
+    "fa3": ("bench_fa3.py", 1, True),
+    "draft_kv": ("bench_draft_kv.py", 1, True),
+}
+
+
+def benchmark_spec(family):
+    try:
+        return BENCHMARKS[family]
+    except KeyError as exc:
+        raise ValueError("Unregistered experiment family: " + family) from exc
+
+
 def worker(output, run_id):
     cfg = settings()
     result = read_report(output)
@@ -24,16 +44,17 @@ def worker(output, run_id):
     result["family"] = manifest["family"]
     result["image"] = cfg["image"]
     result["base_commit"] = cfg["base_commit"]
+    script, gpu_count, collect_trace = benchmark_spec(manifest["family"])
+    harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
+                            "bench_dflash.py", "paired_timing.py", script})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                                for name in ("run_experiment.py", "setup_experiment.py", "bench_moe.py",
-                                             "bench_norm.py", "bench_dflash.py", "paired_timing.py")}
+                                for name in ["run_experiment.py", *harness_files]}
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
     client = sandbox = None
     resources = dict(cfg["component_resources"])
-    if manifest["family"] == "dflash":
-        resources["gpu"] = 2
+    resources["gpu"] = gpu_count
     def phase(name):
         result["phase"] = name
         write_json(output, result)
@@ -65,8 +86,7 @@ def worker(output, run_id):
         phase("setup")
         sandbox.process.exec("mkdir -p /tmp/okc", timeout=30)
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
-                             *((ROOT / name, name) for name in
-                               ("setup_experiment.py", "bench_moe.py", "bench_norm.py", "bench_dflash.py", "paired_timing.py"))):
+                             *((ROOT / name, name) for name in harness_files)):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
         setup = sandbox.process.exec("python /tmp/okc/setup_experiment.py", timeout=120)
         (artifacts / "setup.log").write_text(setup.result, encoding="utf-8")
@@ -78,7 +98,6 @@ def worker(output, run_id):
         sandbox.process.create_session(session)
         for index in range(2):
             prefix = "/tmp/okc/session-" + str(index + 1)
-            script = {"norm": "bench_norm.py", "combined": "bench_norm.py", "dflash": "bench_dflash.py"}.get(manifest["family"], "bench_moe.py")
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
                                   "--stock-root", "/tmp/okc/stock", "--family", manifest["family"],
@@ -106,9 +125,11 @@ def worker(output, run_id):
                 data = {"status": "FAIL", "error": safe_error(exc)}
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
-            if manifest["family"] in ("norm", "combined", "dflash") and data["status"] == "PASS":
-                (artifacts / ("session-" + str(index + 1) + ".trace.json")).write_bytes(
-                    sandbox.fs.download_file(prefix + ".trace.json", 30))
+            if collect_trace and data["status"] == "PASS":
+                suffixes = (".stock.trace.json", ".candidate.trace.json") if manifest["family"] == "fa3" else (".trace.json",)
+                for suffix in suffixes:
+                    (artifacts / ("session-" + str(index + 1) + suffix)).write_bytes(
+                        sandbox.fs.download_file(prefix + suffix, 30))
             write_json(output, result)
             if code or data["status"] != "PASS":
                 raise RuntimeError("Benchmark failed; see saved session log")

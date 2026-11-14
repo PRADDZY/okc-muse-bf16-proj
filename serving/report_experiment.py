@@ -38,6 +38,7 @@ def summarize(path):
         for case in data.get("cases", []):
             timing_valid, minimum_ms = timing_protocol(case)
             rows.append({"session": session.stem, "tokens": case["tokens"],
+                         "case": str(case.get("name", case.get("case", case["tokens"]))),
                          "stock_us": case["stock_us"], "candidate_us": case["candidate_us"],
                          "speedup_percent": case["speedup_percent"],
                          "ci95": case["paired_bootstrap_95_percent"],
@@ -46,7 +47,15 @@ def summarize(path):
     sessions = run.get("sessions", [])
     reproducible = (run["status"] == "PASS" and run.get("remaining_sandboxes") == 0
                     and len(sessions) == 2 and all(s["status"] == "PASS" for s in sessions))
-    gain = any(row["ci95"][0] > 0 for row in rows)
+    by_session = {}
+    for row in rows:
+        by_session.setdefault(row["session"], []).append(row)
+    coverage = [{(row["case"], row["tokens"]) for row in cells}
+                for cells in by_session.values()]
+    reproducible = (reproducible and len(coverage) == 2 and coverage[0] == coverage[1])
+    positive = [{(row["case"], row["tokens"]) for row in cells if row["ci95"][0] > 0}
+                for cells in by_session.values()]
+    gain = len(positive) == 2 and bool(positive[0] & positive[1])
     regression = any(row["ci95"][1] < 0 for row in rows)
     timing_valid = bool(rows) and all(row["timing_protocol_pass"] for row in rows)
     decision = ("REVIEW_TIMING_PROTOCOL" if reproducible and not timing_valid
@@ -70,9 +79,9 @@ def main():
         print(json.dumps(summary, indent=2))
         return
     print(summary["candidate"] + ": " + summary["run_status"] + " / " + summary["decision"])
-    print("session | tokens | stock us | candidate us | speedup % | paired 95% interval")
+    print("session | case | tokens | stock us | candidate us | speedup % | paired 95% interval")
     for row in summary["rows"]:
-        print(f'{row["session"]} | {row["tokens"]} | {row["stock_us"]:.3f} | '
+        print(f'{row["session"]} | {row["case"]} | {row["tokens"]} | {row["stock_us"]:.3f} | '
               f'{row["candidate_us"]:.3f} | {row["speedup_percent"]:+.3f} | '
               f'[{row["ci95"][0]:+.3f}, {row["ci95"][1]:+.3f}]')
     print("Official score / leaderboard delta: unmeasured. OKC quota consumed: "

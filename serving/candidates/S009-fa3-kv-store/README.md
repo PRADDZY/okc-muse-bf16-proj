@@ -1,6 +1,14 @@
 # S009: FA3 FP8 cache-store fusion
 
-Status: **Revised source awaits GPU validation. No serving score or performance claim.**
+Status: **REJECTED for this round: unresolved exact pre-attention mismatch.**
+S009-run2 on 2026-11-14 passed all 65,536 conversion encodings and eight unchanged
+default-policy cases, then failed exact Q/K/cache-stage comparison with FA3
+attention disabled. No timing was reached. The failing geometry and tensor were
+not recorded, so the cause remains unresolved. Source inspection rules out a
+missing BF16 rounding step; changed row grouping/compiler behavior is only a
+hypothesis. See `results/S009-run2/postmortem.md`. Both allocations were deleted.
+No further repair this round, no OKC quota used, and no measured performance gain.
+
 Run S009-run1 stopped at the exhaustive cast gate before any timing: its
 first recorded mismatches were negative BF16 NaNs `0xff81` through `0xff90`.
 The failed source and manifest are preserved under `results/S009-run1`.

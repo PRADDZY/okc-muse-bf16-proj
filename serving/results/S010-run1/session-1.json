@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "family": "draft_kv",
+  "seed": 1301,
+  "cases": [],
+  "official_score": null,
+  "device": "NVIDIA H200",
+  "scope": "single-rank DFlash materialize and FC/norm plus materialize; no attention or collectives",
+  "dimensions": {
+    "layers": 5,
+    "local_kv_heads": 1,
+    "head_dim": 128,
+    "hidden": 8192,
+    "target_features": 5,
+    "rms_norm_eps": 1e-05,
+    "rope_theta": 500000
+  },
+  "error": "ImportError: cannot import name 'maybe_detect_oob' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)"
+}

@@ -124,18 +124,15 @@ diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/s
  from sglang.srt.model_executor.cuda_graph_config import Backend
  from sglang.srt.model_executor.forward_batch_info import (
      CaptureHiddenMode,
-@@ -108,7 +109,9 @@
-     draft_pp_context,
+@@ -109,6 +110,7 @@
      draft_tp_context,
  )
--from sglang.srt.utils import async_h2d, is_cuda, is_hip, is_npu, is_xpu
-+from sglang.srt.utils import (
-+    async_h2d, is_cuda, is_hip, is_npu, is_xpu, maybe_detect_oob,
-+)
+ from sglang.srt.utils import async_h2d, is_cuda, is_hip, is_npu, is_xpu
++from sglang.srt.utils.async_probe import maybe_detect_oob
  
  _is_npu = is_npu()
  
-@@ -2037,6 +2040,75 @@
+@@ -2037,6 +2039,75 @@
                  attn.attn.v_scale,
              )
  
@@ -211,7 +208,7 @@ diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/s
      def _append_target_hidden_fused(
          self,
          ctx_hidden: torch.Tensor,
-@@ -2076,10 +2148,20 @@
+@@ -2076,10 +2147,20 @@
                      attn.v_scale,
                  )
  

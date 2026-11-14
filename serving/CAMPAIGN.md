@@ -31,7 +31,7 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
 | S009 target FA3 cache-store fusion | Repaired cast passes all65536 encodings, but S009-run2 still fails exact attention-stage comparison before timing | Reject this round; one repair exhausted |
-| S010 draft cache-store fusion | Source and independent review; ordinary/prefix slot-zero and bounds corrections pending before GPU | GPU unvalidated |
+| S010 draft cache-store fusion | Writer semantics reviewed; S010-run1 stopped on an incorrect import before numerical checks | Correct import and repeat unchanged arithmetic |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -282,6 +282,13 @@ arithmetic precision. Official token agreement remains pending after component s
   scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
+
+- S010-run1 (2026-11-14 15:07 UTC): import failure before numerical checks or
+  timings. `maybe_detect_oob` is exported by `sglang.srt.utils.async_probe`, not
+  the `sglang.srt.utils` package. The pinned memory-pool source verifies the proper
+  import path. Correct only that import; kernel arithmetic/writer policy unchanged.
+  Failed patch and manifest retained with run evidence. Cleanup remaining=0;
+  OKC quota=0; performance/leaderboard delta unmeasured.
 
 - S009-run2 (2026-11-14 15:04 UTC): repaired conversion passes all65536 BF16
   encodings, including both NaN signs mapping to0x7f; eight unchanged default

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_draft_kv.py", line 391, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_draft_kv.py", line 177, in main
+    from sglang.srt.speculative import dflash_worker_v2 as worker_module
+  File "/sgl-workspace/sglang/python/sglang/srt/speculative/dflash_worker_v2.py", line 112, in <module>
+    from sglang.srt.utils import (
+ImportError: cannot import name 'maybe_detect_oob' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)

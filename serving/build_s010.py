@@ -89,9 +89,8 @@ def updates():
         "from sglang.srt.mem_cache.memory_pool import KVWriteLoc, MHATokenToKVPool")
     worker = build.replace_once(worker,
         "from sglang.srt.utils import async_h2d, is_cuda, is_hip, is_npu, is_xpu",
-        "from sglang.srt.utils import (\n"
-        "    async_h2d, is_cuda, is_hip, is_npu, is_xpu, maybe_detect_oob,\n"
-        ")")
+        "from sglang.srt.utils import async_h2d, is_cuda, is_hip, is_npu, is_xpu\n"
+        "from sglang.srt.utils.async_probe import maybe_detect_oob")
     before = "    def _append_target_hidden_fused(\n"
     guard = '''    def _direct_draft_kv_store(self, ctx_hidden, cache_loc, cache_loc_2d, commit_lens):
         """Admit only the plain BF16 physical NHD write contract."""

@@ -15,6 +15,16 @@ CP, DCP masks, skipped caches, and unequal head geometry. The new opt-in
 additionally rejects explicit K/V scales and noncontiguous cache buffers.
 Other paths retain stock behavior, including the default TRT conversion.
 
+Static review tightened admission to the exact plain `MHATokenToKVPool`
+type, directly or inside an exact `SWAKVPool`, with unquantized NHD storage.
+Special subclasses or quantized getters can expose a view that differs from
+the storage updated by their setter, so those paths remain stock. Fusion
+also requires successful `can_use_store_cache` for the actual FP8 row-byte
+widths. The stock naive fallback writes slot zero; its JIT writer skips zero
+and asserts bounds. A failed JIT capability check therefore declines fusion.
+The benchmark forces this failure for full and SWA pools and checks the
+original padding behavior, as well as model/helper rejection.
+
 For eligible calls, the existing QK normalization kernel also converts Q/K/V
 and writes K/V to the actual physical full or SWA cache slots. It preserves
 the BF16 rounding before and after RoPE and leaves the returned BF16 K

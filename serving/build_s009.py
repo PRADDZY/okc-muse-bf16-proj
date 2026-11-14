@@ -87,6 +87,11 @@ def _torch_fp8_e4m3fn(x):
     qk = replace(qk, "            helion_supported(qkv)\n", "            not torch_fp8_cast\n            and helion_supported(qkv)\n")
 
     fa = base.stock(FA)
+    fa = replace(fa, "from sglang.kernels.ops.attention.utils import assert_buffer_fits",
+                 "from sglang.kernels.ops.attention.utils import assert_buffer_fits\n"
+                 "from sglang.kernels.ops.kvcache.kvcache import can_use_store_cache")
+    fa = replace(fa, "from sglang.srt.mem_cache.memory_pool import KVWriteLoc",
+                 "from sglang.srt.mem_cache.memory_pool import KVWriteLoc, MHATokenToKVPool")
     fa = replace(fa, "    def get_fused_kv_write_buffers(self, layer, forward_batch):\n        if (\n            self.kv_cache_dtype != torch.bfloat16",
                  """    def get_fused_kv_write_buffers(self, layer, forward_batch, *, allow_fp8=False):
         fp8 = allow_fp8 and self.kv_cache_dtype == torch.float8_e4m3fn
@@ -100,6 +105,26 @@ def _torch_fp8_e4m3fn(x):
             or layer.v_head_dim != layer.head_dim
         ):
             return None
+        if fp8:
+            # Special pool subclasses can expose dequantized views while their
+            # setters update different storage. Admit only the plain NHD writer.
+            pool = self.token_to_kv_pool
+            if type(pool) is SWAKVPool:
+                mapping = pool.layers_mapping.get(layer.layer_id)
+                if mapping is None:
+                    return None
+                is_swa = mapping[1]
+                if is_swa != (self.use_sliding_window_kv_pool and layer.sliding_window_size >= 0):
+                    return None
+                pool = pool.swa_kv_pool if is_swa else pool.full_kv_pool
+            elif self.use_sliding_window_kv_pool:
+                return None
+            if (
+                type(pool) is not MHATokenToKVPool
+                or pool.is_quantized_kv_cache
+                or pool.kv_cache_layout != "nhd"
+            ):
+                return None
         if (
             (self.kv_cache_dtype != torch.bfloat16 and not fp8)""")
     fa = replace(fa, "            if buffer.shape[1:] != shape or buffer.stride()[-2:] != (shape[-1], 1):\n                return None\n        return (*buffers, locations)",
@@ -115,6 +140,13 @@ def _torch_fp8_e4m3fn(x):
             or buffers[0].shape[0] != buffers[1].shape[0]
         ):
             return None
+        if fp8:
+            # The stock naive-indexing fallback writes padding slot zero.
+            # Only replace its JIT writer, which skips zero and asserts bounds.
+            k_bytes = layer.tp_k_head_num * layer.head_dim * buffers[0].element_size()
+            v_bytes = layer.tp_v_head_num * layer.v_head_dim * buffers[1].element_size()
+            if not buffers[0].is_cuda or not can_use_store_cache(k_bytes, v_bytes):
+                return None
         return (*buffers, locations)""")
 
     model = base.stock(base.MODEL)
@@ -132,6 +164,7 @@ def _torch_fp8_e4m3fn(x):
                 and torch.__version__.split("+")[0] == "2.14.1"
                 and qkv is not None
                 and qkv.dtype == torch.bfloat16
+                and qkv.is_cuda
                 and qkv.dim() == 2
                 and qkv.stride(-1) == 1
                 and self.head_dim == 64
@@ -146,7 +179,11 @@ def _torch_fp8_e4m3fn(x):
             buffers = backend.get_fused_kv_write_buffers(
                 self.attn, forward_batch, allow_fp8=True
             )
-            if buffers is None or buffers[2].numel() < qkv.shape[0]:
+            if (
+                buffers is None
+                or buffers[2].numel() < qkv.shape[0]
+                or buffers[0].device != qkv.device
+            ):
                 return None
             k_cache, v_cache, cache_loc = buffers
             return k_cache.view(k_cache.shape[0], -1), v_cache.view(v_cache.shape[0], -1), cache_loc

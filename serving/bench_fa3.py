@@ -224,6 +224,17 @@ def guard_gate(case, stock_root):
         finally:
             setattr(obj, key, previous)
     from sglang.srt.layers.attention import flashattention_backend as fa_module
+    with patch.object(fa_module, "can_use_store_cache", return_value=False):
+        assert method(layer, batch, allow_fp8=True) is None
+        count += 1
+    selected_pool = case.pools[1].swa_kv_pool if case.swa else case.pools[1].full_kv_pool
+    for key, value in (("quant_method", object()), ("kv_cache_layout", "hnd")):
+        with patch.object(selected_pool, key, value):
+            assert method(layer, batch, allow_fp8=True) is None
+            count += 1
+    with patch.object(backend, "token_to_kv_pool", SimpleNamespace()):
+        assert method(layer, batch, allow_fp8=True) is None
+        count += 1
     with patch.object(fa_module, "is_cp_active", return_value=True):
         assert method(layer, batch, allow_fp8=True) is None
         count += 1
@@ -269,6 +280,9 @@ def guard_gate(case, stock_root):
         assert attention._fused_kv_store(batch, case.qkv.flatten()) is None
         assert attention._fused_kv_store(batch) is None
         count += 3
+        with patch.object(fa_module, "can_use_store_cache", return_value=False):
+            assert attention._fused_kv_store(batch, case.qkv) is None
+            count += 1
     # Invoke the original and patched model methods on the same TRT backend.
     trt = model.TRTLLMHAAttnBackend.__new__(model.TRTLLMHAAttnBackend)
     trt.data_type, trt.is_xqa_impl = FP8, False
@@ -282,6 +296,25 @@ def guard_gate(case, stock_root):
         assert all(a.data_ptr() == b.data_ptr() and a.shape == b.shape for a, b in zip(old, new))
         count += 1
     return count
+
+
+def fallback_writer_gate(stock):
+    """Force stock JIT unavailability: fusion must decline its different padding policy."""
+    from sglang.srt.layers.attention import flashattention_backend as fa_module
+    from sglang.srt.mem_cache import memory_pool
+    for swa in (False, True):
+        case = AttentionCase(stock, query=8, swa=swa, padding=True)
+        case.qkv[-1, (QH + KH) * D:(QH + 2 * KH) * D].fill_(7.0)
+        case.buffers(0)[1].view(torch.uint8)[0].zero_()
+        with patch.object(fa_module, "can_use_store_cache", return_value=False), \
+             patch.object(memory_pool, "can_use_store_cache", return_value=False):
+            assert case.backends[1].get_fused_kv_write_buffers(
+                case.layer, case.forward, allow_fp8=True) is None
+            case.stage(False, attention=False)
+        expected = case.qkv[-1, (QH + KH) * D:(QH + 2 * KH) * D].to(FP8).view(KH, D)
+        assert raw_equal(case.buffers(0)[1][0], expected), "Stock fallback no longer writes slot zero"
+    return {"full": True, "swa": True, "fusion_declines": True,
+            "stock_naive_writer": "writes padding slot zero"}
 
 
 def restore_gate(case):
@@ -423,6 +456,7 @@ def main():
         report["correctness"]["raw_v_all_bf16_patterns"] = True
         case = AttentionCase(stock, batch=2, query=8, context=2048, swa=True)
         report["correctness"]["guard_cases"] = guard_gate(case, args.stock_root)
+        report["correctness"]["jit_unavailable_fallback"] = fallback_writer_gate(stock)
         report["correctness"]["restore_swa"] = restore_gate(case)
         full = AttentionCase(stock, batch=2, query=8, context=2048)
         report["correctness"]["restore_full"] = restore_gate(full)

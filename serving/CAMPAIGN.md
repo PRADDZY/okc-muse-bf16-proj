@@ -284,6 +284,14 @@ arithmetic precision. Official token agreement remains pending after component s
 
 ## Official gates and deadline procedure
 
+- 2026-11-14 15:33 UTC: prepared a separate users1 S007 record at
+  `candidates/S007-map-norm-prefix/preparations/pending-opposite-load-20261114.json`.
+  Exact patch/flags hashes and clean-base application verified on Instabox; live
+  contract unchanged, account still2 checks/1 scored left. This is conditional
+  preparation for the opposite-load gate, not a new official request. First await
+  the already queued users16 result; then decide whether to request individual
+  permission. Original users16 request/source and receipt remain unchanged.
+
 - S010b-run1 (2026-11-14 15:17 UTC GPU completion; cleanup recovered later): both
   processes pass exactness and all1680 timing blocks reach20ms. Prefix enclosing
   append gains +3.348/+3.317% at8 tokens, +3.631/+3.637% at32, +3.461/+3.616% at128,

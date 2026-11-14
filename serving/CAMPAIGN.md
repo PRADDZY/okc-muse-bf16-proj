@@ -268,6 +268,14 @@ arithmetic precision. Official token agreement remains pending after component s
 
 ## Official gates and deadline procedure
 
+- S009-run1 (2026-11-14 14:57 UTC): exact CUDA BF16-to-FP8 encoding gate FAIL
+  before timing. Mismatches start at input indices65409..65424 (negative BF16 NaNs,
+  0xff81 onward). The implementation preserved NaN sign based on the Torch header;
+  the actual Torch2.14.1+cu130 conversion differs. Use the one allowed correctness
+  repair to match the measured device policy and rerun all65536 encodings. Keep
+  this failed artifact's hash in the immutable run record. No performance or
+  leaderboard result; cleanup remaining=0, OKC quota=0.
+
 - 2026-11-14 14:55 UTC: S008's exact local-survivor artifact was staged and its
   patch/flags hashes and clean-base application verified on Instabox. Preparation
   `candidates/S008-selector-output/preparations/local-survivor-20261114.json`

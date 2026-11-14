@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "family": "fa3",
+  "seed": 1301,
+  "cases": [],
+  "official_score": null,
+  "device": "NVIDIA H200",
+  "torch": "2.14.1+cu130",
+  "triton": "3.8.0",
+  "scope": "one-rank QK norm/RoPE, FP8 casts, real full/SWA pool writes and real FA3; no full server proof",
+  "correctness": {},
+  "error": "AssertionError: BF16-to-FP8 bit mismatches: [65409, 65410, 65411, 65412, 65413, 65414, 65415, 65416, 65417, 65418, 65419, 65420, 65421, 65422, 65423, 65424]"
+}

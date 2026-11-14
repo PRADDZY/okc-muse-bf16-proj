@@ -1,0 +1,102 @@
+{
+  "observed_at": "2026-11-14T15:09:35.286648+00:00",
+  "status": "PASS",
+  "run_id": "8db74e5f4e61",
+  "candidate": "S010-draft-kv-store",
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "1e5d2d992206cfee47623262e855d432bb0ab51bd6a590a15f98bc80cf3b750e",
+  "family": "draft_kv",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "harness_sha256": {
+    "run_experiment.py": "b81b5f941e3ff551bb4849dd2533cd5ac42ced64581e1d1efd855b0c317cf4e9",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_draft_kv.py": "5a3d9a37d36d5382a8ce93fbe4ccc8207cb8e421074ea98668db013f345f8c89",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "9d2e9ace17d562a15e3198cde589bb663d4da9cdc843b995590c7bab58e527e8"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 14
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 14
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-14T15:09:36.904Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 162,
+        "total_h200_units": 162
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "b1ca377a-c4b3-46ad-9ce7-61e514601909",
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-14T15:12:03.713561+00:00",
+  "supervised_elapsed_seconds": 148.4053631001152
+}

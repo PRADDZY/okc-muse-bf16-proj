@@ -31,7 +31,7 @@ is complete. One approved 16-user S007 check is queued: `c8d9794b97264d9f`. No o
 | S007 mapping + norm + repaired prefix | Two processes; all 22 timing intervals positive; exact checks and all three paths verified | Strongest combined local candidate; official gate pending |
 | S008 selector direct outputs | S008-run2: two-process exact/RNG pass; complete TP1 sampler +0.20–0.22% at batch1 and +0.61–0.62% at batch16; three copy launches removed | Local survivor; official gate pending |
 | S009 target FA3 cache-store fusion | Repaired cast passes all65536 encodings, but S009-run2 still fails exact attention-stage comparison before timing | Reject this round; one repair exhausted |
-| S010 draft cache-store fusion | Writer semantics reviewed; S010-run1 stopped on an incorrect import before numerical checks | Correct import and repeat unchanged arithmetic |
+| S010 draft cache-store fusion | S010-run2 passes exactness, but large ordinary prefill regresses; prefix append gains +3.05–3.64% | Reject broad admission; one prefix-only variant justified by measured mode split |
 
 All gains are local component measurements. There is no official serving score or
 known leaderboard position. The plan remains incomplete while official gates and
@@ -282,6 +282,19 @@ arithmetic precision. Official token agreement remains pending after component s
   scored submission require separate approval. Leaderboard delta remains unmeasured.
 
 ## Official gates and deadline procedure
+
+- S010-run2 (2026-11-14 15:12 UTC): both processes PASS exactness:26 ordinary/prefix
+  cache cases,4 fragmented high-address cases, forced-JIT and scale fallbacks,
+  invalid masked suffixes and9 graph mutations each. All1680 timing blocks meet
+  20ms. Prefix materialize +33–60%; enclosing append +3.050/+3.057% at8 tokens,
+  +3.512/+3.487% at32, +3.306/+3.643% at128, +1.723/+1.739% at512.
+  Both traces show five prefix-cache kernels removed (materialize8->3, append11->6).
+  Ordinary4096 materialize regresses -0.315/-0.286%; enclosing append also has a
+  tiny negative interval in process2. Broad S010 fails promotion. Narrow one variant
+  to the measured prefix-commit mode; ordinary prefill keeps stock. This adjusts
+  eligibility by runtime semantics, not a shape cutoff or parameter sweep. Require
+  a fresh two-process validation of the narrowed artifact before promoting it.
+  Cleanup remaining=0; OKC quota=0; leaderboard delta=unmeasured.
 
 - S010-run1 (2026-11-14 15:07 UTC): import failure before numerical checks or
   timings. `maybe_detect_oob` is exported by `sglang.srt.utils.async_probe`, not

@@ -1,0 +1,451 @@
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+@@ -408,7 +408,7 @@
+       is_zp_float ? prob_n * prob_k / group_size / 8 : prob_n * prob_k / group_size / (pack_factor * 4);
+   const int b_bias_expert_stride = prob_n / 8;
+ 
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   int num_tokens_past_padded;
+   int inactive_prefix_blocks = 0;
+   if constexpr (kHasInactivePrefixCount) {
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+@@ -564,8 +564,11 @@
+       group_blocks = group_size == -1 ? -1 : (group_size / 16);
+     }
+ 
++    // Keep EP reduction partitioning stable when adding sorted metadata.
++    // Kernel register counts otherwise change the persistent grid and FP32 sums.
+     auto kernel =
+-        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted, kZeroInactiveOutput, kHasInactivePrefixCount>(
++        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted && !kIsEP,
++                          kZeroInactiveOutput, kHasInactivePrefixCount && !kIsEP>(
+             q_type,
+             thread_m_blocks,
+             th_config.thread_n / 16,
+@@ -922,8 +925,9 @@
+     bool is_zp_float) {
+   using namespace host;
+ 
+-  static_assert(!kIsEP || !kExpertIdsAreSorted, "Sorted block IDs are specialized only without EP");
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kIsEP || !kExpertIdsAreSorted || kHasInactivePrefixCount,
++                "Sorted EP requires certified inactive-prefix metadata");
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   RuntimeCheck(is_ep == kIsEP, "is_ep does not match the compiled Marlin MoE specialization");
+   RuntimeCheck(has_bias == kHasBias, "has_bias does not match the compiled Marlin MoE specialization");
+ 
+diff --git a/python/sglang/kernels/ops/moe/map_local_experts.py b/python/sglang/kernels/ops/moe/map_local_experts.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/map_local_experts.py
+@@ -0,0 +1,54 @@
++"""Fuse global-to-local expert mapping while preserving dropped routes."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _map_local_experts_kernel(
++    ids,
++    mapping,
++    output,
++    count,
++    width: tl.constexpr,
++    row_stride: tl.constexpr,
++    col_stride: tl.constexpr,
++    map_stride: tl.constexpr,
++    map_size: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    present = offset < count
++    expert = tl.load(
++        ids + (offset // width) * row_stride + (offset % width) * col_stride,
++        mask=present,
++        other=-1,
++    )
++    valid = present & (expert >= 0)
++    in_range = expert < map_size
++    tl.device_assert(~valid | in_range, "global expert ID exceeds mapping size")
++    local = tl.load(mapping + expert * map_stride, mask=valid & in_range, other=-1)
++    tl.store(output + offset, local, mask=present)
++
++
++def map_local_experts(ids: torch.Tensor, mapping: torch.Tensor) -> torch.Tensor:
++    output = torch.empty(ids.shape, dtype=mapping.dtype, device=ids.device)
++    count = ids.numel()
++    if count:
++        with torch.cuda.device(ids.device):
++            _map_local_experts_kernel[(triton.cdiv(count, 256),)](
++                ids,
++                mapping,
++                output,
++                count,
++                ids.shape[1],
++                ids.stride(0),
++                ids.stride(1),
++                mapping.stride(0),
++                mapping.numel(),
++                BLOCK=256,
++                num_warps=4,
++                debug=True,
++            )
++    return output
+diff --git a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+--- a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
++++ b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+@@ -91,10 +91,10 @@
+     ``expert_ids_are_sorted`` certifies ascending block expert IDs within the
+     padded token count, with any -1 blocks first. Unused tail entries are ignored.
+     Leave it false after remapping that can produce scattered inactive blocks.
+-    The sorted specialization is only used without expert parallelism.
++    EP uses sorted specialization only with certified prefix metadata.
+     ``has_inactive_prefix_count`` additionally certifies that a supporting
+     producer wrote an aligned int32 pair ``[padded_tokens, inactive_blocks]``
+-    for these tables and this block size. It is ignored outside sorted non-EP.
++    for these tables and this block size. Uncertified EP stays generic.
+     """
+     device = a.device
+ 
+@@ -164,13 +164,14 @@
+     b_bias_t = _or_empty(b_bias_or_none, device, a.dtype)
+     global_scale_t = _or_empty(global_scale_or_none, device, a.dtype)
+ 
++    sorted_path = expert_ids_are_sorted and (not is_ep or has_inactive_prefix_count)
+     module = _jit_moe_wna16_marlin_module(
+         a.dtype,
+         is_ep,
+         has_bias,
+-        expert_ids_are_sorted and not is_ep,
++        sorted_path,
+         zero_inactive_output,
+-        has_inactive_prefix_count and expert_ids_are_sorted and not is_ep,
++        has_inactive_prefix_count and sorted_path,
+     )
+     module.moe_wna16_marlin_gemm(
+         a,
+diff --git a/python/sglang/srt/layers/moe/token_dispatcher/standard.py b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+--- a/python/sglang/srt/layers/moe/token_dispatcher/standard.py
++++ b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+@@ -95,6 +95,18 @@
+     topk_ids: torch.Tensor, local_expert_mapping: torch.Tensor
+ ) -> torch.Tensor:
+     """Map global expert ids while preserving the ``-1`` drop sentinel."""
++    if (
++        topk_ids.is_cuda
++        and topk_ids.ndim == 2
++        and local_expert_mapping.ndim == 1
++        and local_expert_mapping.numel() > 0
++        and local_expert_mapping.device == topk_ids.device
++        and topk_ids.dtype in (torch.int32, torch.int64)
++        and local_expert_mapping.dtype in (torch.int32, torch.int64)
++    ):
++        from sglang.kernels.ops.moe.map_local_experts import map_local_experts
++
++        return map_local_experts(topk_ids, local_expert_mapping)
+     return torch.where(
+         topk_ids < 0,
+         -1,
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -431,7 +431,7 @@
+                 local_topk_ids,
+                 block_size_m,
+                 align_num_experts,
+-                return_inactive_prefix_count=expert_map is None,
++                return_inactive_prefix_count=True,
+             )
+ 
+         # Both aligners emit ascending block IDs with inactive blocks first;
+@@ -478,7 +478,7 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
++            has_inactive_prefix_count=True,
+         )
+         silu_and_mul(
+             cache1.view(-1, gemm1_n),
+@@ -514,7 +514,7 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
++            has_inactive_prefix_count=True,
+         ).view(num_tokens, topk, size_k), local_topk_ids
+ 
+     def _forward_marlin(
+diff --git a/python/sglang/srt/model_executor/cuda_graph_buffer_registry.py b/python/sglang/srt/model_executor/cuda_graph_buffer_registry.py
+--- a/python/sglang/srt/model_executor/cuda_graph_buffer_registry.py
++++ b/python/sglang/srt/model_executor/cuda_graph_buffer_registry.py
+@@ -32,6 +32,7 @@
+ import torch
+ 
+ from sglang.srt.environ import envs
++from sglang.srt.model_executor.runner.dflash_preload import invalidate_shared_inputs
+ from sglang.srt.model_executor.input_buffers import (
+     INDEX_SEMANTIC_BUFFERS,
+     share_input_buffer,
+@@ -442,6 +443,7 @@
+         silently skipped (the FB doesn't carry that field for the current
+         request).
+         """
++        invalidate_shared_inputs()
+         ctx = FillContext(
+             raw_bs=raw_bs,
+             padded_bs=padded_bs,
+@@ -527,6 +529,7 @@
+     def copy_slots(self, sources: Dict[str, torch.Tensor]) -> None:
+         """``fill_from`` for an unpadded batch, by slot name: no padding reset or hooks,
+         and no copy for a source that already is the slot's view."""
++        invalidate_shared_inputs()
+         dsts: List[torch.Tensor] = []
+         srcs: List[torch.Tensor] = []
+         for name, src in sources.items():
+diff --git a/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py b/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+--- a/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
++++ b/python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py
+@@ -37,6 +37,9 @@
+ import tqdm
+ from torch.profiler import ProfilerActivity, profile
+ 
++from sglang.srt.model_executor.runner.dflash_preload import (
++    DFlashPreload, consume_preload, invalidate_shared_inputs,
++)
+ from sglang.srt.compilation import torch_compile_decoration
+ from sglang.srt.compilation.torch_compile_decoration import set_torch_compile_config
+ from sglang.srt.distributed.parallel_state import graph_capture
+@@ -293,6 +296,7 @@
+         # tensors the plan-time load already copied into this runner's buffers.
+         self._prefilled_inputs: Optional[tuple] = None
+         self.num_prefilled_input_skips = 0
++        self._dflash_preloaded_inputs = None
+         # SGLANG_OPT_DSV41_DSPARK_DRAFT_PREP_FORK: (stream, event) the draft graph's
+         # in-graph metadata prep is forked onto; resolved at the first capture.
+         self._metadata_prep_fork: Optional[tuple] = None
+@@ -1600,6 +1604,7 @@
+             )
+             return
+ 
++        self._dflash_preloaded_inputs = None
+         buffers = self.buffers
+         self._validate_capture_hidden_mode(forward_batch)
+ 
+@@ -1905,7 +1910,35 @@
+             return False
+         return early.take(key=key, forward_batch=forward_batch)
+ 
++    def mark_dflash_preloaded_inputs(self, forward_batch: ForwardBatch) -> None:
++        self._dflash_preloaded_inputs = None
++        # Only DFlashWorkerV2's immediate, serialized target pair is admitted.
++        # DP, multiplexing, other workers and callers retain their original copies.
++        if (
++            self.model_runner.is_draft_worker
++            or not self.model_runner.spec_algorithm.is_dflash()
++            or get_parallel().attn_dp_enabled
++            or self.enable_pdmux
++            or self.enable_two_batch_overlap
++            or self.pp_size != 1
++            or self.ragged_verify_mode
++            or self.model_runner.lora_manager is not None
++            or not forward_batch.forward_mode.is_target_verify()
++            or forward_batch.input_embeds is not None
++            or forward_batch.input_ids.device.type != "cuda"
++        ):
++            return
++        self._dflash_preloaded_inputs = DFlashPreload(
++            self, forward_batch, torch.cuda.current_stream().cuda_stream
++        )
++
+     def _copy_replay_inputs(self, forward_batch: ForwardBatch) -> None:
++        if self._dflash_preloaded_inputs is not None and consume_preload(
++            self, forward_batch, torch.cuda.current_stream().cuda_stream
++        ):
++            self._prefilled_inputs = None
++            return
++        invalidate_shared_inputs()
+         prefilled = self._prefilled_inputs
+         self._prefilled_inputs = None
+         # The plan-time load (or the early stage it took) filled these from the very
+diff --git a/python/sglang/srt/model_executor/runner/dflash_preload.py b/python/sglang/srt/model_executor/runner/dflash_preload.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/srt/model_executor/runner/dflash_preload.py
+@@ -0,0 +1,69 @@
++"""One-use lease for DFlash's immediate preload -> target forward pair.
++
++This is not a general tensor-cache or identity-based copy elision. The caller
++owns a serialized interval with no source/kernel writers between preload and
++forward. Inference tensors have no version counter; the caller contract is
++essential. Registry writers invalidate every lease, including shared buffers
++written by another runner. Normal tensor versions add a defensive check.
++"""
++from contextlib import contextmanager
++
++_write_generation = 0
++
++
++def invalidate_shared_inputs():
++    global _write_generation
++    _write_generation += 1
++
++
++def tensor_stamp(tensor):
++    try:
++        version = tensor._version
++    except RuntimeError:
++        version = None  # Inference tensors: only the audited caller may lease.
++    return (id(tensor), tensor.data_ptr(), tuple(tensor.shape), tuple(tensor.stride()),
++            tensor.dtype, tensor.device, version)
++
++
++def planned_stamp(runner):
++    return (runner.bs, runner.raw_bs, runner.raw_num_token, runner._replay_graph_key)
++
++
++class DFlashPreload:
++    def __init__(self, runner, batch, stream):
++        self.batch = batch
++        self.stream = stream
++        self.generation = _write_generation
++        self.planned = planned_stamp(runner)
++        self.sources = (tensor_stamp(batch.input_ids), tensor_stamp(batch.positions))
++        self.destinations = (tensor_stamp(runner.buffers.input_ids),
++                             tensor_stamp(runner.buffers.positions))
++        self.active = False
++
++    def matches(self, runner, batch, stream):
++        return (self.active and self.batch is batch and self.stream == stream
++                and self.generation == _write_generation
++                and self.planned == planned_stamp(runner)
++                and self.sources == (tensor_stamp(batch.input_ids),
++                                     tensor_stamp(batch.positions))
++                and self.destinations == (tensor_stamp(runner.buffers.input_ids),
++                                          tensor_stamp(runner.buffers.positions)))
++
++
++@contextmanager
++def paired_replay(runner, batch):
++    lease = getattr(runner, "_dflash_preloaded_inputs", None) if runner else None
++    if lease is not None and lease.batch is batch:
++        lease.active = True
++    try:
++        yield
++    finally:
++        # Eager fallback and exceptions must not leave a reusable lease behind.
++        if runner is not None:
++            runner._dflash_preloaded_inputs = None
++
++
++def consume_preload(runner, batch, stream):
++    lease = runner._dflash_preloaded_inputs
++    runner._dflash_preloaded_inputs = None
++    return lease is not None and lease.matches(runner, batch, stream)
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -836,6 +836,18 @@
+             topk_scores, topk_ids, packed_topk_ids = self._routing_op()(
+                 None, router_logits, self.top_k, True, want_packed=True
+             )
++        expert_pre_norm = self.pre_expert_norm
++        if (
++            use_side_stream
++            and self.nvfp4_checkpoint
++            and not sp_active
++            and getattr(self.experts, "use_marlin", False)
++            and expert_pre_norm is not None
++        ):
++            # Same BF16 norm, on main while routing runs on the side stream.
++            # Router inputs above remain the original hidden states.
++            expert_input = expert_pre_norm(expert_input)
++            expert_pre_norm = None
+         if use_side_stream:
+             main_stream.wait_stream(side_stream)
+         if use_side_stream and not torch.cuda.is_current_stream_capturing():
+@@ -867,7 +879,7 @@
+                 topk_scores,
+                 topk_ids,
+                 self.experts.post_expert_norm,
+-                pre_expert_norm=self.pre_expert_norm,
++                pre_expert_norm=expert_pre_norm,
+                 prepared_input=prepared_input,
+                 packed_topk_ids=packed_topk_ids,
+                 ar_workspace=ar_workspace,
+diff --git a/python/sglang/srt/speculative/dflash_info.py b/python/sglang/srt/speculative/dflash_info.py
+--- a/python/sglang/srt/speculative/dflash_info.py
++++ b/python/sglang/srt/speculative/dflash_info.py
+@@ -69,6 +69,7 @@
+         target_worker: TpModelWorker,
+         *,
+         defer_metadata_init: bool = False,
++        reuse_preloaded_inputs: bool = False,
+     ) -> tuple[ForwardBatch, bool]:
+         """Prepare a DFLASH verify forward batch for overlap scheduling.
+ 
+@@ -125,6 +126,10 @@
+             target_worker.model_runner.decode_cuda_graph_runner.load_batch(
+                 verify_forward_batch
+             )
++            if reuse_preloaded_inputs:
++                target_worker.model_runner.decode_cuda_graph_runner.mark_dflash_preloaded_inputs(
++                    verify_forward_batch
++                )
+         elif not batch.forward_mode.is_idle():
+             target_worker.model_runner.attn_backend.init_forward_metadata(
+                 verify_forward_batch
+diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py
+--- a/python/sglang/srt/speculative/dflash_worker_v2.py
++++ b/python/sglang/srt/speculative/dflash_worker_v2.py
+@@ -33,6 +33,7 @@
+ from sglang.srt.mem_cache.kv_loc_plan import KVLocPlan
+ from sglang.srt.mem_cache.memory_pool import KVWriteLoc
+ from sglang.srt.model_executor.cuda_graph_config import Backend
++from sglang.srt.model_executor.runner.dflash_preload import paired_replay
+ from sglang.srt.model_executor.forward_batch_info import (
+     CaptureHiddenMode,
+     ForwardBatch,
+@@ -2851,6 +2852,7 @@
+             batch,
+             self.target_worker,
+             defer_metadata_init=get_parallel().attn_dp_enabled,
++            reuse_preloaded_inputs=True,
+         )
+         batch.seq_lens_cpu = seq_lens_cpu_backup
+         batch.seq_lens_sum = seq_lens_sum_backup
+@@ -2872,14 +2874,20 @@
+         if get_parallel().attn_dp_enabled and batch.is_extend_in_batch:
+             verify_forward_batch.can_run_decode_cuda_graph = False
+ 
+-        target_out = self.target_worker.forward_batch_generation(
+-            batch=None,
+-            forward_batch=verify_forward_batch,
+-            is_verify=True,
+-            skip_attn_backend_init=(
+-                None if _is_npu or get_parallel().attn_dp_enabled else True
+-            ),
+-        )
++        # No source writers occur between prepare_for_verify and this call.
++        # Keep the lease scoped to this one forward, including eager fallback.
++        with paired_replay(
++            self.target_worker.model_runner.decode_cuda_graph_runner,
++            verify_forward_batch,
++        ):
++            target_out = self.target_worker.forward_batch_generation(
++                batch=None,
++                forward_batch=verify_forward_batch,
++                is_verify=True,
++                skip_attn_backend_init=(
++                    None if _is_npu or get_parallel().attn_dp_enabled else True
++                ),
++            )
+         logits_output = target_out.logits_output
+         can_run_cuda_graph = target_out.can_run_cuda_graph
+         target_predict = None

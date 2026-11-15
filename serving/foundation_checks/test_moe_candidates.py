@@ -1,5 +1,6 @@
 """CPU-only source and ownership checks; CUDA validation belongs to H200 runs."""
 import ast
+from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 import sys
@@ -9,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from serving.build_s013 import WORKSPACE_METHOD, updates
+from serving import build_s016
 
 
 class WorkspaceOwnershipTests(unittest.TestCase):
@@ -78,6 +80,50 @@ class WorkspaceOwnershipTests(unittest.TestCase):
             if name.endswith(".py"):
                 ast.parse(source, filename=name)
         ast.parse(Path("serving/bench_workspace.py").read_text())
+
+
+class IndexedActivationTests(unittest.TestCase):
+    def test_padded_local_suffix_visits_every_live_route_once(self):
+        for count in (8, 56, 136, 1032):
+            for block in (8, 16, 32, 48, 64):
+                for mode in ("remote", "local", "mixed", "concentrated"):
+                    ids = [(-1 if mode == "remote" else i % 32 if mode == "local"
+                            else 0 if mode == "concentrated" and i % 2 else
+                            i % 32 if mode == "mixed" and i % 8 == 0 else -1)
+                           for i in range(count)]
+                    table, prefix = [], 0
+                    for expert in range(-1, 32):
+                        rows = [i for i, value in enumerate(ids) if value == expert]
+                        rows += [count] * (-len(rows) % block)
+                        table.extend(rows)
+                        if expert == -1:
+                            prefix = len(table)
+                    visits = Counter()
+                    tasks = (len(table) - prefix) * 2
+                    grid = min(count * 2, 132 * 8)
+                    for cta in range(grid):
+                        for task in range(cta, tasks, grid):
+                            row = table[prefix + task // 2]
+                            if row < count:
+                                visits[(row, task % 2)] += 1
+                    expected = Counter((i, half) for i, expert in enumerate(ids)
+                                       if expert >= 0 for half in (0, 1))
+                    self.assertEqual(visits, expected, (count, block, mode))
+
+    def test_source_keeps_parent_arithmetic_and_waits_for_all_writes(self):
+        source = build_s016.CUDA_SOURCE
+        self.assertIn('#include "activation.cuh"', source)
+        self.assertIn("apply_activation_f32<ActivationKind::kSiLU>(gate_f32) * up_f32", source)
+        self.assertIn("extra_cuda_cflags=get_activation_cuda_cflags()", build_s016.PYTHON_SOURCE)
+        self.assertLess(source.index("PDLWaitPrimary<kUsePDL>();"), source.index("__ldg("))
+        self.assertLess(source.index("device::store_as<vec_t>"), source.index("__syncthreads();"))
+        self.assertLess(source.index("__syncthreads();"), source.index("PDLTriggerSecondary<kUsePDL>();"))
+
+    def test_generated_python_parses(self):
+        for name, source in build_s016.updates().items():
+            if name.endswith(".py"):
+                ast.parse(source, filename=name)
+        ast.parse(Path("serving/bench_indexed_silu.py").read_text())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,86 @@
+{
+  "name": "S014-dflash-prefilled",
+  "family": "verify_preload",
+  "created_at": "2026-11-15T05:43:39.573713+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "772bc0f07c32d58f3452a30e4199567c92e427c0539ecddcc478f58ea1d8a1c1",
+  "patch_bytes": 19825,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "eb6277aed0fc478b48f2353867a89b5a5d98a513cd76302673e86c91e09dca61"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/cuda_graph_buffer_registry.py",
+      "stock_sha256": "285cc199d1ae8641f9205747ce00410c2661c454de1f27dc040c5d1c649ddb66",
+      "candidate_sha256": "0677b2c53e6fb8a4adbe15311e9e6970165be536af7a7218589dcd09ba725883"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "stock_sha256": "3cd9da4d67263b2cbb1541a80768988b82428768a9e91cec942f14e3e2880e4a",
+      "candidate_sha256": "64f2a48b36295de79254323888a145187706c1620cd738635497b7897510345f"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/runner/dflash_preload.py",
+      "stock_sha256": null,
+      "candidate_sha256": "969beaf8762f59ff7d5c3d70a50e2360cbc7b470aea721b565d6bb0647e455ca"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    },
+    {
+      "path": "python/sglang/srt/speculative/dflash_info.py",
+      "stock_sha256": "71d17803fb088089e1124a58efa5bc46734fd4404c7387a690faadacda50b2d3",
+      "candidate_sha256": "cd5162f2cf587df8c722ad1bb6bef123fe8e2f247e3f8e97b149bee79738cb07"
+    },
+    {
+      "path": "python/sglang/srt/speculative/dflash_worker_v2.py",
+      "stock_sha256": "87a7f5808ea12bec0fb4abb8ffc0d2082963a79b5de9ab435063e0dfa8ce8431",
+      "candidate_sha256": "d5e9157ac893648660b7460318dafd10cada6995f269a4fddb3c53ac47caece4"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "changed_from_parent": [
+    "python/sglang/srt/model_executor/cuda_graph_buffer_registry.py",
+    "python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+    "python/sglang/srt/model_executor/runner/dflash_preload.py",
+    "python/sglang/srt/speculative/dflash_info.py",
+    "python/sglang/srt/speculative/dflash_worker_v2.py"
+  ],
+  "benchmark_reference_files": []
+}

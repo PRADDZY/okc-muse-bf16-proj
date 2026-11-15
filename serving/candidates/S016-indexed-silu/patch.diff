@@ -1,0 +1,379 @@
+diff --git a/python/sglang/kernels/jit/csrc/elementwise/marlin_indexed_activation.cuh b/python/sglang/kernels/jit/csrc/elementwise/marlin_indexed_activation.cuh
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/jit/csrc/elementwise/marlin_indexed_activation.cuh
+@@ -0,0 +1,100 @@
++#include "activation.cuh"
++#include <algorithm>
++
++namespace sglang {
++
++struct MarlinIndexedActivationParams {
++  const void* input;
++  void* output;
++  const int32_t* sorted_ids;
++  const int32_t* counts;
++  uint32_t num_routes;
++  uint32_t hidden_dim;
++  uint32_t block_size;
++};
++
++template <typename T, bool kUsePDL>
++__global__ void marlin_indexed_silu_kernel(const __grid_constant__ MarlinIndexedActivationParams p) {
++  using namespace device;
++  constexpr uint32_t kVecSize = kMaxVecBytes / sizeof(T);
++  using vec_t = AlignedVector<T, kVecSize>;
++  const uint32_t num_vecs = p.hidden_dim / kVecSize;
++  const uint32_t tiles_per_route = div_ceil(num_vecs, uint32_t{256});
++  // Wait before every upstream read, including metadata. Trigger only after the
++  // entire persistent loop; a dependent GEMM must never observe a partial loop.
++  PDLWaitPrimary<kUsePDL>();
++  const int2 counts = __ldg(reinterpret_cast<const int2*>(p.counts));
++  const uint32_t first = static_cast<uint32_t>(counts.y) * p.block_size;
++  const uint32_t rows = static_cast<uint32_t>(counts.x) - first;
++  const uint64_t tasks = static_cast<uint64_t>(rows) * tiles_per_route;
++  for (uint64_t task = blockIdx.x; task < tasks; task += gridDim.x) {
++    const uint32_t route = static_cast<uint32_t>(p.sorted_ids[first + task / tiles_per_route]);
++    const uint32_t offset = (task % tiles_per_route) * blockDim.x + threadIdx.x;
++    if (route < p.num_routes && offset < num_vecs) {
++      const uint64_t input_offset = static_cast<uint64_t>(route) * (2 * num_vecs) + offset;
++      const auto gate = device::load_as<vec_t>(p.input, input_offset);
++      const auto up = device::load_as<vec_t>(p.input, input_offset + num_vecs);
++      vec_t output;
++#pragma unroll
++      for (int i = 0; i < kVecSize; ++i) {
++        const float gate_f32 = device::cast<fp32_t>(gate[i]);
++        const float up_f32 = device::cast<fp32_t>(up[i]);
++        output[i] = device::cast<T>(apply_activation_f32<ActivationKind::kSiLU>(gate_f32) * up_f32);
++      }
++      device::store_as<vec_t>(p.output, output, static_cast<uint64_t>(route) * num_vecs + offset);
++    }
++  }
++  __syncthreads();
++  PDLTriggerSecondary<kUsePDL>();
++}
++
++template <typename T, bool kUsePDL>
++struct MarlinIndexedActivationKernel {
++  static void run(
++      tvm::ffi::TensorView input,
++      tvm::ffi::TensorView output,
++      tvm::ffi::TensorView sorted_ids,
++      tvm::ffi::TensorView counts,
++      int64_t block_size) {
++    using namespace host;
++    auto N = SymbolicSize{"routes"};
++    auto D = SymbolicSize{"hidden"};
++    auto I = SymbolicSize{"gate_up"};
++    auto S = SymbolicSize{"sorted_capacity"};
++    auto device_ = SymbolicDevice{};
++    device_.set_options<kDLCUDA>();
++    TensorMatcher({N, I}).with_dtype<T>().with_device(device_).verify(input);
++    TensorMatcher({N, D}).with_dtype<T>().with_device(device_).verify(output);
++    TensorMatcher({S}).with_dtype<int32_t>().with_device(device_).verify(sorted_ids);
++    TensorMatcher({2}).with_dtype<int32_t>().with_device(device_).verify(counts);
++    RuntimeCheck(I.unwrap() == 2 * D.unwrap(), "invalid gate/up width");
++    RuntimeCheck(D.unwrap() > 0 && D.unwrap() % (device::kMaxVecBytes / sizeof(T)) == 0,
++                 "hidden width must be divisible by the activation vector size");
++    RuntimeCheck(N.unwrap() <= std::numeric_limits<uint32_t>::max(), "too many routes");
++    RuntimeCheck(block_size == 8 || block_size == 16 || block_size == 32 ||
++                 block_size == 48 || block_size == 64, "invalid Marlin block size");
++    RuntimeCheck(reinterpret_cast<uintptr_t>(counts.data_ptr()) % 8 == 0, "unaligned count pair");
++    if (N.unwrap() == 0) return;
++    int sms = 0;
++    RuntimeDeviceCheck(cudaDeviceGetAttribute(&sms, cudaDevAttrMultiProcessorCount, device_.unwrap().device_id));
++    constexpr uint32_t kThreads = 256;
++    const uint64_t vecs = static_cast<uint64_t>(N.unwrap()) *
++                          (D.unwrap() / (device::kMaxVecBytes / sizeof(T)));
++    // Eight CTAs/SM is the ordinary 256-thread occupancy ceiling. This bounds
++    // scheduling independently of remote route count without host metadata reads.
++    const uint32_t blocks = static_cast<uint32_t>(std::min<uint64_t>(
++        div_ceil(vecs, uint64_t{kThreads}), static_cast<uint64_t>(sms) * 8));
++    const auto params = MarlinIndexedActivationParams{
++        .input = input.data_ptr(), .output = output.data_ptr(),
++        .sorted_ids = static_cast<const int32_t*>(sorted_ids.data_ptr()),
++        .counts = static_cast<const int32_t*>(counts.data_ptr()),
++        .num_routes = static_cast<uint32_t>(N.unwrap()),
++        .hidden_dim = static_cast<uint32_t>(D.unwrap()),
++        .block_size = static_cast<uint32_t>(block_size),
++    };
++    LaunchKernel(dim3(blocks), dim3(kThreads), device_.unwrap()).enable_pdl(kUsePDL)(
++        marlin_indexed_silu_kernel<T, kUsePDL>, params);
++  }
++};
++
++}  // namespace sglang
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+@@ -408,7 +408,7 @@
+       is_zp_float ? prob_n * prob_k / group_size / 8 : prob_n * prob_k / group_size / (pack_factor * 4);
+   const int b_bias_expert_stride = prob_n / 8;
+ 
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   int num_tokens_past_padded;
+   int inactive_prefix_blocks = 0;
+   if constexpr (kHasInactivePrefixCount) {
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+@@ -564,8 +564,11 @@
+       group_blocks = group_size == -1 ? -1 : (group_size / 16);
+     }
+ 
++    // Keep EP reduction partitioning stable when adding sorted metadata.
++    // Kernel register counts otherwise change the persistent grid and FP32 sums.
+     auto kernel =
+-        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted, kZeroInactiveOutput, kHasInactivePrefixCount>(
++        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted && !kIsEP,
++                          kZeroInactiveOutput, kHasInactivePrefixCount && !kIsEP>(
+             q_type,
+             thread_m_blocks,
+             th_config.thread_n / 16,
+@@ -922,8 +925,9 @@
+     bool is_zp_float) {
+   using namespace host;
+ 
+-  static_assert(!kIsEP || !kExpertIdsAreSorted, "Sorted block IDs are specialized only without EP");
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kIsEP || !kExpertIdsAreSorted || kHasInactivePrefixCount,
++                "Sorted EP requires certified inactive-prefix metadata");
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   RuntimeCheck(is_ep == kIsEP, "is_ep does not match the compiled Marlin MoE specialization");
+   RuntimeCheck(has_bias == kHasBias, "has_bias does not match the compiled Marlin MoE specialization");
+ 
+diff --git a/python/sglang/kernels/ops/activation/marlin_indexed_silu.py b/python/sglang/kernels/ops/activation/marlin_indexed_silu.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/activation/marlin_indexed_silu.py
+@@ -0,0 +1,34 @@
++"""SiLU on original Marlin route slots, indexed by certified local tables."""
++import torch
++
++from sglang.kernels.jit.utils import (
++    cache_once, get_activation_cuda_cflags, is_arch_support_pdl, load_jit, make_cpp_args,
++)
++from sglang.srt.utils.custom_op import register_custom_op
++
++
++@cache_once
++def _module(dtype):
++    args = make_cpp_args(dtype, is_arch_support_pdl())
++    return load_jit(
++        "marlin_indexed_activation", *args,
++        cuda_files=["elementwise/marlin_indexed_activation.cuh"],
++        extra_cuda_cflags=get_activation_cuda_cflags(),
++        cuda_wrappers=[("run", f"MarlinIndexedActivationKernel<{args}>::run")],
++    )
++
++
++@register_custom_op(mutates_args=["out"])
++def marlin_indexed_silu_and_mul(
++    input: torch.Tensor,
++    out: torch.Tensor,
++    sorted_token_ids: torch.Tensor,
++    num_tokens_post_padded: torch.Tensor,
++    block_size: int,
++) -> None:
++    """Consume [padded_tokens, inactive_blocks]; preserve original route addresses.
++
++    Tables must come from the same local-ID aligner as both Marlin GEMMs.
++    Every live route must occur exactly once in the certified active suffix.
++    """
++    _module(input.dtype).run(input, out, sorted_token_ids, num_tokens_post_padded, block_size)
+diff --git a/python/sglang/kernels/ops/moe/map_local_experts.py b/python/sglang/kernels/ops/moe/map_local_experts.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/map_local_experts.py
+@@ -0,0 +1,54 @@
++"""Fuse global-to-local expert mapping while preserving dropped routes."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _map_local_experts_kernel(
++    ids,
++    mapping,
++    output,
++    count,
++    width: tl.constexpr,
++    row_stride: tl.constexpr,
++    col_stride: tl.constexpr,
++    map_stride: tl.constexpr,
++    map_size: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    present = offset < count
++    expert = tl.load(
++        ids + (offset // width) * row_stride + (offset % width) * col_stride,
++        mask=present,
++        other=-1,
++    )
++    valid = present & (expert >= 0)
++    in_range = expert < map_size
++    tl.device_assert(~valid | in_range, "global expert ID exceeds mapping size")
++    local = tl.load(mapping + expert * map_stride, mask=valid & in_range, other=-1)
++    tl.store(output + offset, local, mask=present)
++
++
++def map_local_experts(ids: torch.Tensor, mapping: torch.Tensor) -> torch.Tensor:
++    output = torch.empty(ids.shape, dtype=mapping.dtype, device=ids.device)
++    count = ids.numel()
++    if count:
++        with torch.cuda.device(ids.device):
++            _map_local_experts_kernel[(triton.cdiv(count, 256),)](
++                ids,
++                mapping,
++                output,
++                count,
++                ids.shape[1],
++                ids.stride(0),
++                ids.stride(1),
++                mapping.stride(0),
++                mapping.numel(),
++                BLOCK=256,
++                num_warps=4,
++                debug=True,
++            )
++    return output
+diff --git a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+--- a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
++++ b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+@@ -91,10 +91,10 @@
+     ``expert_ids_are_sorted`` certifies ascending block expert IDs within the
+     padded token count, with any -1 blocks first. Unused tail entries are ignored.
+     Leave it false after remapping that can produce scattered inactive blocks.
+-    The sorted specialization is only used without expert parallelism.
++    EP uses sorted specialization only with certified prefix metadata.
+     ``has_inactive_prefix_count`` additionally certifies that a supporting
+     producer wrote an aligned int32 pair ``[padded_tokens, inactive_blocks]``
+-    for these tables and this block size. It is ignored outside sorted non-EP.
++    for these tables and this block size. Uncertified EP stays generic.
+     """
+     device = a.device
+ 
+@@ -164,13 +164,14 @@
+     b_bias_t = _or_empty(b_bias_or_none, device, a.dtype)
+     global_scale_t = _or_empty(global_scale_or_none, device, a.dtype)
+ 
++    sorted_path = expert_ids_are_sorted and (not is_ep or has_inactive_prefix_count)
+     module = _jit_moe_wna16_marlin_module(
+         a.dtype,
+         is_ep,
+         has_bias,
+-        expert_ids_are_sorted and not is_ep,
++        sorted_path,
+         zero_inactive_output,
+-        has_inactive_prefix_count and expert_ids_are_sorted and not is_ep,
++        has_inactive_prefix_count and sorted_path,
+     )
+     module.moe_wna16_marlin_gemm(
+         a,
+diff --git a/python/sglang/srt/layers/moe/token_dispatcher/standard.py b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+--- a/python/sglang/srt/layers/moe/token_dispatcher/standard.py
++++ b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+@@ -95,6 +95,18 @@
+     topk_ids: torch.Tensor, local_expert_mapping: torch.Tensor
+ ) -> torch.Tensor:
+     """Map global expert ids while preserving the ``-1`` drop sentinel."""
++    if (
++        topk_ids.is_cuda
++        and topk_ids.ndim == 2
++        and local_expert_mapping.ndim == 1
++        and local_expert_mapping.numel() > 0
++        and local_expert_mapping.device == topk_ids.device
++        and topk_ids.dtype in (torch.int32, torch.int64)
++        and local_expert_mapping.dtype in (torch.int32, torch.int64)
++    ):
++        from sglang.kernels.ops.moe.map_local_experts import map_local_experts
++
++        return map_local_experts(topk_ids, local_expert_mapping)
+     return torch.where(
+         topk_ids < 0,
+         -1,
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -386,7 +386,7 @@
+         """Project local routes; finalization skips undefined inactive slots."""
+         from sgl_kernel.scalar_type import scalar_types
+ 
+-        from sglang.kernels.ops.activation.activation import silu_and_mul
++        from sglang.kernels.ops.activation.marlin_indexed_silu import marlin_indexed_silu_and_mul
+         from sglang.kernels.ops.moe.moe_wna16_marlin import moe_wna16_marlin_gemm
+         from sglang.srt.layers.moe.fused_moe_triton import moe_align_block_size
+         from sglang.srt.layers.moe.token_dispatcher.standard import (
+@@ -431,7 +431,7 @@
+                 local_topk_ids,
+                 block_size_m,
+                 align_num_experts,
+-                return_inactive_prefix_count=expert_map is None,
++                return_inactive_prefix_count=True,
+             )
+ 
+         # Both aligners emit ascending block IDs with inactive blocks first;
+@@ -478,13 +478,14 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
+-        )
+-        silu_and_mul(
++            has_inactive_prefix_count=True,
++        )
++        marlin_indexed_silu_and_mul(
+             cache1.view(-1, gemm1_n),
+             cache2,
+-            expert_ids=local_topk_ids.view(-1),
+-            expert_step=1,
++            sorted_token_ids,
++            num_tokens_post_padded,
++            block_size_m,
+         )
+         return moe_wna16_marlin_gemm(
+             cache2,
+@@ -514,7 +515,7 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
++            has_inactive_prefix_count=True,
+         ).view(num_tokens, topk, size_k), local_topk_ids
+ 
+     def _forward_marlin(
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -836,6 +836,18 @@
+             topk_scores, topk_ids, packed_topk_ids = self._routing_op()(
+                 None, router_logits, self.top_k, True, want_packed=True
+             )
++        expert_pre_norm = self.pre_expert_norm
++        if (
++            use_side_stream
++            and self.nvfp4_checkpoint
++            and not sp_active
++            and getattr(self.experts, "use_marlin", False)
++            and expert_pre_norm is not None
++        ):
++            # Same BF16 norm, on main while routing runs on the side stream.
++            # Router inputs above remain the original hidden states.
++            expert_input = expert_pre_norm(expert_input)
++            expert_pre_norm = None
+         if use_side_stream:
+             main_stream.wait_stream(side_stream)
+         if use_side_stream and not torch.cuda.is_current_stream_capturing():
+@@ -867,7 +879,7 @@
+                 topk_scores,
+                 topk_ids,
+                 self.experts.post_expert_norm,
+-                pre_expert_norm=self.pre_expert_norm,
++                pre_expert_norm=expert_pre_norm,
+                 prepared_input=prepared_input,
+                 packed_topk_ids=packed_topk_ids,
+                 ar_workspace=ar_workspace,

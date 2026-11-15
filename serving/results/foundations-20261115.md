@@ -231,3 +231,20 @@ benchmark/setup hashes, verified cleanup, seed1301 PASS and complete trace/log
 files. It copies original evidence bytes with provenance and launches only
 seed1302. The controller hash may differ; benchmark code may not. Thirty-five
 reporting/resumption/supervision/preparation/reference tests pass.
+
+## S012-run4-production — LOCAL SURVIVOR on configured path
+
+The missing seed1302 process passed; seed1301 evidence was preserved unchanged
+from run3, with source-report and per-file hashes recorded. Both independent H200
+processes pass exact checks and trace Q-copy removal on noncausal SWA2048/page1.
+
+| Production batch / context | Seed1301 | Seed1302 |
+|---|---:|---:|
+| 1 / 128 | +12.065% | +12.720% |
+| 16 / 2048 | +7.378% | +7.358% |
+| 32 / 4096 | +4.687% | +4.520% |
+
+All production enclosing intervals are positive. Helper/forced-split stress
+rows are excluded from promotion. Candidate S012 is now retained for composition;
+its patch has not changed since the original build. Cleanup zero, official score
+still1.0477x, no inferred leaderboard gain and no official quota consumed.

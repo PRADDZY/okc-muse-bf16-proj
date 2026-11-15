@@ -1,0 +1,126 @@
+{
+  "observed_at": "2026-11-15T06:31:39.970056+00:00",
+  "status": "PASS",
+  "run_id": "4bc897ceea1a",
+  "candidate": "S012-fa4-strided-q",
+  "benchmark_family": null,
+  "resume_from": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S012-run3-production.json",
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "f1805e6db080cf474cc095f95660684f9ba4c2bba46da7cf942dd7fc8169a1df",
+  "family": "fa4_q",
+  "artifact_family": "fa4_q",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "harness_sha256": {
+    "run_experiment.py": "a7d9ae5c51ce4c4d2e5e1c63094f23028ee07f93548a66d3a293a38a384ccc1b",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_fa4.py": "680bdda7f799a9eca7120a8f0876287786ece8abc9e167f31ef17f2f9f5044f7",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "fixture_sha256": {
+    "draft-config-46c90f4.raw.json": "2f88d111418b4018678b8a80ed0bdf83c14b0e395cd6cc163153bce4dd8ba0ae"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 8
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 8
+    }
+  ],
+  "resumed_evidence": {
+    "source_report": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S012-run3-production.json",
+    "source_report_sha256": "e9b40e3d49dcba073b8446fddc3be231cf60cb60ad2f20bd5efe7b1ff04b1d0f",
+    "source_run_id": "46c2c05004f9",
+    "process_files_sha256": {
+      "session-1.json": "61482f25582d7160ef01e1ad038dba2440af7e48b03116b895f6efcc730c2f18",
+      "session-1.log": "e48e385a98895ab6fb3eab60404a154def9a8161ca0e747b1fcd2e349029026a",
+      "session-1.trace.json": "7e194d1b5286275fd3cdec9e874bb83fddba6491526fbd98720ea29a158e5510"
+    },
+    "completed_seed": 1301,
+    "remaining_seed": 1302
+  },
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-15T06:31:40.139Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 183,
+        "total_h200_units": 183
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "a9f378a0-cbb7-4208-9ab8-f65e7213afe4",
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-15T06:33:20.613998+00:00",
+  "supervised_elapsed_seconds": 100.61382089997642
+}

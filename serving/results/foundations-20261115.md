@@ -223,3 +223,11 @@ cleanup-phase write. The independent supervisor deleted the H200 successfully.
 Process2 has no collected result. Preserve process1 byte-for-byte, repair atomic
 report publication, and run only the missing seed1302 with the identical benchmark
 and candidate; no performance parameter is changed. Official score remains1.0477x.
+
+Controller recovery adds bounded atomic JSON publication (unique sibling files,
+up to1.9 seconds shared retry budget) and strict incomplete-run resumption.
+Resumption requires the same candidate hash, image/base/parent, model fixture and
+benchmark/setup hashes, verified cleanup, seed1301 PASS and complete trace/log
+files. It copies original evidence bytes with provenance and launches only
+seed1302. The controller hash may differ; benchmark code may not. Thirty-five
+reporting/resumption/supervision/preparation/reference tests pass.

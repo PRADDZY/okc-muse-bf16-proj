@@ -50,6 +50,56 @@ def selected_benchmark(manifest, requested=None):
     return family
 
 
+def trace_suffixes(family):
+    if not benchmark_spec(family)[2]:
+        return ()
+    if family == "fa3":
+        return (".stock.trace.json", ".candidate.trace.json")
+    if family in ("marlin_workspace", "indexed_silu"):
+        return (".parent.trace.json", ".trace.json")
+    return (".trace.json",)
+
+
+def resume_completed_process(result, artifacts):
+    """Carry forward one completed fresh process, never silently rerun its seed."""
+    if not result.get("resume_from"):
+        return []
+    source = Path(result["resume_from"])
+    raw = source.read_bytes()
+    previous = json.loads(raw)
+    for key in ("candidate", "patch_sha256", "family", "image", "base_commit", "comparison_parent", "fixture_sha256"):
+        if previous.get(key) != result.get(key):
+            raise ValueError("Resume artifact/environment mismatch: " + key)
+    if previous.get("remaining_sandboxes") != 0:
+        raise ValueError("Previous allocation cleanup must be verified before resuming")
+    sessions = previous.get("sessions", [])
+    if len(sessions) != 1 or sessions[0].get("index") != 1 or sessions[0].get("status") != "PASS" or sessions[0].get("exit_code") != 0:
+        raise ValueError("Resume requires exactly one completed passing process")
+    prior_hashes = {key: value for key, value in previous["harness_sha256"].items() if key != "run_experiment.py"}
+    current_hashes = {key: value for key, value in result["harness_sha256"].items() if key != "run_experiment.py"}
+    if prior_hashes != current_hashes:
+        raise ValueError("Resume benchmark/setup source differs from completed process")
+    first = source.with_suffix("") / "session-1.json"
+    data = json.loads(first.read_bytes())
+    if data.get("status") != "PASS" or data.get("seed") != 1301 or data.get("family") != result["family"]:
+        raise ValueError("Completed process identity is invalid")
+    for suffix in (".json", ".log", *trace_suffixes(result["family"])):
+        if not (source.with_suffix("") / ("session-1" + suffix)).is_file():
+            raise ValueError("Completed process evidence is missing: " + suffix)
+    copied = {}
+    for path in sorted(source.with_suffix("").glob("session-1.*")):
+        content = path.read_bytes()
+        destination = artifacts / path.name
+        if destination.exists():
+            raise ValueError("Resume cannot replace existing process evidence")
+        destination.write_bytes(content)
+        copied[path.name] = hashlib.sha256(content).hexdigest()
+    result["resumed_evidence"] = {"source_report": str(source.resolve()),
+        "source_report_sha256": hashlib.sha256(raw).hexdigest(), "source_run_id": previous["run_id"],
+        "process_files_sha256": copied, "completed_seed": 1301, "remaining_seed": 1302}
+    return sessions
+
+
 def worker(output, run_id):
     cfg = settings()
     result = read_report(output)
@@ -76,6 +126,7 @@ def worker(output, run_id):
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
+    result["sessions"] = resume_completed_process(result, artifacts)
     client = sandbox = None
     resources = dict(cfg["component_resources"])
     resources["gpu"] = gpu_count
@@ -129,7 +180,7 @@ def worker(output, run_id):
         phase("benchmark")
         session = "bench-" + run_id
         sandbox.process.create_session(session)
-        for index in range(2):
+        for index in range(len(result["sessions"]), 2):
             prefix = "/tmp/okc/session-" + str(index + 1)
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"
@@ -160,10 +211,7 @@ def worker(output, run_id):
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
             if collect_trace and data["status"] == "PASS":
-                suffixes = ((".stock.trace.json", ".candidate.trace.json") if family == "fa3"
-                            else (".parent.trace.json", ".trace.json") if family in ("marlin_workspace", "indexed_silu")
-                            else (".trace.json",))
-                for suffix in suffixes:
+                for suffix in trace_suffixes(family):
                     (artifacts / ("session-" + str(index + 1) + suffix)).write_bytes(
                         sandbox.fs.download_file(prefix + suffix, 30))
             write_json(output, result)
@@ -195,6 +243,7 @@ def main():
     parser.add_argument("candidate")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--benchmark-family", help="Declared subsystem of a composite artifact")
+    parser.add_argument("--resume-from", type=Path, help="Preserve a completed first process and run only seed1302")
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit("Preserve prior evidence: choose a new result path")
@@ -203,6 +252,7 @@ def main():
     run_id = uuid.uuid4().hex[:12]
     write_json(args.output, {"observed_at": now(), "status": "RUNNING", "run_id": run_id,
                             "candidate": args.candidate, "benchmark_family": args.benchmark_family,
+                            "resume_from": str(args.resume_from.resolve()) if args.resume_from else None,
                             "gpu_allocations_confirmed": 0,
                             "official_quota_consumed": 0, "official_score": None})
     result = supervise(worker, args.output, run_id,

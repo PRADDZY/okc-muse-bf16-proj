@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import tempfile
+import time
 from datetime import datetime, timezone
 import requests
 
@@ -23,12 +25,46 @@ def settings():
     return json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
 
 
+def _retry_file_permission(operation, retry_delays):
+    while True:
+        try:
+            return operation()
+        except PermissionError:
+            # Windows readers can briefly deny replacement/deletion of a file.
+            delay = next(retry_delays, None)
+            if delay is None:
+                raise
+            time.sleep(delay)
+
+
 def write_json(path, value):
     path = Path(path)
+    payload = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    tmp = None
+    failure = None
+    # Share the 1.9-second retry budget between publication and cleanup.
+    retry_delays = iter([0.1] * 19)
+    try:
+        # A unique sibling also prevents concurrent writers from replacing or
+        # cleaning up one another's pending report. Close before Windows rename.
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=path.name + ".", suffix=".tmp", delete=False) as pending:
+            tmp = Path(pending.name)
+            pending.write(payload)
+        _retry_file_permission(lambda: tmp.replace(path), retry_delays)
+    except BaseException as exc:
+        failure = exc
+        raise
+    finally:
+        if tmp is not None:
+            try:
+                _retry_file_permission(lambda: tmp.unlink(missing_ok=True), retry_delays)
+            except OSError as cleanup_error:
+                if failure is None:
+                    raise
+                # Preserve the publication error if cleanup itself is denied.
+                failure.add_note(f"Could not remove temporary report {tmp}: {cleanup_error}")
 
 
 def digest(value):

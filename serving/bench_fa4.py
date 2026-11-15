@@ -21,6 +21,48 @@ import bench_moe as bench
 BACKEND = "python/sglang/srt/layers/attention/flashattention_backend.py"
 WRAPPER = "python/sglang/kernels/ops/attention/flash_attention_v4.py"
 QH, KH, D, HIDDEN = 8, 1, 128, 8192
+PRODUCTION_PAGE, PRODUCTION_WINDOW = 1, 2047
+DRAFT_CONFIG_NAME = "draft-config-46c90f4.raw.json"
+DRAFT_CONFIG_SHA256 = "2f88d111418b4018678b8a80ed0bdf83c14b0e395cd6cc163153bce4dd8ba0ae"
+
+
+def load_pinned_draft_config():
+    paths = (Path(__file__).with_name(DRAFT_CONFIG_NAME),
+             Path(__file__).parent / "snapshots" / DRAFT_CONFIG_NAME)
+    path = next((p for p in paths if p.is_file()), None)
+    if path is None:
+        raise FileNotFoundError(f"Missing pinned draft config: {DRAFT_CONFIG_NAME}")
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == DRAFT_CONFIG_SHA256, "Draft config hash mismatch"
+    config = json.loads(raw)
+    assert (config["num_attention_heads"] // 8,
+            max(1, config["num_key_value_heads"] // 8),
+            config["head_dim"], config["hidden_size"]) == (QH, KH, D, HIDDEN)
+    assert config["dtype"] == "bfloat16" and config["attention_bias"] is False
+    assert config["dflash_config"]["block_size"] == 8
+    assert config["num_hidden_layers"] == 5
+    assert config["rms_norm_eps"] == 1e-5 and config["rope_theta"] == 500000
+    return config, {"path": str(path.resolve()), "sha256": DRAFT_CONFIG_SHA256,
+        "repository": "RadixArk/Muse-Spark-Open-DFlash2",
+        "revision": "46c90f412549c472941a68382d91a99e5e6372a0", "config": config}
+
+
+def verify_production_attention(config, backend):
+    from sglang.srt.models import dflash
+    hf_config = SimpleNamespace(**config)
+    hf_config.get_text_config = lambda: hf_config
+    layers = [dflash._get_dflash_layer_attention_params(hf_config, i)
+              for i in range(config["num_hidden_layers"])]
+    assert all(window == PRODUCTION_WINDOW and kind == backend.AttentionType.ENCODER_ONLY
+               for window, kind in layers), "Production attention path changed"
+    return {"model_source": dflash.__file__, "tp_size": 8,
+        "attention_type": "ENCODER_ONLY", "causal": False,
+        "config_sliding_window": config["sliding_window"],
+        "backend_window_size": [PRODUCTION_WINDOW, PRODUCTION_WINDOW],
+        "layer_count": len(layers), "page_size": PRODUCTION_PAGE,
+        "kv_cache_layout": "nhd", "num_splits": 0, "provided_output_buffer": False,
+        "page_source": "S007 resolved page_size=1; ModelRunner uses get_schedule().page_size for draft too",
+        "output_source": "TARGET_VERIFY bypasses prefill output wrapper; ForwardBatch._attn_output defaults None"}
 
 
 def source_function(path, name, namespace, class_name=None):
@@ -97,8 +139,9 @@ def load_paths(root, family):
 
 
 class Case:
-    def __init__(self, backend, methods, batch=1, context=128, page=128,
-                 splits=0, window=-1, ragged=False, output_buffer=False):
+    def __init__(self, backend, methods, batch=1, context=128, page=PRODUCTION_PAGE,
+                 splits=0, window=PRODUCTION_WINDOW, ragged=False, output_buffer=False,
+                 causal=False):
         from sglang.kernels.ops.attention.table_qk_norm_rope import table_qk_norm_rope_
         from sglang.srt.mem_cache.memory_pool import MHATokenToKVPool
         from sglang.srt.layers.rotary_embedding.base import RotaryEmbedding
@@ -107,6 +150,7 @@ class Case:
         self.norm = table_qk_norm_rope_
         self.batch, self.context, self.page = batch, context, page
         self.splits, self.window = splits, window
+        self.causal, self.output_buffer = causal, output_buffer
         qlens = [8 if not ragged else (8, 7, 1, 0)[i % 4] for i in range(batch)]
         self.qlens = qlens
         self.tokens = sum(qlens)
@@ -126,7 +170,8 @@ class Case:
         self.layer = SimpleNamespace(layer_id=0, tp_q_head_num=QH, tp_k_head_num=KH,
             tp_v_head_num=KH, head_dim=D, v_head_dim=D, k_scale=None, v_scale=None,
             sliding_window_size=window, is_cross_attention=False,
-            attn_type=backend.AttentionType.DECODER, scaling=D ** -0.5, logit_cap=0.0)
+            attn_type=(backend.AttentionType.DECODER if causal else backend.AttentionType.ENCODER_ONLY),
+            scaling=D ** -0.5, logit_cap=0.0)
         self.forward = SimpleNamespace(out_cache_loc=self.loc, out_cache_loc_is_physical=True,
             forward_mode=ForwardMode.TARGET_VERIFY, spec_algorithm=SpeculativeAlgorithm.DFLASH,
             batch_size=batch, dcp_kv_mask=None, kv_loc_plan=None)
@@ -216,6 +261,8 @@ class Case:
             assert raw_equal(old[untouched], new[untouched]), "Unrelated cache rows changed"
         return {"batch": self.batch, "tokens": self.tokens, "context": self.context,
                 "page": self.page, "splits": self.splits, "window": self.window,
+                 "causal": self.causal, "output_buffer": self.output_buffer,
+                 "backend_window_size": [self.window, 0 if self.causal else self.window],
                 "qlens": self.qlens, "enclosing": enclosing, "return_lse": return_lse,
                 "exact_bytes": True}
 
@@ -279,7 +326,11 @@ def real_lse_gate(wrapper, fixture, family):
     def observe(*args, **kwargs):
         result = original(*args, **kwargs)
         seen.append({"requested": kwargs["return_lse"],
-                     "final_lse_is_none": result[1] is None})
+                     "final_lse_is_none": result[1] is None,
+                     "causal": kwargs["causal"], "window_size": list(kwargs["window_size"]),
+                     "page_size": kwargs["k"].shape[1], "q_shape": list(kwargs["q"].shape),
+                     "q_stride": list(kwargs["q"].stride()),
+                     "provided_output_buffer": kwargs.get("out") is not None})
         return result
     wrapper._flash_attn_varlen_func = observe
     try:
@@ -290,10 +341,16 @@ def real_lse_gate(wrapper, fixture, family):
     finally:
         wrapper._flash_attn_varlen_func = original
     assert len(seen) == 3
-    assert seen[0] == {"requested": True, "final_lse_is_none": False}
     omitted = family == "fa4_lse"
-    assert seen[1] == {"requested": not omitted, "final_lse_is_none": omitted}
-    assert seen[2] == {"requested": True, "final_lse_is_none": False}
+    for result, requested, absent in zip(seen, (True, not omitted, True), (False, omitted, False)):
+        assert result["requested"] == requested and result["final_lse_is_none"] == absent
+        assert result["causal"] == fixture.causal
+        assert result["window_size"] == [fixture.window, 0 if fixture.causal else fixture.window]
+        assert result["page_size"] == fixture.page
+        assert result["provided_output_buffer"] == fixture.output_buffer
+    if family == "fa4_q":
+        assert seen[0]["q_stride"] == [QH * D, D, 1]
+        assert seen[1]["q_stride"] == [(QH + 2 * KH) * D, D, 1]
     return seen
 
 
@@ -343,7 +400,8 @@ def main():
     torch.set_num_threads(8)
     report = {"status": "RUNNING", "family": args.family, "seed": args.seed, "cases": [],
         "official_score": None, "device": torch.cuda.get_device_name(),
-        "scope": "real FA4/cache writer plus QKV projection/table QK norm-RoPE/output projection; one rank, synthetic weights",
+        "scope": "pinned DFlash2 noncausal SWA2048/page1 FA4 plus local QKV projection/norm/RoPE/cache/output projection; synthetic weights",
+        "prior_fixture_scope": "Earlier FA4 screens used causal attention and page128 timings; they do not establish production-path performance",
         "dimensions": {"local_q_heads": QH, "local_kv_heads": KH, "head_dim": D, "hidden_size": HIDDEN},
         "limitations": ["No TP8 collectives or checkpoint/model tokens", "No full-model TTFT/throughput or HiCache restore experiment",
                         "Unsupported features retain the original path; static guard tests do not validate their kernels"]}
@@ -355,8 +413,10 @@ def main():
     bench.graph_of = graph_on_warmed_stream
     try:
         assert "H200" in report["device"], report["device"]
+        draft_config, report["draft_config_proof"] = load_pinned_draft_config()
         backend, wrapper, interface, methods, wrappers, proof = load_paths(args.stock_root, args.family)
         report["source_proof"] = proof
+        report["production_attention"] = verify_production_attention(draft_config, backend)
         if args.family == "fa4_q":
             report["query_guard_checks"] = query_guard_checks(backend)
         fixture = Case(backend, methods, batch=4, context=129, ragged=True, output_buffer=True)
@@ -368,12 +428,14 @@ def main():
         report["split_kv_final_lse"] = real_lse_gate(wrapper, split_fixture, args.family)
         del split_fixture, fixture
         checks = []
-        geometries = [(1, 0, 1, 0, -1, False), (2, 127, 128, 0, -1, False),
-            (4, 129, 128, 1, -1, True), (2, 2047, 128, 2, -1, False),
-            (4, 2048, 128, 0, 1024, True), (1, 32768, 128, 0, -1, False),
-            (31, 128, 1, 0, -1, False), (32, 128, 128, 0, -1, False)]
-        for b, c, page, splits, window, ragged in geometries:
-            fixture = Case(backend, methods, b, c, page, splits, window, ragged, b % 2 == 0)
+        geometries = [(1, 0, 1, 0, 2047, False, False), (2, 127, 1, 0, 2047, False, False),
+            (4, 129, 1, 1, 2047, True, False), (2, 2047, 1, 2, 2047, False, False),
+            (4, 2048, 1, 0, 2047, True, False), (1, 32768, 1, 0, 2047, False, False),
+            (31, 128, 1, 0, 2047, False, False), (32, 4096, 1, 0, 2047, False, False),
+            # Extra layout/causality coverage; production timings below use page1/noncausal.
+            (2, 2047, 128, 2, -1, False, True), (4, 2048, 128, 0, 1024, True, True)]
+        for b, c, page, splits, window, ragged, causal in geometries:
+            fixture = Case(backend, methods, b, c, page, splits, window, ragged, b % 2 == 0, causal)
             for enclosing, requested in ((False, False), (True, False), (False, True)):
                 checks.append(fixture.check(enclosing, requested))
             old_graph, old_out = bench.graph_of(lambda: fixture.stage(0, True))
@@ -391,12 +453,18 @@ def main():
             for batch, context, splits in ((1, 128, 0), (16, 2048, 0), (32, 4096, 0), (2, 4096, 2)):
                 fixture = Case(backend, methods, batch, context, splits=splits)
                 fixture.check(enclosing)
+                assert (fixture.page, fixture.window, fixture.causal, fixture.output_buffer) == (
+                    PRODUCTION_PAGE, PRODUCTION_WINDOW, False, False)
                 result = bench.compare(lambda: fixture.stage(0, enclosing), lambda: fixture.stage(1, enclosing),
                                        30, 20, fixture.mutate, validator=fixture.exact)
                 stage = "enclosing" if enclosing else "attention"
-                result.update(name=f"{stage}-b{batch}-k{context}-split{splits}", tokens=fixture.tokens,
+                result.update(name=f"{stage}-noncausal-swa2048-page1-b{batch}-k{context}-split{splits}", tokens=fixture.tokens,
                     stage=stage, batch=batch, context=context, splits=splits,
-                    promotion_eligible=enclosing,
+                    causal=False, backend_window_size=[2047, 2047], page_size=1,
+                    kv_cache_layout="nhd", provided_output_buffer=False,
+                    production_default=splits == 0,
+                    split_scope="production auto" if splits == 0 else "explicit split-KV stress",
+                    promotion_eligible=enclosing and splits == 0,
                     measurement="QKV projection/norm/RoPE/cache/FA4/output projection" if enclosing else "Q preparation/cache store/FA4",
                     correctness_gate="exact bytes, including complete KV caches")
                 report["cases"].append(result)
@@ -420,7 +488,7 @@ def main():
         trace = args.output.with_suffix(".trace.json")
         profiler.export_chrome_trace(str(trace))
         report["trace_launch_counts"] = trace_counts(trace)
-        report["trace_scope"] = "one real enclosing local attention stage and five sequential calls with the same fixture; not a five-layer transformer"
+        report["trace_scope"] = "production noncausal SWA2048/page1/no-provided-output: one enclosing stage and five sequential calls with the same fixture; not a five-layer transformer"
         if args.family == "fa4_q":
             for label, count in (("ENCLOSING", 1), ("FIVE_CALLS", 5)):
                 old = report["trace_launch_counts"]["FA4_PARENT_" + label]

@@ -205,3 +205,10 @@ before process2; this is incomplete replication, not two-process validation.
 Candidate excluded from composition. No unchanged rerun is justified by these
 mixed first-process results. Cleanup verified zero sandboxes. Official score
 remains1.0477x; leaderboard delta unmeasured and OKC quota consumed0.
+
+The corrected FA4 harness now pins exact draft config bytes and invokes the real
+model attention resolver for all five layers. Timed production cases use
+noncausal SWA window(2047,2047), page1/NHD, automatic splits, and no supplied
+output buffer. Actual CuTe arguments and parent/candidate Q strides are asserted.
+Forced split2, causal/page128 and supplied-output cases remain stress validation;
+forced split2 timing is excluded from promotion. Candidate patch bytes unchanged.

@@ -138,7 +138,7 @@ def check_workspace(layer, local):
     return checks
 
 
-def alternating_graph_check(local):
+def alternating_graph_check(local, layer=None, report=None):
     """Reuse graph workspaces across changing shapes and live routing values."""
     pairs = []
     for m in (1, 17, 129):
@@ -146,22 +146,50 @@ def alternating_graph_check(local):
         # Frozen tables isolate arithmetic; timing below keeps natural alignment.
         with frozen_alignment() as table:
             old, old_out = graph_on_warmed_stream(lambda: local(x, scores, ids, False))
+            control, control_out = graph_on_warmed_stream(lambda: local(x, scores, ids, False))
             new, new_out = graph_on_warmed_stream(lambda: local(x, scores, ids, True))
-        pairs.append((x, ids, old, new, old_out, new_out, table))
+        # CUDA graphs retain addresses, not ownership of external input tensors.
+        # Keep all three inputs alive: dropping scores lets later allocations
+        # recycle storage still read by the captured post-norm weighted sum.
+        pairs.append(((x, scores, ids), old, control, new, old_out, control_out,
+                      new_out, table, scores.clone()))
+    diagnostics = []
+    if report is not None:
+        report["alternating_graph_checks"] = diagnostics
     for iteration in range(12):
-        x, ids, old, new, old_out, new_out, table = pairs[iteration % len(pairs)]
+        inputs, old, control, new, old_out, control_out, new_out, table, saved_scores = pairs[iteration % len(pairs)]
+        x, scores, ids = inputs
         x.normal_()
-        _, _, next_ids = bench.make_inputs(x.shape[0], ("mixed", "remote", "local", "concentrated")[iteration % 4])
+        mode = ("mixed", "remote", "local", "concentrated")[iteration % 4]
+        _, _, next_ids = bench.make_inputs(x.shape[0], mode)
         ids.copy_(next_ids)
         mapped = torch.where((ids >= 64) & (ids < 96), ids - 64, -1)
         from sglang.srt.layers.moe import fused_moe_triton as routing
         refreshed = routing.moe_align_block_size(mapped, table[1], 256, return_inactive_prefix_count=True)
         for destination, source in zip(table[0], refreshed):
             destination.copy_(source)
+        workspaces = [item[1] for item in getattr(layer, "_marlin_workspace_cache", {}).values()]
+        locks_before = [int(torch.count_nonzero(workspace)) for workspace in workspaces]
         old.replay()
+        control.replay()
         new.replay()
         torch.cuda.synchronize()
-        assert torch.equal(old_out, new_out), iteration
+        locks_after = [int(torch.count_nonzero(workspace)) for workspace in workspaces]
+        detail = {"iteration": iteration, "tokens": x.shape[0], "routing": mode,
+                  "parent_control": bench.difference(old_out, control_out),
+                  "parent_candidate": bench.difference(old_out, new_out),
+                  "scores_unchanged": torch.equal(scores, saved_scores),
+                  "locks_nonzero_before": locks_before, "locks_nonzero_after": locks_after,
+                  "both_nan_elements": int((torch.isnan(old_out) & torch.isnan(new_out)).sum()),
+                  "parent_candidate_equal_nan": bool(torch.all((old_out == new_out) |
+                                                               (torch.isnan(old_out) & torch.isnan(new_out))))}
+        diagnostics.append(detail)
+        bench.emit({"phase": "alternating_graph_check", **detail})
+        assert detail["scores_unchanged"], ("external scores modified", detail)
+        assert not any(locks_before + locks_after), ("workspace locks not reset", detail)
+        assert torch.equal(old_out, control_out), ("parent replay is not exact", detail)
+        assert bench.finite_stage(old_out, new_out), ("nonfinite stage output", detail)
+        assert torch.equal(old_out, new_out), ("candidate replay differs", detail)
     return 12
 
 
@@ -239,7 +267,7 @@ def main():
         empty = torch.empty((0, 8192), dtype=torch.bfloat16, device="cuda")
         assert torch.equal(router(empty, False), router(empty, True))
         report["lock_reset_exact_cases"] = check_workspace(layer, local)
-        report["alternating_graph_exact_cases"] = alternating_graph_check(local)
+        report["alternating_graph_exact_cases"] = alternating_graph_check(local, layer, report)
         hidden = run_stages(report, save, local, router)
         from sglang.srt.runtime_context import get_parallel
         with get_parallel().override(tp_size=8):

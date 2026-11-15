@@ -73,3 +73,13 @@ extracting the parent attention method: its TYPE_CHECKING-only `RadixAttention`
 annotation was eagerly evaluated. No attention correctness or timing ran. One
 scoped extraction repair is pending. Sandbox cleanup verified zero allocations.
 No measured local or leaderboard gain; official score remains 1.0477x.
+
+## Scoped harness repairs
+
+S013's captured graphs referenced a scores tensor that the fixture did not retain.
+A CPU lifetime reproducer proved that all three saved shapes lost that input;
+the repaired fixture retains every captured input and adds a second parent graph,
+unchanged-score checks, finite-output checks and workspace-lock diagnostics. The
+original iteration-10 mismatch cause remains unconfirmed until the GPU rerun.
+S013 and S016 candidate patch bytes are unchanged. S016 also receives this
+changing-routing exact replay gate. Nine focused CPU tests pass.

@@ -2,15 +2,56 @@
 import ast
 from collections import Counter
 from contextlib import ExitStack
+from contextlib import contextmanager
+import gc
 from pathlib import Path
 import sys
 import textwrap
 from types import ModuleType, SimpleNamespace
 import unittest
 from unittest.mock import patch
+import weakref
 
 from serving.build_s013 import WORKSPACE_METHOD, updates
 from serving import build_s016
+
+
+def captured_input_lifetimes(source):
+    """Execute the actual capture-setup loop with address-only fake graphs."""
+    tree = ast.parse(source)
+    function = next(node for node in tree.body
+                    if isinstance(node, ast.FunctionDef) and node.name == "alternating_graph_check")
+    first_loop = next(index for index, node in enumerate(function.body) if isinstance(node, ast.For))
+    function.body = function.body[:first_loop + 1] + [ast.Return(value=ast.Name(id="pairs", ctx=ast.Load()))]
+    module = ast.fix_missing_locations(ast.Module(body=[function], type_ignores=[]))
+    references = []
+    class Tensor:
+        def clone(self):
+            return Tensor()
+    def make_inputs(*args):
+        inputs = (Tensor(), Tensor(), Tensor())
+        references.extend(weakref.ref(value) for value in inputs)
+        return inputs
+    @contextmanager
+    def frozen():
+        yield [None, 8]
+    def capture(fn):
+        # CUDA graph nodes hold raw addresses, not these external Python objects.
+        return object(), fn()
+    namespace = {"bench": SimpleNamespace(make_inputs=make_inputs),
+                 "frozen_alignment": frozen, "graph_on_warmed_stream": capture}
+    exec(compile(module, "capture_lifetime_reproducer", "exec"), namespace)
+    pairs = namespace["alternating_graph_check"](lambda *args: object())
+    gc.collect()
+    alive = [reference() is not None for reference in references]
+    return alive, pairs
+
+
+class CaptureInputLifetimeTests(unittest.TestCase):
+    def test_every_external_input_survives_capture_setup(self):
+        alive, pairs = captured_input_lifetimes(Path("serving/bench_workspace.py").read_text())
+        self.assertEqual(len(pairs), 3)
+        self.assertEqual(alive, [True] * 9)
 
 
 class WorkspaceOwnershipTests(unittest.TestCase):

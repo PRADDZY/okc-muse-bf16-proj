@@ -5,7 +5,7 @@ from pathlib import Path
 
 import torch
 import bench_moe as bench
-from bench_workspace import graph_on_warmed_stream, make_fixture, run_stages
+from bench_workspace import alternating_graph_check, graph_on_warmed_stream, make_fixture, run_stages
 
 
 def helper_inputs(m, block, mode):
@@ -100,6 +100,7 @@ def main():
         report["activation_bitwise_cases"] = helper_correctness()
         helper_timings(report, save)
         layer, moe, local, router = make_fixture(args.stock_root)
+        report["alternating_graph_exact_cases"] = alternating_graph_check(local, layer, report)
         for m in (1, 7, 17, 129):
             for mode in ("mixed", "remote", "local", "concentrated"):
                 x, scores, ids = bench.make_inputs(m, mode)

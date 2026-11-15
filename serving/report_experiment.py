@@ -42,6 +42,7 @@ def summarize(path):
                          "stock_us": case["stock_us"], "candidate_us": case["candidate_us"],
                          "speedup_percent": case["speedup_percent"],
                          "ci95": case["paired_bootstrap_95_percent"],
+                         "promotion_eligible": case.get("promotion_eligible", True),
                          "timing_protocol_pass": timing_valid, "minimum_block_ms": minimum_ms,
                          "correctness_gate": case.get("correctness_gate", "unknown")})
     sessions = run.get("sessions", [])
@@ -53,16 +54,18 @@ def summarize(path):
     coverage = [{(row["case"], row["tokens"]) for row in cells}
                 for cells in by_session.values()]
     reproducible = (reproducible and len(coverage) == 2 and coverage[0] == coverage[1])
-    positive = [{(row["case"], row["tokens"]) for row in cells if row["ci95"][0] > 0}
+    positive = [{(row["case"], row["tokens"]) for row in cells
+                 if row["promotion_eligible"] and row["ci95"][0] > 0}
                 for cells in by_session.values()]
     gain = len(positive) == 2 and bool(positive[0] & positive[1])
-    regression = any(row["ci95"][1] < 0 for row in rows)
+    regression = any(row["promotion_eligible"] and row["ci95"][1] < 0 for row in rows)
     timing_valid = bool(rows) and all(row["timing_protocol_pass"] for row in rows)
     decision = ("REVIEW_TIMING_PROTOCOL" if reproducible and not timing_valid
                 else "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK" if reproducible and gain and not regression
                 else "REVIEW_MIXED_COMPONENT_RESULTS" if reproducible
                 else "INCOMPLETE_COMPONENT_VALIDATION")
     return {"candidate": run["candidate"], "patch_sha256": run.get("patch_sha256"),
+            "comparison_parent": run.get("comparison_parent"),
             "run_status": run["status"], "decision": decision, "rows": rows,
             "official_score": None, "leaderboard_delta": "unmeasured",
             "official_quota_consumed": run.get("official_quota_consumed", 0),

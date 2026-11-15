@@ -26,6 +26,11 @@ BENCHMARKS = {
     "fa3": ("bench_fa3.py", 1, True),
     "draft_kv": ("bench_draft_kv.py", 1, True),
     "draft_kv_prefix": ("bench_draft_kv.py", 1, True),
+    "fa4_q": ("bench_fa4.py", 1, True),
+    "marlin_workspace": ("bench_workspace.py", 1, True),
+    "verify_preload": ("bench_verify_preload.py", 1, True),
+    "fa4_lse": ("bench_fa4.py", 1, True),
+    "indexed_silu": ("bench_indexed_silu.py", 1, True),
 }
 
 
@@ -45,6 +50,7 @@ def worker(output, run_id):
     result["family"] = manifest["family"]
     result["image"] = cfg["image"]
     result["base_commit"] = cfg["base_commit"]
+    result["comparison_parent"] = manifest.get("comparison_parent")
     script, gpu_count, collect_trace = benchmark_spec(manifest["family"])
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
@@ -89,6 +95,13 @@ def worker(output, run_id):
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
                              *((ROOT / name, name) for name in harness_files)):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
+        if manifest.get("comparison_parent"):
+            parent = ROOT / "candidates" / manifest["comparison_parent"]["candidate"]
+            parent_patch = (parent / "patch.diff").read_bytes()
+            if hashlib.sha256(parent_patch).hexdigest() != manifest["comparison_parent"]["patch_sha256"]:
+                raise RuntimeError("Comparison parent artifact changed")
+            sandbox.fs.upload_file(parent_patch, "/tmp/okc/parent.patch.diff", timeout=60)
+            sandbox.fs.upload_file((parent / "manifest.json").read_bytes(), "/tmp/okc/parent.manifest.json", timeout=60)
         setup = sandbox.process.exec("python /tmp/okc/setup_experiment.py", timeout=120)
         (artifacts / "setup.log").write_text(setup.result, encoding="utf-8")
         result["setup_exit_code"] = setup.exit_code
@@ -100,8 +113,9 @@ def worker(output, run_id):
         for index in range(2):
             prefix = "/tmp/okc/session-" + str(index + 1)
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
+            reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"
             command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
-                                  "--stock-root", "/tmp/okc/stock", "--family", manifest["family"],
+                                  "--stock-root", reference_root, "--family", manifest["family"],
                                   "--seed", str(1301 + index), "--output", prefix + ".json"])
             sandbox.process.execute_session_command(session, SessionExecuteRequest(
                 command=command + " > " + prefix + ".log 2>&1; code=$?; echo $code > " + prefix + ".exit", run_async=True))
@@ -127,7 +141,9 @@ def worker(output, run_id):
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
             if collect_trace and data["status"] == "PASS":
-                suffixes = (".stock.trace.json", ".candidate.trace.json") if manifest["family"] == "fa3" else (".trace.json",)
+                suffixes = ((".stock.trace.json", ".candidate.trace.json") if manifest["family"] == "fa3"
+                            else (".parent.trace.json", ".trace.json") if manifest["family"] in ("marlin_workspace", "indexed_silu")
+                            else (".trace.json",))
                 for suffix in suffixes:
                     (artifacts / ("session-" + str(index + 1) + suffix)).write_bytes(
                         sandbox.fs.download_file(prefix + suffix, 30))

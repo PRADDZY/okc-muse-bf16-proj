@@ -1,0 +1,58 @@
+# Serving foundations round — 2026-11-15
+
+Objective: improve the protected S007 serving score toward a top-five finish.
+Research is restricted to local source and machine evidence: no web search,
+web fetching, memory lookup, or Obsidian reference. Implementation and GPU
+screens are authorized. Each official check/submission still needs approval.
+
+## Protected official result
+
+S007 job `dbdc45f15a7f4581` passed at **1.0477x**. Ratios at 1/4/16/32 users
+are 1.0704/1.0410/1.0427/1.0372. Correctness and later-turn gates passed;
+no loads were excluded. The board is hidden, so no rank is asserted.
+Exact evidence: `official/S007-scored-20261114/terminal.json` and
+`official/protected-best.json`. The earlier check remains a separate job.
+
+Every new candidate includes the exact protected S007 patch, SHA256
+`8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2`.
+Its local comparator is reconstructed S007, not pristine upstream. Reference
+and installed candidate bytes are independently verified before importing them.
+
+## Candidate lanes
+
+| Candidate | Isolated mechanism | State |
+|---|---|---|
+| S012-fa4-strided-q | Preserve supported draft Q row stride instead of copying | Implementation/static review |
+| S013-marlin-workspace | Reuse zero-restoring locks under explicit stream ownership | Implementation/static review |
+| S014-dflash-prefilled | Consume one-use provenance for an immediate preloaded verification | Implementation/static review |
+| S015-fa4-no-final-lse | Honor an unused final LSE output while retaining split intermediates | Implementation/static review |
+| S016-indexed-silu | Traverse local sorted routes and write original activation rows | Implementation |
+
+Shared router streams were rejected statically: the model constructor already
+assigns one shared stream to every MoE layer. The live router already emits
+int32 IDs, so removing its apparent int32 conversion removes no work. Neither
+idea receives a GPU run. No previously rejected alignment family is repeated.
+
+## Gates
+
+Sequential H200 allocations, two fresh processes, 30 alternating pairs, and
+at least 20 ms per accepted timed block. Prove exact outputs and path execution
+before timing. Helper-only timing rows are excluded from promotion. Preserve
+all failures; one diagnosed repair is permitted, without a parameter sweep.
+Official score and leaderboard delta stay unmeasured until another scored run.
+
+The controlled test surface is synthetic single-rank work. It cannot certify
+TP8 collectives, full-model tokens/TTFT, HiCache interaction, or serving score.
+Combine only measured survivors; review each changed subsystem in the combined
+artifact before proposing a 16-user check. S008 is an existing measured
+addition, not a new experiment in this round.
+
+## Infrastructure verification
+
+- Parent reconstruction and tamper rejection integration tests pass.
+- Candidate application explicitly disables Windows CRLF conversion.
+- Existing observer/supervisor tests pass (11 tests with the new reference tests).
+- FA4 reference dependencies are explicitly hashed and copied even when unchanged.
+- Local reporting retains the comparator identity and separates helper timings.
+
+GPU results and final decisions will be appended after each completed attempt.

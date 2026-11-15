@@ -263,3 +263,12 @@ Composed exact S007 plus retained S008 selector-output and S012 strided-Q change
 Required validation families are selector and fa4_q. S013,S014,S015,S016 are
 excluded. The same full patch will receive both subsystem screens against S007;
 no norm-only combined screen is used and no official run is authorized yet.
+
+## S017-selector-run1 — combined sampler PASS
+
+The exact S017 full patch passed both fresh H200 selector processes against S007.
+Complete TP1 sampler speedups at batch16 are +0.702% and +0.734%; batch1 is
++0.177% and +0.200%. No enclosing interval is strictly negative. All existing
+exact output, tail, invalid-output and graph/RNG checks pass. This validates one
+required subsystem of S017; attention validation is still required before staging.
+Cleanup zero. Official score remains1.0477x; leaderboard delta unmeasured, quota0.

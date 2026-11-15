@@ -191,3 +191,17 @@ Official preparation now requires one qualifying exact-artifact report for every
 composite subsystem. Cached-contract mode honors the no-web-fetch constraint and
 explicitly records that live contract/open state was not verified. Thirteen tests
 pass; no official check or submission has been requested by this tooling work.
+
+## S016-run1 — HOLD_MIXED_INCOMPLETE
+
+First process passed 81 bitwise activation cases, 12 changing-route/shape graph
+checks, 16 fixed-route stage cases and all29 timing rows. Enclosing results are
+mixed: local m1 -2.16%, router m4 -1.96%, router m16 -0.34%, local m32 -0.45%,
+while router m32 +4.85% and m1024–16384 stages roughly +0.8% to +2.4%.
+Each cited interval excludes zero. Natural routing can reorder BF16 reductions;
+exact comparisons use identical routing tables, with finite live-route timing
+checks separately reported. A DaytonaConnectionError occurred after process1,
+before process2; this is incomplete replication, not two-process validation.
+Candidate excluded from composition. No unchanged rerun is justified by these
+mixed first-process results. Cleanup verified zero sandboxes. Official score
+remains1.0477x; leaderboard delta unmeasured and OKC quota consumed0.

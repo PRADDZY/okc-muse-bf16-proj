@@ -1,0 +1,484 @@
+{
+  "candidate": "S016-indexed-silu",
+  "patch_sha256": "99a22bf34bd72340d880836abc9bed40768340ec79904696798031f90992a8ce",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "FAIL",
+  "decision": "INCOMPLETE_COMPONENT_VALIDATION",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "helper-m1",
+      "stock_us": 2.4341173795482334,
+      "candidate_us": 2.5802162886149116,
+      "speedup_percent": -5.65085840212145,
+      "ci95": [
+        -5.736017278590621,
+        -5.585207999772041
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.739967346191406,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "helper-m16",
+      "stock_us": 2.8185375297096575,
+      "candidate_us": 2.8184371766702245,
+      "speedup_percent": 0.0005851434028203428,
+      "ci95": [
+        -0.022538234790436817,
+        0.01752434658703894
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.991840362548828,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "helper-m128",
+      "stock_us": 4.118002464321124,
+      "candidate_us": 5.060189012325914,
+      "speedup_percent": -18.638592603690302,
+      "ci95": [
+        -18.829933685931266,
+        -17.337504727415315
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.973663330078125,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1024,
+      "case": "helper-m1024",
+      "stock_us": 14.248369413132462,
+      "candidate_us": 6.807429478422899,
+      "speedup_percent": 109.46756526714407,
+      "ci95": [
+        109.11674394665857,
+        109.604265331093
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.87366485595703,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "helper-m16384",
+      "stock_us": 229.49918111165366,
+      "candidate_us": 109.2053331354613,
+      "speedup_percent": 110.21851642714489,
+      "ci95": [
+        110.05513775333343,
+        110.65218023489967
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.123743057250977,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "local-m1",
+      "stock_us": 49.09514056680463,
+      "candidate_us": 50.02868359806668,
+      "speedup_percent": -2.1593189095912235,
+      "ci95": [
+        -2.1833304771464332,
+        -2.0150419341459616
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.95238494873047,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "router-m1",
+      "stock_us": 82.53886450582476,
+      "candidate_us": 82.3704163353388,
+      "speedup_percent": 0.14137607383518658,
+      "ci95": [
+        0.0495265375950793,
+        0.17709016630341745
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.988096237182617,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "local-m4",
+      "stock_us": 73.67650466629222,
+      "candidate_us": 74.08668421491791,
+      "speedup_percent": -0.6434841244104705,
+      "ci95": [
+        -0.9411562202104706,
+        -0.43409446133477747
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.067903518676758,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "router-m4",
+      "stock_us": 122.88382318284778,
+      "candidate_us": 124.51991505093045,
+      "speedup_percent": -1.960523086146565,
+      "ci95": [
+        -2.2052907282872014,
+        -1.5519714187668232
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.444320678710938,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "local-m8",
+      "stock_us": 104.91846897679989,
+      "candidate_us": 105.17241221203679,
+      "speedup_percent": -0.29462732512982037,
+      "ci95": [
+        -0.4284641637752995,
+        -0.24546448512375862
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.068191528320312,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "router-m8",
+      "stock_us": 160.235714446849,
+      "candidate_us": 158.36273954926634,
+      "speedup_percent": 0.8356399684690707,
+      "ci95": [
+        0.6792480954408875,
+        1.0225187467599262
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.99078369140625,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "local-m16",
+      "stock_us": 149.0667216918048,
+      "candidate_us": 149.03667783425524,
+      "speedup_percent": 0.02004511081397098,
+      "ci95": [
+        -0.022710302241685243,
+        0.06580815462849943
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.93516731262207,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "router-m16",
+      "stock_us": 189.68478634826138,
+      "candidate_us": 190.4410013153319,
+      "speedup_percent": -0.3387823514007571,
+      "ci95": [
+        -0.39193941044848857,
+        -0.26508086778810336
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.11737632751465,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 17,
+      "case": "local-m17",
+      "stock_us": 164.42284005225738,
+      "candidate_us": 164.4560477637142,
+      "speedup_percent": 0.03758856773471431,
+      "ci95": [
+        -0.04198044102184384,
+        0.09353484246718002
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.614463806152344,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 17,
+      "case": "router-m17",
+      "stock_us": 205.07681142834076,
+      "candidate_us": 206.27506087089583,
+      "speedup_percent": -0.5162664002322515,
+      "ci95": [
+        -0.6397811779840668,
+        -0.44677121817254806
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.14579200744629,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "local-m32",
+      "stock_us": 251.73999323989403,
+      "candidate_us": 252.48804231584802,
+      "speedup_percent": -0.44898780820794015,
+      "ci95": [
+        -0.5259861026156554,
+        -0.385977551318728
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.02092742919922,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "router-m32",
+      "stock_us": 291.1805987358093,
+      "candidate_us": 278.0876040458679,
+      "speedup_percent": 4.854014876908586,
+      "ci95": [
+        4.455229954451056,
+        5.070644601096419
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.621856689453125,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "local-m64",
+      "stock_us": 433.58838324453313,
+      "candidate_us": 434.61459290747547,
+      "speedup_percent": -0.28288872452296165,
+      "ci95": [
+        -0.3265066455273191,
+        -0.17743463828449046
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.108896255493164,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "router-m64",
+      "stock_us": 466.74516480019753,
+      "candidate_us": 465.9478486852443,
+      "speedup_percent": -0.215438224022918,
+      "ci95": [
+        -0.3489171076950348,
+        -0.1469420019994283
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.211423873901367,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "local-m128",
+      "stock_us": 601.1378424508232,
+      "candidate_us": 601.81211744036,
+      "speedup_percent": -0.1552316415524002,
+      "ci95": [
+        -0.229323084999683,
+        -0.0657882097305107
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.03606414794922,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "router-m128",
+      "stock_us": 638.372363466205,
+      "candidate_us": 640.0320168697473,
+      "speedup_percent": -0.1643733575603712,
+      "ci95": [
+        -0.3081010079601376,
+        -0.09435841324232919
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.129600524902344,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "local-m256",
+      "stock_us": 729.9400057111468,
+      "candidate_us": 730.046272277832,
+      "speedup_percent": 0.03514789577304667,
+      "ci95": [
+        -0.030254738039992013,
+        0.1061262600418944
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00809669494629,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "router-m256",
+      "stock_us": 778.3458416278545,
+      "candidate_us": 781.2055074251615,
+      "speedup_percent": 0.014894369043483291,
+      "ci95": [
+        -0.03475306426661828,
+        0.0822961620526419
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.04751968383789,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1024,
+      "case": "local-m1024",
+      "stock_us": 775.1982300369827,
+      "candidate_us": 769.2651748657227,
+      "speedup_percent": 1.0821697667220187,
+      "ci95": [
+        0.9050898494075366,
+        1.163506903215017
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.357568740844727,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1024,
+      "case": "router-m1024",
+      "stock_us": 913.1026060684867,
+      "candidate_us": 902.9585796853771,
+      "speedup_percent": 0.7823639905023438,
+      "ci95": [
+        0.7094363646320989,
+        0.9460009225192634
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.108640670776367,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "local-m4096",
+      "stock_us": 2062.066634496053,
+      "candidate_us": 2024.9906380971272,
+      "speedup_percent": 1.609818985571887,
+      "ci95": [
+        1.1125118243293874,
+        1.9419221324508351
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.149791717529297,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "router-m4096",
+      "stock_us": 2511.896875169542,
+      "candidate_us": 2456.9582409328887,
+      "speedup_percent": 1.6029023086724603,
+      "ci95": [
+        1.2426736886922418,
+        2.4509256558660986
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.648927688598633,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "local-m16384",
+      "stock_us": 7630.127906799316,
+      "candidate_us": 7408.085505167643,
+      "speedup_percent": 2.3800939759057282,
+      "ci95": [
+        1.9248005304639104,
+        2.9275874880559827
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.39731216430664,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "router-m16384",
+      "stock_us": 9678.922653198242,
+      "candidate_us": 9381.744066874187,
+      "speedup_percent": 1.5925469090404043,
+      "ci95": [
+        1.295180142179586,
+        2.457695566084861
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 27.50444793701172,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0,
+  "reviewed_decision": "HOLD_MIXED_INCOMPLETE",
+  "reason": "First process passes81 bitwise helpers,12 changing-route graph checks and16 fixed-route stages, but enclosing results mix gains and regressions. DaytonaConnectionError prevented second process; no promotion or unchanged rerun."
+}

@@ -1,0 +1,84 @@
+"""CPU-only source and ownership checks; CUDA validation belongs to H200 runs."""
+import ast
+from contextlib import ExitStack
+from pathlib import Path
+import sys
+import textwrap
+from types import ModuleType, SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from serving.build_s013 import WORKSPACE_METHOD, updates
+
+
+class WorkspaceOwnershipTests(unittest.TestCase):
+    def setUp(self):
+        self.capture = False
+        self.stream = SimpleNamespace(cuda_stream=11)
+        self.device = SimpleNamespace(index=0)
+        self.overlap = SimpleNamespace(enable_two_batch_overlap=False, enable_single_batch_overlap=False)
+        self.disagg = SimpleNamespace(enable_pdmux=False)
+        self.allocations = []
+        def allocate(device, max_blocks_per_sm):
+            result = object()
+            self.allocations.append(result)
+            return result
+        fake_torch = SimpleNamespace(device=object, Tensor=object, cuda=SimpleNamespace(
+            current_stream=lambda device: self.stream,
+            is_current_stream_capturing=lambda: self.capture))
+        namespace = {"torch": fake_torch}
+        exec(textwrap.dedent(WORKSPACE_METHOD), namespace)
+        self.layer = SimpleNamespace()
+        self.call = lambda: namespace["_marlin_workspace"](self.layer, self.device)
+        marlin = ModuleType("sglang.srt.layers.quantization.marlin_utils")
+        marlin.marlin_make_workspace = allocate
+        self.runtime = ModuleType("sglang.srt.runtime_context")
+        self.runtime.get_exec = lambda: SimpleNamespace(overlap=self.overlap)
+        self.runtime.get_disagg = lambda: self.disagg
+        self.stack = ExitStack()
+        self.stack.enter_context(patch.dict(sys.modules, {
+            marlin.__name__: marlin, self.runtime.__name__: self.runtime,
+        }))
+        self.addCleanup(self.stack.close)
+
+    def test_warmed_capture_and_stream_isolation(self):
+        first = self.call()
+        self.assertIs(first, self.call())
+        self.capture = True
+        self.assertIs(first, self.call())
+        self.capture = False
+        self.stream = SimpleNamespace(cuda_stream=12)
+        second = self.call()
+        self.assertIsNot(first, second)
+        self.assertEqual(len(self.allocations), 2)
+
+    def test_cold_capture_does_not_cache(self):
+        self.capture = True
+        self.assertIsNot(self.call(), self.call())
+        self.assertFalse(hasattr(self.layer, "_marlin_workspace_cache"))
+
+    def test_overlap_and_optout_are_private(self):
+        for owner, name in ((self.overlap, "enable_two_batch_overlap"),
+                            (self.overlap, "enable_single_batch_overlap"),
+                            (self.disagg, "enable_pdmux")):
+            setattr(owner, name, True)
+            self.assertIsNot(self.call(), self.call())
+            setattr(owner, name, False)
+        self.layer._marlin_workspace_reuse = False
+        self.assertIsNot(self.call(), self.call())
+
+    def test_unpublished_runtime_is_private(self):
+        def unpublished():
+            raise ValueError("not published")
+        self.runtime.get_exec = unpublished
+        self.assertIsNot(self.call(), self.call())
+
+    def test_generated_python_parses(self):
+        for name, source in updates().items():
+            if name.endswith(".py"):
+                ast.parse(source, filename=name)
+        ast.parse(Path("serving/bench_workspace.py").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

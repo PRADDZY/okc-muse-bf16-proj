@@ -54,6 +54,8 @@ def worker(output, run_id):
     script, gpu_count, collect_trace = benchmark_spec(manifest["family"])
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
+    if manifest["family"] == "indexed_silu":
+        harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
     result["sessions"] = []

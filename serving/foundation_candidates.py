@@ -82,4 +82,3 @@ def export_foundation(name, family, updates):
     write_json(target / "parents.json", {"comparison_parent": comparison,
                "status": "UNTESTED", "official_score": None})
     (target / "flags").write_bytes((ROOT / "candidates" / PARENT / "flags").read_bytes())
-

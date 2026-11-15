@@ -41,20 +41,31 @@ def benchmark_spec(family):
         raise ValueError("Unregistered experiment family: " + family) from exc
 
 
+def selected_benchmark(manifest, requested=None):
+    """An explicit composite screen must cover a declared changed subsystem."""
+    family = requested or manifest["family"]
+    if requested and requested not in manifest.get("validation_families", []):
+        raise ValueError("Benchmark override is not a declared composite validation family")
+    benchmark_spec(family)
+    return family
+
+
 def worker(output, run_id):
     cfg = settings()
     result = read_report(output)
     candidate = ROOT / "candidates" / result["candidate"]
     manifest = json.loads((candidate / "manifest.json").read_text())
     result["patch_sha256"] = manifest["patch_sha256"]
-    result["family"] = manifest["family"]
+    family = selected_benchmark(manifest, result.get("benchmark_family"))
+    result["family"] = family
+    result["artifact_family"] = manifest["family"]
     result["image"] = cfg["image"]
     result["base_commit"] = cfg["base_commit"]
     result["comparison_parent"] = manifest.get("comparison_parent")
-    script, gpu_count, collect_trace = benchmark_spec(manifest["family"])
+    script, gpu_count, collect_trace = benchmark_spec(family)
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
-    if manifest["family"] == "indexed_silu":
+    if family == "indexed_silu":
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
@@ -117,7 +128,7 @@ def worker(output, run_id):
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"
             command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
-                                  "--stock-root", reference_root, "--family", manifest["family"],
+                                  "--stock-root", reference_root, "--family", family,
                                   "--seed", str(1301 + index), "--output", prefix + ".json"])
             sandbox.process.execute_session_command(session, SessionExecuteRequest(
                 command=command + " > " + prefix + ".log 2>&1; code=$?; echo $code > " + prefix + ".exit", run_async=True))
@@ -143,8 +154,8 @@ def worker(output, run_id):
             result["sessions"].append({"index": index + 1, "exit_code": code, "status": data["status"],
                                        "cases": len(data.get("cases", []))})
             if collect_trace and data["status"] == "PASS":
-                suffixes = ((".stock.trace.json", ".candidate.trace.json") if manifest["family"] == "fa3"
-                            else (".parent.trace.json", ".trace.json") if manifest["family"] in ("marlin_workspace", "indexed_silu")
+                suffixes = ((".stock.trace.json", ".candidate.trace.json") if family == "fa3"
+                            else (".parent.trace.json", ".trace.json") if family in ("marlin_workspace", "indexed_silu")
                             else (".trace.json",))
                 for suffix in suffixes:
                     (artifacts / ("session-" + str(index + 1) + suffix)).write_bytes(
@@ -177,12 +188,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--benchmark-family", help="Declared subsystem of a composite artifact")
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit("Preserve prior evidence: choose a new result path")
+    manifest = json.loads((ROOT / "candidates" / args.candidate / "manifest.json").read_text())
+    selected_benchmark(manifest, args.benchmark_family)
     run_id = uuid.uuid4().hex[:12]
     write_json(args.output, {"observed_at": now(), "status": "RUNNING", "run_id": run_id,
-                            "candidate": args.candidate, "gpu_allocations_confirmed": 0,
+                            "candidate": args.candidate, "benchmark_family": args.benchmark_family,
+                            "gpu_allocations_confirmed": 0,
                             "official_quota_consumed": 0, "official_score": None})
     result = supervise(worker, args.output, run_id,
                        {"resources": 120, "allocation": 960, "setup": 600, "benchmark": 11200, "cleanup": 180},

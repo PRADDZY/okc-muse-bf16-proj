@@ -103,3 +103,11 @@ and FA4 on the capture stream, matching the MoE harness. CPU reproduction of
 the original annotation error, repaired extraction checks and 24 mocked path
 checks passed; these establish wiring only. Candidate patch bytes and exact-byte
 GPU correctness gates remain unchanged. GPU validation is still required.
+
+## Composition infrastructure
+
+Added deterministic parent-relative source composition with constituent hashes,
+conflict rejection and unchanged launch flags. A composite declares all required
+subsystem screens; the runner requires an explicit declared screen and cannot
+silently use the old norm-only combined benchmark. Twenty-three focused tests
+pass. No combined candidate has been selected or exported yet.

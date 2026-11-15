@@ -1,0 +1,82 @@
+{
+  "prepared_at": "2026-11-15T06:47:44.648593+00:00",
+  "candidate": "S017-s007-selector-fa4q",
+  "patch_sha256": "f5e96c103724624aa7824e96ad3f62233a5005c2a6def7557cf4a6b7f800d7d9",
+  "remote_path": "/data/workspace/okc-serving/prepared/S017-s007-selector-fa4q/20261115-S017-users16/patch.diff",
+  "evidence": [
+    "serving\\results\\S017-selector-run1.json",
+    "serving\\results\\S017-fa4-run1.json"
+  ],
+  "evidence_reports": [
+    {
+      "family": "selector",
+      "path": "serving\\results\\S017-selector-run1.json",
+      "report_sha256": "4575c6213f4c8aa877ecfe59ec3348af3d038a4b1c21ade84a532554cfada682",
+      "session_sha256": {
+        "session-1.json": "724b8f78f6d45f16e590af67794f0b28e78f05ae9cba7aaeea60eb43a7b9929c",
+        "session-2.json": "a608da92ddd21a877a7aadf4b7032f6687fd95d6be9ffb00f86c686f4cd78085"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    },
+    {
+      "family": "fa4_q",
+      "path": "serving\\results\\S017-fa4-run1.json",
+      "report_sha256": "8a8b13ca005b30d1400a23271738fb8b63ba7b7a2fb074a342ac49dd568d3c2f",
+      "session_sha256": {
+        "session-1.json": "6d03be750909923eb7e545c58ffa58a603da8f5dee9960d4adae1fee3ba2e972",
+        "session-2.json": "c51ea3b72ba7435c021fde2fd50d45089177c723b57d6ee1a6ea35385d76017b"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    }
+  ],
+  "validation_families": [
+    "selector",
+    "fa4_q"
+  ],
+  "users": 16,
+  "attempt": "20261115-S017-users16",
+  "working_directory": "/data/workspace/okc-serving/prepared/S017-s007-selector-fa4q/20261115-S017-users16",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "contract_mode": "cached_snapshot",
+  "live_contract_verified": false,
+  "live_open_verified": false,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\snapshots\\contract.json",
+    "file_sha256": "315ed9858ad8d3e94bac34ea15b460c0ab6ae6b35612b3845b7a6d9d9013ff31",
+    "critical_contract_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9",
+    "observed_at": "2026-11-12T06:33:41.122256+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": false
+  },
+  "critical_contract_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 0,
+        "left": 3
+      }
+    },
+    "resets_at": "2026-11-16T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S017-s007-selector-fa4q/20261115-S017-users16/patch.diff",
+    "--users",
+    "16",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S017-s007-selector-fa4q/20261115-S017-users16 && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S017-s007-selector-fa4q/20261115-S017-users16/patch.diff --users 16 --no-wait",
+  "status": "AWAITING_INDIVIDUAL_USER_PERMISSION",
+  "official_quota_consumed": 0
+}

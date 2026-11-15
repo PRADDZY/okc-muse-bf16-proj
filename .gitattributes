@@ -1,11 +1,13 @@
 # Submission hashes must survive Windows checkouts. Blank context lines are patch syntax.
 *.diff -text -whitespace
+serving/candidates/**/flags -text whitespace=cr-at-eol
 # Preserve hashes of exact fetched fixture bytes as well.
 *.raw.json -text
 # Machine evidence is hashed byte-for-byte, including remote trace line endings.
-serving/results/** -text
-serving/results/*.md text eol=lf
+serving/results/** -text -whitespace
+serving/results/*.md text eol=lf whitespace
 # These uploaded scripts are also identified by raw-byte hashes in run receipts.
+serving/*.py whitespace=cr-at-eol
 serving/bench_dflash.py -text
 serving/bench_fa4.py -text
 serving/bench_indexed_silu.py -text

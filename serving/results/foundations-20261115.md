@@ -22,11 +22,11 @@ and installed candidate bytes are independently verified before importing them.
 
 | Candidate | Isolated mechanism | State |
 |---|---|---|
-| S012-fa4-strided-q | Preserve supported draft Q row stride instead of copying | Implementation/static review |
-| S013-marlin-workspace | Reuse zero-restoring locks under explicit stream ownership | Implementation/static review |
-| S014-dflash-prefilled | Consume one-use provenance for an immediate preloaded verification | Implementation/static review |
-| S015-fa4-no-final-lse | Honor an unused final LSE output while retaining split intermediates | Implementation/static review |
-| S016-indexed-silu | Traverse local sorted routes and write original activation rows | Implementation |
+| S012-fa4-strided-q | Preserve supported draft Q row stride instead of copying | Retained on configured path; included in S017 |
+| S013-marlin-workspace | Reuse zero-restoring locks under explicit stream ownership | Held: correctness passes, performance unvalidated; excluded |
+| S014-dflash-prefilled | Consume one-use provenance for an immediate preloaded verification | Rejected: repeated enclosing-stage slowdown |
+| S015-fa4-no-final-lse | Honor an unused final LSE output while retaining split intermediates | Rejected: production batch1/32 regressions |
+| S016-indexed-silu | Traverse local sorted routes and write original activation rows | Held: mixed results and incomplete replication; excluded |
 
 Shared router streams were rejected statically: the model constructor already
 assigns one shared stream to every MoE layer. The live router already emits
@@ -57,7 +57,7 @@ addition, not a new experiment in this round.
 
 GPU results and final decisions will be appended after each completed attempt.
 
-## S013-run1 — correctness stop
+## S013-run1 â€” correctness stop
 
 H200 run `f812ed69b34f` compiled and passed 20 exact lock-reset cases, then
 failed alternating graph output equality at iteration 10 before any timing.
@@ -66,7 +66,7 @@ this is not a measured regression or a promotion. Sandbox cleanup verified zero
 remaining allocations. Official score remains 1.0477x; no quota consumed.
 Evidence: `S013-run1.json` and `S013-run1/session-1.{json,log}`.
 
-## S012-run1 — harness import stop
+## S012-run1 â€” harness import stop
 
 H200 run `60e1f8aca04b` reconstructed S007 successfully, then failed while
 extracting the parent attention method: its TYPE_CHECKING-only `RadixAttention`
@@ -84,13 +84,13 @@ original iteration-10 mismatch cause remains unconfirmed until the GPU rerun.
 S013 and S016 candidate patch bytes are unchanged. S016 also receives this
 changing-routing exact replay gate. Nine focused CPU tests pass.
 
-## S014-run1 — REJECT
+## S014-run1 â€” REJECT
 
 Both fresh H200 processes passed 56 correctness cases and traced exactly two
 parent replay-input copies versus zero candidate copies. All 28 timed rows
 regressed, with paired-median speedups from -49.559% to -42.124% versus S007;
 every confidence interval stayed negative. Typical stage latency increased
-from 87–116 us to 168–202 us. Host-wall measurements reproduce the regression.
+from 87â€“116 us to 168â€“202 us. Host-wall measurements reproduce the regression.
 The implementation adds eight tensor stamps per successful pair, including
 caught version-counter exceptions for inference tensors; these are concrete
 added costs, not individually timed attribution. No tuning retry is justified.
@@ -120,7 +120,7 @@ serial caller context. Candidate guards disable reuse for TBO, SBO and PDMux.
 This supports the scoped serial-runner assumption; it is not a guarantee for
 arbitrary external concurrent graph replay.
 
-## S013-run2 — HOLD_UNVALIDATED
+## S013-run2 â€” HOLD_UNVALIDATED
 
 The same candidate passed 20 lock-reset cases and all 12 alternating routing/shape
 replays after retaining scores. Independent parent graphs and candidate outputs
@@ -132,7 +132,7 @@ fixture failure, not evidence of a kernel regression. Shared topology setup will
 be corrected for S016. Cleanup verified zero allocations. Official score remains
 1.0477x and no OKC quota was used.
 
-## S012-run2 — LOCAL SURVIVOR
+## S012-run2 â€” LOCAL SURVIVOR
 
 Both fresh H200 processes pass, with 24 exact output/LSE/cache correctness cases,
 mutated graph input checks, compile-order checks and Q-copy removal traces.
@@ -158,7 +158,7 @@ synthetic stages. CPU tests execute the pinned runtime topology validator,
 reproduce the old invalid override and verify corrected nesting/restoration.
 Eleven tests pass. This repair is staged for S016; S013 remains held.
 
-## S015-run1 — REJECT
+## S015-run1 â€” REJECT
 
 Both fresh processes passed exact correctness, including explicit final-LSE
 omission with required-LSE/split intermediates preserved. Attention-only helper
@@ -169,7 +169,7 @@ All those intervals were strictly negative. The split-2 enclosing case was mixed
 No scoped retry is justified by a valid performance regression. Cleanup zero;
 official score remains 1.0477x, leaderboard delta unmeasured, OKC quota used 0.
 
-## Production-path audit — FA4 verdicts held for revalidation
+## Production-path audit â€” FA4 verdicts held for revalidation
 
 Independent review recomputed S012's paired medians, AB/BA directions and raw
 trace attribution: only the Q-copy kernel disappears. The draft caller reaches
@@ -192,16 +192,16 @@ composite subsystem. Cached-contract mode honors the no-web-fetch constraint and
 explicitly records that live contract/open state was not verified. Thirteen tests
 pass; no official check or submission has been requested by this tooling work.
 
-## S016-run1 — HOLD_MIXED_INCOMPLETE
+## S016-run1 â€” HOLD_MIXED_INCOMPLETE
 
 First process passed 81 bitwise activation cases, 12 changing-route/shape graph
 checks, 16 fixed-route stage cases and all29 timing rows. Enclosing results are
 mixed: local m1 -2.16%, router m4 -1.96%, router m16 -0.34%, local m32 -0.45%,
-while router m32 +4.85% and m1024–16384 stages roughly +0.8% to +2.4%.
+while router m32 +4.85% and m1024â€“16384 stages roughly +0.8% to +2.4%.
 Each cited interval excludes zero. Natural routing can reorder BF16 reductions;
 exact comparisons use identical routing tables, with finite live-route timing
 checks separately reported. A DaytonaConnectionError occurred after process1,
-before process2; this is incomplete replication, not two-process validation.
+with no second-process result collected; this is incomplete replication, not two-process validation.
 Candidate excluded from composition. No unchanged rerun is justified by these
 mixed first-process results. Cleanup verified zero sandboxes. Official score
 remains1.0477x; leaderboard delta unmeasured and OKC quota consumed0.
@@ -213,7 +213,7 @@ output buffer. Actual CuTe arguments and parent/candidate Q strides are asserted
 Forced split2, causal/page128 and supplied-output cases remain stress validation;
 forced split2 timing is excluded from promotion. Candidate patch bytes unchanged.
 
-## S012-run3-production — first process PASS, replication interrupted
+## S012-run3-production â€” first process PASS, replication interrupted
 
 Actual noncausal SWA2048/page1 process1 passed 30 exact geometry cases, graph
 mutation, compile-order and trace gates. Production enclosing speedups were
@@ -232,7 +232,7 @@ files. It copies original evidence bytes with provenance and launches only
 seed1302. The controller hash may differ; benchmark code may not. Thirty-five
 reporting/resumption/supervision/preparation/reference tests pass.
 
-## S012-run4-production — LOCAL SURVIVOR on configured path
+## S012-run4-production â€” LOCAL SURVIVOR on configured path
 
 The missing seed1302 process passed; seed1301 evidence was preserved unchanged
 from run3, with source-report and per-file hashes recorded. Both independent H200
@@ -249,7 +249,7 @@ rows are excluded from promotion. Candidate S012 is now retained for composition
 its patch has not changed since the original build. Cleanup zero, official score
 still1.0477x, no inferred leaderboard gain and no official quota consumed.
 
-## S015-run2-production — REJECT on configured path
+## S015-run2-production â€” REJECT on configured path
 
 Both actual noncausal SWA2048/page1 processes pass exact correctness. Production
 enclosing speedups at batch1/16/32 are -1.798/+0.513/-0.274% and
@@ -264,7 +264,7 @@ Required validation families are selector and fa4_q. S013,S014,S015,S016 are
 excluded. The same full patch will receive both subsystem screens against S007;
 no norm-only combined screen is used and no official run is authorized yet.
 
-## S017-selector-run1 — combined sampler PASS
+## S017-selector-run1 â€” combined sampler PASS
 
 The exact S017 full patch passed both fresh H200 selector processes against S007.
 Complete TP1 sampler speedups at batch16 are +0.702% and +0.734%; batch1 is
@@ -272,3 +272,28 @@ Complete TP1 sampler speedups at batch16 are +0.702% and +0.734%; batch1 is
 exact output, tail, invalid-output and graph/RNG checks pass. This validates one
 required subsystem of S017; attention validation is still required before staging.
 Cleanup zero. Official score remains1.0477x; leaderboard delta unmeasured, quota0.
+
+
+## S017-fa4-run1 ? combined attention PASS
+
+The exact S017 full patch passed both configured noncausal SWA2048/page1 attention
+processes. Enclosing speedups at batch1/16/32 were +10.743/+7.455/+4.866% and
++10.804/+7.027/+4.538%. Every production interval is positive. Exact complete-cache,
+output, LSE, mutated replay and Q-copy attribution gates pass. Both required S017
+subsystems now qualify on the same patch hash. Cleanup zero. Official score
+remains1.0477x; there is no measured leaderboard delta and no quota was consumed.
+
+
+## Final local milestone and official preparation
+
+S017 patch `f5e96c103724624aa7824e96ad3f62233a5005c2a6def7557cf4a6b7f800d7d9`
+is staged at Instabox with matching patch/flags hashes and a clean pinned-base
+`git apply --check`. Both declared subsystem evidence reports are bound into
+`candidates/S017-s007-selector-fa4q/preparations/20261115-S017-users16.json`.
+Preparation uses the cached contract (no new rules fetch); live contract/open
+verification is explicitly false. CLI account status confirms3 checks and1 score
+remaining. Status: awaiting separate user permission for one16-user check.
+No official quota consumed; protected S007 score1.0477x unchanged. Top-five rank
+is not established. All allocated experiment/config-inspection sandboxes were
+confirmed deleted. Reports, traces and uploaded scripts preserve raw-byte hashes
+across Windows Git checkouts; numerical evidence was not rewritten.

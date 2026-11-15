@@ -1,5 +1,9 @@
 # S014 DFlash paired preload
 
+**Round status (2026-11-15):** REJECTED. Both processes passed correctness but the enclosing runner stage regressed by approximately42-50%. Excluded from S017.
+
+Evidence: `../../results/foundations-20261115.md`.
+
 Independent delta over exact scored S007; family `verify_preload`. No launch overrides.
 
 The ordinary non-DP DFlash target path stages graph inputs in `prepare_for_verify`

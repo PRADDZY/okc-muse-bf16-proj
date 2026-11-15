@@ -1,0 +1,40 @@
+{
+  "candidate": "S017-s007-selector-fa4q",
+  "patch_sha256": "f5e96c103724624aa7824e96ad3f62233a5005c2a6def7557cf4a6b7f800d7d9",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "reviewed_decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK",
+  "validation_families": [
+    "selector",
+    "fa4_q"
+  ],
+  "evidence_reports": [
+    {
+      "family": "selector",
+      "path": "serving\\results\\S017-selector-run1.json",
+      "report_sha256": "4575c6213f4c8aa877ecfe59ec3348af3d038a4b1c21ade84a532554cfada682",
+      "session_sha256": {
+        "session-1.json": "724b8f78f6d45f16e590af67794f0b28e78f05ae9cba7aaeea60eb43a7b9929c",
+        "session-2.json": "a608da92ddd21a877a7aadf4b7032f6687fd95d6be9ffb00f86c686f4cd78085"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    },
+    {
+      "family": "fa4_q",
+      "path": "serving\\results\\S017-fa4-run1.json",
+      "report_sha256": "8a8b13ca005b30d1400a23271738fb8b63ba7b7a2fb074a342ac49dd568d3c2f",
+      "session_sha256": {
+        "session-1.json": "6d03be750909923eb7e545c58ffa58a603da8f5dee9960d4adae1fee3ba2e972",
+        "session-2.json": "c51ea3b72ba7435c021fde2fd50d45089177c723b57d6ee1a6ea35385d76017b"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "reason": "Exact composite passes both declared subsystem screens in two fresh processes each. Full-model official correctness and serving score remain unmeasured."
+}

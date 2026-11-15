@@ -1,7 +1,11 @@
 # S012: preserve the DFlash FA4 Q stride
 
-Untested GPU candidate, composed on the exact scored S007 artifact. No gain or
-serving result is established. The builder never edits the nested checkout.
+**Round status (2026-11-15):** LOCAL SURVIVOR. Production noncausal SWA2048/page1 checks pass in two fresh H200 processes; included in S017. Official gain is unmeasured.
+
+Evidence: `../../results/foundations-20261115.md`.
+
+Candidate composed on the exact scored S007 artifact. No official serving
+result beyond S007 is established. The builder never edits the nested checkout.
 
 The ordinary DFlash draft TARGET_VERIFY FA4 path can pass an aligned BF16 hd128
 Q view from packed QKV directly to FA4. The existing QK norm/RoPE, cache writer,
@@ -12,7 +16,7 @@ local-attention decomposition, cascade and cross-attention. CP, skipped-cache
 and MLA branches are unchanged. The hd256 workaround remains unchanged.
 
 Expected removed work is one Q materialization per draft layer, five per complete
-draft block. This is a source-derived claim pending a real trace. No TP8-wide
+draft block. Q-copy removal is confirmed by the saved component traces. No TP8-wide
 gain can be inferred from the component benchmark.
 
 Build with `python -m serving.build_s012`. Validate in the pinned H200 image with:

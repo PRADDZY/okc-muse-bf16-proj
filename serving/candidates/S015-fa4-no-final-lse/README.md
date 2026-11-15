@@ -1,5 +1,9 @@
 # S015: omit unrequested final FA4 LSE
 
+**Round status (2026-11-15):** REJECTED. Correctness passes on the configured draft path, but batches1/32 regress in both processes. Excluded from S017.
+
+Evidence: `../../results/foundations-20261115.md`.
+
 Untested GPU candidate, composed on the exact scored S007 artifact independently
 of S012. No gain or serving result is established.
 

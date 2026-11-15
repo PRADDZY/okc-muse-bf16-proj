@@ -83,3 +83,16 @@ unchanged-score checks, finite-output checks and workspace-lock diagnostics. The
 original iteration-10 mismatch cause remains unconfirmed until the GPU rerun.
 S013 and S016 candidate patch bytes are unchanged. S016 also receives this
 changing-routing exact replay gate. Nine focused CPU tests pass.
+
+## S014-run1 — REJECT
+
+Both fresh H200 processes passed 56 correctness cases and traced exactly two
+parent replay-input copies versus zero candidate copies. All 28 timed rows
+regressed, with paired-median speedups from -49.559% to -42.124% versus S007;
+every confidence interval stayed negative. Typical stage latency increased
+from 87–116 us to 168–202 us. Host-wall measurements reproduce the regression.
+The implementation adds eight tensor stamps per successful pair, including
+caught version-counter exceptions for inference tensors; these are concrete
+added costs, not individually timed attribution. No tuning retry is justified.
+Raw evidence and reviewed summary are saved. Cleanup: zero remaining sandboxes.
+Official score remains 1.0477x, leaderboard delta unmeasured, OKC quota used 0.

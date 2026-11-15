@@ -1,0 +1,959 @@
+ {
+    "schemaVersion": 1,
+    "deviceProperties": [{"id": 0, "name": "NVIDIA H200", "totalGlobalMem": 150111977472, "computeMajor": 9, "computeMinor": 0, "maxThreadsPerBlock": 1024, "maxThreadsPerMultiprocessor": 2048, "regsPerBlock": 65536, "warpSize": 32, "sharedMemPerBlock": 49152, "numSms": 132, "regsPerMultiprocessor": 65536, "sharedMemPerBlockOptin": 232448, "sharedMemPerMultiprocessor": 233472}],
+    
+      "trace_id": "8DA55294E84E48C29E6670E4AD8FBE32",
+      "cuda_driver_version": 13020,
+      "cuda_runtime_version": 13000,
+      "cupti_version": 130001,
+      "host_name": "f0bbd4b5-8c5d-4bae-b49d-193ff2b23bf8",
+    "displayTimeUnit": "ms",
+    "baseTimeNanoseconds": 1790857026000000000,
+    "traceEvents": [
+    
+  {
+    "ph": "M",
+    "name": "process_name",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_labels",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 0,
+    "args": {
+      "labels": "CPU"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 0,
+    "args": {
+      "sort_index": 247
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 247,
+    "args": {
+      "name": "thread 247 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 247,
+    "args": {
+      "sort_index": 247
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_name",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 247,
+    "args": {
+      "name": "thread 247 (python)"
+    }
+  },
+  {
+    "ph": "M",
+    "name": "thread_sort_index",
+    "ts": 3865024186809.267,
+    "pid": 247,
+    "tid": 247,
+    "args": {
+      "sort_index": 247
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "user_annotation",
+    "name": "verify_preload/stock/enclosing",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186911.888,
+    "dur": 321.803
+    ,
+    "args": {
+      "External id": 4097,"Record function id": 0, "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186954.110,
+    "dur": 4.778
+    ,
+    "args": {
+      "External id": 4098,"Record function id": 0, "Ev Idx": 1
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186955.943,
+    "dur": 1.970
+    ,
+    "args": {
+      "External id": 4099,"Record function id": 0, "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186969.239,
+    "dur": 16.227
+    ,
+    "args": {
+      "External id": 4100,"Record function id": 0, "Ev Idx": 3
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186972.729,
+    "dur": 12.344
+    ,
+    "args": {
+      "External id": 4101,"Record function id": 0, "Ev Idx": 4
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186989.311,
+    "dur": 0.839
+    ,
+    "args": {
+      "External id": 4102,"Record function id": 0, "Ev Idx": 5
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186989.710,
+    "dur": 0.288
+    ,
+    "args": {
+      "External id": 4103,"Record function id": 0, "Ev Idx": 6
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186991.210,
+    "dur": 4.268
+    ,
+    "args": {
+      "External id": 4104,"Record function id": 0, "Ev Idx": 7
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186991.526,
+    "dur": 3.634
+    ,
+    "args": {
+      "External id": 4105,"Record function id": 0, "Ev Idx": 8
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186997.381,
+    "dur": 0.820
+    ,
+    "args": {
+      "External id": 4106,"Record function id": 0, "Ev Idx": 9
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186997.872,
+    "dur": 0.226
+    ,
+    "args": {
+      "External id": 4107,"Record function id": 0, "Ev Idx": 10
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186999.000,
+    "dur": 5.000
+    ,
+    "args": {
+      "External id": 4108,"Record function id": 0, "Ev Idx": 11
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024186999.255,
+    "dur": 4.481
+    ,
+    "args": {
+      "External id": 4109,"Record function id": 0, "Ev Idx": 12
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187005.529,
+    "dur": 0.618
+    ,
+    "args": {
+      "External id": 4110,"Record function id": 0, "Ev Idx": 13
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187005.855,
+    "dur": 0.192
+    ,
+    "args": {
+      "External id": 4111,"Record function id": 0, "Ev Idx": 14
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187009.122,
+    "dur": 3.722
+    ,
+    "args": {
+      "External id": 4112,"Record function id": 0, "Ev Idx": 15
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187016.539,
+    "dur": 0.693
+    ,
+    "args": {
+      "External id": 4113,"Record function id": 0, "Ev Idx": 16
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187016.892,
+    "dur": 0.225
+    ,
+    "args": {
+      "External id": 4114,"Record function id": 0, "Ev Idx": 17
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187021.431,
+    "dur": 0.696
+    ,
+    "args": {
+      "External id": 4115,"Record function id": 0, "Ev Idx": 18
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187021.824,
+    "dur": 0.201
+    ,
+    "args": {
+      "External id": 4116,"Record function id": 0, "Ev Idx": 19
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187023.896,
+    "dur": 0.852
+    ,
+    "args": {
+      "External id": 4117,"Record function id": 0, "Ev Idx": 20
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187024.356,
+    "dur": 0.306
+    ,
+    "args": {
+      "External id": 4118,"Record function id": 0, "Ev Idx": 21
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187026.264,
+    "dur": 0.606
+    ,
+    "args": {
+      "External id": 4119,"Record function id": 0, "Ev Idx": 22
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187026.613,
+    "dur": 0.172
+    ,
+    "args": {
+      "External id": 4120,"Record function id": 0, "Ev Idx": 23
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187028.361,
+    "dur": 0.612
+    ,
+    "args": {
+      "External id": 4121,"Record function id": 0, "Ev Idx": 24
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187028.651,
+    "dur": 0.237
+    ,
+    "args": {
+      "External id": 4122,"Record function id": 0, "Ev Idx": 25
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "user_annotation",
+    "name": "verify_preload/stock/replay_copy",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187143.800,
+    "dur": 64.113
+    ,
+    "args": {
+      "External id": 4123,"Record function id": 0, "Ev Idx": 26
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187151.265,
+    "dur": 1.064
+    ,
+    "args": {
+      "External id": 4124,"Record function id": 0, "Ev Idx": 27
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187151.785,
+    "dur": 0.269
+    ,
+    "args": {
+      "External id": 4125,"Record function id": 0, "Ev Idx": 28
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187155.264,
+    "dur": 13.494
+    ,
+    "args": {
+      "External id": 4126,"Record function id": 0, "Ev Idx": 29
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187170.764,
+    "dur": 0.602
+    ,
+    "args": {
+      "External id": 4127,"Record function id": 0, "Ev Idx": 30
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187171.103,
+    "dur": 0.173
+    ,
+    "args": {
+      "External id": 4128,"Record function id": 0, "Ev Idx": 31
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::copy_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187172.448,
+    "dur": 4.052
+    ,
+    "args": {
+      "External id": 4129,"Record function id": 0, "Ev Idx": 32
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187224.983,
+    "dur": 0.830
+    ,
+    "args": {
+      "External id": 4130,"Record function id": 0, "Ev Idx": 33
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187225.414,
+    "dur": 0.263
+    ,
+    "args": {
+      "External id": 4131,"Record function id": 0, "Ev Idx": 34
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "user_annotation",
+    "name": "verify_preload/candidate/enclosing",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187239.474,
+    "dur": 304.448
+    ,
+    "args": {
+      "External id": 4132,"Record function id": 0, "Ev Idx": 35
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187259.394,
+    "dur": 0.783
+    ,
+    "args": {
+      "External id": 4133,"Record function id": 0, "Ev Idx": 36
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187259.750,
+    "dur": 0.267
+    ,
+    "args": {
+      "External id": 4134,"Record function id": 0, "Ev Idx": 37
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187261.463,
+    "dur": 5.835
+    ,
+    "args": {
+      "External id": 4135,"Record function id": 0, "Ev Idx": 38
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187262.023,
+    "dur": 4.845
+    ,
+    "args": {
+      "External id": 4136,"Record function id": 0, "Ev Idx": 39
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187269.432,
+    "dur": 0.674
+    ,
+    "args": {
+      "External id": 4137,"Record function id": 0, "Ev Idx": 40
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187269.785,
+    "dur": 0.195
+    ,
+    "args": {
+      "External id": 4138,"Record function id": 0, "Ev Idx": 41
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187270.904,
+    "dur": 4.134
+    ,
+    "args": {
+      "External id": 4139,"Record function id": 0, "Ev Idx": 42
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187271.175,
+    "dur": 3.573
+    ,
+    "args": {
+      "External id": 4140,"Record function id": 0, "Ev Idx": 43
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187276.690,
+    "dur": 0.580
+    ,
+    "args": {
+      "External id": 4141,"Record function id": 0, "Ev Idx": 44
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187276.955,
+    "dur": 0.210
+    ,
+    "args": {
+      "External id": 4142,"Record function id": 0, "Ev Idx": 45
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::zero_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187277.984,
+    "dur": 4.580
+    ,
+    "args": {
+      "External id": 4143,"Record function id": 0, "Ev Idx": 46
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187278.251,
+    "dur": 4.010
+    ,
+    "args": {
+      "External id": 4144,"Record function id": 0, "Ev Idx": 47
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187284.153,
+    "dur": 0.874
+    ,
+    "args": {
+      "External id": 4145,"Record function id": 0, "Ev Idx": 48
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187284.708,
+    "dur": 0.215
+    ,
+    "args": {
+      "External id": 4146,"Record function id": 0, "Ev Idx": 49
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::fill_",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187286.799,
+    "dur": 3.575
+    ,
+    "args": {
+      "External id": 4147,"Record function id": 0, "Ev Idx": 50
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187293.160,
+    "dur": 0.724
+    ,
+    "args": {
+      "External id": 4148,"Record function id": 0, "Ev Idx": 51
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187293.534,
+    "dur": 0.237
+    ,
+    "args": {
+      "External id": 4149,"Record function id": 0, "Ev Idx": 52
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187296.762,
+    "dur": 0.677
+    ,
+    "args": {
+      "External id": 4150,"Record function id": 0, "Ev Idx": 53
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187297.175,
+    "dur": 0.165
+    ,
+    "args": {
+      "External id": 4151,"Record function id": 0, "Ev Idx": 54
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187299.302,
+    "dur": 0.610
+    ,
+    "args": {
+      "External id": 4152,"Record function id": 0, "Ev Idx": 55
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187299.640,
+    "dur": 0.174
+    ,
+    "args": {
+      "External id": 4153,"Record function id": 0, "Ev Idx": 56
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187301.350,
+    "dur": 0.568
+    ,
+    "args": {
+      "External id": 4154,"Record function id": 0, "Ev Idx": 57
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187301.656,
+    "dur": 0.169
+    ,
+    "args": {
+      "External id": 4155,"Record function id": 0, "Ev Idx": 58
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187303.369,
+    "dur": 0.548
+    ,
+    "args": {
+      "External id": 4156,"Record function id": 0, "Ev Idx": 59
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187303.659,
+    "dur": 0.164
+    ,
+    "args": {
+      "External id": 4157,"Record function id": 0, "Ev Idx": 60
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "user_annotation",
+    "name": "verify_preload/candidate/replay_copy",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187471.768,
+    "dur": 53.039
+    ,
+    "args": {
+      "External id": 4158,"Record function id": 0, "Ev Idx": 61
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::slice",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187538.327,
+    "dur": 1.314
+    ,
+    "args": {
+      "External id": 4159,"Record function id": 0, "Ev Idx": 62
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "cpu_op",
+    "name": "aten::as_strided",
+    "pid": 247,
+    "tid": 247,
+    "ts": 3865024187539.019,
+    "dur": 0.431
+    ,
+    "args": {
+      "External id": 4160,"Record function id": 0, "Ev Idx": 63
+    }
+  },
+  {
+    "ph": "X",
+    "cat": "Trace",
+    "name": "PyTorch Profiler (0)",
+    "pid": "Spans",
+    "tid": "PyTorch Profiler",
+    "ts": 3865024186732.394,
+    "dur": 893.268
+    ,
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "ph": "M",
+    "name": "process_sort_index",
+    "ts": 3865024186732.394,
+    "pid": "Spans",
+    "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Iteration Start: PyTorch Profiler",
+    "pid": "Traces",
+    "tid": "Trace PyTorch Profiler",
+    "ts": 3865024186732.394
+    
+  },
+  {
+    "ph": "i",
+    
+    "s": "g",
+    "name": "Record Window End",
+    "pid": "",
+    "tid": "",
+    "ts": 3865024187795.338
+    
+  }
+  ],"traceName": "/tmp/okc/session-2.trace.json" }

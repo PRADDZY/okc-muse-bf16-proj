@@ -23,7 +23,8 @@ def worker(output, run_id):
     try:
         org = daytona_credentials()["organization_id"]
         checks = allocation_checks(daytona_get("/organizations/" + org + "/gpu-capacity"),
-                                    daytona_get("/organizations/" + org + "/usage"), cfg["component_resources"])
+                                    daytona_get("/organizations/" + org + "/usage"), cfg["component_resources"],
+                                    cfg.get("observed_total_gpu_limit"))
         result["resource_checks"] = [vars(c) for c in checks]
         if any(c.status != "PASS" for c in checks):
             result["status"] = "BLOCKED"

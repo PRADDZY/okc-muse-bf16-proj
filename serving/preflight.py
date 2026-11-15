@@ -46,7 +46,7 @@ class Report:
                 "checks": [asdict(c) for c in self.checks]}
 
 
-def allocation_checks(capacity, usage, resources):
+def allocation_checks(capacity, usage, resources, observed_total_gpu_limit=None):
     """Capacity is fragmented: total available GPU units cannot prove an 8-GPU slot."""
     count = resources["gpu"]
     h200 = next((x for x in capacity.get("capacity", []) if x["gpuType"] == "H200"), {})
@@ -57,9 +57,14 @@ def allocation_checks(capacity, usage, resources):
     if quota is None:
         checks.append(Check("daytona.gpu_quota", "UNTESTED", "No earth quota in response"))
     else:
-        remaining = quota.get("totalGpuQuota", 0) - quota.get("currentGpuUsage", 0)
+        effective_limit = quota.get("totalGpuQuota", 0)
+        if observed_total_gpu_limit is not None:
+            effective_limit = min(effective_limit, observed_total_gpu_limit)
+        remaining = max(0, effective_limit - quota.get("currentGpuUsage", 0))
         checks.append(Check("daytona.gpu_quota", "PASS" if remaining >= count else "BLOCKED",
-                            {"required": count, "remaining": remaining}))
+                            {"required": count, "remaining": remaining,
+                             "reported_limit": quota.get("totalGpuQuota", 0),
+                             "observed_total_limit": observed_total_gpu_limit}))
         for resource in ("cpu", "memory", "disk"):
             limit = quota.get("max" + resource.capitalize() + "PerGpu")
             checks.append(Check("daytona." + resource + "_limit",
@@ -121,7 +126,8 @@ def static_checks(report, args):
                    {"authenticated": True, "suspended": metadata.get("suspended", False)})
         capacity = daytona_get("/organizations/" + org + "/gpu-capacity")
         usage = daytona_get("/organizations/" + org + "/usage")
-        report.checks.extend(allocation_checks(capacity, usage, cfg["gpu_resources"]))
+        report.checks.extend(allocation_checks(capacity, usage, cfg["gpu_resources"],
+            cfg.get("observed_total_gpu_limit")))
         report.add("daytona.credit_balance", "UNTESTED", "Check existing GPU-credit balance in Wallet before allocation; no top-ups")
     except Exception as exc:
         report.add("daytona.authentication", "BLOCKED", safe_error(exc))

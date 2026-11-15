@@ -112,6 +112,19 @@ class ResourceTests(unittest.TestCase):
                                    {"gpu": 8, "cpu": 128, "memory": 1536, "disk": 2048})
         self.assertEqual(checks[-1].status, "UNTESTED")
 
+    def test_create_api_limit_overrides_larger_advertised_quota(self):
+        capacity = {"capacity": [{"gpuType": "H200", "availableSandboxes": [
+            {"gpuCount": 1, "onDemand": 10}]}]}
+        row = {"regionId": "earth", "sandboxClass": "container", "totalGpuQuota": 2,
+               "currentGpuUsage": 1, "maxCpuPerGpu": 16, "maxMemoryPerGpu": 192, "maxDiskPerGpu": 512}
+        resources = {"gpu": 1, "cpu": 16, "memory": 96, "disk": 128}
+        used = allocation_checks(capacity, {"regionUsage": [row]}, resources, observed_total_gpu_limit=1)
+        self.assertEqual(used[0].status, "BLOCKED")
+        self.assertEqual(used[0].detail["remaining"], 0)
+        row["currentGpuUsage"] = 0
+        freed = allocation_checks(capacity, {"regionUsage": [row]}, resources, observed_total_gpu_limit=1)
+        self.assertEqual(freed[0].status, "PASS")
+
     def test_report_never_passes_untested_required_gate(self):
         report = Report("static")
         report.add("credentials", "PASS", "ok")

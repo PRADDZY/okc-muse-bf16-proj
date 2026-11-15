@@ -33,6 +33,7 @@ BENCHMARKS = {
     "indexed_silu": ("bench_indexed_silu.py", 1, True),
     "ep_tiles": ("bench_ep_tiles.py", 1, False),
     "prefill_grouped": ("bench_prefill.py", 1, False),
+    "projection_shard": ("bench_projection_shard.py", 1, False),
 }
 
 
@@ -117,7 +118,7 @@ def worker(output, run_id):
     script, gpu_count, collect_trace = benchmark_spec(family)
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
-    if family in ("indexed_silu", "ep_tiles", "prefill_grouped"):
+    if family in ("indexed_silu", "ep_tiles", "prefill_grouped", "projection_shard"):
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
     if family == "prefill_grouped":
         harness_files = sorted(set(harness_files) | {"marlin_operand_reference.py"})
@@ -141,7 +142,8 @@ def worker(output, run_id):
     try:
         org = daytona_credentials()["organization_id"]
         checks = allocation_checks(daytona_get("/organizations/" + org + "/gpu-capacity"),
-                                    daytona_get("/organizations/" + org + "/usage"), resources)
+                                    daytona_get("/organizations/" + org + "/usage"), resources,
+                                    cfg.get("observed_total_gpu_limit"))
         result["resource_checks"] = [vars(c) for c in checks]
         admission_limit = cfg.get("observed_allocation_gpu_limit")
         admission_blocked = admission_limit is not None and resources["gpu"] > admission_limit
@@ -162,6 +164,12 @@ def worker(output, run_id):
             env_vars={"MAX_JOBS": "4", "OMP_NUM_THREADS": "8", "PYTHONUNBUFFERED": "1"},
             auto_delete_interval=0, ttl_minutes=240), timeout=900)
         result.update(sandbox_id=sandbox.id, gpu_allocations_confirmed=resources["gpu"])
+        device_probe = sandbox.process.exec(
+            "nvidia-smi --query-gpu=name,memory.total --format=csv,noheader", timeout=30)
+        devices = [line.strip() for line in device_probe.result.splitlines() if line.strip()]
+        result["allocated_devices"] = devices
+        if device_probe.exit_code or len(devices) != resources["gpu"] or any("H200" not in line for line in devices):
+            raise RuntimeError("Allocated GPU does not satisfy the explicit H200 request")
         phase("setup")
         sandbox.process.exec("mkdir -p /tmp/okc", timeout=30)
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),

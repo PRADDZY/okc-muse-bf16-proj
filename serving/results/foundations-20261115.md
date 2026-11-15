@@ -131,3 +131,22 @@ S013 is held without a performance claim or composition inclusion. This is a
 fixture failure, not evidence of a kernel regression. Shared topology setup will
 be corrected for S016. Cleanup verified zero allocations. Official score remains
 1.0477x and no OKC quota was used.
+
+## S012-run2 — LOCAL SURVIVOR
+
+Both fresh H200 processes pass, with 24 exact output/LSE/cache correctness cases,
+mutated graph input checks, compile-order checks and Q-copy removal traces.
+All four enclosing QKV/norm/RoPE/cache/FA4/output-projection cases improve:
+
+| Batch / context / split | Process 1 speedup | Process 2 speedup |
+|---|---:|---:|
+| 1 / 128 / auto | +9.987% | +10.491% |
+| 16 / 2048 / auto | +7.457% | +7.474% |
+| 32 / 4096 / auto | +4.367% | +5.002% |
+| 2 / 4096 / 2 | +4.144% | +5.691% |
+
+Every enclosing confidence interval is positive. Helper gains are excluded from
+the promotion decision. Traces prove one Q clone/GPU copy removed per enclosing
+call and five across five sequential fixture calls. No full-model, TP8 collective,
+TTFT or serving-score gain is inferred. Raw evidence and summary are preserved.
+Cleanup verified zero allocations. Official score remains 1.0477x; OKC quota 0.

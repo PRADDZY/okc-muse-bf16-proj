@@ -1,0 +1,276 @@
+{
+  "candidate": "S012-fa4-strided-q",
+  "patch_sha256": "f1805e6db080cf474cc095f95660684f9ba4c2bba46da7cf942dd7fc8169a1df",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "PASS",
+  "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "attention-b1-k128-split0",
+      "stock_us": 12.387332960309386,
+      "candidate_us": 10.156413099521476,
+      "speedup_percent": 22.001086682469904,
+      "ci95": [
+        21.968237273507604,
+        22.036286057846098
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.94486427307129,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "attention-b16-k2048-split0",
+      "stock_us": 21.803728675631483,
+      "candidate_us": 19.475942098916143,
+      "speedup_percent": 11.955669961063876,
+      "ci95": [
+        11.93595493599371,
+        12.029110138303645
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.913984298706055,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "attention-b32-k4096-split0",
+      "stock_us": 41.03997595732826,
+      "candidate_us": 36.82603325732177,
+      "speedup_percent": 11.544002412025067,
+      "ci95": [
+        11.37950297591348,
+        11.611135260682847
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.972543716430664,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "attention-b2-k4096-split2",
+      "stock_us": 36.95936460752745,
+      "candidate_us": 34.99739272416301,
+      "speedup_percent": 5.609803339125308,
+      "ci95": [
+        5.564707415119575,
+        5.780245866944234
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.99603271484375,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "enclosing-b1-k128-split0",
+      "stock_us": 26.106062830458953,
+      "candidate_us": 23.736147175843406,
+      "speedup_percent": 9.986543989466101,
+      "ci95": [
+        9.957357211492024,
+        10.012758126229414
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.999679565429688,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "enclosing-b16-k2048-split0",
+      "stock_us": 48.48245909956635,
+      "candidate_us": 45.108765164871215,
+      "speedup_percent": 7.457393567673243,
+      "ci95": [
+        7.400774679697042,
+        7.494671075555237
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.941120147705078,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "enclosing-b32-k4096-split0",
+      "stock_us": 69.57631528917756,
+      "candidate_us": 66.68454672863967,
+      "speedup_percent": 4.366607083290308,
+      "ci95": [
+        4.300925595285543,
+        4.41133584987583
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.96531105041504,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "enclosing-b2-k4096-split2",
+      "stock_us": 53.716466323649314,
+      "candidate_us": 51.452703721629376,
+      "speedup_percent": 4.143904090268757,
+      "ci95": [
+        3.7172380158676632,
+        5.2865380865171225
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.79292869567871,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "attention-b1-k128-split0",
+      "stock_us": 12.53409471776225,
+      "candidate_us": 10.119520036651945,
+      "speedup_percent": 23.839895532527077,
+      "ci95": [
+        23.738967445775483,
+        23.96576647175892
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.977567672729492,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "attention-b16-k2048-split0",
+      "stock_us": 21.739369076766152,
+      "candidate_us": 19.57124243842231,
+      "speedup_percent": 11.061808162766042,
+      "ci95": [
+        11.000270529698719,
+        11.087619402387338
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.971263885498047,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "attention-b32-k4096-split0",
+      "stock_us": 40.976674197908224,
+      "candidate_us": 36.73637492562508,
+      "speedup_percent": 11.56193868246369,
+      "ci95": [
+        11.366218099443849,
+        11.69856509475693
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.973535537719727,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "attention-b2-k4096-split2",
+      "stock_us": 36.82643799554734,
+      "candidate_us": 34.92335364932106,
+      "speedup_percent": 5.437716450731333,
+      "ci95": [
+        5.40949421443454,
+        5.531483946030313
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.998783111572266,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "enclosing-b1-k128-split0",
+      "stock_us": 26.111915571566705,
+      "candidate_us": 23.615708166949226,
+      "speedup_percent": 10.490924744261289,
+      "ci95": [
+        10.406669136460078,
+        10.561973904419109
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.98428726196289,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "enclosing-b16-k2048-split0",
+      "stock_us": 48.37361790499329,
+      "candidate_us": 45.02413072956608,
+      "speedup_percent": 7.474433207159203,
+      "ci95": [
+        7.434806512741354,
+        7.498861184049954
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.95020866394043,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "enclosing-b32-k4096-split0",
+      "stock_us": 69.65016744222986,
+      "candidate_us": 66.36448366096221,
+      "speedup_percent": 5.002132568012662,
+      "ci95": [
+        4.831057596860655,
+        5.111881196929247
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.010656356811523,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "enclosing-b2-k4096-split2",
+      "stock_us": 54.23685203391439,
+      "candidate_us": 51.41870096577331,
+      "speedup_percent": 5.6914417288207675,
+      "ci95": [
+        5.560134452660859,
+        5.841039576060936
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.76924705505371,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0,
+  "reviewed_decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK",
+  "reason": "Both fresh processes pass exact bytes including full KV caches, mutated graph inputs and compile-order checks. All four enclosing stages have positive paired intervals; traces prove Q-copy removal."
+}

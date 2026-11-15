@@ -23,6 +23,41 @@ WRAPPER = "python/sglang/kernels/ops/attention/flash_attention_v4.py"
 QH, KH, D, HIDDEN = 8, 1, 128, 8192
 
 
+def source_function(path, name, namespace, class_name=None):
+    """Extract one function with its source module's future-import semantics."""
+    tree = ast.parse(path.read_text(), filename=str(path))
+    future_imports = [node for node in tree.body
+                      if isinstance(node, ast.ImportFrom) and node.module == "__future__"]
+    body = tree.body
+    if class_name is not None:
+        body = next(node for node in body
+                    if isinstance(node, ast.ClassDef) and node.name == class_name).body
+    function = next(node for node in body
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name)
+    scope = dict(namespace)
+    module = ast.Module(body=[*future_imports, function], type_ignores=[])
+    # TYPE_CHECKING-only names (such as RadixAttention) must stay postponed,
+    # just as when the original module is imported. Do not inherit our flags.
+    exec(compile(module, str(path), "exec", dont_inherit=True), scope)
+    return scope[name]
+
+
+def graph_on_warmed_stream(fn):
+    """Warm projections and FA4 on the same explicit stream used for capture."""
+    stream = torch.cuda.Stream()
+    stream.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(stream):
+        for _ in range(3):
+            fn()
+    stream.synchronize()
+    graph = torch.cuda.CUDAGraph()
+    with bench.CAPTURE_CONTEXT():
+        with torch.cuda.graph(graph, stream=stream):
+            output = fn()
+    torch.cuda.current_stream().wait_stream(stream)
+    return graph, output
+
+
 def raw_equal(a, b):
     if isinstance(a, (tuple, list)):
         return isinstance(b, (tuple, list)) and len(a) == len(b) and all(raw_equal(x, y) for x, y in zip(a, b))
@@ -36,7 +71,7 @@ def load_paths(root, family):
     from sglang.kernels.ops.attention import flash_attention_v4 as wrapper
     from sglang.kernels.ops.attention.flash_attn.cute import interface
 
-    old_wrapper = bench.original_function(root / WRAPPER, "flash_attn_with_kvcache", wrapper.__dict__)
+    old_wrapper = source_function(root / WRAPPER, "flash_attn_with_kvcache", wrapper.__dict__)
     wrappers = (old_wrapper, wrapper.flash_attn_with_kvcache)
     installed = Path(backend.__file__)
     sources = (root / BACKEND, installed)
@@ -44,7 +79,7 @@ def load_paths(root, family):
     for source, call in zip(sources, wrappers):
         namespace = dict(backend.__dict__)
         namespace["flash_attn_with_kvcache"] = call
-        methods.append(bench.original_function(source, "forward_extend", namespace, "FlashAttentionBackend"))
+        methods.append(source_function(source, "forward_extend", namespace, "FlashAttentionBackend"))
     old_backend = (root / BACKEND).read_text()
     new_backend = installed.read_text()
     old_wrap_text = (root / WRAPPER).read_text()
@@ -215,7 +250,7 @@ def wrapper_flag_checks(wrappers, fixture, candidate_omits):
             return (kw["q"], torch.empty(0, device="cuda"))
         namespace["flash_attn_varlen_func"] = sink
         source = Path(fn.__code__.co_filename)
-        call = bench.original_function(source, "flash_attn_with_kvcache", namespace)
+        call = source_function(source, "flash_attn_with_kvcache", namespace)
         q = fixture.prepared[:, :QH * D].contiguous().view(-1, QH, D)
         k, v = fixture.buffers(side)
         kwargs = dict(q=q, k_cache=k.view(-1, fixture.page, KH, D),
@@ -316,6 +351,8 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n")
     save()
+    original_graph_of = bench.graph_of
+    bench.graph_of = graph_on_warmed_stream
     try:
         assert "H200" in report["device"], report["device"]
         backend, wrapper, interface, methods, wrappers, proof = load_paths(args.stock_root, args.family)
@@ -396,6 +433,7 @@ def main():
         report.update(status="FAIL", error=type(exc).__name__ + ": " + str(exc)[-2000:])
         raise
     finally:
+        bench.graph_of = original_graph_of
         save()
 
 

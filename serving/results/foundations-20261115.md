@@ -96,3 +96,10 @@ caught version-counter exceptions for inference tensors; these are concrete
 added costs, not individually timed attribution. No tuning retry is justified.
 Raw evidence and reviewed summary are saved. Cleanup: zero remaining sandboxes.
 Official score remains 1.0477x, leaderboard delta unmeasured, OKC quota used 0.
+
+The FA4 harness repair preserves each extracted source module's future imports,
+so TYPE_CHECKING-only annotations remain postponed. It also warms projections
+and FA4 on the capture stream, matching the MoE harness. CPU reproduction of
+the original annotation error, repaired extraction checks and 24 mocked path
+checks passed; these establish wiring only. Candidate patch bytes and exact-byte
+GPU correctness gates remain unchanged. GPU validation is still required.

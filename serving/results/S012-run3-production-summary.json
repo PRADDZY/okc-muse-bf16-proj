@@ -1,0 +1,148 @@
+{
+  "candidate": "S012-fa4-strided-q",
+  "patch_sha256": "f1805e6db080cf474cc095f95660684f9ba4c2bba46da7cf942dd7fc8169a1df",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "FAIL",
+  "decision": "INCOMPLETE_COMPONENT_VALIDATION",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "attention-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 12.465659067504347,
+      "candidate_us": 10.544897611623528,
+      "speedup_percent": 18.198909910804872,
+      "ci95": [
+        18.176582284315877,
+        18.23713506197401
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.98828887939453,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "attention-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 22.8166355752287,
+      "candidate_us": 20.30464919106438,
+      "speedup_percent": 12.393184977877869,
+      "ci95": [
+        12.348896428711399,
+        12.421740595350661
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.952255249023438,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "attention-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 31.529149076081293,
+      "candidate_us": 27.962779888672998,
+      "speedup_percent": 12.761711219160134,
+      "ci95": [
+        12.735606834810953,
+        12.78214782951208
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.9704647064209,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "attention-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 28.527172415853247,
+      "candidate_us": 25.841990547001082,
+      "speedup_percent": 10.391074167807645,
+      "ci95": [
+        10.349120529591161,
+        10.425054150672807
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.938751220703125,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "enclosing-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 27.2293153977552,
+      "candidate_us": 24.294729001211543,
+      "speedup_percent": 12.065206497717373,
+      "ci95": [
+        12.050666152625823,
+        12.101793922790005
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.944608688354492,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "enclosing-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 48.94078691060005,
+      "candidate_us": 45.564290722209165,
+      "speedup_percent": 7.377720246577024,
+      "ci95": [
+        7.327802226799996,
+        7.414635902469568
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.959552764892578,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "enclosing-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 62.785282091842305,
+      "candidate_us": 59.9771907154511,
+      "speedup_percent": 4.6873931457391045,
+      "ci95": [
+        4.651546370386228,
+        4.720663595558994
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.937824249267578,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "enclosing-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 44.307697984509005,
+      "candidate_us": 41.35633016343215,
+      "speedup_percent": 7.146127585221452,
+      "ci95": [
+        7.076633087394502,
+        7.191949230298467
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.798336029052734,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0,
+  "reviewed_decision": "HOLD_MISSING_REPLICATION",
+  "reason": "Actual noncausal SWA2048/page1 process passes with positive enclosing intervals. Windows PermissionError while publishing controller report prevents second-process validation; preserve and resume missing seed1302."
+}

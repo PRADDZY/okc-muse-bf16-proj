@@ -212,3 +212,14 @@ noncausal SWA window(2047,2047), page1/NHD, automatic splits, and no supplied
 output buffer. Actual CuTe arguments and parent/candidate Q strides are asserted.
 Forced split2, causal/page128 and supplied-output cases remain stress validation;
 forced split2 timing is excluded from promotion. Candidate patch bytes unchanged.
+
+## S012-run3-production — first process PASS, replication interrupted
+
+Actual noncausal SWA2048/page1 process1 passed 30 exact geometry cases, graph
+mutation, compile-order and trace gates. Production enclosing speedups were
++12.065% (batch1), +7.378% (batch16), +4.687% (batch32), each interval positive.
+The Windows controller hit WinError5 replacing its JSON report, including its
+cleanup-phase write. The independent supervisor deleted the H200 successfully.
+Process2 has no collected result. Preserve process1 byte-for-byte, repair atomic
+report publication, and run only the missing seed1302 with the identical benchmark
+and candidate; no performance parameter is changed. Official score remains1.0477x.

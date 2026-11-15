@@ -1,0 +1,108 @@
+{
+  "observed_at": "2026-11-15T06:23:42.770074+00:00",
+  "status": "FAIL",
+  "run_id": "46c2c05004f9",
+  "candidate": "S012-fa4-strided-q",
+  "benchmark_family": null,
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "f1805e6db080cf474cc095f95660684f9ba4c2bba46da7cf942dd7fc8169a1df",
+  "family": "fa4_q",
+  "artifact_family": "fa4_q",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "harness_sha256": {
+    "run_experiment.py": "d43ca06252bb102106f52ef7a98e664a22e83cfc13c6a96bb129d29ba01238f7",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_fa4.py": "680bdda7f799a9eca7120a8f0876287786ece8abc9e167f31ef17f2f9f5044f7",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "fixture_sha256": {
+    "draft-config-46c90f4.raw.json": "2f88d111418b4018678b8a80ed0bdf83c14b0e395cd6cc163153bce4dd8ba0ae"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 8
+    }
+  ],
+  "phase": "benchmark",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 2
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-15T06:23:40.508Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 183,
+        "total_h200_units": 183
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "5501f7e6-909c-48c4-99ff-b900f14fd038",
+  "setup_exit_code": 0,
+  "active_session": 1,
+  "error": "Worker exited without a completed report",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-15T06:25:32.653263+00:00",
+  "supervised_elapsed_seconds": 109.86635659984313
+}

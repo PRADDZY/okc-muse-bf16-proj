@@ -157,3 +157,14 @@ No distributed process group is constructed; measurements remain single-rank
 synthetic stages. CPU tests execute the pinned runtime topology validator,
 reproduce the old invalid override and verify corrected nesting/restoration.
 Eleven tests pass. This repair is staged for S016; S013 remains held.
+
+## S015-run1 — REJECT
+
+Both fresh processes passed exact correctness, including explicit final-LSE
+omission with required-LSE/split intermediates preserved. Attention-only helper
+speedups were positive, but enclosing stages regressed reproducibly at batches
+1,16,32: process 1 -2.068/-0.634/-0.896%; process 2 -1.310/-1.200/-0.939%.
+All those intervals were strictly negative. The split-2 enclosing case was mixed
+(+0.571%, then -1.259%). Reject: helper gains do not qualify as serving evidence.
+No scoped retry is justified by a valid performance regression. Cleanup zero;
+official score remains 1.0477x, leaderboard delta unmeasured, OKC quota used 0.

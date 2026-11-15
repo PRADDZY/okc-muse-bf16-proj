@@ -248,3 +248,18 @@ All production enclosing intervals are positive. Helper/forced-split stress
 rows are excluded from promotion. Candidate S012 is now retained for composition;
 its patch has not changed since the original build. Cleanup zero, official score
 still1.0477x, no inferred leaderboard gain and no official quota consumed.
+
+## S015-run2-production — REJECT on configured path
+
+Both actual noncausal SWA2048/page1 processes pass exact correctness. Production
+enclosing speedups at batch1/16/32 are -1.798/+0.513/-0.274% and
+-1.324/+0.473/-0.495%, respectively. All intervals exclude zero. The batch16
+benefit does not justify repeated regressions at1/32. No shape-specialized tuning
+or parameter sweep is introduced. Cleanup zero; official score remains1.0477x.
+
+## S017 combined artifact
+
+Composed exact S007 plus retained S008 selector-output and S012 strided-Q changes.
+Required validation families are selector and fa4_q. S013,S014,S015,S016 are
+excluded. The same full patch will receive both subsystem screens against S007;
+no norm-only combined screen is used and no official run is authorized yet.

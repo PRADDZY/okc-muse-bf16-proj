@@ -1,0 +1,49 @@
+{
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "status": "UNTESTED",
+  "official_score": null,
+  "composition": {
+    "algorithm": "disjoint_parent_relative_line_edits",
+    "constituents": [
+      {
+        "candidate": "S008-selector-output",
+        "family": "selector",
+        "patch_sha256": "21a6aeb9f7936dde7c3caca978e6d887ae5803e1bdfa66016729b87b0e82f53e",
+        "manifest_sha256": "82fe4939e0621d8d4dcc5a9fd41a8d31e76c6ac21a91211cf99852bacd4d81f3",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+        "changed_from_parent": [
+          "python/sglang/kernels/ops/speculative/dflash.py",
+          "python/sglang/srt/models/dflash.py",
+          "python/sglang/srt/speculative/dflash_worker_v2.py"
+        ],
+        "source_sha256": {
+          "python/sglang/kernels/ops/speculative/dflash.py": "cc9d4eae7764af7186c932e861eb13fa2ec4f1b17186875a6322cc33812566f0",
+          "python/sglang/srt/models/dflash.py": "188a8175148c467f93b8a71c38c32588144451b5f0b9b47447534f7e4fc65cb0",
+          "python/sglang/srt/speculative/dflash_worker_v2.py": "e7397a9eecc80e75be3d27d8eeb3ab35eba3fa297917acceee3d7563697f22d6"
+        }
+      },
+      {
+        "candidate": "S012-fa4-strided-q",
+        "family": "fa4_q",
+        "patch_sha256": "f1805e6db080cf474cc095f95660684f9ba4c2bba46da7cf942dd7fc8169a1df",
+        "manifest_sha256": "90f9a06fda41952ce57c386fb96317259c52507c849ddf1a7a455c6cb9ddb634",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+        "changed_from_parent": [
+          "python/sglang/srt/layers/attention/flashattention_backend.py"
+        ],
+        "source_sha256": {
+          "python/sglang/srt/layers/attention/flashattention_backend.py": "ddd3656ee4dbde9bba0f80cc5c8628799c1443dc96474978ac520c23f6bf7353"
+        }
+      }
+    ]
+  },
+  "validation_families": [
+    "selector",
+    "fa4_q"
+  ]
+}

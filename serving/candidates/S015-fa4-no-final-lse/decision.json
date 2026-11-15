@@ -7,9 +7,8 @@
     "official_job": "dbdc45f15a7f4581",
     "official_score": 1.0477
   },
-  "reviewed_decision": "HOLD_PRODUCTION_PATH_VALIDATION",
-  "reason": "Pinned draft config confirms noncausal attention and SWA2048. Prior timed rows were causal; retain their scoped results but revalidate the actual deployed path before selecting or rejecting this family.",
+  "reviewed_decision": "REJECT",
+  "reason": "Actual noncausal SWA2048/page1 exact correctness passes, but batch1 and32 enclosing stages regress in both fresh processes. Batch16 improvement alone does not qualify.",
   "official_score": null,
-  "leaderboard_delta": "unmeasured",
-  "previous_reviewed_decision": "REJECT"
+  "leaderboard_delta": "unmeasured"
 }

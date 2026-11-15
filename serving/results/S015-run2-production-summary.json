@@ -1,0 +1,276 @@
+{
+  "candidate": "S015-fa4-no-final-lse",
+  "patch_sha256": "e9775751acc84bef94614110f81f476522156b2bbd122201c674e95193b0a1e6",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "PASS",
+  "decision": "REVIEW_MIXED_COMPONENT_RESULTS",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "attention-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 12.899479860437712,
+      "candidate_us": 12.913664971884232,
+      "speedup_percent": -0.10805768070707433,
+      "ci95": [
+        -0.12600472987585598,
+        -0.08933082666759962
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.996192932128906,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "attention-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 22.78091948051282,
+      "candidate_us": 21.86612607047406,
+      "speedup_percent": 4.178365644752469,
+      "ci95": [
+        4.150043486765309,
+        4.205785393424232
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.977407455444336,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "attention-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 31.710968693551393,
+      "candidate_us": 31.550898813458126,
+      "speedup_percent": 0.5048138713635186,
+      "ci95": [
+        0.4553265474136037,
+        0.5451208321898271
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.94326400756836,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "attention-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 28.306076030191846,
+      "candidate_us": 28.511258472653736,
+      "speedup_percent": -0.6957503320866087,
+      "ci95": [
+        -0.724664876306591,
+        -0.6768400558693433
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.983135223388672,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "enclosing-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 26.73374796095388,
+      "candidate_us": 27.21969016547342,
+      "speedup_percent": -1.7977819020794206,
+      "ci95": [
+        -1.8748839824720254,
+        -1.6903162479706912
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.98534393310547,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "enclosing-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 48.67580064517886,
+      "candidate_us": 48.43743978883461,
+      "speedup_percent": 0.5132905841623292,
+      "ci95": [
+        0.45688361126228205,
+        0.533167925758371
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.982336044311523,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "enclosing-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 63.10831031690013,
+      "candidate_us": 63.31534781906871,
+      "speedup_percent": -0.2738774959586632,
+      "ci95": [
+        -0.3200365257094384,
+        -0.24600275922088688
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.97420883178711,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "enclosing-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 44.12021090805793,
+      "candidate_us": 43.6943565976447,
+      "speedup_percent": 0.7736838087108122,
+      "ci95": [
+        -0.3266798913660218,
+        0.9996162182148716
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00387191772461,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "attention-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 12.847724777548972,
+      "candidate_us": 12.853787742009754,
+      "speedup_percent": -0.03772220811260607,
+      "ci95": [
+        -0.06896297005133945,
+        -0.020498567875110174
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.992095947265625,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "attention-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 22.789509710437525,
+      "candidate_us": 21.971113429573958,
+      "speedup_percent": 3.696100057108709,
+      "ci95": [
+        3.6716892634133025,
+        3.7486220784441304
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.976064682006836,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "attention-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 32.379955290201124,
+      "candidate_us": 32.17221003526832,
+      "speedup_percent": 0.6331369004850429,
+      "ci95": [
+        0.5928314549486613,
+        0.6492917188375413
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.965791702270508,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "attention-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 28.28115615218576,
+      "candidate_us": 28.503979386278168,
+      "speedup_percent": -0.7800904846796797,
+      "ci95": [
+        -0.8125972972782725,
+        -0.7537069359643489
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.99488067626953,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "enclosing-noncausal-swa2048-page1-b1-k128-split0",
+      "stock_us": 26.588734797233542,
+      "candidate_us": 26.948791771119346,
+      "speedup_percent": -1.3239786430810252,
+      "ci95": [
+        -1.3664693182385779,
+        -1.2965902332755352
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.99679946899414,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "enclosing-noncausal-swa2048-page1-b16-k2048-split0",
+      "stock_us": 49.04207178303013,
+      "candidate_us": 48.811163803197,
+      "speedup_percent": 0.4725012850547272,
+      "ci95": [
+        0.4348975095318952,
+        0.5014107996271777
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.98303985595703,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "enclosing-noncausal-swa2048-page1-b32-k4096-split0",
+      "stock_us": 63.30786080195986,
+      "candidate_us": 63.66377041257661,
+      "speedup_percent": -0.49475222437286304,
+      "ci95": [
+        -0.5491414887764556,
+        -0.4620690593008292
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.924224853515625,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "enclosing-noncausal-swa2048-page1-b2-k4096-split2",
+      "stock_us": 43.722781737755184,
+      "candidate_us": 43.620769502481394,
+      "speedup_percent": 0.21643424499061537,
+      "ci95": [
+        0.18167657687658822,
+        0.2702903992684025
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.867679595947266,
+      "correctness_gate": "exact bytes, including complete KV caches"
+    }
+  ],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0,
+  "reviewed_decision": "REJECT",
+  "reason": "Actual noncausal SWA2048/page1 exact correctness passes, but batch1 and32 enclosing stages regress in both fresh processes. Batch16 improvement alone does not qualify."
+}

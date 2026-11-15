@@ -2,3 +2,18 @@
 *.diff -text -whitespace
 # Preserve hashes of exact fetched fixture bytes as well.
 *.raw.json -text
+# Machine evidence is hashed byte-for-byte, including remote trace line endings.
+serving/results/** -text
+serving/results/*.md text eol=lf
+# These uploaded scripts are also identified by raw-byte hashes in run receipts.
+serving/bench_dflash.py -text
+serving/bench_fa4.py -text
+serving/bench_indexed_silu.py -text
+serving/bench_moe.py -text
+serving/bench_norm.py -text
+serving/bench_selector.py -text
+serving/bench_verify_preload.py -text
+serving/bench_workspace.py -text
+serving/paired_timing.py -text
+serving/setup_experiment.py -text
+serving/run_experiment.py -text

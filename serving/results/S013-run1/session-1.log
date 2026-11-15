@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_workspace.py", line 265, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_workspace.py", line 242, in main
+    report["alternating_graph_exact_cases"] = alternating_graph_check(local)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_workspace.py", line 164, in alternating_graph_check
+    assert torch.equal(old_out, new_out), iteration
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10

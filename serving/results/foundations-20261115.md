@@ -56,3 +56,12 @@ addition, not a new experiment in this round.
 - Local reporting retains the comparator identity and separates helper timings.
 
 GPU results and final decisions will be appended after each completed attempt.
+
+## S013-run1 — correctness stop
+
+H200 run `f812ed69b34f` compiled and passed 20 exact lock-reset cases, then
+failed alternating graph output equality at iteration 10 before any timing.
+No performance delta is available. Candidate and fixture diagnosis is pending;
+this is not a measured regression or a promotion. Sandbox cleanup verified zero
+remaining allocations. Official score remains 1.0477x; no quota consumed.
+Evidence: `S013-run1.json` and `S013-run1/session-1.{json,log}`.

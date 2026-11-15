@@ -111,3 +111,23 @@ conflict rejection and unchanged launch flags. A composite declares all required
 subsystem screens; the runner requires an explicit declared screen and cannot
 silently use the old norm-only combined benchmark. Twenty-three focused tests
 pass. No combined candidate has been selected or exported yet.
+
+Independent S013 ownership review found that capture-stream identity alone is
+not a replay mutex: replay uses the ambient stream. The serving scheduler sends
+model forwards through one forward stream, and its graph-pool contract explicitly
+forbids simultaneous prefill/decode replay. DFlash verification follows that
+serial caller context. Candidate guards disable reuse for TBO, SBO and PDMux.
+This supports the scoped serial-runner assumption; it is not a guarantee for
+arbitrary external concurrent graph replay.
+
+## S013-run2 — HOLD_UNVALIDATED
+
+The same candidate passed 20 lock-reset cases and all 12 alternating routing/shape
+replays after retaining scores. Independent parent graphs and candidate outputs
+were exactly equal and finite; locks were zero before and after every replay.
+The harness then rejected an inconsistent synthetic topology (`tp_size=8` with
+attention/MoE factors still one) before timing. The allocated retry is consumed;
+S013 is held without a performance claim or composition inclusion. This is a
+fixture failure, not evidence of a kernel regression. Shared topology setup will
+be corrected for S016. Cleanup verified zero allocations. Official score remains
+1.0477x and no OKC quota was used.

@@ -172,6 +172,21 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(plan["constituents"][0]["patch_sha256"],
                          "21a6aeb9f7936dde7c3caca978e6d887ae5803e1bdfa66016729b87b0e82f53e")
 
+    def test_real_s013_s016_shared_source_merge_without_export(self):
+        # Exercise real shared-file hunks; this is no survivor selection/export.
+        with patch.object(compose, "export_foundation") as exporting:
+            plan = compose.compose_candidates(["S013-marlin-workspace", "S016-indexed-silu"])
+        exporting.assert_not_called()
+        source = plan["updates"]["python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py"]
+        self.assertIn("def _marlin_workspace(", source)
+        self.assertIn("workspace = self._marlin_workspace(hidden_states.device)", source)
+        self.assertIn("marlin_indexed_silu_and_mul(", source)
+        self.assertIn("return_inactive_prefix_count=True", source)
+        self.assertNotIn("has_inactive_prefix_count=expert_map is None", source)
+        self.assertEqual(plan["validation_families"], ["marlin_workspace", "indexed_silu"])
+        reverse = compose.compose_candidates(["S016-indexed-silu", "S013-marlin-workspace"])
+        self.assertEqual(plan["updates"], reverse["updates"])
+
     def test_export_uses_composite_family_and_keeps_subsystem_requirements(self):
         child = artifact("selector", {OTHER: "value = 8\n"}, family="selector")
         plan = compose.compose_artifacts(self.parent, [child], self.base.get)

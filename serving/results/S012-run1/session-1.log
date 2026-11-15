@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_fa4.py", line 403, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_fa4.py", line 321, in main
+    backend, wrapper, interface, methods, wrappers, proof = load_paths(args.stock_root, args.family)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_fa4.py", line 47, in load_paths
+    methods.append(bench.original_function(source, "forward_extend", namespace, "FlashAttentionBackend"))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_moe.py", line 35, in original_function
+    exec(compile(module, str(path), "exec"), scope)
+  File "/tmp/okc/reference/python/sglang/srt/layers/attention/flashattention_backend.py", line 1481, in <module>
+    layer: RadixAttention,
+           ^^^^^^^^^^^^^^
+NameError: name 'RadixAttention' is not defined

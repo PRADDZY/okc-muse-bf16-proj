@@ -65,3 +65,11 @@ No performance delta is available. Candidate and fixture diagnosis is pending;
 this is not a measured regression or a promotion. Sandbox cleanup verified zero
 remaining allocations. Official score remains 1.0477x; no quota consumed.
 Evidence: `S013-run1.json` and `S013-run1/session-1.{json,log}`.
+
+## S012-run1 — harness import stop
+
+H200 run `60e1f8aca04b` reconstructed S007 successfully, then failed while
+extracting the parent attention method: its TYPE_CHECKING-only `RadixAttention`
+annotation was eagerly evaluated. No attention correctness or timing ran. One
+scoped extraction repair is pending. Sandbox cleanup verified zero allocations.
+No measured local or leaderboard gain; official score remains 1.0477x.

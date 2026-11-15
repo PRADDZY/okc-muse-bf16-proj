@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "family": "fa4_q",
+  "seed": 1301,
+  "cases": [],
+  "official_score": null,
+  "device": "NVIDIA H200",
+  "scope": "real FA4/cache writer plus QKV projection/table QK norm-RoPE/output projection; one rank, synthetic weights",
+  "dimensions": {
+    "local_q_heads": 8,
+    "local_kv_heads": 1,
+    "head_dim": 128,
+    "hidden_size": 8192
+  },
+  "limitations": [
+    "No TP8 collectives or checkpoint/model tokens",
+    "No full-model TTFT/throughput or HiCache restore experiment",
+    "Unsupported features retain the original path; static guard tests do not validate their kernels"
+  ],
+  "error": "NameError: name 'RadixAttention' is not defined"
+}

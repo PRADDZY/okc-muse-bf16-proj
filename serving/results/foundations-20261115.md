@@ -168,3 +168,26 @@ All those intervals were strictly negative. The split-2 enclosing case was mixed
 (+0.571%, then -1.259%). Reject: helper gains do not qualify as serving evidence.
 No scoped retry is justified by a valid performance regression. Cleanup zero;
 official score remains 1.0477x, leaderboard delta unmeasured, OKC quota used 0.
+
+## Production-path audit — FA4 verdicts held for revalidation
+
+Independent review recomputed S012's paired medians, AB/BA directions and raw
+trace attribution: only the Q-copy kernel disappears. The draft caller reaches
+the guard. However, the harness timed causal attention. Existing local/Daytona
+cache lacked the draft config (the CPU-only inspection sandbox was deleted).
+The user explicitly authorized one pinned config fetch; no other web fetch or
+search was used. Its exact bytes and provenance are saved under snapshots.
+
+Pinned DFlash2 config SHA256:
+`2f88d111418b4018678b8a80ed0bdf83c14b0e395cd6cc163153bce4dd8ba0ae`.
+It confirms hidden8192, head128, global Q64/KV8, five layers, noncausal attention
+and sliding_window2048. The source converts this to backend window(2047,2047).
+S012's positive causal result and S015's negative causal result remain valid
+only for that tested workload. Both final decisions are held until the actual
+configured path is revalidated. Neither is selected into a combined artifact.
+This is a workload correction based on new model evidence, not a parameter sweep.
+
+Official preparation now requires one qualifying exact-artifact report for every
+composite subsystem. Cached-contract mode honors the no-web-fetch constraint and
+explicitly records that live contract/open state was not verified. Thirteen tests
+pass; no official check or submission has been requested by this tooling work.

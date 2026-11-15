@@ -23,37 +23,123 @@ def preparation_path(directory, attempt):
     return path
 
 
-def main():
+def validation_families(manifest):
+    families = manifest.get("validation_families")
+    if families is None:
+        if manifest["family"] == "foundation_composite":
+            raise SystemExit("Composite manifest must declare its validation families")
+        families = [manifest["family"]]
+    if (not isinstance(families, list) or not families
+            or any(not isinstance(family, str) or not family
+                   or family == "foundation_composite" for family in families)
+            or len(set(families)) != len(families)):
+        raise SystemExit("Validation families must be distinct concrete subsystem names")
+    return families
+
+
+def validate_evidence(candidate, manifest, paths):
+    """Require one qualifying exact-artifact report for every declared subsystem."""
+    required = validation_families(manifest)
+    receipts = {}
+    for path in paths:
+        data = path.read_bytes()
+        run = json.loads(data)
+        if run.get("candidate") != candidate or run.get("patch_sha256") != manifest["patch_sha256"]:
+            raise SystemExit("Evidence does not match this exact candidate: " + str(path))
+        family = run.get("family")
+        if family not in required:
+            raise SystemExit("Unrelated evidence family: " + str(family))
+        if family in receipts:
+            raise SystemExit("Duplicate evidence family: " + family)
+        if run.get("benchmark_family") not in (None, family):
+            raise SystemExit("Evidence benchmark family disagrees with its recorded family")
+        if run.get("artifact_family", manifest["family"]) != manifest["family"]:
+            raise SystemExit("Evidence artifact family does not match the candidate manifest")
+        if run.get("base_commit") != manifest["base"]:
+            raise SystemExit("Evidence base commit does not match the candidate")
+        if run.get("comparison_parent") != manifest.get("comparison_parent"):
+            raise SystemExit("Evidence comparison parent does not match the candidate")
+        sessions = [session for session in sorted(path.with_suffix("").glob("session-*.json"))
+                    if ".trace." not in session.name]
+        session_hashes = {}
+        if len(sessions) != 2:
+            raise SystemExit("Evidence requires two fresh process reports: " + str(path))
+        for session in sessions:
+            session_bytes = session.read_bytes()
+            record = json.loads(session_bytes)
+            if record.get("family") != family or record.get("status") != "PASS":
+                raise SystemExit("Session family/status disagrees with qualifying evidence: " + str(session))
+            session_hashes[session.name] = hashlib.sha256(session_bytes).hexdigest()
+        evidence = summarize(path)
+        if evidence["decision"] != "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK":
+            raise SystemExit("Resolve the component evidence before staging an official run: " + family)
+        receipts[family] = {"family": family, "path": str(path),
+                            "report_sha256": hashlib.sha256(data).hexdigest(),
+                            "session_sha256": session_hashes, "decision": evidence["decision"]}
+    missing = [family for family in required if family not in receipts]
+    if missing:
+        raise SystemExit("Missing evidence families: " + ", ".join(missing))
+    return [receipts[family] for family in required]
+
+
+def resolve_contract(users, *, cached_contract=False, snapshot_path=None):
+    """Cached mode never fetches HTTP and never certifies the live open state."""
+    path = snapshot_path or ROOT / "snapshots/contract.json"
+    snapshot_bytes = path.read_bytes()
+    snapshot = json.loads(snapshot_bytes)
+    contract = snapshot["contract"]
+    critical_hash = digest(contract_identity(contract))
+    if snapshot.get("critical_sha256", critical_hash) != critical_hash:
+        raise SystemExit("Cached contract identity does not match its recorded hash")
+    metadata = {"contract_mode": "cached_snapshot" if cached_contract else "live_verified",
+                "live_contract_verified": not cached_contract,
+                "live_open_verified": not cached_contract,
+                "contract_snapshot": {"path": str(path),
+                    "file_sha256": hashlib.sha256(snapshot_bytes).hexdigest(),
+                    "critical_contract_sha256": critical_hash,
+                    "observed_at": snapshot.get("observed_at"), "source": snapshot.get("source"),
+                    "open_at_snapshot": contract.get("open")}}
+    if cached_contract:
+        effective = contract
+    else:
+        effective = get_json(API + "/serving")
+        if contract_identity(effective) != contract_identity(contract):
+            raise SystemExit("Official contract changed; review it before staging")
+        if not effective.get("open"):
+            raise SystemExit("Serving track is closed")
+    if users not in effective["check"]["users"]:
+        label = "cached" if cached_contract else "live"
+        raise SystemExit("Requested load is not supported by the " + label + " contract")
+    metadata["critical_contract_sha256"] = digest(contract_identity(effective))
+    return effective, metadata
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate")
-    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--evidence", type=Path, required=True, action="append",
+                        help="Run report for one declared validation family; repeat for composites")
     parser.add_argument("--users", type=int, choices=(1, 4, 16, 32))
     parser.add_argument("--attempt", help="Unique preparation ID; defaults to the UTC timestamp")
-    args = parser.parse_args()
+    parser.add_argument("--cached-contract", action="store_true",
+                        help="Use the local contract snapshot without fetching HTTP; live open state stays "
+                             "unverified. Read-only account status and SSH staging checks still run.")
+    args = parser.parse_args(argv)
     directory = ROOT / "candidates" / args.candidate
     if directory.resolve().parent != (ROOT / "candidates").resolve():
         raise SystemExit("Candidate must name a direct candidate directory")
     attempt = args.attempt or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     record_path = preparation_path(directory, attempt)
     manifest = json.loads((directory / "manifest.json").read_text())
-    users = args.users if args.users is not None else (1 if manifest["family"] in
-                                                      ("dflash", "selector", "draft_kv", "draft_kv_prefix") else 16)
+    families = validation_families(manifest)
+    users = args.users if args.users is not None else (
+        1 if all(family in ("dflash", "selector", "draft_kv", "draft_kv_prefix")
+                 for family in families) else 16)
     patch = (directory / "patch.diff").read_bytes()
     if hashlib.sha256(patch).hexdigest() != manifest["patch_sha256"]:
         raise SystemExit("Candidate hash mismatch")
-    evidence = summarize(args.evidence)
-    if evidence["candidate"] != args.candidate or evidence["patch_sha256"] != manifest["patch_sha256"]:
-        raise SystemExit("Evidence does not match this exact candidate")
-    if evidence["decision"] != "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK":
-        raise SystemExit("Resolve the component evidence before staging an official run")
-    contract = json.loads((ROOT / "snapshots/contract.json").read_text())["contract"]
-    live = get_json(API + "/serving")
-    if contract_identity(live) != contract_identity(contract):
-        raise SystemExit("Official contract changed; review it before staging")
-    if not live.get("open"):
-        raise SystemExit("Serving track is closed")
-    if users not in live["check"]["users"]:
-        raise SystemExit("Requested load is not supported by the live contract")
+    evidence = validate_evidence(args.candidate, manifest, args.evidence)
+    contract, contract_metadata = resolve_contract(users, cached_contract=args.cached_contract)
     flags_bytes = (directory / "flags").read_bytes()
     flags = parse_flags(flags_bytes.decode("utf-8"))
     if flags:
@@ -101,10 +187,12 @@ def main():
     if apply.returncode:
         raise SystemExit(apply.stderr)
     record = {"prepared_at": now(), "candidate": args.candidate, "patch_sha256": manifest["patch_sha256"],
-              "remote_path": target, "evidence": str(args.evidence), "users": users,
+              "remote_path": target,
+              "evidence": str(args.evidence[0]) if len(args.evidence) == 1 else [str(path) for path in args.evidence],
+              "evidence_reports": evidence, "validation_families": families, "users": users,
               "attempt": attempt, "working_directory": folder, "flags_sha256": flags_sha256,
               "base_commit": manifest["base"], "flag_overrides": flags,
-              "critical_contract_sha256": digest(contract_identity(live)),
+              **contract_metadata,
               "account": {k: account.get(k) for k in ("limits", "resets_at", "serving_priority")},
               "check_argv": [cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"],
               "check_command": "cd " + shlex.quote(folder) + " && " + shlex.join(

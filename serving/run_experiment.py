@@ -69,6 +69,10 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
+    model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
+                     if family in ("fa4_q", "fa4_lse") else None)
+    if model_fixture:
+        result["fixture_sha256"] = {model_fixture.name: hashlib.sha256(model_fixture.read_bytes()).hexdigest()}
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -108,6 +112,8 @@ def worker(output, run_id):
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
                              *((ROOT / name, name) for name in harness_files)):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
+        if model_fixture:
+            sandbox.fs.upload_file(model_fixture.read_bytes(), "/tmp/okc/" + model_fixture.name, timeout=60)
         if manifest.get("comparison_parent"):
             parent = ROOT / "candidates" / manifest["comparison_parent"]["candidate"]
             parent_patch = (parent / "patch.diff").read_bytes()

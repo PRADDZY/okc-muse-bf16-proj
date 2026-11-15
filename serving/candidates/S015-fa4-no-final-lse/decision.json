@@ -7,8 +7,9 @@
     "official_job": "dbdc45f15a7f4581",
     "official_score": 1.0477
   },
-  "reviewed_decision": "REJECT",
-  "reason": "Attention-only helper improves but enclosing stages regress reproducibly at batches1,16,32. Exact correctness passes; no helper-only promotion.",
+  "reviewed_decision": "HOLD_PRODUCTION_PATH_VALIDATION",
+  "reason": "Pinned draft config confirms noncausal attention and SWA2048. Prior timed rows were causal; retain their scoped results but revalidate the actual deployed path before selecting or rejecting this family.",
   "official_score": null,
-  "leaderboard_delta": "unmeasured"
+  "leaderboard_delta": "unmeasured",
+  "previous_reviewed_decision": "REJECT"
 }

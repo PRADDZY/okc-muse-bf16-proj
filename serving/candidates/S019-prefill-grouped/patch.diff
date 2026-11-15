@@ -1,0 +1,397 @@
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+@@ -408,7 +408,7 @@
+       is_zp_float ? prob_n * prob_k / group_size / 8 : prob_n * prob_k / group_size / (pack_factor * 4);
+   const int b_bias_expert_stride = prob_n / 8;
+ 
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   int num_tokens_past_padded;
+   int inactive_prefix_blocks = 0;
+   if constexpr (kHasInactivePrefixCount) {
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+@@ -564,8 +564,11 @@
+       group_blocks = group_size == -1 ? -1 : (group_size / 16);
+     }
+ 
++    // Keep EP reduction partitioning stable when adding sorted metadata.
++    // Kernel register counts otherwise change the persistent grid and FP32 sums.
+     auto kernel =
+-        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted, kZeroInactiveOutput, kHasInactivePrefixCount>(
++        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted && !kIsEP,
++                          kZeroInactiveOutput, kHasInactivePrefixCount && !kIsEP>(
+             q_type,
+             thread_m_blocks,
+             th_config.thread_n / 16,
+@@ -922,8 +925,9 @@
+     bool is_zp_float) {
+   using namespace host;
+ 
+-  static_assert(!kIsEP || !kExpertIdsAreSorted, "Sorted block IDs are specialized only without EP");
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kIsEP || !kExpertIdsAreSorted || kHasInactivePrefixCount,
++                "Sorted EP requires certified inactive-prefix metadata");
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   RuntimeCheck(is_ep == kIsEP, "is_ep does not match the compiled Marlin MoE specialization");
+   RuntimeCheck(has_bias == kHasBias, "has_bias does not match the compiled Marlin MoE specialization");
+ 
+diff --git a/python/sglang/kernels/ops/moe/map_local_experts.py b/python/sglang/kernels/ops/moe/map_local_experts.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/map_local_experts.py
+@@ -0,0 +1,54 @@
++"""Fuse global-to-local expert mapping while preserving dropped routes."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _map_local_experts_kernel(
++    ids,
++    mapping,
++    output,
++    count,
++    width: tl.constexpr,
++    row_stride: tl.constexpr,
++    col_stride: tl.constexpr,
++    map_stride: tl.constexpr,
++    map_size: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    present = offset < count
++    expert = tl.load(
++        ids + (offset // width) * row_stride + (offset % width) * col_stride,
++        mask=present,
++        other=-1,
++    )
++    valid = present & (expert >= 0)
++    in_range = expert < map_size
++    tl.device_assert(~valid | in_range, "global expert ID exceeds mapping size")
++    local = tl.load(mapping + expert * map_stride, mask=valid & in_range, other=-1)
++    tl.store(output + offset, local, mask=present)
++
++
++def map_local_experts(ids: torch.Tensor, mapping: torch.Tensor) -> torch.Tensor:
++    output = torch.empty(ids.shape, dtype=mapping.dtype, device=ids.device)
++    count = ids.numel()
++    if count:
++        with torch.cuda.device(ids.device):
++            _map_local_experts_kernel[(triton.cdiv(count, 256),)](
++                ids,
++                mapping,
++                output,
++                count,
++                ids.shape[1],
++                ids.stride(0),
++                ids.stride(1),
++                mapping.stride(0),
++                mapping.numel(),
++                BLOCK=256,
++                num_warps=4,
++                debug=True,
++            )
++    return output
+diff --git a/python/sglang/kernels/ops/moe/marlin_prefill.py b/python/sglang/kernels/ops/moe/marlin_prefill.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/marlin_prefill.py
+@@ -0,0 +1,177 @@
++"""Bounded transient Marlin operand decoding and grouped BF16 prefill FC1.
++
++This primitive is deliberately not selected by the model dispatcher until the
++complete operation has passed numerical and performance qualification.
++"""
++
++from __future__ import annotations
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _bf16_mul(left, right):
++    # Preserve the native BF16 multiply, including its subnormal behavior.
++    return tl.inline_asm_elementwise(
++        "mul.rn.bf16 $0, $1, $2;",
++        constraints="=h,h,h",
++        args=[left, right],
++        dtype=tl.bfloat16,
++        is_pure=True,
++        pack=1,
++    )
++
++
++@triton.jit
++def _decode_marlin_bf16(Q, S, W, N: tl.constexpr, K: tl.constexpr,
++                        FIRST: tl.constexpr, BLOCK: tl.constexpr):
++    expert = tl.program_id(1)
++    index = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    valid = index < N * K
++    word, nibble = index // 8, index % 8
++    tile, lane_word = word // 128, word % 128
++    warp, lane = lane_word % 4, lane_word // 4
++    value = (nibble % 4) * 2 + nibble // 4
++    row = tile % (N // 64) * 64 + warp * 16 + lane // 4 + value // 4 * 8
++    col = tile // (N // 64) * 16 + lane % 4 * 2 + value % 2 + value % 4 // 2 * 8
++    packed = tl.load(Q + (expert + FIRST) * (N * K // 8) + word,
++                     mask=valid, other=0).to(tl.uint32)
++    code = (packed >> (nibble * 4)) & 15
++    weight_bits = (((code & 8) << 12) | ((code & 7) << 6)).to(tl.uint16)
++    weight = weight_bits.to(tl.bfloat16, bitcast=True)
++    # Invert marlin_permute_scales followed by the 0,2,1,3 permutation.
++    pos = (row % 8) * 8 + row % 64 // 8
++    pos = pos // 4 * 4 + pos % 2 * 2 + pos % 4 // 2
++    scale_index = col // 16 * N + row // 64 * 64 + pos
++    scale = tl.load(S + (expert + FIRST) * (N * K // 16) + scale_index,
++                    mask=valid, other=0).to(tl.uint16)
++    # These bytes are Marlin bit fields, not ordinary FP8 values.
++    scale_bits = ((scale & 128) << 7) | ((scale & 127) << 4)
++    decoded = _bf16_mul(weight, scale_bits.to(tl.bfloat16, bitcast=True))
++    tl.store(W + expert * N * K + row * K + col, decoded, mask=valid)
++
++
++def decode_marlin_bf16(qweight, scales, out, first_expert=0):
++    experts, n, k = out.shape
++    if out.dtype != torch.bfloat16 or n % 64 or k % 16:
++        raise ValueError("Marlin BF16 decode requires N%64=K%16=0")
++    if qweight.shape[1:] != (k // 16, n * 2):
++        raise ValueError("Packed Marlin shape does not match logical N/K")
++    if scales.shape[1:] != (k // 16, n) or first_expert + experts > qweight.shape[0]:
++        raise ValueError("Scale shape or expert window is invalid")
++    if not all(t.is_contiguous() for t in (qweight, scales, out)):
++        raise ValueError("Marlin operand decoder requires contiguous tensors")
++    _decode_marlin_bf16[(triton.cdiv(n * k, 4096), experts)](
++        qweight, scales.view(torch.uint8), out, n, k, first_expert, 4096,
++        num_warps=8,
++    )
++
++
++@triton.jit
++def _scale_compact(C, OFFSETS, SCALE, N: tl.constexpr, E: tl.constexpr,
++                   BE: tl.constexpr, BN: tl.constexpr):
++    row = tl.program_id(0)
++    total = tl.load(OFFSETS + E)
++    es = tl.arange(0, BE)
++    starts = tl.load(OFFSETS + es, mask=es < E, other=2147483647)
++    ns = tl.arange(0, BN)
++    while row < total:
++        expert = tl.sum((row >= starts).to(tl.int32)) - 1
++        scale = tl.load(SCALE + expert)
++        value = tl.load(C + row.to(tl.int64) * N + ns, mask=ns < N, other=0)
++        tl.store(C + row.to(tl.int64) * N + ns, _bf16_mul(value, scale), mask=ns < N)
++        row += tl.num_programs(0)
++
++
++class MarlinPrefillFC1:
++    """Prepared FC1 screen; no retained dequantized weights between calls.
++
++    The output uses compact expert rows and returns pair_to_row separately.
++    The caller owns this scratch lifetime; it must not instantiate one copy per
++    model layer. Preparation/JIT must precede CUDA graph capture.
++    """
++
++    def __init__(self, hidden, local_ids, qweight, scales, global_scale,
++                 *, output_width=128, token_width=128, window=8):
++        from sglang.kernels.ops.lora.moe.cutedsl.api import (
++            GroupedGemmConfig, prepare_contiguous_bf16,
++        )
++        from sglang.kernels.ops.lora.moe.cutedsl.schedule_builder import (
++            build_dual_stage_schedules_contiguous,
++        )
++        from sglang.kernels.ops.lora.moe.dispatch_contiguous import (
++            contiguous_m_pad_ceiling,
++        )
++
++        if hidden.dtype != torch.bfloat16 or global_scale.dtype != torch.bfloat16:
++            raise ValueError("This path preserves BF16 operands and global scales")
++        self.e = qweight.shape[0]
++        self.k = hidden.shape[1]
++        self.n = qweight.shape[2] // 2
++        self.topk = local_ids.shape[1]
++        self.window = min(window, self.e)
++        if self.e % self.window:
++            raise ValueError("Expert windows must divide the local expert count")
++        self.token_width, self.output_width = token_width, output_width
++        self.qweight, self.scales, self.global_scale = qweight, scales, global_scale
++        self.ids = local_ids
++        pairs = local_ids.numel()
++        self.capacity = contiguous_m_pad_ceiling(pairs, self.e, token_width)
++        device = hidden.device
++        self.counts = torch.zeros(self.e, dtype=torch.int32, device=device)
++        self.offsets = torch.zeros(self.e + 1, dtype=torch.int32, device=device)
++        self.pair_to_row = torch.empty(pairs, dtype=torch.int32, device=device)
++        self.a = torch.empty((self.capacity, self.k), dtype=hidden.dtype, device=device)
++        self.c = torch.empty((self.capacity, self.n), dtype=hidden.dtype, device=device)
++        self.w = torch.empty((self.window, self.n, self.k), dtype=hidden.dtype, device=device)
++        self.groups = []
++        config = GroupedGemmConfig(mma_tiler_mn=(output_width, token_width))
++        for start in range(0, self.e, self.window):
++            schedule = build_dual_stage_schedules_contiguous(
++                self.counts[start:start + self.window],
++                m_pad_ceiling=self.capacity, max_expert_rows=pairs,
++                m_alignment=token_width, token_width=token_width,
++                n_gemm1=self.n, n_gemm2=self.n, output_width=output_width,
++            )
++            prepared = prepare_contiguous_bf16(
++                self.a, self.w, self.c, self.offsets[start:start + self.window + 1],
++                config=config, direct_schedule=schedule[0], schedule_tiles=schedule[1],
++            )
++            self.groups.append((start, schedule, prepared))
++        self.sms = torch.cuda.get_device_properties(device).multi_processor_count
++
++    def __call__(self, hidden):
++        import cuda.bindings.driver as cuda
++        from sglang.kernels.ops.lora.moe.cutedsl.schedule_builder import (
++            build_dual_stage_schedules_contiguous,
++        )
++        from sglang.kernels.ops.lora.moe.dispatch_contiguous import (
++            dispatch_fill_rows_contiguous_bf16, dispatch_layout_contiguous,
++        )
++        dispatch_layout_contiguous(
++            hidden, self.ids, self.e, self.topk, self.token_width,
++            seg_counts_out=self.counts, seg_offsets_out=self.offsets,
++            pair_to_row_out=self.pair_to_row,
++        )
++        dispatch_fill_rows_contiguous_bf16(
++            hidden, self.ids, self.pair_to_row, hidden_compact_out=self.a,
++        )
++        for start, schedule, prepared in self.groups:
++            build_dual_stage_schedules_contiguous(
++                self.counts[start:start + self.window],
++                m_pad_ceiling=self.capacity, max_expert_rows=self.ids.numel(),
++                m_alignment=self.token_width, token_width=self.token_width,
++                n_gemm1=self.n, n_gemm2=self.n, output_width=self.output_width,
++                schedule1_out=schedule[0], tiles1_out=schedule[1],
++                schedule2_out=schedule[2], tiles2_out=schedule[3],
++            )
++            decode_marlin_bf16(self.qweight, self.scales, self.w, start)
++            prepared.stream = cuda.CUstream(torch.cuda.current_stream(hidden.device).cuda_stream)
++            prepared.launch()
++        _scale_compact[(self.sms * 4,)](
++            self.c, self.offsets, self.global_scale, self.n, self.e,
++            triton.next_power_of_2(self.e), triton.next_power_of_2(self.n), num_warps=8,
++        )
++        return self.c, self.pair_to_row
+diff --git a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+--- a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
++++ b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+@@ -91,10 +91,10 @@
+     ``expert_ids_are_sorted`` certifies ascending block expert IDs within the
+     padded token count, with any -1 blocks first. Unused tail entries are ignored.
+     Leave it false after remapping that can produce scattered inactive blocks.
+-    The sorted specialization is only used without expert parallelism.
++    EP uses sorted specialization only with certified prefix metadata.
+     ``has_inactive_prefix_count`` additionally certifies that a supporting
+     producer wrote an aligned int32 pair ``[padded_tokens, inactive_blocks]``
+-    for these tables and this block size. It is ignored outside sorted non-EP.
++    for these tables and this block size. Uncertified EP stays generic.
+     """
+     device = a.device
+ 
+@@ -164,13 +164,14 @@
+     b_bias_t = _or_empty(b_bias_or_none, device, a.dtype)
+     global_scale_t = _or_empty(global_scale_or_none, device, a.dtype)
+ 
++    sorted_path = expert_ids_are_sorted and (not is_ep or has_inactive_prefix_count)
+     module = _jit_moe_wna16_marlin_module(
+         a.dtype,
+         is_ep,
+         has_bias,
+-        expert_ids_are_sorted and not is_ep,
++        sorted_path,
+         zero_inactive_output,
+-        has_inactive_prefix_count and expert_ids_are_sorted and not is_ep,
++        has_inactive_prefix_count and sorted_path,
+     )
+     module.moe_wna16_marlin_gemm(
+         a,
+diff --git a/python/sglang/srt/layers/moe/token_dispatcher/standard.py b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+--- a/python/sglang/srt/layers/moe/token_dispatcher/standard.py
++++ b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+@@ -95,6 +95,18 @@
+     topk_ids: torch.Tensor, local_expert_mapping: torch.Tensor
+ ) -> torch.Tensor:
+     """Map global expert ids while preserving the ``-1`` drop sentinel."""
++    if (
++        topk_ids.is_cuda
++        and topk_ids.ndim == 2
++        and local_expert_mapping.ndim == 1
++        and local_expert_mapping.numel() > 0
++        and local_expert_mapping.device == topk_ids.device
++        and topk_ids.dtype in (torch.int32, torch.int64)
++        and local_expert_mapping.dtype in (torch.int32, torch.int64)
++    ):
++        from sglang.kernels.ops.moe.map_local_experts import map_local_experts
++
++        return map_local_experts(topk_ids, local_expert_mapping)
+     return torch.where(
+         topk_ids < 0,
+         -1,
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -431,7 +431,7 @@
+                 local_topk_ids,
+                 block_size_m,
+                 align_num_experts,
+-                return_inactive_prefix_count=expert_map is None,
++                return_inactive_prefix_count=True,
+             )
+ 
+         # Both aligners emit ascending block IDs with inactive blocks first;
+@@ -478,7 +478,7 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
++            has_inactive_prefix_count=True,
+         )
+         silu_and_mul(
+             cache1.view(-1, gemm1_n),
+@@ -514,7 +514,7 @@
+             use_fp32_reduce=True,
+             is_zp_float=False,
+             expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
++            has_inactive_prefix_count=True,
+         ).view(num_tokens, topk, size_k), local_topk_ids
+ 
+     def _forward_marlin(
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -836,6 +836,18 @@
+             topk_scores, topk_ids, packed_topk_ids = self._routing_op()(
+                 None, router_logits, self.top_k, True, want_packed=True
+             )
++        expert_pre_norm = self.pre_expert_norm
++        if (
++            use_side_stream
++            and self.nvfp4_checkpoint
++            and not sp_active
++            and getattr(self.experts, "use_marlin", False)
++            and expert_pre_norm is not None
++        ):
++            # Same BF16 norm, on main while routing runs on the side stream.
++            # Router inputs above remain the original hidden states.
++            expert_input = expert_pre_norm(expert_input)
++            expert_pre_norm = None
+         if use_side_stream:
+             main_stream.wait_stream(side_stream)
+         if use_side_stream and not torch.cuda.is_current_stream_capturing():
+@@ -867,7 +879,7 @@
+                 topk_scores,
+                 topk_ids,
+                 self.experts.post_expert_norm,
+-                pre_expert_norm=self.pre_expert_norm,
++                pre_expert_norm=expert_pre_norm,
+                 prepared_input=prepared_input,
+                 packed_topk_ids=packed_topk_ids,
+                 ar_workspace=ar_workspace,

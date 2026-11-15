@@ -31,6 +31,8 @@ BENCHMARKS = {
     "verify_preload": ("bench_verify_preload.py", 1, True),
     "fa4_lse": ("bench_fa4.py", 1, True),
     "indexed_silu": ("bench_indexed_silu.py", 1, True),
+    "ep_tiles": ("bench_ep_tiles.py", 1, False),
+    "prefill_grouped": ("bench_prefill.py", 1, False),
 }
 
 
@@ -115,8 +117,10 @@ def worker(output, run_id):
     script, gpu_count, collect_trace = benchmark_spec(family)
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
-    if family == "indexed_silu":
+    if family in ("indexed_silu", "ep_tiles", "prefill_grouped"):
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
+    if family == "prefill_grouped":
+        harness_files = sorted(set(harness_files) | {"marlin_operand_reference.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"

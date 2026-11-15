@@ -1,0 +1,97 @@
+{
+  "observed_at": "2026-11-15T15:09:28.153817+00:00",
+  "status": "FAIL",
+  "run_id": "bc162495248a",
+  "candidate": "S019-prefill-grouped",
+  "benchmark_family": null,
+  "resume_from": null,
+  "gpu_allocations_confirmed": 0,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "2603e0d83cccf0ae8bb45147d39cc767ac924e54031af96dfe183bc315f4a08f",
+  "family": "prefill_grouped",
+  "artifact_family": "prefill_grouped",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2"
+  },
+  "harness_sha256": {
+    "run_experiment.py": "4216492a71c0078eaf3fbec29babb82fb75fe4943f1535724183834b2615b05c",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_prefill.py": "10d170f7ade9127cbf6de93ee10073dd19ffadea286d55386b05a053072cb88b",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "sessions": [],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-15T15:09:25.610Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 160,
+        "total_h200_units": 160
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "error": "DaytonaBadRequestError HTTP 400",
+  "admission_error": "Failed to create sandbox: Total GPU limit exceeded. Maximum allowed: 1.\nTo increase concurrency limits, upgrade your organization's Tier by visiting [URL]",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-15T15:09:38.109476+00:00",
+  "supervised_elapsed_seconds": 9.934912399854511
+}

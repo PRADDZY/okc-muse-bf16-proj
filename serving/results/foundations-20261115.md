@@ -297,3 +297,18 @@ No official quota consumed; protected S007 score1.0477x unchanged. Top-five rank
 is not established. All allocated experiment/config-inspection sandboxes were
 confirmed deleted. Reports, traces and uploaded scripts preserve raw-byte hashes
 across Windows Git checkouts; numerical evidence was not rewritten.
+
+
+## S017 official check accepted
+
+The user approved one 16-user check. On November 15 at 06:57 UTC, OKC accepted
+S017 as job `e6e60e95e0424080`. Only one submission attempt was made. Read-only
+reconciliation confirms mode `check`, board `serving`, status `queued`, and
+server content hash `50b1f0a3c5c73fbe17f0db2942f9395285476a22f0f8bcd89d1cc8a7e8aa25b0`.
+The exact approved patch/flags hashes are preserved in
+`official/S017-check16-20261115/request.json`, alongside submission output and
+before/after account status. One check consumed; two checks and one scored run
+remain before the November 16 00:00 UTC reset. Read-only monitoring polls every
+60 seconds and preserves the terminal response. No retry or scored run is
+approved. Official S007 score remains 1.0477x; S017 full-serving performance and
+leaderboard delta are not yet measured.

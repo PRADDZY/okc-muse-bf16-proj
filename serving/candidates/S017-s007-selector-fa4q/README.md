@@ -34,18 +34,27 @@ of at least20ms, exact correctness gates and separate trace attribution.
 These are synthetic single-rank component measurements. They do not measure
 full-model TP8 behavior, HiCache interaction, acceptance, TTFT, throughput,
 leaderboard score or rank. Five sequential fixture calls are not a full five-layer
-transformer test. A separately approved official check is required.
+transformer test. The approved official check is now queued; its result is pending.
 
 Excluded: S013 (unvalidated timing), S014 (regression), S015 (production-stage
 regressions), S016 (mixed results and incomplete replication).
 
 Evidence and full experiment history: `../../results/foundations-20261115.md`.
 
-## Prepared official check
+## Official check
 
-Prepared on Instabox for one16-user check; remote patch/flags hashes and clean
-pinned-base apply check pass. Receipt: `preparations/20261115-S017-users16.json`.
-No OKC check or scored submission has been executed for S017. The preparation
-uses the cached rules snapshot to honor the no-web-fetch instruction; live rules
-and open state are explicitly unverified. CLI account status reports3 checks
-and1 scored run remaining. Separate user approval is required before execution.
+The user approved one 16-user check on November 15. OKC accepted the exact
+prepared artifact as job `e6e60e95e0424080`; its latest observed status is queued.
+Receipt: `../../results/official/S017-check16-20261115/request.json`.
+The submission was attempted exactly once. The CLI receipt was reconciled with
+read-only job/account status; one check was consumed. Two checks and one scored
+run remain in the November 15 UTC quota window.
+
+Remote patch/flags hashes and a clean pinned-base apply check passed before
+submission. Preparation: `preparations/20261115-S017-users16.json`. Preparation
+used cached rules, with no new rules fetch; live rules were not reverified.
+
+The read-only observer polls this accepted job every 60 seconds and records
+observations and the terminal result in its receipt directory. This check is
+unscored. Protected S007 remains 1.0477x; no official S017 gain is established.
+A scored submission needs separate user approval after reviewing this result.

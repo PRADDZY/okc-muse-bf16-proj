@@ -54,6 +54,73 @@ class CaptureInputLifetimeTests(unittest.TestCase):
         self.assertEqual(alive, [True] * 9)
 
 
+def extracted_parallel_context():
+    """Run the pinned real context/validator without importing Torch or msgspec."""
+    source_root = Path("serving/sglang/python/sglang/srt")
+    declarations = ast.parse((source_root / "arg_groups/fields/parallel.py").read_text())
+    declaration = next(node for node in declarations.body if isinstance(node, ast.ClassDef) and node.name == "Parallel")
+    configured, derived = {}, {}
+    for node in declaration.body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            try:
+                configured[node.target.id] = ast.literal_eval(node.value)
+            except (ValueError, TypeError):
+                configured[node.target.id] = None
+        elif isinstance(node, ast.Assign) and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name) and node.value.func.id == "Derived":
+            fields = {item.arg: ast.literal_eval(item.value) for item in node.value.keywords}
+            derived[node.targets[0].id] = SimpleNamespace(fn=fields.get("fn"), doc=fields.get("doc", ""))
+    runtime = ast.parse((source_root / "runtime_context.py").read_text())
+    names = {"_RANK_AND_WIDTH", "_WIDTH_AND_GROUP", "_UNREADABLE", "_validate_parallel",
+             "ParallelContext", "derive_attn_tp_size", "derive_parallel_widths"}
+    nodes = [node for node in runtime.body
+             if (isinstance(node, (ast.FunctionDef, ast.ClassDef)) and node.name in names)
+             or (isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id in names
+                                                     for target in node.targets))]
+    namespace = {"contextmanager": contextmanager,
+                 "_parallel_fields": lambda: set(configured) | set(derived),
+                 "_parallel_config_leaves": lambda: set(configured),
+                 "_derived_widths": lambda: derived}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), "pinned_runtime_context_extract", "exec"), namespace)
+    values = {**configured, **namespace["derive_parallel_widths"](
+        tp_size=1, attn_dp_size=1, attn_cp_size=1, moe_ep_size=1, moe_dp_size=1,
+        dcp_size=1, dcp_enabled=False)}
+    parallel = namespace["ParallelContext"]()
+    parallel._config = SimpleNamespace(_fields=values, **values)
+    return parallel
+
+
+class LocalTopologyTests(unittest.TestCase):
+    def topology(self):
+        tree = ast.parse(Path("serving/bench_workspace.py").read_text())
+        assignment = next(node for node in tree.body if isinstance(node, ast.Assign)
+                          and any(isinstance(target, ast.Name) and target.id == "LOCAL_EP8_TOPOLOGY"
+                                  for target in node.targets))
+        return ast.literal_eval(assignment.value)
+
+    def test_original_partial_override_fails_real_validator(self):
+        parallel = extracted_parallel_context()
+        with self.assertRaisesRegex(ValueError, "parallel topology is inconsistent"):
+            with parallel.override(tp_size=8):
+                pass
+        self.assertEqual(parallel.tp_size, 1)
+
+    def test_complete_ep8_override_validates_without_process_groups(self):
+        parallel = extracted_parallel_context()
+        topology = self.topology()
+        with parallel.override(**topology):
+            self.assertEqual(parallel.tp_size, parallel.attn_tp_size * parallel.attn_dp_size * parallel.attn_cp_size)
+            self.assertEqual(parallel.tp_size, parallel.moe_ep_size * parallel.moe_dp_size * parallel.moe_tp_size)
+            self.assertEqual(parallel.moe_ep_rank * (256 // parallel.moe_ep_size), 64)
+            for name in ("tp_group", "attn_tp_group", "moe_ep_group"):
+                with self.assertRaises(RuntimeError):
+                    getattr(parallel, name)
+            with parallel.override(**topology):
+                self.assertEqual(parallel.tp_size, 8)
+        self.assertEqual(parallel.tp_size, 1)
+        self.assertEqual(parallel.attn_tp_size, 1)
+        self.assertEqual(parallel.moe_ep_size, 1)
+
+
 class WorkspaceOwnershipTests(unittest.TestCase):
     def setUp(self):
         self.capture = False

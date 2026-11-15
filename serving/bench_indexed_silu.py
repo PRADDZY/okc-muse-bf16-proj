@@ -5,7 +5,9 @@ from pathlib import Path
 
 import torch
 import bench_moe as bench
-from bench_workspace import alternating_graph_check, graph_on_warmed_stream, make_fixture, run_stages
+from bench_workspace import (
+    alternating_graph_check, graph_on_warmed_stream, local_ep8_topology, make_fixture, run_stages,
+)
 
 
 def helper_inputs(m, block, mode):
@@ -92,10 +94,12 @@ def main():
     save()
     original_graph_of = bench.graph_of
     bench.graph_of = graph_on_warmed_stream
-    from sglang.srt.runtime_context import get_context, get_parallel
+    from sglang.srt.runtime_context import get_context
     config_context = get_context().override_server_args()
     config_context.install()
     try:
+        with local_ep8_topology():
+            pass
         assert "H200" in report["device"]
         report["activation_bitwise_cases"] = helper_correctness()
         helper_timings(report, save)
@@ -109,7 +113,7 @@ def main():
                 assert torch.equal(expected, actual), (m, mode)
         report["fixed_route_stage_exact_cases"] = 16
         hidden = run_stages(report, save, local, router)
-        with get_parallel().override(tp_size=8):
+        with local_ep8_topology():
             for label, candidate in (("parent", False), ("candidate", True)):
                 graph, _ = graph_on_warmed_stream(lambda: router(hidden, candidate))
                 with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,

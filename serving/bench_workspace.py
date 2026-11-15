@@ -11,6 +11,23 @@ import bench_moe as bench
 MODEL = "python/sglang/srt/models/muse_spark.py"
 TOKENS = (1, 4, 8, 16, 17, 32, 64, 128, 256, 1024, 4096, 16384)
 
+# Metadata for the local fixture owning experts [64, 96): rank 2 of EP8.
+# No process groups are created, and the fixture never enters a collective.
+LOCAL_EP8_TOPOLOGY = {
+    "tp_size": 8, "ep_size": 8,
+    "attn_tp_size": 8, "attn_dp_size": 1, "attn_cp_size": 1,
+    "moe_ep_size": 8, "moe_dp_size": 1, "moe_tp_size": 1,
+    "tp_rank": 2, "attn_tp_rank": 2, "attn_dp_rank": 0, "attn_cp_rank": 0,
+    "moe_ep_rank": 2, "moe_dp_rank": 0, "moe_tp_rank": 0,
+}
+
+
+@contextmanager
+def local_ep8_topology():
+    from sglang.srt.runtime_context import get_parallel
+    with get_parallel().override(**LOCAL_EP8_TOPOLOGY):
+        yield
+
 
 def make_fixture(stock_root):
     from sglang.srt.models import muse_spark as model
@@ -49,6 +66,9 @@ def make_fixture(stock_root):
     moe.top_k, moe.route_scale, moe.route_eps = 8, 1.0, 1e-15
     moe.router_multiplier = 0.17677669529663687
     moe.nvfp4_checkpoint = True
+    # _forward_experts reads tp_group before rejecting the SM103 fused
+    # projection. Keep this local wrapper at 1 to avoid an unbuilt group;
+    # SM90 then executes exactly the same replicated BF16 projection.
     moe.tp_size, moe.expert_hidden_size, moe.layer_idx = 1, 4096, 0
     moe.side_stream = torch.cuda.Stream()
 
@@ -212,8 +232,7 @@ def frozen_alignment():
 
 
 def run_stages(report, save, local, router):
-    from sglang.srt.runtime_context import get_parallel
-    with get_parallel().override(tp_size=8):
+    with local_ep8_topology():
         for m in TOKENS:
             x, scores, ids = bench.make_inputs(m, "mixed")
             with bench.identical_routes():
@@ -262,6 +281,8 @@ def main():
     config_context = get_context().override_server_args()
     config_context.install()
     try:
+        with local_ep8_topology():
+            pass
         assert "H200" in report["device"]
         layer, moe, local, router = make_fixture(args.stock_root)
         empty = torch.empty((0, 8192), dtype=torch.bfloat16, device="cuda")
@@ -269,8 +290,7 @@ def main():
         report["lock_reset_exact_cases"] = check_workspace(layer, local)
         report["alternating_graph_exact_cases"] = alternating_graph_check(local, layer, report)
         hidden = run_stages(report, save, local, router)
-        from sglang.srt.runtime_context import get_parallel
-        with get_parallel().override(tp_size=8):
+        with local_ep8_topology():
             for label, candidate in (("parent", False), ("candidate", True)):
                 graph, _ = graph_on_warmed_stream(lambda: router(hidden, candidate))
                 with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,

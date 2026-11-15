@@ -150,3 +150,10 @@ the promotion decision. Traces prove one Q clone/GPU copy removed per enclosing
 call and five across five sequential fixture calls. No full-model, TP8 collective,
 TTFT or serving-score gain is inferred. Raw evidence and summary are preserved.
 Cleanup verified zero allocations. Official score remains 1.0477x; OKC quota 0.
+
+Shared MoE fixture topology is now validated before any JIT work. Its metadata
+consistently describes attention TP8 and EP8 rank 2 owning experts [64,96).
+No distributed process group is constructed; measurements remain single-rank
+synthetic stages. CPU tests execute the pinned runtime topology validator,
+reproduce the old invalid override and verify corrected nesting/restoration.
+Eleven tests pass. This repair is staged for S016; S013 remains held.

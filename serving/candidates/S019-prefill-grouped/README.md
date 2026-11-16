@@ -1,5 +1,12 @@
 # S019: transient Marlin operands with Hopper grouped FC1
 
+November 16 outcome: **reject the tested form**. One completed H200 process
+passed its numerical probes but all six complete-FC1 cases regressed, with
+2.3-6.7x parent latency. A Daytona connection error prevented completion of the
+second process; no replicated result is claimed. Cleanup completed with zero
+remaining sandboxes. See `decision.json` and `results/S019-run2/` for evidence.
+No FC2 integration or official submission is warranted by this screen.
+
 Parent: protected S007 (`1.0477x` official serving score). This candidate adds a
 prepared FC1 primitive; the production model dispatcher is unchanged.
 

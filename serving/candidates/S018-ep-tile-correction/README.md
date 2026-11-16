@@ -1,7 +1,8 @@
 # S018: EP occupancy denominator
 
-Status: source candidate only; no GPU measurement or official submission. It is
-not qualified for deployment. The comparison parent is scored S007, 1.0477x,
+Status as of November 16: local exact-output gate failed before timing. One
+explicitly authorized users16 official check was submitted as `827ee8fe22654896`
+and was last observed queued. It is not qualified for deployment. Parent: S007, 1.0477x,
 patch SHA256 `8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2`.
 
 The Marlin tile heuristic receives the global token/top-k table even on an EP
@@ -43,6 +44,11 @@ This is a single local EP8 rank. It does not measure inter-rank communication or
 claim a serving-score delta. Stage gains and regressions must be reviewed before
 any full-node validation.
 
-CPU oracle tests pass (5 tests). No H200 result has been produced as of this
-source milestone. The local allocation was blocked by Daytona's active-sandbox
-limit; no unrelated sandbox was changed and no OKC quota was used.
+CPU oracle tests pass (5 tests). On November 15, Daytona's active-sandbox limit
+blocked GPU testing; S018 had no GPU run or official submission that day.
+
+November 16 update: `S018-run1` passed 80 alignment topology cases, then failed
+exact BF16 output at 32 all-local tokens (tile16 vs tile8): 230 unequal elements,
+maximum absolute difference 0.00390625; independent parent control was exact.
+No timing ran. The sandbox was deleted. See `decision.json`; this local gate
+failure does not establish the pending official check's correctness result.

@@ -1,0 +1,139 @@
+{
+  "observed_at": "2026-11-16T15:23:31.836274+00:00",
+  "candidate": "S019-prefill-grouped",
+  "patch_sha256": "297b0b82510c11e9181481f54485383c7f992fcb6e4bd40563da19adac12b039",
+  "decision": "REJECT_COMPLETED_PROCESS_FC1_REGRESSION",
+  "evidence": "results/S019-run2.json",
+  "completed_processes": 1,
+  "required_processes_for_promotion": 2,
+  "replication": "INCOMPLETE_DAYTONA_CONNECTION_ERROR",
+  "decoder_exact_cases": 8,
+  "underflow_checks": [
+    {
+      "sparse": false,
+      "parent_values": [
+        8.0
+      ],
+      "candidate_values": [
+        8.0
+      ],
+      "exact": true,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    {
+      "sparse": true,
+      "parent_values": [
+        0.001953125
+      ],
+      "candidate_values": [
+        0.001953125
+      ],
+      "exact": true,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    }
+  ],
+  "numerical_checks": 26,
+  "pre_timing_numerical_gates_pass": true,
+  "timed_full_n_gate": "finite outputs only; does not establish full model correctness",
+  "timing_blocks_verified": 480,
+  "parent_AA": [
+    {
+      "tokens": 4096,
+      "speedup_percent": -0.14164337521201387,
+      "paired_bootstrap_95_percent": [
+        -0.48551036506715994,
+        -0.01972527981561334
+      ]
+    },
+    {
+      "tokens": 16384,
+      "speedup_percent": 0.001573090257828147,
+      "paired_bootstrap_95_percent": [
+        -0.3790890773130495,
+        0.4861890546382863
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "tokens": 4096,
+      "output_width": 128,
+      "stock_us": 1220.1244566175674,
+      "candidate_us": 7926.121181911893,
+      "speedup_percent": -84.63676311395483,
+      "paired_bootstrap_95_percent": [
+        -84.87048059937779,
+        -84.4019079107265
+      ]
+    },
+    {
+      "tokens": 4096,
+      "output_width": 64,
+      "stock_us": 1201.2075536391314,
+      "candidate_us": 8068.582871380975,
+      "speedup_percent": -85.16368881749582,
+      "paired_bootstrap_95_percent": [
+        -85.29975210065868,
+        -85.04930134614173
+      ]
+    },
+    {
+      "tokens": 8192,
+      "output_width": 128,
+      "stock_us": 2197.91841506958,
+      "candidate_us": 8444.026947021484,
+      "speedup_percent": -73.89351566651101,
+      "paired_bootstrap_95_percent": [
+        -74.12220856709229,
+        -73.80516096328103
+      ]
+    },
+    {
+      "tokens": 8192,
+      "output_width": 64,
+      "stock_us": 2219.4351196289062,
+      "candidate_us": 8845.67985534668,
+      "speedup_percent": -75.14140500738046,
+      "paired_bootstrap_95_percent": [
+        -75.33612668542696,
+        -74.92350787872027
+      ]
+    },
+    {
+      "tokens": 16384,
+      "output_width": 128,
+      "stock_us": 4177.10075378418,
+      "candidate_us": 9505.811309814453,
+      "speedup_percent": -56.085387739292656,
+      "paired_bootstrap_95_percent": [
+        -56.197101637025696,
+        -55.81449795489298
+      ]
+    },
+    {
+      "tokens": 16384,
+      "output_width": 64,
+      "stock_us": 4161.468887329102,
+      "candidate_us": 10348.783874511719,
+      "speedup_percent": -59.97499642629309,
+      "paired_bootstrap_95_percent": [
+        -60.07251282102288,
+        -59.87016851555514
+      ]
+    }
+  ],
+  "official_score": null,
+  "baseline_official_score": 1.0477,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0,
+  "next_action": "Close tested form. No FC2 integration, official submission, or repeat of this losing form."
+}

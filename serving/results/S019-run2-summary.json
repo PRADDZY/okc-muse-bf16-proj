@@ -1,0 +1,147 @@
+{
+  "candidate": "S019-prefill-grouped",
+  "patch_sha256": "297b0b82510c11e9181481f54485383c7f992fcb6e4bd40563da19adac12b039",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "FAIL",
+  "decision": "INCOMPLETE_COMPONENT_VALIDATION",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "parent_AA",
+      "stock_us": 1258.9891658109777,
+      "candidate_us": 1260.1459166582893,
+      "speedup_percent": -0.14164337521201387,
+      "ci95": [
+        -0.48551036506715994,
+        -0.01972527981561334
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.479999542236328,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "complete_FC1_N128",
+      "stock_us": 1220.1244566175674,
+      "candidate_us": 7926.121181911893,
+      "speedup_percent": -84.63676311395483,
+      "ci95": [
+        -84.87048059937779,
+        -84.4019079107265
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.771839141845703,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4096,
+      "case": "complete_FC1_N64",
+      "stock_us": 1201.2075536391314,
+      "candidate_us": 8068.582871380975,
+      "speedup_percent": -85.16368881749582,
+      "ci95": [
+        -85.29975210065868,
+        -85.04930134614173
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.005407333374023,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8192,
+      "case": "complete_FC1_N128",
+      "stock_us": 2197.91841506958,
+      "candidate_us": 8444.026947021484,
+      "speedup_percent": -73.89351566651101,
+      "ci95": [
+        -74.12220856709229,
+        -73.80516096328103
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.090784072875977,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8192,
+      "case": "complete_FC1_N64",
+      "stock_us": 2219.4351196289062,
+      "candidate_us": 8845.67985534668,
+      "speedup_percent": -75.14140500738046,
+      "ci95": [
+        -75.33612668542696,
+        -74.92350787872027
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.029247283935547,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "parent_AA",
+      "stock_us": 4629.935836791992,
+      "candidate_us": 4630.342483520508,
+      "speedup_percent": 0.001573090257828147,
+      "ci95": [
+        -0.3790890773130495,
+        0.4861890546382863
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.994304656982422,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "complete_FC1_N128",
+      "stock_us": 4177.10075378418,
+      "candidate_us": 9505.811309814453,
+      "speedup_percent": -56.085387739292656,
+      "ci95": [
+        -56.197101637025696,
+        -55.81449795489298
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.39014434814453,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16384,
+      "case": "complete_FC1_N64",
+      "stock_us": 4161.468887329102,
+      "candidate_us": 10348.783874511719,
+      "speedup_percent": -59.97499642629309,
+      "ci95": [
+        -60.07251282102288,
+        -59.87016851555514
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.23788833618164,
+      "correctness_gate": "independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only"
+    }
+  ],
+  "diagnostics": [],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0
+}

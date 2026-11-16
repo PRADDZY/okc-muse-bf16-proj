@@ -74,21 +74,49 @@ Cleanup completed at **15:09:13 UTC / 20:39:13 IST**, with zero run-owned sandbo
 remaining. Evidence: [session report](S018-run1/session-1.json),
 [controller](S018-run1.json), and [decision](../candidates/S018-ep-tile-correction/decision.json).
 
-S019 proceeds as the next independent candidate. The saved `S019-run2` controller
-(run started **15:10:08 UTC**) records RUNNING, one verified H200, setup exit zero,
-and benchmark session 1 active; no completed numerical/timing result is present.
-The creation timestamp is not the later setup/device observation time. Patch
-SHA-256: `297b0b82510c11e9181481f54485383c7f992fcb6e4bd40563da19adac12b039`.
-The earlier `S019-run1` was an allocation failure, not a kernel result.
-Evidence: [S019-run2 controller](S019-run2.json).
+**S019-run2 is rejected for complete-FC1 regression in its completed first
+process.** The exact patch is
+`297b0b82510c11e9181481f54485383c7f992fcb6e4bd40563da19adac12b039`.
+Eight exact decoder cases, two exact underflow probes (dense **8.0**, sparse
+**0.001953125**), and 20 bounded numerical checks (four small plus 16 captured
+real-K/window checks) pass. Six additional timed full-N checks establish finite
+outputs only; they do not prove full-model correctness.
+
+All eight timing rows completed, including two parent A/A controls. All **480
+arm timing blocks meet 20 ms**. Every one of the six complete-FC1 candidate
+configurations loses to S007:
+
+| Tokens | Output width | S007 FC1 (us) | S019 FC1 (us) | Paired speedup |
+|---:|---:|---:|---:|---:|
+| 4096 | 128 | 1220.124 | 7926.121 | -84.637% |
+| 4096 | 64 | 1201.208 | 8068.583 | -85.164% |
+| 8192 | 128 | 2197.918 | 8444.027 | -73.894% |
+| 8192 | 64 | 2219.435 | 8845.680 | -75.141% |
+| 16384 | 128 | 4177.101 | 9505.811 | -56.085% |
+| 16384 | 64 | 4161.469 | 10348.784 | -59.975% |
+
+The six configurations take about **2.3x to 6.7x** the parent's latency. Paired bootstrap
+intervals for all six configurations are negative. Parent A/A speedups are
+-0.142% at M4096 and +0.002% at M16384; those controls do not turn the candidate
+regressions into a promotion result.
+
+The controller subsequently ended **FAIL / DaytonaConnectionError**, before a
+second-process result. Replication is incomplete; preserve the valid completed
+first-process measurements **for rejection only**, not two-process qualification.
+Decision: **REJECT_COMPLETED_PROCESS_FC1_REGRESSION**. No FC2 integration, official
+S019 run, allocation retry, or repeat of this losing form follows. Cleanup
+completed **15:21:20 UTC / 20:51:20 IST**, zero run-owned sandboxes remaining.
+The earlier `S019-run1` was only an allocation failure.
+Evidence: [session](S019-run2/session-1.json), [controller](S019-run2.json),
+[summary](S019-run2-summary.json),
+[decision](../candidates/S019-prefill-grouped/decision.json).
 
 1. Keep S018's failed numerical evidence and unchanged artifact; do not relax the
    declared gate or promote it based on unmeasured speed. No repeat is recorded.
 2. Record S018's official terminal result when supplied; do not compare a
    single-load indicative check directly with the full-track geometric score.
-3. Continue S019 only through its decoder/underflow and numerical gates, followed
-   by complete FC1 timing. GEMM-only wins or finite-only large-output checks
-   cannot qualify a serving candidate; FC2 integration requires an FC1 win.
+3. Close this S019 form on its complete-FC1 losses. Do not integrate FC2, submit
+   it officially, or retry allocation to complete a losing two-process run.
 4. Preserve S007 until an individually authorized scored run establishes a better
    full-track result. Top-five placement remains unverified and incomplete.
 
@@ -102,5 +130,10 @@ task does not resume tree development, allocate GPUs, or spend official quota.
   full-service correctness, or a leaderboard gain.
 - The earlier S018 `cicc`/`ptxas` dependency work preceded the numerical failure
   above. Infrastructure progress is not a performance result.
-- Pending supplied local/official evidence. No background monitoring was
-  started by this reporting task.
+- Earlier source/evidence milestones `2c4aac2` and `f81f232` were pushed by the
+  root. The final report/result commit is pending at this capture.
+- This local S018/S019 round closes without an improvement to protected S007
+  **1.0477x**. Only the already-submitted S018 official check remains unresolved,
+  last-confirmed queued; no official status refresh occurred after that initial
+  observation, and the user monitors it. No background monitoring was
+  started by this reporting task, and no new official run is authorized.

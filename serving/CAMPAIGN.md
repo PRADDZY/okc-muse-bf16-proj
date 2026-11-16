@@ -16,8 +16,12 @@ single-load indicative ratio was 1.038x versus S007's earlier 1.0427x at 16 user
 These separate runs do not establish a paired regression or a new score.
 The user explicitly requested one S018 users16 check before local GPU validation;
 job `827ee8fe22654896` was accepted once and queued. Its receipt documents that
-exception. S018-run1 is the first local H200 screen; S019 follows after its source
-and numerical gates. S020/S021 are deferred. No further official request is authorized.
+exception. S018-run1 failed its local exact-output gate before timing. S019-run2
+passed numerical probes in one completed process but every complete-FC1 case
+regressed by 2.3-6.7x latency; a connection error prevented the second process.
+Both local sandboxes were cleaned. The tested S019 form is rejected, with no
+FC2 integration or official submission. S020/S021 are deferred. No further
+official request is authorized.
 Current evidence and outcomes: [November 16 report](results/optimization-round-20261116.md).
 
 ## Historical implementation checkpoint (2026-11-15)

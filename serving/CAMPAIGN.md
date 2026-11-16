@@ -11,6 +11,24 @@ Ask Pratik before every official check and every scored submission.
 
 ## Current round (2026-11-16)
 
+The later four-lane validation and conditional FA3 integration are complete.
+S027 is the current locally qualified next-check recommendation: two H200
+processes, 44 exact backend lifecycle cases and 12 positive timing intervals
+(5.35-11.83% over the measured attention sequence). S023 also reproduces BF16
+finalize gains. S025 is rejected for complete-stage regression; S026 remains a
+routing-dependent numerical diagnostic. S028 combines S023/S027 source but has
+no exact-artifact GPU or full-model qualification. The final full CPU suite
+passed 208 tests; all run-owned GPU sandboxes were deleted.
+Details: [completed round](results/validation-round-s023-s026.md).
+
+No new official quota was consumed. S027 is ready locally; remote staging did
+not complete because the live-contract fetch timed out. The user owns OKC job
+monitoring and explicitly requested no further polling. Do not start a watcher
+or query the queued job unless asked. The last S018 observation was queued at
+17:49 UTC; S007's protected official score remains 1.0477x.
+
+### Earlier checkpoint
+
 S017 passed its official check but did not demonstrate an improvement: the
 single-load indicative ratio was 1.038x versus S007's earlier 1.0427x at 16 users.
 These separate runs do not establish a paired regression or a new score.

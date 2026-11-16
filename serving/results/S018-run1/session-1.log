@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_ep_tiles.py", line 239, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_ep_tiles.py", line 193, in main
+    exact_canonical_case(local, m, mode, report, save)
+  File "/tmp/okc/bench_ep_tiles.py", line 159, in exact_canonical_case
+    assert torch.equal(expected, actual), ("exact BF16 tile-change gate failed", detail)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('exact BF16 tile-change gate failed', {'tokens': 32, 'routing': 'local', 'iteration': 0, 'parent_tile': 16, 'candidate_tile': 8, 'parent_control': {'exact': True, 'expected_finite': True, 'actual_finite': True, 'unequal_elements': 0, 'max_abs': 0.0, 'mean_abs': 0.0}, 'parent_candidate': {'exact': False, 'expected_finite': True, 'actual_finite': True, 'unequal_elements': 230, 'max_abs': 0.00390625, 'mean_abs': 1.2613081707968377e-06}})

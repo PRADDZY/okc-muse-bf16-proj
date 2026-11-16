@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-11-16T15:10:18.019907+00:00",
+  "candidate": "S018-ep-tile-correction",
+  "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+  "decision": "LOCAL_NUMERICAL_GATE_FAILED",
+  "performance_delta": null,
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "baseline_official_score": 1.0477,
+  "evidence": "results/S018-run1.json",
+  "alignment_topology_cases": 80,
+  "canonical_checks_completed": 43,
+  "failed_case": {
+    "tokens": 32,
+    "routing": "local",
+    "iteration": 0,
+    "parent_tile": 16,
+    "candidate_tile": 8,
+    "parent_control": {
+      "exact": true,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    "parent_candidate": {
+      "exact": false,
+      "expected_finite": true,
+      "actual_finite": true,
+      "unequal_elements": 230,
+      "max_abs": 0.00390625,
+      "mean_abs": 1.2613081707968377e-06
+    }
+  },
+  "remaining_sandboxes": 0,
+  "official_check_job": "827ee8fe22654896",
+  "official_check_state": "last observed queued; not cancelled",
+  "interpretation": "Different tile output fails the predeclared local exact gate; no speed was measured and no official correctness verdict is inferred."
+}

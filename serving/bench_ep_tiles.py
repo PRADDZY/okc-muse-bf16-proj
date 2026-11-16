@@ -210,6 +210,15 @@ def main():
                     report["cases"].append(case)
                     save()
                 hidden = torch.randn((m, 8192), dtype=torch.bfloat16, device="cuda")
+                if m in (128, 256, 4096):
+                    control = bench.compare(lambda: router(hidden, False),
+                        lambda: router(hidden, False), 30, 20,
+                        lambda: hidden.normal_(), validator=bench.finite_stage)
+                    control.update(name=f"parent-AA-router-m{m}", tokens=m,
+                        measurement="S007 versus independently captured S007 router and MoE",
+                        promotion_eligible=False, kind="parent_AA", reference="S007")
+                    report["cases"].append(control)
+                    save()
                 case = bench.compare(lambda: router(hidden, False), lambda: router(hidden, True),
                     30, 20, lambda: hidden.normal_(), validator=bench.finite_stage)
                 case.update(name=f"router-m{m}", tokens=m,

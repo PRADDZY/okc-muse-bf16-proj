@@ -14,6 +14,13 @@ class CandidateArtifacts(unittest.TestCase):
         for manifest_path in sorted((ROOT / "candidates").glob("*/manifest.json")):
             with self.subTest(candidate=manifest_path.parent.name), tempfile.TemporaryDirectory() as temporary:
                 manifest = json.loads(manifest_path.read_text())
+                # Reference attestations must describe pinned Linux bytes, not
+                # platform-normalized or locally edited checkout contents.
+                for reference in manifest.get("benchmark_reference_files", []):
+                    blob = subprocess.check_output(["git", "-C", str(ROOT / "sglang"),
+                        "show", manifest["base"] + ":" + reference["path"]])
+                    self.assertEqual(hashlib.sha256(blob).hexdigest(), reference["stock_sha256"],
+                                     reference["path"])
                 patch = (manifest_path.parent / "patch.diff").read_bytes()
                 self.assertEqual(hashlib.sha256(patch).hexdigest(), manifest["patch_sha256"])
                 root = Path(temporary)

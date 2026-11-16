@@ -1,16 +1,27 @@
 """CPU-only independent attention-domain and immutable-candidate contracts."""
 import ast
 from contextlib import contextmanager
+from functools import cache
 import hashlib
 import json
 from pathlib import Path
 import random
 import shlex
+import subprocess
+import tempfile
 from types import SimpleNamespace
 import unittest
 
 
 ROOT = Path(__file__).parent
+PINNED_BASE = "297e54fd105e974cdf401e5b4d20253a22c16f90"
+
+
+@cache
+def pinned_bytes(path):
+    """Git object bytes match the Linux image, independent of checkout CRLF/edits."""
+    return subprocess.check_output(["git", "-C", str(ROOT / "sglang"),
+                                    "show", PINNED_BASE + ":" + path])
 
 
 def oracles():
@@ -60,7 +71,7 @@ class DraftWindowTests(unittest.TestCase):
         self.assertEqual(reads, [None, 2048, 1024])
         self.assertEqual([entry["speculative_algorithm"] for entry in requests], ["DFLASH"] * 3)
         # The pinned production constructor must still consume these exact fields.
-        source = (ROOT / "sglang/python/sglang/srt/speculative/dflash_worker_v2.py").read_text()
+        source = pinned_bytes("python/sglang/srt/speculative/dflash_worker_v2.py").decode()
         self.assertIn("self.draft_window_size: Optional[int] = get_spec().speculative_draft_window_size", source)
         self.assertIn("self.use_compact_draft_cache = self.draft_window_size is not None", source)
 
@@ -163,11 +174,47 @@ class DraftWindowTests(unittest.TestCase):
         self.assertEqual(ORACLE["attest_flags"](directory)["requested_window"], 2048)
         self.assertEqual(manifest["changed_from_parent"], [])
         self.assertFalse(manifest["promotion_eligible"])
-        for item in manifest["benchmark_reference_files"]:
-            self.assertEqual(hashlib.sha256((ROOT / "sglang" / item["path"]).read_bytes()).hexdigest(),
-                             item["stock_sha256"])
         for name, digest in manifest["harness_sha256"].items():
             self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest)
+
+    def test_reference_hashes_attest_exact_pinned_git_blobs(self):
+        manifest = json.loads((ROOT / "candidates/S025-draft-window/manifest.json").read_text())
+        self.assertEqual(manifest["base"], PINNED_BASE)
+        references = manifest["benchmark_reference_files"]
+        self.assertEqual(len(references), 14)
+        self.assertEqual(len({item["path"] for item in references}), 14)
+        for item in references:
+            with self.subTest(path=item["path"]):
+                raw = pinned_bytes(item["path"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), item["stock_sha256"])
+                # A CRLF checkout hash must not substitute for the image's blob hash.
+                self.assertNotEqual(hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest(),
+                                    item["stock_sha256"])
+        policy = manifest["numerical_policy_source"]
+        self.assertEqual(hashlib.sha256(pinned_bytes(policy["path"])).hexdigest(), policy["sha256"])
+
+    def test_s007_reconstruction_preserves_every_benchmark_reference(self):
+        directory = ROOT / "candidates/S025-draft-window"
+        manifest = json.loads((directory / "manifest.json").read_text())
+        parent = ROOT / "candidates/S007-map-norm-prefix"
+        parent_manifest = json.loads((parent / "manifest.json").read_text())
+        paths = {item["path"] for item in manifest["benchmark_reference_files"]}
+        paths.update(item["path"] for item in parent_manifest["files"] if item["stock_sha256"])
+        with tempfile.TemporaryDirectory(prefix="okc-s025-pinned-reference-") as temporary:
+            reference = Path(temporary)
+            for path in paths:
+                target = reference / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(pinned_bytes(path))
+            subprocess.run(["git", "-c", "core.autocrlf=false", "apply", "-"],
+                           input=(parent / "patch.diff").read_bytes(), cwd=reference,
+                           check=True, capture_output=True)
+            for item in manifest["benchmark_reference_files"]:
+                with self.subTest(path=item["path"]):
+                    self.assertEqual((reference / item["path"]).read_bytes(), pinned_bytes(item["path"]))
+            for item in parent_manifest["files"]:
+                self.assertEqual(hashlib.sha256((reference / item["path"]).read_bytes()).hexdigest(),
+                                 item["candidate_sha256"])
 
     def test_fixture_all_five_layers_have_native_window(self):
         config = json.loads((ROOT / "snapshots/draft-config-46c90f4.raw.json").read_text())

@@ -34,6 +34,10 @@ BENCHMARKS = {
     "ep_tiles": ("bench_ep_tiles.py", 1, False),
     "prefill_grouped": ("bench_prefill.py", 1, False),
     "projection_shard": ("bench_projection_shard.py", 1, False),
+    "ep_tiles_diagnostic": ("bench_ep_tiles_diagnostic.py", 1, False),
+    "bf16_finalize": ("bench_bf16_finalize.py", 1, False),
+    "fa3_scheduler": ("bench_fa3_scheduler.py", 1, False),
+    "draft_window": ("bench_draft_window.py", 1, False),
 }
 
 
@@ -122,10 +126,17 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
     if family == "prefill_grouped":
         harness_files = sorted(set(harness_files) | {"marlin_operand_reference.py"})
+    if family == "ep_tiles_diagnostic":
+        harness_files = sorted(set(harness_files) | {
+            "bench_workspace.py", "bench_ep_tiles.py", "marlin_operand_reference.py"})
+    if family == "bf16_finalize":
+        harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
+    if family == "draft_window":
+        harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
-                     if family in ("fa4_q", "fa4_lse") else None)
+                     if family in ("fa4_q", "fa4_lse", "draft_window") else None)
     if model_fixture:
         result["fixture_sha256"] = {model_fixture.name: hashlib.sha256(model_fixture.read_bytes()).hexdigest()}
     result["sessions"] = []

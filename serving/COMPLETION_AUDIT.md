@@ -1,5 +1,10 @@
 # Serving plan completion audit
 
+This November 14 audit is historical. S007 subsequently passed at 1.0477x;
+see `results/official/protected-best.json` and the
+[November 15 implementation report](results/optimization-implementation-20261115.md)
+for the current round. The overall top-five objective remains unfulfilled.
+
 Observed 2026-11-14 13:46 UTC (19:16 IST). The full plan is **not complete**.
 This audit preserves the accepted scope; a component speedup does not establish a
 serving score, token agreement, memory compliance, TTFT compliance or leaderboard rank.

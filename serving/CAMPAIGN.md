@@ -1,19 +1,42 @@
-# Serving campaign - 2026-11-13
+# Serving campaign
 
 Accepted objective: maximize the verified full-track serving score, targeting top five
-and then first. The board is hidden. No serving score exists yet; BF16 results are not
-the serving baseline. Existing Daytona credits only. The usage API reports a two-GPU
-quota, but allocation admission currently enforces one GPU; use sequential H200 runs.
+and then first. The protected serving baseline is S007 at **1.0477x**, scored job
+`dbdc45f15a7f4581`; see `results/official/protected-best.json`. No current rank is
+asserted. Existing Daytona credits only. The usage API reports a two-GPU quota,
+but observed allocation admission enforces one total GPU. The user reported the
+slot free on November 16 and resumed implementation. Use explicit H200 requests
+and verify the returned GPU; never stop unrelated workloads.
 Ask Pratik before every official check and every scored submission.
+
+## Current round (2026-11-16)
+
+S017 passed its official check but did not demonstrate an improvement: the
+single-load indicative ratio was 1.038x versus S007's earlier 1.0427x at 16 users.
+These separate runs do not establish a paired regression or a new score.
+The user explicitly requested one S018 users16 check before local GPU validation;
+job `827ee8fe22654896` was accepted once and queued. Its receipt documents that
+exception. S018-run1 is the first local H200 screen; S019 follows after its source
+and numerical gates. S020/S021 are deferred. No further official request is authorized.
+Current evidence and outcomes: [November 16 report](results/optimization-round-20261116.md).
+
+## Historical implementation checkpoint (2026-11-15)
+
+S018 corrects EP tile selection; S019 adds a transient-decoding grouped FC1 screen;
+S020 adds opt-in target projection sharding; S021 implements experimental packed
+DFlash verification trees. Source and CPU validation do not establish GPU correctness
+or speed. The S019 allocation attempt failed before a GPU was created; there is no
+timing or leaderboard delta. The complete FC1 screen must win before FC2 integration.
+Details and remaining gates: [implementation report](results/optimization-implementation-20261115.md).
 
 ## Protected state
 
 - Parent: serving preflight commit `4c87038`, official SGLang base `297e54fd105e974cdf401e5b4d20253a22c16f90`.
-- Official serving best: none. Component results cannot promote an official best.
+- Official serving best: S007, 1.0477x. Component results cannot promote an official best.
 - Source patch plus flags are the submission interface. No precision changes or omitted work.
 - Full-model cache and external GPU rentals remain deferred. Sessions have a four-hour cap.
 
-## Current candidate decisions (2026-11-14 IST)
+## Historical candidate decisions (2026-11-14 IST)
 
 TIMING AUDIT RESOLVED: S001-run4, S003b-run2, S004-run3 and S007-run2 all pass
 the enforced 20 ms protocol in two fresh processes. The bounded revalidation round

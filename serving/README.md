@@ -3,6 +3,8 @@
 Preparation targets SGLang v0.5.23 at the exact commit and image in `settings.json`.
 This directory contains isolated candidate source patches and off-board validation tools.
 Current implementation, experiment decisions and next gates are in [CAMPAIGN.md](CAMPAIGN.md).
+Protected serving score: S007 **1.0477x**. The [November 16 report](results/optimization-round-20261116.md)
+tracks the resumed S018/S019 round and the explicitly approved S018 official check.
 The dated preflight snapshot below remains historical evidence. Official checks and submissions require Pratik's
 approval; no script here can consume OKC quota.
 
@@ -20,7 +22,7 @@ despite the usage API's reported quota of two. Experiments
 verify the pinned image source hashes, run two separate Python processes and preserve
 the raw paired measurements. Use sequential allocations after the concurrent admission
 failures documented in the campaign. The test scope is a synthetic component, not the
-816B model or the hidden judge. Official score and leaderboard delta remain unmeasured.
+816B model or the hidden judge. New candidates' official scores and leaderboard deltas remain unmeasured.
 
 `candidates/*/patch.diff` are readable, independent patches against the official base.
 Each manifest binds the patch and changed source files to SHA-256 identities. The

@@ -1,0 +1,2323 @@
+{
+  "candidate": "S023-bf16-finalize",
+  "patch_sha256": "309d989b39b83a6bf5cd52ac236033ed7500a4022ba08b578ed2127b54635f6c",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "PASS",
+  "decision": "REVIEW_MIXED_COMPONENT_RESULTS",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-mixed",
+      "stock_us": 131.19594345483563,
+      "candidate_us": 109.10275250525024,
+      "speedup_percent": 20.136908722866032,
+      "ci95": [
+        19.764230145892235,
+        21.26813199688682
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.569311141967773,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "parent-AA-layer0-m1",
+      "stock_us": 130.9846527722417,
+      "candidate_us": 130.04927343251754,
+      "speedup_percent": 0.8866188051409707,
+      "ci95": [
+        0.6586911111055138,
+        1.3149380620124829
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.974815368652344,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-skew",
+      "stock_us": 239.83260123960434,
+      "candidate_us": 216.67337930330666,
+      "speedup_percent": 10.677254983221484,
+      "ci95": [
+        10.650719206541615,
+        10.727002682753984
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.135456085205078,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-local",
+      "stock_us": 245.9804361516779,
+      "candidate_us": 222.35006274599016,
+      "speedup_percent": 10.658403155945784,
+      "ci95": [
+        10.557804328066755,
+        10.719978620234782
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.124128341674805,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-inactive",
+      "stock_us": 40.65097971001135,
+      "candidate_us": 22.27334308363092,
+      "speedup_percent": 82.50256088633309,
+      "ci95": [
+        82.48338196991728,
+        82.53170586020053
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.943391799926758,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-mixed",
+      "stock_us": 148.6386185600644,
+      "candidate_us": 121.3355588388967,
+      "speedup_percent": 22.327248529515956,
+      "ci95": [
+        20.39129379273885,
+        23.142836482531813
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.349632263183594,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-skew",
+      "stock_us": 246.8132247095523,
+      "candidate_us": 218.121570089589,
+      "speedup_percent": 13.145904990193403,
+      "ci95": [
+        13.108019885624365,
+        13.187695761273531
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.044160842895508,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-local",
+      "stock_us": 592.5798931637325,
+      "candidate_us": 564.4359073123417,
+      "speedup_percent": 5.193068944561608,
+      "ci95": [
+        5.036458822529555,
+        5.357630497626964
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.12668800354004,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-inactive",
+      "stock_us": 50.591639921985276,
+      "candidate_us": 27.61555794939642,
+      "speedup_percent": 83.20626253448599,
+      "ci95": [
+        83.1862788082331,
+        83.2350017129605
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.873151779174805,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-mixed",
+      "stock_us": 271.15286951479703,
+      "candidate_us": 241.37339384659475,
+      "speedup_percent": 12.337670377956778,
+      "ci95": [
+        11.774833091492333,
+        15.481751826415168
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.03843116760254,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "parent-AA-layer0-m8",
+      "stock_us": 240.94938318073127,
+      "candidate_us": 240.34814358311388,
+      "speedup_percent": 0.3370203530567606,
+      "ci95": [
+        0.27369150095417627,
+        0.41737547968507815
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.05356788635254,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-skew",
+      "stock_us": 281.8485390056263,
+      "candidate_us": 251.97200341658157,
+      "speedup_percent": 11.754962926097424,
+      "ci95": [
+        11.709541671522416,
+        11.816517400773986
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.01158332824707,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-local",
+      "stock_us": 765.2256994536428,
+      "candidate_us": 734.4339544122869,
+      "speedup_percent": 4.05009298986937,
+      "ci95": [
+        3.958686783935006,
+        4.362458004944669
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.491392135620117,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-inactive",
+      "stock_us": 60.83439826965332,
+      "candidate_us": 36.69778664906819,
+      "speedup_percent": 65.77467507311329,
+      "ci95": [
+        65.75727202914088,
+        65.81946421902998
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.00307273864746,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-mixed",
+      "stock_us": 352.0148318746816,
+      "candidate_us": 320.9203498950903,
+      "speedup_percent": 9.544900845481553,
+      "ci95": [
+        8.365487364842238,
+        9.912595047494587
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.41814422607422,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-skew",
+      "stock_us": 288.2921298663586,
+      "candidate_us": 255.32137114426183,
+      "speedup_percent": 12.923006478985076,
+      "ci95": [
+        12.804726868671544,
+        12.990279575189835
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.98624038696289,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-local",
+      "stock_us": 829.1341341458834,
+      "candidate_us": 793.731689453125,
+      "speedup_percent": 4.460708747163045,
+      "ci95": [
+        4.110178170977308,
+        4.783781932313136
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.02649688720703,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-inactive",
+      "stock_us": 66.12685077079308,
+      "candidate_us": 39.44063186645508,
+      "speedup_percent": 67.6609662663329,
+      "ci95": [
+        67.65387701806628,
+        67.67998267962227
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.953920364379883,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-mixed",
+      "stock_us": 518.890443055526,
+      "candidate_us": 482.48798950858736,
+      "speedup_percent": 7.194649174747769,
+      "ci95": [
+        6.719169531787761,
+        7.960449791557833
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.28214454650879,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "parent-AA-layer0-m31",
+      "stock_us": 567.8033363528368,
+      "candidate_us": 567.0778693222418,
+      "speedup_percent": 0.259114586964293,
+      "ci95": [
+        0.17127404119259282,
+        0.3246372572661804
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.04096031188965,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-skew",
+      "stock_us": 368.5840115402684,
+      "candidate_us": 335.9440023248846,
+      "speedup_percent": 9.894682952685397,
+      "ci95": [
+        9.749462959379763,
+        10.083842571838842
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.020511627197266,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-local",
+      "stock_us": 804.6808949223271,
+      "candidate_us": 766.8165983977142,
+      "speedup_percent": 4.878714339194035,
+      "ci95": [
+        4.798796794078253,
+        5.031164278035827
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.614944458007812,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-inactive",
+      "stock_us": 62.312907141608164,
+      "candidate_us": 29.730852925856134,
+      "speedup_percent": 109.58333178091544,
+      "ci95": [
+        109.57244342390189,
+        109.60407281600752
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.996320724487305,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-mixed",
+      "stock_us": 519.8109870733217,
+      "candidate_us": 519.728372263354,
+      "speedup_percent": 0.05408648466956878,
+      "ci95": [
+        -0.03149397865018222,
+        0.13975600098162788
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.20140838623047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "parent-AA-layer0-m32",
+      "stock_us": 534.0186527797154,
+      "candidate_us": 533.8361830938429,
+      "speedup_percent": 0.0518966078196903,
+      "ci95": [
+        -0.06151358289850917,
+        0.14632121458115765
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.030271530151367,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-skew",
+      "stock_us": 335.6263955434164,
+      "candidate_us": 337.84613609313965,
+      "speedup_percent": -0.6544309574742724,
+      "ci95": [
+        -0.8963508032994061,
+        -0.5302715577741812
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00092887878418,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-local",
+      "stock_us": 767.5087540237992,
+      "candidate_us": 766.8053309122722,
+      "speedup_percent": 0.04466311868801531,
+      "ci95": [
+        -0.0537591594416742,
+        0.09948865336277812
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.59324836730957,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-inactive",
+      "stock_us": 29.734681103680586,
+      "candidate_us": 29.759330370713407,
+      "speedup_percent": -0.08384874172070456,
+      "ci95": [
+        -0.1052716285547095,
+        -0.06524802271147268
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.996864318847656,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-mixed",
+      "stock_us": 526.8746645022661,
+      "candidate_us": 527.093740609976,
+      "speedup_percent": -0.037549335922115734,
+      "ci95": [
+        -0.08645373476461882,
+        0.1222468491585138
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.19424057006836,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-skew",
+      "stock_us": 384.21952097039474,
+      "candidate_us": 383.7164475303307,
+      "speedup_percent": 0.15903932695974232,
+      "ci95": [
+        -0.06160273607343503,
+        0.3611148224145211
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00876808166504,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-local",
+      "stock_us": 768.5600210119177,
+      "candidate_us": 768.1090390240704,
+      "speedup_percent": 0.08033719401894235,
+      "ci95": [
+        0.027767577952886313,
+        0.13096927299097727
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.617631912231445,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-inactive",
+      "stock_us": 30.717417903540074,
+      "candidate_us": 30.130070622950292,
+      "speedup_percent": 1.9490159806955565,
+      "ci95": [
+        1.9274497810719216,
+        1.9662284376547268
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.92406463623047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-mixed",
+      "stock_us": 690.6356233539003,
+      "candidate_us": 688.0504434758966,
+      "speedup_percent": 0.06898329969338146,
+      "ci95": [
+        0.006993062299592845,
+        0.10407222823173301
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.054271697998047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-skew",
+      "stock_us": 433.3622796194894,
+      "candidate_us": 432.0251309141821,
+      "speedup_percent": 0.3254277622450008,
+      "ci95": [
+        0.15485512158754933,
+        0.5436911170135006
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.287967681884766,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-local",
+      "stock_us": 886.4006262559158,
+      "candidate_us": 885.2431670479152,
+      "speedup_percent": 0.1581355966814746,
+      "ci95": [
+        -0.06541196873450783,
+        0.3598255000744732
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.064224243164062,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-inactive",
+      "stock_us": 38.297987308631946,
+      "candidate_us": 37.417796193336955,
+      "speedup_percent": 2.352471943459511,
+      "ci95": [
+        2.3472141909883115,
+        2.360656607704814
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.12563133239746,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-mixed",
+      "stock_us": 130.02321766872032,
+      "candidate_us": 108.49119289755234,
+      "speedup_percent": 19.90725484835413,
+      "ci95": [
+        19.376958462735793,
+        83.02736127594368
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.006847381591797,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "parent-AA-layer61-m1",
+      "stock_us": 129.78720322153924,
+      "candidate_us": 129.75823350243033,
+      "speedup_percent": 0.3729304738015249,
+      "ci95": [
+        0.2536030357943031,
+        0.6447588388299619
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.009536743164062,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-skew",
+      "stock_us": 240.2539304507676,
+      "candidate_us": 216.83372989777595,
+      "speedup_percent": 10.85232015721601,
+      "ci95": [
+        10.781688572448179,
+        10.899474133019005
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.134912490844727,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-local",
+      "stock_us": 241.8925140215003,
+      "candidate_us": 218.27930989472762,
+      "speedup_percent": 10.795324642679315,
+      "ci95": [
+        10.771174896978907,
+        10.862204622522132
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00275230407715,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-inactive",
+      "stock_us": 40.83545271360558,
+      "candidate_us": 22.501006448195753,
+      "speedup_percent": 81.50002665734112,
+      "ci95": [
+        81.47352612893111,
+        81.51132446375067
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.8720645904541,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-mixed",
+      "stock_us": 159.84925304550723,
+      "candidate_us": 132.49011786587266,
+      "speedup_percent": 20.75475654636486,
+      "ci95": [
+        20.247788097447895,
+        22.470266037631216
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.045183181762695,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-skew",
+      "stock_us": 246.5205192565918,
+      "candidate_us": 218.88626140096915,
+      "speedup_percent": 12.64124756457451,
+      "ci95": [
+        12.578524440319638,
+        12.754855540687116
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.12073516845703,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-local",
+      "stock_us": 591.0436471303303,
+      "candidate_us": 562.4752533741487,
+      "speedup_percent": 5.181037606126293,
+      "ci95": [
+        4.9445241185202775,
+        5.293918495210681
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.606943130493164,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-inactive",
+      "stock_us": 50.9316628862422,
+      "candidate_us": 27.843296904630215,
+      "speedup_percent": 82.92225838873671,
+      "ci95": [
+        82.90134911856653,
+        82.93737984665819
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.764352798461914,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-mixed",
+      "stock_us": 276.3360992721889,
+      "candidate_us": 247.39941254906034,
+      "speedup_percent": 11.792851341422296,
+      "ci95": [
+        11.550204769730133,
+        15.579768579859788
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.19468879699707,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "parent-AA-layer61-m8",
+      "stock_us": 277.0145239010016,
+      "candidate_us": 275.8739747615389,
+      "speedup_percent": 0.1905331893351403,
+      "ci95": [
+        0.09080744713030331,
+        0.232770640985136
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.0262393951416,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-skew",
+      "stock_us": 282.818544994701,
+      "candidate_us": 253.26156616210938,
+      "speedup_percent": 11.696278488908318,
+      "ci95": [
+        11.607876471073352,
+        11.74379790401169
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.006591796875,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-local",
+      "stock_us": 766.4025522047474,
+      "candidate_us": 734.3535577097247,
+      "speedup_percent": 3.8374772743997587,
+      "ci95": [
+        3.7004410344495864,
+        4.037731715109394
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.856895446777344,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-inactive",
+      "stock_us": 61.06481036624393,
+      "candidate_us": 37.184621836688066,
+      "speedup_percent": 64.22752636144773,
+      "ci95": [
+        64.20063077477303,
+        64.24832025476691
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.893312454223633,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-mixed",
+      "stock_us": 411.04663992827795,
+      "candidate_us": 380.1820323152362,
+      "speedup_percent": 8.093420353469938,
+      "ci95": [
+        7.297358951578503,
+        9.49978322540973
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.050399780273438,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-skew",
+      "stock_us": 288.4255179876013,
+      "candidate_us": 254.99585308606112,
+      "speedup_percent": 13.137886137189458,
+      "ci95": [
+        13.004953095824446,
+        13.182916090331831
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.080352783203125,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-local",
+      "stock_us": 835.0012118999775,
+      "candidate_us": 801.7261578486516,
+      "speedup_percent": 4.379462077537378,
+      "ci95": [
+        3.8612540628242487,
+        4.990840092951776
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.04755210876465,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-inactive",
+      "stock_us": 66.1459579124107,
+      "candidate_us": 39.64209542363173,
+      "speedup_percent": 66.88287541448092,
+      "ci95": [
+        66.80524749418697,
+        66.90931725954329
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.886655807495117,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-mixed",
+      "stock_us": 552.6757129403047,
+      "candidate_us": 517.0775790547216,
+      "speedup_percent": 6.807306109406741,
+      "ci95": [
+        6.616112045521261,
+        7.183594743299082
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.058879852294922,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "parent-AA-layer61-m31",
+      "stock_us": 564.5731412447416,
+      "candidate_us": 564.2785781469101,
+      "speedup_percent": 0.04394636236021432,
+      "ci95": [
+        0.017861531921781193,
+        0.08457725838971752
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.962080001831055,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-skew",
+      "stock_us": 370.32396544271444,
+      "candidate_us": 334.30399016954414,
+      "speedup_percent": 10.741950827394486,
+      "ci95": [
+        10.548617828736951,
+        10.84595915358386
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.008319854736328,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-local",
+      "stock_us": 802.2755516899956,
+      "candidate_us": 765.8275321677879,
+      "speedup_percent": 4.80716231767484,
+      "ci95": [
+        4.722346012900658,
+        4.873901339452935
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.607200622558594,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-inactive",
+      "stock_us": 62.285370751443935,
+      "candidate_us": 30.502027421776937,
+      "speedup_percent": 104.19690683713796,
+      "ci95": [
+        104.16823184317687,
+        104.2316854938503
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.873600006103516,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-mixed",
+      "stock_us": 529.9587673611111,
+      "candidate_us": 530.2524354722765,
+      "speedup_percent": 0.025571366948262675,
+      "ci95": [
+        -0.020531668145723492,
+        0.1558011401561199
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.28825569152832,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "parent-AA-layer61-m32",
+      "stock_us": 534.3789552387439,
+      "candidate_us": 535.261028691342,
+      "speedup_percent": 0.012006224010863153,
+      "ci95": [
+        -0.059108019318215854,
+        0.07960016402491776
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.07868766784668,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-skew",
+      "stock_us": 337.469898286413,
+      "candidate_us": 339.33193957219356,
+      "speedup_percent": -0.4184525576064968,
+      "ci95": [
+        -0.491831005470722,
+        -0.216151537677306
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.35740852355957,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-local",
+      "stock_us": 766.3940853542751,
+      "candidate_us": 765.9923058969002,
+      "speedup_percent": -0.020581968367033854,
+      "ci95": [
+        -0.07938026366585138,
+        0.010302685395513489
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.58585548400879,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-inactive",
+      "stock_us": 29.751945926725213,
+      "candidate_us": 29.847588410248626,
+      "speedup_percent": -0.32050291400251285,
+      "ci95": [
+        -0.33637568389854877,
+        -0.3121280642324975
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.925823211669922,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-mixed",
+      "stock_us": 532.1759950546991,
+      "candidate_us": 532.0540836879186,
+      "speedup_percent": 0.1787504536239437,
+      "ci95": [
+        0.0819708843882494,
+        0.2179157483403471
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.123775482177734,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-skew",
+      "stock_us": 384.8220960531058,
+      "candidate_us": 383.54566179472823,
+      "speedup_percent": 0.25067678072633326,
+      "ci95": [
+        0.17590406081988696,
+        0.38969993979581785
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.0199031829834,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-local",
+      "stock_us": 766.2062115139431,
+      "candidate_us": 765.4429894906503,
+      "speedup_percent": 0.07888278567931284,
+      "ci95": [
+        0.0010829663135258905,
+        0.11580484242154077
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.592992782592773,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-inactive",
+      "stock_us": 30.728408550393993,
+      "candidate_us": 30.377290659937366,
+      "speedup_percent": 1.1569091838138368,
+      "ci95": [
+        1.150719866664307,
+        1.162689980635978
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.926496505737305,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-mixed",
+      "stock_us": 684.8436124397047,
+      "candidate_us": 684.4494559548118,
+      "speedup_percent": 0.06902187985057262,
+      "ci95": [
+        0.03600159973812245,
+        0.09575675705961739
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.368928909301758,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-skew",
+      "stock_us": 430.4548574953663,
+      "candidate_us": 428.82284826161913,
+      "speedup_percent": 0.1682109322809766,
+      "ci95": [
+        0.08795228091226237,
+        0.3186567171051258
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.24652862548828,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-local",
+      "stock_us": 893.7640190124512,
+      "candidate_us": 894.6526447931926,
+      "speedup_percent": 0.07587858986918272,
+      "ci95": [
+        0.0010220484681688902,
+        0.18411986045094864
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.266399383544922,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-1",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-inactive",
+      "stock_us": 38.30405461394027,
+      "candidate_us": 37.34723125950751,
+      "speedup_percent": 2.564801279971829,
+      "ci95": [
+        2.5228057489152578,
+        2.585063907228402
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.980031967163086,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-mixed",
+      "stock_us": 131.83999078190743,
+      "candidate_us": 109.8611959186228,
+      "speedup_percent": 20.088911835811942,
+      "ci95": [
+        19.727130337917444,
+        21.155352136817875
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.041088104248047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "parent-AA-layer0-m1",
+      "stock_us": 130.9610155762219,
+      "candidate_us": 129.9016749272581,
+      "speedup_percent": 0.9868546426830882,
+      "ci95": [
+        0.7541225315898292,
+        1.4488641482138243
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.97452735900879,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-skew",
+      "stock_us": 239.92047590367935,
+      "candidate_us": 217.06917706657856,
+      "speedup_percent": 10.519816304284134,
+      "ci95": [
+        10.504969500387705,
+        10.566324844793717
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.119935989379883,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-local",
+      "stock_us": 245.8793080371359,
+      "candidate_us": 222.33704898668373,
+      "speedup_percent": 10.606233957926792,
+      "ci95": [
+        10.557671710010574,
+        10.681501513600834
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.087520599365234,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer0-m1-inactive",
+      "stock_us": 40.658631310333035,
+      "candidate_us": 22.21402246223088,
+      "speedup_percent": 83.0221674037841,
+      "ci95": [
+        83.0121969705587,
+        83.04308830788696
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.942367553710938,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-mixed",
+      "stock_us": 148.6504160519628,
+      "candidate_us": 121.2208127714897,
+      "speedup_percent": 22.188258412289198,
+      "ci95": [
+        20.206123051382097,
+        22.692996278439914
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.672096252441406,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-skew",
+      "stock_us": 246.82939570883048,
+      "candidate_us": 218.16138599229896,
+      "speedup_percent": 13.134088622976359,
+      "ci95": [
+        13.115238215434132,
+        13.164539264946306
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.052127838134766,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-local",
+      "stock_us": 591.0740902549342,
+      "candidate_us": 560.8421124910053,
+      "speedup_percent": 5.260267887894043,
+      "ci95": [
+        5.01468964305033,
+        5.4667010530532245
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.61404800415039,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer0-m4-inactive",
+      "stock_us": 50.60769798460234,
+      "candidate_us": 27.539945514091713,
+      "speedup_percent": 83.77816254113459,
+      "ci95": [
+        83.7561190845362,
+        83.79815637338817
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.86185646057129,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-mixed",
+      "stock_us": 270.9255089630952,
+      "candidate_us": 242.02595530329523,
+      "speedup_percent": 12.151233237416882,
+      "ci95": [
+        11.539118505064682,
+        15.082359110516187
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 22.08847999572754,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "parent-AA-layer0-m8",
+      "stock_us": 241.72354236091536,
+      "candidate_us": 240.63686488829939,
+      "speedup_percent": 0.3088268977647135,
+      "ci95": [
+        0.19669969329901837,
+        0.3427342380084575
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.274656295776367,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-skew",
+      "stock_us": 281.9892709905451,
+      "candidate_us": 252.39519390317466,
+      "speedup_percent": 11.758794019277486,
+      "ci95": [
+        11.701867764544982,
+        11.80254371638545
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.95622444152832,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-local",
+      "stock_us": 771.9645500183105,
+      "candidate_us": 740.3851236615862,
+      "speedup_percent": 3.939615430241261,
+      "ci95": [
+        3.8067311984111174,
+        4.22257542290343
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.035776138305664,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer0-m8-inactive",
+      "stock_us": 60.6719489113437,
+      "candidate_us": 36.59688660318015,
+      "speedup_percent": 65.78029159937981,
+      "ci95": [
+        65.75679616464235,
+        65.8108527112027
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.810304641723633,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-mixed",
+      "stock_us": 353.34666570027673,
+      "candidate_us": 322.28751616044474,
+      "speedup_percent": 9.49850235038121,
+      "ci95": [
+        8.410036379165643,
+        9.714157327370666
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.01091194152832,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-skew",
+      "stock_us": 288.4526554542252,
+      "candidate_us": 255.6196526636051,
+      "speedup_percent": 12.828376539823916,
+      "ci95": [
+        12.763793935059319,
+        12.898526941240807
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.154207229614258,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-local",
+      "stock_us": 828.3476829528809,
+      "candidate_us": 795.5397092379056,
+      "speedup_percent": 4.135936127347717,
+      "ci95": [
+        3.99360579868141,
+        4.354930656817291
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.016159057617188,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer0-m16-inactive",
+      "stock_us": 66.06660924371886,
+      "candidate_us": 39.28579068651386,
+      "speedup_percent": 68.16662959261598,
+      "ci95": [
+        68.12397716138841,
+        68.20842611859919
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.919679641723633,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-mixed",
+      "stock_us": 518.8730488652768,
+      "candidate_us": 482.1255725363027,
+      "speedup_percent": 7.3275114827386245,
+      "ci95": [
+        6.68354798340387,
+        7.891261323828158
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.20675277709961,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "parent-AA-layer0-m31",
+      "stock_us": 565.6791263156467,
+      "candidate_us": 563.8306670718723,
+      "speedup_percent": 0.2388979504312827,
+      "ci95": [
+        0.21509990478543184,
+        0.3044800237209211
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.05251121520996,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-skew",
+      "stock_us": 368.1917349497477,
+      "candidate_us": 335.5914751688639,
+      "speedup_percent": 9.864808225173238,
+      "ci95": [
+        9.71289790601656,
+        10.019915848247074
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00796890258789,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-local",
+      "stock_us": 802.3217872337059,
+      "candidate_us": 765.0755423086661,
+      "speedup_percent": 4.842724566468215,
+      "ci95": [
+        4.792832159186666,
+        4.94480586945687
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.610368728637695,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer0-m31-inactive",
+      "stock_us": 62.496803832345286,
+      "candidate_us": 29.878339418077402,
+      "speedup_percent": 109.1650523839626,
+      "ci95": [
+        109.13843504691036,
+        109.17983085149191
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.89574432373047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-mixed",
+      "stock_us": 518.4346607753209,
+      "candidate_us": 519.0430595761254,
+      "speedup_percent": 0.08549520605745098,
+      "ci95": [
+        -0.025974193113043054,
+        0.2377356861059443
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.045503616333008,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "parent-AA-layer0-m32",
+      "stock_us": 533.9927239851518,
+      "candidate_us": 533.6374586278743,
+      "speedup_percent": 0.031940359854154554,
+      "ci95": [
+        -0.09735380158328866,
+        0.07553389704499924
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.068864822387695,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-skew",
+      "stock_us": 335.0704034169515,
+      "candidate_us": 336.9035298551493,
+      "speedup_percent": -0.6350969277410468,
+      "ci95": [
+        -0.7802502045493431,
+        -0.38595807487502576
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.009151458740234,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-local",
+      "stock_us": 767.2610106291594,
+      "candidate_us": 766.7899308381258,
+      "speedup_percent": 0.05359328384197948,
+      "ci95": [
+        -0.01494410011738112,
+        0.08784155478261946
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.611040115356445,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer0-m32-inactive",
+      "stock_us": 29.784249033431077,
+      "candidate_us": 29.876243116407174,
+      "speedup_percent": -0.3219910328019049,
+      "ci95": [
+        -0.3296401852159958,
+        -0.3078536325519243
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.764768600463867,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-mixed",
+      "stock_us": 527.3683589437733,
+      "candidate_us": 527.0952971085258,
+      "speedup_percent": -0.05544258359094778,
+      "ci95": [
+        -0.11041399131435647,
+        -0.036755322694437265
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.11734390258789,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-skew",
+      "stock_us": 390.9181795622173,
+      "candidate_us": 390.22905784740783,
+      "speedup_percent": 0.2604568638881588,
+      "ci95": [
+        0.05736075622156944,
+        0.3281708856819554
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.001344680786133,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-local",
+      "stock_us": 768.721792432997,
+      "candidate_us": 766.8313980102539,
+      "speedup_percent": 0.13514498648362627,
+      "ci95": [
+        0.08537188415667085,
+        0.21198053140937256
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.606847763061523,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer0-m33-inactive",
+      "stock_us": 30.71309703670136,
+      "candidate_us": 30.164866251488256,
+      "speedup_percent": 1.826928794917937,
+      "ci95": [
+        1.8051701181515112,
+        1.8348207386133186
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.971967697143555,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-mixed",
+      "stock_us": 682.7539386171284,
+      "candidate_us": 682.3747808283026,
+      "speedup_percent": 0.08446542025751791,
+      "ci95": [
+        0.035546077106096696,
+        0.11420870982998821
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.13689613342285,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-skew",
+      "stock_us": 430.8192778606804,
+      "candidate_us": 429.5183687793965,
+      "speedup_percent": 0.10035171108435659,
+      "ci95": [
+        -0.021251410920436475,
+        0.2101919116901385
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.356319427490234,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-local",
+      "stock_us": 884.7766717274983,
+      "candidate_us": 882.9126755396526,
+      "speedup_percent": 0.03070816452941383,
+      "ci95": [
+        -0.07556564418248479,
+        0.13877686622304486
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.411935806274414,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer0-m64-inactive",
+      "stock_us": 38.24389061960233,
+      "candidate_us": 37.43101950405406,
+      "speedup_percent": 2.1725111630981786,
+      "ci95": [
+        2.165984004338972,
+        2.182408485613574
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.430240631103516,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-mixed",
+      "stock_us": 130.39074692071654,
+      "candidate_us": 109.08148802962958,
+      "speedup_percent": 19.535229427869616,
+      "ci95": [
+        19.155528221770204,
+        83.15945996044515
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00943946838379,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "parent-AA-layer61-m1",
+      "stock_us": 130.72010758635287,
+      "candidate_us": 130.63709457199295,
+      "speedup_percent": 0.3764834638699033,
+      "ci95": [
+        0.2697022891024359,
+        0.5353826591757094
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.002208709716797,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-skew",
+      "stock_us": 240.3563017486244,
+      "candidate_us": 216.84663013745381,
+      "speedup_percent": 10.845404512245683,
+      "ci95": [
+        10.815338896191085,
+        10.881223458965106
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.150976181030273,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-local",
+      "stock_us": 241.36590957641602,
+      "candidate_us": 218.06609112283456,
+      "speedup_percent": 10.754567099119939,
+      "ci95": [
+        10.692948215138287,
+        10.825539586013678
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.003616333007812,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 1,
+      "case": "bf16-layer61-m1-inactive",
+      "stock_us": 40.80484347353196,
+      "candidate_us": 22.49891187515727,
+      "speedup_percent": 81.37217837514265,
+      "ci95": [
+        81.3651306588844,
+        81.38577278858438
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.993120193481445,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-mixed",
+      "stock_us": 159.77272355412862,
+      "candidate_us": 132.57108251732518,
+      "speedup_percent": 20.698585070580542,
+      "ci95": [
+        20.10085864065537,
+        22.480632066784402
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.03023910522461,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-skew",
+      "stock_us": 246.54522149459177,
+      "candidate_us": 218.8554846722147,
+      "speedup_percent": 12.644523975351296,
+      "ci95": [
+        12.596131483275386,
+        12.69621034524986
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.11827278137207,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-local",
+      "stock_us": 588.2091999053955,
+      "candidate_us": 559.8164081573486,
+      "speedup_percent": 5.0198857192352175,
+      "ci95": [
+        4.807414211125572,
+        5.423901931389552
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.09644889831543,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 4,
+      "case": "bf16-layer61-m4-inactive",
+      "stock_us": 50.952261144464664,
+      "candidate_us": 27.786141694194136,
+      "speedup_percent": 83.37218508471463,
+      "ci95": [
+        83.3612030635123,
+        83.39575277538319
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.888959884643555,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-mixed",
+      "stock_us": 282.30552067832343,
+      "candidate_us": 252.88152694702148,
+      "speedup_percent": 11.676545945068062,
+      "ci95": [
+        11.463291485904392,
+        15.206047871258498
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.140832901000977,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "parent-AA-layer61-m8",
+      "stock_us": 277.28549639383954,
+      "candidate_us": 276.46482984224957,
+      "speedup_percent": 0.16675755919874913,
+      "ci95": [
+        0.06384795327307735,
+        0.212077819427281
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.0383358001709,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-skew",
+      "stock_us": 283.342783964133,
+      "candidate_us": 253.74541705167746,
+      "speedup_percent": 11.661518744913469,
+      "ci95": [
+        11.620993012147684,
+        11.73240883176846
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.001728057861328,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-local",
+      "stock_us": 762.9382950919015,
+      "candidate_us": 732.0731367383685,
+      "speedup_percent": 3.914298883526146,
+      "ci95": [
+        3.7403659000785905,
+        4.096862860837513
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.078527450561523,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "bf16-layer61-m8-inactive",
+      "stock_us": 61.08110100789872,
+      "candidate_us": 37.385454809321615,
+      "speedup_percent": 63.39119668353239,
+      "ci95": [
+        63.36323437847196,
+        63.40589739301442
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.813888549804688,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-mixed",
+      "stock_us": 409.8644616468897,
+      "candidate_us": 379.0040825897793,
+      "speedup_percent": 8.161451120278784,
+      "ci95": [
+        7.345450260208164,
+        9.692337605030342
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.006784439086914,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-skew",
+      "stock_us": 288.8498185556146,
+      "candidate_us": 255.45883178710938,
+      "speedup_percent": 13.054903581364886,
+      "ci95": [
+        12.965233805323416,
+        13.119508819443393
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.1213436126709,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-local",
+      "stock_us": 827.7519666231595,
+      "candidate_us": 796.4215645423302,
+      "speedup_percent": 4.15933880345134,
+      "ci95": [
+        3.8855703808079123,
+        4.404668415673552
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.009695053100586,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 16,
+      "case": "bf16-layer61-m16-inactive",
+      "stock_us": 66.15611632093251,
+      "candidate_us": 39.59012889175964,
+      "speedup_percent": 67.10258861178788,
+      "ci95": [
+        67.08525013192654,
+        67.12697158867115
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.862815856933594,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-mixed",
+      "stock_us": 552.3459540473091,
+      "candidate_us": 516.9550153944227,
+      "speedup_percent": 6.799485041360698,
+      "ci95": [
+        6.681062084426581,
+        7.297417973998788
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.30678367614746,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "parent-AA-layer61-m31",
+      "stock_us": 564.9724536471897,
+      "candidate_us": 564.1066763136122,
+      "speedup_percent": 0.05903062513286095,
+      "ci95": [
+        0.02853125931185918,
+        0.1461257898805357
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.269184112548828,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-skew",
+      "stock_us": 369.78706957688973,
+      "candidate_us": 334.38890134517237,
+      "speedup_percent": 10.736635942401996,
+      "ci95": [
+        10.542228983158353,
+        10.80568399078523
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00476837158203,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-local",
+      "stock_us": 802.2518511171694,
+      "candidate_us": 765.8062334413881,
+      "speedup_percent": 4.743547840916551,
+      "ci95": [
+        4.646037005515757,
+        4.774024505695196
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.61065673828125,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 31,
+      "case": "bf16-layer61-m31-inactive",
+      "stock_us": 62.27744420369466,
+      "candidate_us": 30.55462989330953,
+      "speedup_percent": 103.82735019806837,
+      "ci95": [
+        103.80561804018797,
+        103.84726259721357
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.978368759155273,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-mixed",
+      "stock_us": 530.2822930472237,
+      "candidate_us": 530.5451438540504,
+      "speedup_percent": 0.06711642984724708,
+      "ci95": [
+        -0.009184482910207237,
+        0.11258003545910888
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.257888793945312,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "parent-AA-layer61-m32",
+      "stock_us": 529.7066597711472,
+      "candidate_us": 529.624757312593,
+      "speedup_percent": -0.008523353603712147,
+      "ci95": [
+        -0.051249043376344616,
+        0.05106565065672308
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.368160247802734,
+      "correctness_gate": "exact"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-skew",
+      "stock_us": 335.59867540995276,
+      "candidate_us": 336.9463920593262,
+      "speedup_percent": -0.30043446611340285,
+      "ci95": [
+        -0.46146707616365745,
+        -0.22597574225390327
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.016799926757812,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-local",
+      "stock_us": 765.3587835806388,
+      "candidate_us": 765.0797102186415,
+      "speedup_percent": -0.04819126002739704,
+      "ci95": [
+        -0.1098779297839747,
+        0.03468293796365929
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.580448150634766,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "bf16-layer61-m32-inactive",
+      "stock_us": 29.73902676556561,
+      "candidate_us": 29.922096149341478,
+      "speedup_percent": -0.6172142269590675,
+      "ci95": [
+        -0.6299490069999525,
+        -0.605858876085863
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.977855682373047,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-mixed",
+      "stock_us": 536.9162057575427,
+      "candidate_us": 536.457664088199,
+      "speedup_percent": 0.11267314772552828,
+      "ci95": [
+        0.04162925186588229,
+        0.154225947098241
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.01171112060547,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-skew",
+      "stock_us": 383.8089372498287,
+      "candidate_us": 383.1437095294286,
+      "speedup_percent": 0.1672609712935147,
+      "ci95": [
+        0.08949411802356977,
+        0.2883016282026696
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.002304077148438,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-local",
+      "stock_us": 765.9235353823061,
+      "candidate_us": 765.8014650698061,
+      "speedup_percent": 0.09640758157720697,
+      "ci95": [
+        0.02433254642831839,
+        0.1807364141856227
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.6079044342041,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 33,
+      "case": "bf16-layer61-m33-inactive",
+      "stock_us": 30.766951207956556,
+      "candidate_us": 30.388449741377336,
+      "speedup_percent": 1.2501761959469615,
+      "ci95": [
+        1.2376482019549884,
+        1.2577490383142265
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.924352645874023,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-mixed",
+      "stock_us": 685.0589116414388,
+      "candidate_us": 684.1478636770537,
+      "speedup_percent": 0.08866993317501182,
+      "ci95": [
+        0.03911302663931471,
+        0.13538520509818186
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.1276798248291,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-skew",
+      "stock_us": 424.59820727912745,
+      "candidate_us": 424.7774785878707,
+      "speedup_percent": 0.2236766219913533,
+      "ci95": [
+        -0.010508786624330302,
+        0.3033865719249018
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.216480255126953,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-local",
+      "stock_us": 892.4199740091959,
+      "candidate_us": 890.5906677246094,
+      "speedup_percent": 0.09335004240292877,
+      "ci95": [
+        -0.05198766128368115,
+        0.17192067689028034
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.217599868774414,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    },
+    {
+      "session": "session-2",
+      "tokens": 64,
+      "case": "bf16-layer61-m64-inactive",
+      "stock_us": 38.297805397538866,
+      "candidate_us": 37.37026888162454,
+      "speedup_percent": 2.475261425944608,
+      "ci95": [
+        2.460291037496043,
+        2.4968742332214133
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.936511993408203,
+      "correctness_gate": "pinned FP32 reference tolerance plus exact structural controls"
+    }
+  ],
+  "diagnostics": [],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0
+}

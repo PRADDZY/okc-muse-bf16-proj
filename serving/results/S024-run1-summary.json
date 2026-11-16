@@ -1,0 +1,275 @@
+{
+  "candidate": "S024-fa3-scheduler",
+  "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "PASS",
+  "decision": "REVIEW_MIXED_COMPONENT_RESULTS",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "parent_AA-b1",
+      "stock_us": 747.3374825936776,
+      "candidate_us": 748.6050217239945,
+      "speedup_percent": -0.1438484715897359,
+      "ci95": [
+        -0.1896886156797173,
+        -0.09949395307536912
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.145503997802734,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "attention_sequence-b1-q8-k4096",
+      "stock_us": 748.4362920125325,
+      "candidate_us": 677.5205294291179,
+      "speedup_percent": 10.44333010828391,
+      "ci95": [
+        10.393350932733835,
+        10.497262046857026
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.292863845825195,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "attention_sequence-b4-q8-k4096",
+      "stock_us": 776.1029561360676,
+      "candidate_us": 697.4703788757324,
+      "speedup_percent": 11.817891723821916,
+      "ci95": [
+        11.175881479086357,
+        12.240305951283737
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.578399658203125,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "attention_sequence-b16-q8-k4096",
+      "stock_us": 1017.6848535952361,
+      "candidate_us": 941.8970605601435,
+      "speedup_percent": 8.161697429584901,
+      "ci95": [
+        8.061630680088495,
+        8.5539656855956
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.045791625976562,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "parent_AA-b32",
+      "stock_us": 1444.7466532389321,
+      "candidate_us": 1447.0059076944985,
+      "speedup_percent": -0.08552027274026375,
+      "ci95": [
+        -0.15571580578284117,
+        -0.02598382453047332
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.01696014404297,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "attention_sequence-b32-q8-k4096",
+      "stock_us": 1444.359004497528,
+      "candidate_us": 1366.470992565155,
+      "speedup_percent": 5.759966126482762,
+      "ci95": [
+        5.730021300248122,
+        5.992278952243213
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.017375946044922,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "attention_sequence-b1-q8-k32768",
+      "stock_us": 837.8411752206307,
+      "candidate_us": 760.2903578016493,
+      "speedup_percent": 10.19397181918209,
+      "ci95": [
+        10.169264414490142,
+        10.235314702996423
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.513120651245117,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "attention_sequence-b16-q8-k2048",
+      "stock_us": 932.1228790283203,
+      "candidate_us": 854.0889358520508,
+      "speedup_percent": 9.517707072315108,
+      "ci95": [
+        9.276842796423079,
+        9.683446258254047
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.003583908081055,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "parent_AA-b1",
+      "stock_us": 747.0246067753544,
+      "candidate_us": 748.7205929226345,
+      "speedup_percent": -0.1834157528587288,
+      "ci95": [
+        -0.22166296034736854,
+        -0.13006528204216883
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.15068817138672,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "attention_sequence-b1-q8-k4096",
+      "stock_us": 748.7578709920247,
+      "candidate_us": 677.7045249938965,
+      "speedup_percent": 10.4631507465331,
+      "ci95": [
+        10.43097548569012,
+        10.49033069478067
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.294496536254883,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "attention_sequence-b4-q8-k4096",
+      "stock_us": 777.1386782328289,
+      "candidate_us": 697.7274576822916,
+      "speedup_percent": 12.095456476092304,
+      "ci95": [
+        11.786699720851367,
+        12.37148654737642
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.59334373474121,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "attention_sequence-b16-q8-k4096",
+      "stock_us": 1018.0702624113663,
+      "candidate_us": 942.0779269674549,
+      "speedup_percent": 8.121733366604712,
+      "ci95": [
+        8.061297038810755,
+        8.517933624669228
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.007776260375977,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "parent_AA-b32",
+      "stock_us": 1445.807965596517,
+      "candidate_us": 1447.6544062296548,
+      "speedup_percent": -0.10429471790006084,
+      "ci95": [
+        -0.20018846684363156,
+        0.012154773457789814
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.031936645507812,
+      "correctness_gate": "finite live outputs; separate exact fixed-route checks"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "attention_sequence-b32-q8-k4096",
+      "stock_us": 1445.6520080566406,
+      "candidate_us": 1367.1889901161194,
+      "speedup_percent": 5.797058306677494,
+      "ci95": [
+        5.727010075495764,
+        6.19050865074271
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00649642944336,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "attention_sequence-b1-q8-k32768",
+      "stock_us": 837.792608473036,
+      "candidate_us": 760.5273988511827,
+      "speedup_percent": 10.1543822624526,
+      "ci95": [
+        10.130116894146134,
+        10.179010673142264
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.517183303833008,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "attention_sequence-b16-q8-k2048",
+      "stock_us": 932.1017456054688,
+      "candidate_us": 854.2655944824219,
+      "speedup_percent": 9.479663721811939,
+      "ci95": [
+        9.244144804389244,
+        9.6276345642063
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.00876808166504,
+      "correctness_gate": "exact outputs; live metadata vectors and reset checked separately"
+    }
+  ],
+  "diagnostics": [],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0
+}

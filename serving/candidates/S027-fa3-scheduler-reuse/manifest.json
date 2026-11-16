@@ -1,0 +1,122 @@
+{
+  "name": "S027-fa3-scheduler-reuse",
+  "family": "fa3_scheduler_integration",
+  "created_at": "2026-11-16T17:57:20.666962+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "8e80951b844917ff5292bcbaa39d3bf3ea8c7ab1bcbbdbf9dfaa0696328b7a81",
+  "patch_bytes": 19085,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/srt/layers/attention/flashattention_backend.py",
+      "stock_sha256": "a7b8d205742765e12bf0bad48b151007258736e31f6c97a03725cac6ca2c1d17",
+      "candidate_sha256": "1e8f3ad003ae65441fb7a34ddd2a68c6287c0422746d848e9ce6bbc1740810b9"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "eb6277aed0fc478b48f2353867a89b5a5d98a513cd76302673e86c91e09dca61"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "changed_from_parent": [
+    "python/sglang/srt/layers/attention/flashattention_backend.py"
+  ],
+  "benchmark_reference_files": [
+    {
+      "path": "python/sglang/kernels/ops/attention/flash_attention_v3.py",
+      "stock_sha256": "8c6e0d642b44d8e233f8987bf3370a6a3310d52cfcc12d4ad45d66527f81e86d"
+    },
+    {
+      "path": "python/sglang/kernels/aot/python/sgl_kernel/flash_attn.py",
+      "stock_sha256": "610747f2c68495c5f3ba67f1247f0a1b4e4f7df116e2f89cd8e8983f0271f9ac"
+    },
+    {
+      "path": "python/sglang/kernels/aot/CMakeLists.txt",
+      "stock_sha256": "f0f4efeef7c42f4ffacca791fce196bb55f9f108178548d2068035cd7aceccb3"
+    }
+  ],
+  "diagnostic_predecessor": {
+    "candidate": "S024-fa3-scheduler",
+    "status": "TWO_PROCESS_COMPONENT_PASS",
+    "controller": "results/S024-run1.json",
+    "controller_sha256": "63dc744bbc00b70846573db708de5c55fdbb37c96d0d25be19850a1532c6b565",
+    "limitation": "synthetic attention sequence; actual backend integration untested"
+  },
+  "benchmark_protocol": {
+    "seeds": [
+      1301,
+      1302
+    ],
+    "fresh_processes": 2,
+    "paired_blocks": 30,
+    "minimum_member_ms": 20,
+    "graph_context_capacity": 131072,
+    "lifecycle_cases": 22,
+    "geometry_cases": 18,
+    "fallback_cases": 4,
+    "candidate_capture_generations_per_eligible_lifecycle_case": 3,
+    "timing_cases": 8,
+    "candidate_timing_cases": 6,
+    "parent_AA_batches": [
+      1,
+      32
+    ],
+    "timing_scope": "CUDA event interval includes real out-of-graph request metadata and model graph replay",
+    "correctness": "exact attention outputs/LSE, live schedules and reset checks",
+    "scope": "actual backend metadata and attention calls; no full transformer or TP8"
+  },
+  "promotion_status": "INTEGRATION_UNTESTED",
+  "harness_dependencies": [
+    "bench_fa3_scheduler_integration.py",
+    "bench_fa3_scheduler.py",
+    "bench_moe.py",
+    "paired_timing.py"
+  ],
+  "harness_sha256": {
+    "bench_fa3_scheduler_integration.py": "c99faa4c3e6d0037ba7f422d22b077a74b09bd1d8a0e8b1b7e18254230207c65",
+    "bench_fa3_scheduler.py": "ecc65558f119a3b37ea12c548175cbc068d898ec05fdcce8f2573f4bf9357cf6",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf"
+  },
+  "model_fixture": {
+    "name": "target-config-6b5fa7b.raw.json",
+    "sha256": "439857095414fb030946020aea144b8d3545ce95b704893b341548db2e466567"
+  }
+}

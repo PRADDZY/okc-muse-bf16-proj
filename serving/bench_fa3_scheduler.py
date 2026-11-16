@@ -22,6 +22,7 @@ WRAPPER = "python/sglang/kernels/ops/attention/flash_attention_v3.py"
 AOT = "python/sglang/kernels/aot/python/sgl_kernel/flash_attn.py"
 CMAKE = "python/sglang/kernels/aot/CMakeLists.txt"
 QH, KH, D, PAGE, WINDOW = 16, 2, 64, 1, 2047
+GRAPH_CONTEXT_CAPACITY = 131072
 
 
 @dataclass(frozen=True)
@@ -36,15 +37,33 @@ class Geometry:
     head_dim: int = D
     value_dim: int = D
     causal: bool = True
+    max_context: int | None = None
+
+    def __post_init__(self):
+        if self.max_context is not None and self.max_context < self.context + self.query:
+            raise ValueError("Page-table capacity must cover the live context and query")
 
     @property
     def pages_per_request(self):
+        # Physical KV storage covers live slots only, plus a separate sink page.
         return math.ceil((self.context + self.query) / self.page)
+
+    @property
+    def table_pages_per_request(self):
+        capacity = self.context + self.query if self.max_context is None else self.max_context
+        return math.ceil(capacity / self.page)
 
     @property
     def max_k(self):
         # Native paged mha_fwd uses page_table.width * page_size, not max(seq).
-        return self.pages_per_request * self.page
+        return self.table_pages_per_request * self.page
+
+    def input_storage_bytes(self, layers, tables=2):
+        # FP8 Q/K/V and int32 tables; excludes outputs and native workspaces.
+        pages = self.batch * self.pages_per_request + 1
+        return dict(page_tables=tables * self.batch * self.table_pages_per_request * 4,
+            kv=layers * pages * self.page * self.kv_heads * (self.head_dim + self.value_dim),
+            queries=layers * self.batch * self.query * self.q_heads * self.head_dim)
 
     def preparation(self, window, dtype, lengths, cu_q):
         return dict(batch_size=self.batch, max_seqlen_q=self.query,
@@ -92,12 +111,15 @@ def correctness_geometries():
         (3, 8, 129), (15, 7, 2040), (17, 9, 2048), (31, 1, 4096),
         (33, 8, 256), (1, 8, 32768), (2, 1, 127, 128, 1),
         (4, 7, 2047, 128, 2), (3, 9, 4096, 1, 2),
-        (4, 8, 4096, 1, 1))]
+        (4, 8, 4096, 1, 1))] + [
+        Geometry(b, 8, context, max_context=GRAPH_CONTEXT_CAPACITY)
+        for b, context in ((1, 32768), (4, 2047), (16, 2048), (32, 4096))]
 
 
 def timing_geometries():
-    return [Geometry(b, 8, 4096) for b in (1, 4, 16, 32)] + [
-        Geometry(1, 8, 32768), Geometry(16, 8, 2048)]
+    return [Geometry(b, 8, context, max_context=GRAPH_CONTEXT_CAPACITY)
+            for b, context in ((1, 4096), (4, 4096), (16, 4096), (32, 4096),
+                               (1, 32768), (16, 2048))]
 
 
 def load_config(path=None):
@@ -153,9 +175,14 @@ class Sequence:
         self.cu_k_new = torch.zeros(g.batch + 1, device="cuda", dtype=torch.int32)
         self.cu_k_new[1:].copy_(torch.cumsum(self.lengths, 0, dtype=torch.int32))
         num_pages = g.batch * g.pages_per_request + 1
-        self.tables = {w: torch.randperm(num_pages - 1, device="cuda", dtype=torch.int64)
-                       .add_(1).reshape(g.batch, g.pages_per_request).to(torch.int32)
-                       for w in self.unique_windows}
+        self.tables = {}
+        for window in self.unique_windows:
+            table = torch.zeros((g.batch, g.table_pages_per_request),
+                                device="cuda", dtype=torch.int32)
+            table[:, :g.pages_per_request].copy_(torch.randperm(
+                num_pages - 1, device="cuda", dtype=torch.int64).add_(1).reshape(
+                    g.batch, g.pages_per_request))
+            self.tables[window] = table
         self.queries, self.caches = [], []
         for _ in self.layer_types:
             self.queries.append(torch.randn((g.batch * g.query, g.q_heads, g.head_dim),
@@ -163,11 +190,27 @@ class Sequence:
             shape = (num_pages, g.page, g.kv_heads, g.head_dim)
             self.caches.append(tuple(torch.randn(shape, device="cuda", dtype=torch.bfloat16)
                                .mul_(0.25).to(torch.float8_e4m3fn) for _ in range(2)))
+            for cache in self.caches[-1]:
+                cache[0].zero_()  # Safely backed sink for every zero-padded table entry.
         self.turn = 0
 
     def prepare(self, window):
-        return self.native.get_scheduler_metadata(**self.geometry.preparation(
-            window, self.torch.float8_e4m3fn, self.lengths, self.cu_q))
+        args = self.geometry.preparation(
+            window, self.torch.float8_e4m3fn, self.lengths, self.cu_q)
+        args["max_seqlen_k"] = self.tables[window].shape[1] * self.geometry.page
+        assert args["max_seqlen_k"] == self.geometry.max_k
+        return self.native.get_scheduler_metadata(**args)
+
+    def memory_summary(self):
+        sizes = lambda tensors: sum(t.numel() * t.element_size() for t in tensors)
+        measured = dict(page_tables=sizes(self.tables.values()),
+            kv=sizes(t for pair in self.caches for t in pair), queries=sizes(self.queries))
+        assert measured == self.geometry.input_storage_bytes(
+            len(self.layer_types), len(self.unique_windows))
+        return dict(input_bytes=measured, native_max_k=self.geometry.max_k,
+            table_pages_per_request=self.geometry.table_pages_per_request,
+            live_pages_per_request=self.geometry.pages_per_request,
+            scope="synthetic input allocations; excludes outputs and native workspace")
 
     def call(self, index, metadata=None, return_lse=False):
         g = self.geometry
@@ -202,17 +245,21 @@ class Sequence:
             self.lengths[g.batch // 2:].fill_(g.query + 1)
         self.cu_k_new[1:].copy_(torch.cumsum(self.lengths, 0, dtype=torch.int32))
         for table in self.tables.values():
-            table.copy_(table.roll(1, dims=1))
+            live = table[:, :g.pages_per_request]
+            live.copy_(live.roll(1, dims=1))
         for q, (key, value) in zip(self.queries, self.caches):
             q.copy_(torch.randn(q.shape, device="cuda", dtype=torch.bfloat16).mul_(0.25))
             # Modify live cache data without refilling the entire multi-layer
             # bank between paired blocks. This operation is outside timing.
             for cache in (key, value):
-                first = cache[:min(129, cache.shape[0])]
+                first = cache[1:min(130, cache.shape[0])]
                 first.copy_(torch.randn(first.shape, device="cuda", dtype=torch.bfloat16).mul_(0.25))
 
     def exact(self, left, right):
         torch = self.torch
+        for table in self.tables.values():
+            assert not bool(torch.count_nonzero(table[:, self.geometry.pages_per_request:])), (
+                "Page-table padding changed", asdict(self.geometry), self.turn)
         if len(left[0]) != len(right[0]):
             return False
         for index, (old, new) in enumerate(zip(left[0], right[0])):
@@ -346,6 +393,9 @@ def main():
             for geometry in timing_geometries():
                 fixture = Sequence(torch, native, wrapper.flash_attn_with_kvcache, geometry,
                                    config["layer_types"], scale)
+                memory = fixture.memory_summary()
+                torch.cuda.reset_peak_memory_stats()
+                memory["allocated_before_capture"] = torch.cuda.memory_allocated()
                 if geometry.batch in (1, 32) and geometry.context == 4096:
                     aa = bench.compare(lambda: fixture.stage(False), lambda: fixture.stage(False),
                         30, 20, fixture.mutate, validator=fixture.exact)
@@ -361,6 +411,8 @@ def main():
                     metadata_refresh="two preparations inside every candidate graph replay",
                     promotion_eligible=False, production_patch_delta=False,
                     correctness_gate="exact outputs; live metadata vectors and reset checked separately")
+                memory["peak_allocated_during_screen"] = torch.cuda.max_memory_allocated()
+                result["memory"] = memory
                 report["cases"].append(result)
                 bench.emit({k: v for k, v in result.items() if k not in ("pairs", "timing_blocks")})
                 save()

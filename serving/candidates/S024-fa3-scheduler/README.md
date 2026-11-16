@@ -8,8 +8,17 @@ the existing native API's metadata once per full/sliding attention geometry.
 `bench_fa3_scheduler.py` runs the actual target's 62-layer order (46 sliding,
 16 full), local Q16/KV2/head64, causal SWA window 2047, FP8 E4M3 caches, and
 production page size 1. The target config is byte-pinned alongside this file.
+Timing uses the production CUDA graph's 131072-column page table, independently
+of live context length. Only live physical KV pages and a zero sink page are
+allocated; unused table columns remain zero through every mutation. Preparation
+reads max-K from the actual table width, preserving native auto-split selection.
+At batch32, the two int32 tables total 32 MiB; extending their capacity does not
+expand the synthetic KV allocation. Reports include input allocation sizes and
+the observed CUDA allocator peak. These are diagnostic memory measurements,
+not a production peak-memory claim.
 Extra correctness cases cover page128, query1/7/9, nearby request counts,
-the sliding-window boundary, long context and forced splits.
+the sliding-window boundary, long context and forced splits. Four correctness
+cases also exercise the full graph table width at batches1/4/16/32.
 
 Both timing arms use the same installed FA3 provider and synthetic Q/K/V inputs.
 Every candidate graph replay includes fresh native scheduler preparation. It

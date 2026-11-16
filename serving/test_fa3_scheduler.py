@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 from serving import bench_fa3_scheduler as diagnostic
@@ -19,6 +20,17 @@ class GeometryContracts(unittest.TestCase):
         self.assertEqual(g.pages_per_request, 17)
         self.assertEqual(g.max_k, 2176)
         self.assertNotEqual(g.max_k, g.context + g.query)
+
+    def test_graph_capacity_is_independent_of_live_kv_storage(self):
+        bounded = diagnostic.Geometry(32, 8, 4096)
+        graph = replace(bounded, max_context=diagnostic.GRAPH_CONTEXT_CAPACITY)
+        self.assertEqual(graph.max_k, 131072)
+        self.assertEqual(graph.table_pages_per_request, 131072)
+        self.assertEqual(graph.pages_per_request, bounded.pages_per_request)
+        self.assertEqual(graph.input_storage_bytes(62)["kv"], bounded.input_storage_bytes(62)["kv"])
+        self.assertEqual(graph.input_storage_bytes(62)["page_tables"], 32 * 1024 * 1024)
+        with self.assertRaisesRegex(ValueError, "capacity"):
+            replace(bounded, max_context=4096)
 
     def test_preparation_preserves_every_native_scheduling_argument(self):
         lengths, cu_q = object(), object()
@@ -67,7 +79,7 @@ class GeometryContracts(unittest.TestCase):
         for field, value in (("batch", 3), ("query", 7), ("context", 2048),
                              ("page", 128), ("splits", 2), ("q_heads", 8),
                              ("kv_heads", 1), ("head_dim", 128), ("value_dim", 128),
-                             ("causal", False)):
+                             ("causal", False), ("max_context", 131072)):
             self.assertNotEqual(g, replace(g, **{field: value}), field)
 
     def test_bounded_matrix_covers_production_and_adversarial_geometry(self):
@@ -78,9 +90,26 @@ class GeometryContracts(unittest.TestCase):
         self.assertEqual({x.splits for x in cases}, {0, 1, 2})
         for case in diagnostic.timing_geometries():
             self.assertEqual((case.page, case.query, case.splits, case.causal), (1, 8, 0, True))
+            self.assertEqual(case.max_k, 131072)
+        production_width = [case for case in cases if case.max_context == 131072]
+        self.assertEqual({case.batch for case in production_width}, {1, 4, 16, 32})
 
 
 class DiagnosticArtifact(unittest.TestCase):
+    def test_prepare_uses_actual_table_width_and_rejects_geometry_drift(self):
+        fixture = object.__new__(diagnostic.Sequence)
+        fixture.geometry = diagnostic.Geometry(4, 8, 4096, max_context=131072)
+        fixture.torch = SimpleNamespace(float8_e4m3fn="fp8")
+        fixture.native = SimpleNamespace(get_scheduler_metadata=lambda **args: args)
+        fixture.lengths, fixture.cu_q = object(), object()
+        fixture.tables = {(-1, -1): SimpleNamespace(shape=(4, 131072))}
+        args = fixture.prepare((-1, -1))
+        self.assertEqual(args["max_seqlen_k"], 131072)
+        self.assertIs(args["cache_seqlens"], fixture.lengths)
+        fixture.tables[(-1, -1)].shape = (4, 4104)
+        with self.assertRaises(AssertionError):
+            fixture.prepare((-1, -1))
+
     def test_timing_and_control_rows_expose_reporter_token_field(self):
         tree = ast.parse(Path(diagnostic.__file__).read_text())
         rows = [node for node in ast.walk(tree) if isinstance(node, ast.Call)

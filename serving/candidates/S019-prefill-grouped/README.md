@@ -16,6 +16,12 @@ complete FC1 portion beating the parent.
 
 Before timing, require exact decoder bits, exact dense/sparse underflow controls,
 and a predeclared FP32 forward-error envelope followed by the two BF16 roundings.
+Captured real-K probes use K=4096, 32 experts in four scratch windows, top-2
+routes, heterogeneous weights/scales and both output widths. The independent
+route oracle checks unique compact rows, expert ownership and exact padding;
+replays include empty first/last windows and changing routes/activations.
+The decoder's K=16 permutation and metadata/offset-alignment guards also have
+CPU tests. These checks do not replace the H200 numerical gates.
 Bitwise differences are recorded separately and cannot establish full-model
 correctness. Fresh-process replication uses seeds 1301 and 1302.
 

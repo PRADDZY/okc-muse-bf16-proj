@@ -31,18 +31,27 @@ def timing_protocol(case):
 def summarize(path):
     run = json.loads(path.read_text())
     rows = []
+    diagnostics = []
     for session in sorted(path.with_suffix("").glob("session-*.json")):
         if ".trace." in session.name:
             continue
         data = json.loads(session.read_text())
         for case in data.get("cases", []):
+            paired_fields = {"tokens", "stock_us", "candidate_us", "speedup_percent",
+                             "paired_bootstrap_95_percent"}
+            if not paired_fields.issubset(case):
+                diagnostics.append({"session": session.stem, **case})
+                continue
             timing_valid, minimum_ms = timing_protocol(case)
             rows.append({"session": session.stem, "tokens": case["tokens"],
                          "case": str(case.get("name", case.get("case", case["tokens"]))),
                          "stock_us": case["stock_us"], "candidate_us": case["candidate_us"],
                          "speedup_percent": case["speedup_percent"],
                          "ci95": case["paired_bootstrap_95_percent"],
-                         "promotion_eligible": case.get("promotion_eligible", True),
+                         "promotion_eligible": (case.get("promotion_eligible", True)
+                             and case.get("serving_promotion_eligible", True)
+                             and data.get("deployable", True)
+                             and data.get("serving_promotion_eligible", True)),
                          "timing_protocol_pass": timing_valid, "minimum_block_ms": minimum_ms,
                          "correctness_gate": case.get("correctness_gate", "unknown")})
     sessions = run.get("sessions", [])
@@ -67,6 +76,7 @@ def summarize(path):
     return {"candidate": run["candidate"], "patch_sha256": run.get("patch_sha256"),
             "comparison_parent": run.get("comparison_parent"),
             "run_status": run["status"], "decision": decision, "rows": rows,
+            "diagnostics": diagnostics,
             "official_score": None, "leaderboard_delta": "unmeasured",
             "official_quota_consumed": run.get("official_quota_consumed", 0),
             "remaining_sandboxes": run.get("remaining_sandboxes")}

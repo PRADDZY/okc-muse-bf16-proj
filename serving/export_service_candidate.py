@@ -13,6 +13,9 @@ VARIANTS = {
     "ep_tiles": ("S018-ep-tile-correction", [
         "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
     ]),
+    "prefill_grouped": ("S019-prefill-grouped", [
+        "python/sglang/kernels/ops/moe/marlin_prefill.py",
+    ]),
     "projection_shard": ("S020-target-projection-shard", [
         "python/sglang/srt/environ.py",
         "python/sglang/srt/models/muse_spark.py",
@@ -36,6 +39,8 @@ def main():
     if hashlib.sha256((parent_dir / "patch.diff").read_bytes()).hexdigest() != parent["patch_sha256"]:
         raise ValueError("Parent patch changed")
     name, allowed = VARIANTS[args.variant]
+    target = ROOT / "candidates" / name / "manifest.json"
+    previous = json.loads(target.read_text()) if target.exists() else {}
     updates = {}
     for entry in parent["files"]:
         path = entry["path"]
@@ -46,8 +51,10 @@ def main():
     for path in allowed:
         updates[path] = (args.worktree / path).read_text(encoding="utf-8")
     export(name, args.variant, updates)
-    target = ROOT / "candidates" / name / "manifest.json"
     manifest = json.loads(target.read_text())
+    if args.variant == "prefill_grouped":
+        regenerated = {"name", "family", "base", "patch_sha256", "patch_bytes", "files", "created_at"}
+        manifest.update({key: value for key, value in previous.items() if key not in regenerated})
     manifest["comparison_parent"] = {
         "candidate": parent_name, "patch_sha256": parent["patch_sha256"],
         "official_job": "dbdc45f15a7f4581", "official_score": 1.0477,

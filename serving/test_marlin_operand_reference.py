@@ -1,7 +1,13 @@
 """Independent layout and bit-arithmetic checks; no Torch, CUDA or model data."""
 
+import ast
+from functools import lru_cache
+import hashlib
+import json
 import math
+from pathlib import Path
 import struct
+from types import SimpleNamespace
 import unittest
 from fractions import Fraction
 
@@ -18,6 +24,54 @@ from marlin_operand_reference import (
 
 def _scalar_bf16(bits):
     return struct.unpack(">f", struct.pack(">I", int(bits) << 16))[0]
+
+
+@lru_cache(maxsize=1)
+def _production_decoder_source():
+    """Read the exact exported new source file without importing Torch/Triton."""
+    root = Path(__file__).parent / "candidates/S019-prefill-grouped"
+    path = "python/sglang/kernels/ops/moe/marlin_prefill.py"
+    manifest = json.loads((root / "manifest.json").read_text())
+    patch = (root / "patch.diff").read_bytes()
+    if hashlib.sha256(patch).hexdigest() != manifest["patch_sha256"]:
+        raise AssertionError("S019 patch identity differs from its manifest")
+    header = "diff --git a/" + path + " b/" + path + "\n"
+    section = patch.decode().split(header, 1)[1].split("diff --git ", 1)[0]
+    if "new file mode" not in section:
+        raise AssertionError("Expected new standalone decoder source")
+    source = "".join(line[1:] for line in section.splitlines(True)
+                     if line.startswith("+") and not line.startswith("+++"))
+    entry = next(entry for entry in manifest["files"] if entry["path"] == path)
+    if hashlib.sha256(source.encode()).hexdigest() != entry["candidate_sha256"]:
+        raise AssertionError("Extracted decoder source identity differs")
+    return source
+
+
+def _source_function(source, name, namespace):
+    node = next(node for node in ast.parse(source).body
+                if isinstance(node, ast.FunctionDef) and node.name == name)
+    node.decorator_list = []
+    for argument in node.args.args:
+        argument.annotation = None
+    node.returns = None
+    scope = dict(namespace)
+    exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])),
+                 "exported_source_cpu_check", "exec"), scope)
+    return scope[name]
+
+
+class _DecodeTensor:
+    def __init__(self, shape, dtype, *, device="cuda:0", cuda=True, contiguous=True):
+        self.shape, self.dtype = shape, dtype
+        self.ndim = len(shape)
+        self.device, self.is_cuda = device, cuda
+        self.contiguous_value = contiguous
+
+    def is_contiguous(self):
+        return self.contiguous_value
+
+    def view(self, dtype):
+        return _DecodeTensor(self.shape, dtype, device=self.device)
 
 
 def _fraction_bf16_rne(value):
@@ -170,6 +224,101 @@ class OperandReferenceTests(unittest.TestCase):
         for raw in (0x7F, 0xFF, 0xB8):
             with self.assertRaises(ValueError):
                 process_nvfp4_scale_bytes_reference(np.full((64, 2), raw, dtype=np.uint8))
+
+    def test_production_scale_index_inverts_independent_forward_permutation(self):
+        index = _source_function(_production_decoder_source(), "_marlin_scale_index", {})
+        for n, k in ((64, 16), (320, 16), (128, 32), (320, 128), (256, 4096)):
+            # Forward permutation from pinned get_scale_perms; this does not use
+            # marlin_scale_locations or the production inverse index algebra.
+            perm = ([i + 8*j for i in range(8) for j in range(8)] if k > 16 else
+                    [2*i + j for i in range(4) for j in (0, 1, 8, 9, 16, 17, 24, 25)])
+            logical = np.arange(n * (k // 16), dtype=np.int64)
+            packed = logical.reshape(-1, len(perm))[:, perm]
+            packed = packed.reshape(-1, 4)[:, [0, 2, 1, 3]].reshape(-1)
+            rows = np.arange(n)[:, None]
+            cols = np.arange(0, k, 16)[None, :]
+            locations = index(rows, cols, n, k)
+            np.testing.assert_array_equal(packed[locations], cols // 16 * n + rows)
+        self.assertEqual(index(1, 0, 64, 16), 2)
+        self.assertEqual(index(1, 0, 64, 32), 8)
+
+    def test_production_decoder_rejects_bad_metadata_before_launch(self):
+        calls = []
+        class Kernel:
+            def __getitem__(self, grid):
+                def launch(*args, **kwargs):
+                    calls.append((grid, args, kwargs))
+                return launch
+        torch = SimpleNamespace(int32="int32", uint8="uint8", float8_e4m3fn="fp8", bfloat16="bf16")
+        decode = _source_function(_production_decoder_source(), "decode_marlin_bf16", {
+            "torch": torch, "triton": SimpleNamespace(cdiv=lambda a, b: (a + b - 1) // b),
+            "_decode_marlin_bf16": Kernel(),
+        })
+        q = _DecodeTensor((3, 1, 128), "int32")
+        scales = _DecodeTensor((3, 1, 64), "fp8")
+        out = _DecodeTensor((1, 64, 16), "bf16")
+        decode(q, scales, out, 2)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], (1, 1))
+        self.assertEqual(calls[0][1][5], 2)
+        invalid = [
+            (q, scales, out, -1), (q, scales, out, 3), (q, scales, out, 1.0),
+            (q, scales, _DecodeTensor((0, 64, 16), "bf16"), 0),
+            (q, _DecodeTensor((2, 1, 64), "fp8"), out, 0),
+            (_DecodeTensor((3, 1, 128), "int64"), scales, out, 0),
+            (q, _DecodeTensor((3, 1, 64), "fp16"), out, 0),
+            (q, scales, _DecodeTensor((1, 64, 16), "fp16"), 0),
+            (q, scales, _DecodeTensor((1, 64, 16), "bf16", cuda=False), 0),
+            (q, _DecodeTensor((3, 1, 64), "fp8", device="cuda:1"), out, 0),
+            (q, scales, _DecodeTensor((1, 64, 16), "bf16", contiguous=False), 0),
+            (_DecodeTensor((3, 128), "int32"), scales, out, 0),
+            (q, scales, _DecodeTensor((1, 0, 16), "bf16"), 0),
+        ]
+        for arguments in invalid:
+            with self.assertRaises(ValueError):
+                decode(*arguments)
+        self.assertEqual(len(calls), 1, "invalid metadata reached GPU launch")
+
+    def test_window_mapping_oracle_catches_owner_and_padding_corruption(self):
+        source = Path(__file__).with_name("bench_prefill.py").read_text()
+        certify = _source_function(source, "certify_pair_mapping", {"np": np})
+        ids = np.array([-1, 8, 9, 8, 23, 16, 8])
+        counts = np.zeros(32, dtype=np.int64)
+        counts[[8, 9, 16, 23]] = [3, 1, 1, 1]
+        offsets = np.array([0] * 9 + [128] + [256] * 7 + [384] * 7 + [512] * 9)
+        mapping = np.array([-1, 2, 128, 0, 384, 256, 1])
+        self.assertEqual(certify(ids, mapping, counts, offsets, 128), 6)
+        for slot, row in ((1, 1), (1, 3), (1, 128), (0, 0)):
+            bad = mapping.copy()
+            bad[slot] = row
+            with self.assertRaises(AssertionError):
+                certify(ids, bad, counts, offsets, 128)
+        bad_counts = counts.copy()
+        bad_counts[8] += 1
+        with self.assertRaises(AssertionError):
+            certify(ids, mapping, bad_counts, offsets, 128)
+        bad_offsets = offsets.copy()
+        bad_offsets[-1] += 128
+        with self.assertRaises(AssertionError):
+            certify(ids, mapping, counts, bad_offsets, 128)
+
+    def test_prepared_windows_keep_cute_offset_pointers_aligned(self):
+        tree = ast.parse(_production_decoder_source())
+        cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "MarlinPrefillFC1")
+        init = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "__init__")
+        start = next(i for i, node in enumerate(init.body) if isinstance(node, ast.Assign)
+                     and ast.unparse(node.targets[0]) == "self.window")
+        end = next(i for i in range(start + 1, len(init.body)) if isinstance(init.body[i], ast.Assign))
+        wrapper = ast.parse("def select(self, window):\n    pass\n").body[0]
+        wrapper.body = init.body[start:end]
+        namespace = {}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=[wrapper], type_ignores=[])),
+                     "exported_window_validation", "exec"), namespace)
+        for experts, window in ((1, 8), (2, 8), (3, 8), (32, 4), (32, 8), (32, 32)):
+            namespace["select"](SimpleNamespace(e=experts), window)
+        for experts, window in ((32, 1), (32, 2), (32, 6)):
+            with self.assertRaises(ValueError):
+                namespace["select"](SimpleNamespace(e=experts), window)
 
 
 if __name__ == "__main__":

@@ -101,7 +101,7 @@ diff --git a/python/sglang/kernels/ops/moe/marlin_prefill.py b/python/sglang/ker
 new file mode 100644
 --- /dev/null
 +++ b/python/sglang/kernels/ops/moe/marlin_prefill.py
-@@ -0,0 +1,177 @@
+@@ -0,0 +1,217 @@
 +"""Bounded transient Marlin operand decoding and grouped BF16 prefill FC1.
 +
 +This primitive is deliberately not selected by the model dispatcher until the
@@ -129,6 +129,19 @@ new file mode 100644
 +
 +
 +@triton.jit
++def _marlin_scale_index(row, col, N: tl.constexpr, K: tl.constexpr):
++    # K == group_size uses marlin_permute_scales' 32-element single-group
++    # permutation. Larger K uses its 64-element grouped permutation.
++    if K == 16:
++        pos = row // 32 * 32 + row % 8 // 2 * 8 + row % 32 // 8 * 2 + row % 2
++    else:
++        pos = row // 64 * 64 + row % 8 * 8 + row % 64 // 8
++    # The subsequent [0, 2, 1, 3] permutation is self-inverse.
++    pos = pos // 4 * 4 + pos % 2 * 2 + pos % 4 // 2
++    return col // 16 * N + pos
++
++
++@triton.jit
 +def _decode_marlin_bf16(Q, S, W, N: tl.constexpr, K: tl.constexpr,
 +                        FIRST: tl.constexpr, BLOCK: tl.constexpr):
 +    expert = tl.program_id(1)
@@ -145,10 +158,7 @@ new file mode 100644
 +    code = (packed >> (nibble * 4)) & 15
 +    weight_bits = (((code & 8) << 12) | ((code & 7) << 6)).to(tl.uint16)
 +    weight = weight_bits.to(tl.bfloat16, bitcast=True)
-+    # Invert marlin_permute_scales followed by the 0,2,1,3 permutation.
-+    pos = (row % 8) * 8 + row % 64 // 8
-+    pos = pos // 4 * 4 + pos % 2 * 2 + pos % 4 // 2
-+    scale_index = col // 16 * N + row // 64 * 64 + pos
++    scale_index = _marlin_scale_index(row, col, N, K)
 +    scale = tl.load(S + (expert + FIRST) * (N * K // 16) + scale_index,
 +                    mask=valid, other=0).to(tl.uint16)
 +    # These bytes are Marlin bit fields, not ordinary FP8 values.
@@ -158,12 +168,24 @@ new file mode 100644
 +
 +
 +def decode_marlin_bf16(qweight, scales, out, first_expert=0):
++    if any(t.ndim != 3 for t in (qweight, scales, out)):
++        raise ValueError("Marlin decode expects three-dimensional buffers")
 +    experts, n, k = out.shape
-+    if out.dtype != torch.bfloat16 or n % 64 or k % 16:
++    if qweight.dtype != torch.int32 or scales.dtype not in (torch.uint8, torch.float8_e4m3fn):
++        raise ValueError("Marlin decode requires int32 packed weights and byte scales")
++    if out.dtype != torch.bfloat16 or n <= 0 or k <= 0 or n % 64 or k % 16:
 +        raise ValueError("Marlin BF16 decode requires N%64=K%16=0")
++    if not all(t.is_cuda and t.device == out.device for t in (qweight, scales, out)):
++        raise ValueError("Marlin decode buffers must share one CUDA device")
 +    if qweight.shape[1:] != (k // 16, n * 2):
 +        raise ValueError("Packed Marlin shape does not match logical N/K")
-+    if scales.shape[1:] != (k // 16, n) or first_expert + experts > qweight.shape[0]:
++    if (
++        type(first_expert) is not int
++        or first_expert < 0
++        or experts < 1
++        or scales.shape != (qweight.shape[0], k // 16, n)
++        or first_expert + experts > qweight.shape[0]
++    ):
 +        raise ValueError("Scale shape or expert window is invalid")
 +    if not all(t.is_contiguous() for t in (qweight, scales, out)):
 +        raise ValueError("Marlin operand decoder requires contiguous tensors")
@@ -195,6 +217,8 @@ new file mode 100644
 +    The output uses compact expert rows and returns pair_to_row separately.
 +    The caller owns this scratch lifetime; it must not instantiate one copy per
 +    model layer. Preparation/JIT must precede CUDA graph capture.
++    Local IDs must be -1 or in [0, number of local experts). One instance owns
++    one nonoverlapping execution context; concurrent graphs need separate scratch.
 +    """
 +
 +    def __init__(self, hidden, local_ids, qweight, scales, global_scale,
@@ -209,15 +233,29 @@ new file mode 100644
 +            contiguous_m_pad_ceiling,
 +        )
 +
++        if hidden.ndim != 2 or local_ids.ndim != 2 or qweight.ndim != 3:
++            raise ValueError("Expected hidden [M,K], local IDs [M,topk], and packed experts")
 +        if hidden.dtype != torch.bfloat16 or global_scale.dtype != torch.bfloat16:
 +            raise ValueError("This path preserves BF16 operands and global scales")
++        if local_ids.dtype not in (torch.int32, torch.int64) or local_ids.shape[0] != hidden.shape[0]:
++            raise ValueError("Local expert IDs must match the hidden-state rows")
++        if not all(t.is_cuda and t.device == hidden.device and t.is_contiguous()
++                   for t in (hidden, local_ids, qweight, scales, global_scale)):
++            raise ValueError("Prepared buffers must be contiguous on one CUDA device")
 +        self.e = qweight.shape[0]
++        if self.e < 1 or global_scale.numel() != self.e or type(window) is not int or window < 1:
++            raise ValueError("Positive expert windows and one global scale per expert are required")
 +        self.k = hidden.shape[1]
++        self.hidden_shape = tuple(hidden.shape)
 +        self.n = qweight.shape[2] // 2
 +        self.topk = local_ids.shape[1]
 +        self.window = min(window, self.e)
 +        if self.e % self.window:
 +            raise ValueError("Expert windows must divide the local expert count")
++        if self.window < self.e and self.window % 4:
++            # The prepared CuTe wrapper marks each int32 offset slice 16-byte
++            # aligned; subsequent windows must preserve that pointer alignment.
++            raise ValueError("Multiple expert windows require a multiple-of-four window")
 +        self.token_width, self.output_width = token_width, output_width
 +        self.qweight, self.scales, self.global_scale = qweight, scales, global_scale
 +        self.ids = local_ids
@@ -254,6 +292,8 @@ new file mode 100644
 +        from sglang.kernels.ops.lora.moe.dispatch_contiguous import (
 +            dispatch_fill_rows_contiguous_bf16, dispatch_layout_contiguous,
 +        )
++        if tuple(hidden.shape) != self.hidden_shape or hidden.device != self.w.device:
++            raise ValueError("Prepared FC1 requires its original hidden shape and device")
 +        dispatch_layout_contiguous(
 +            hidden, self.ids, self.e, self.topk, self.token_width,
 +            seg_counts_out=self.counts, seg_offsets_out=self.offsets,

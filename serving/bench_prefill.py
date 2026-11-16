@@ -39,7 +39,7 @@ def extract_fc1(stock_root):
     return namespace[fn.name]
 
 
-def make_probe_layer(k, n, codes=None, block_scale=1.0, experts=1):
+def make_probe_layer(k, n, codes=None, block_scale=1.0, experts=1, heterogeneous=False):
     from sglang.srt.layers.quantization.marlin_utils_fp4 import prepare_moe_nvfp4_layer_for_marlin
     layer = torch.nn.Module()
     layer.global_num_experts = layer.num_local_experts = experts
@@ -53,9 +53,17 @@ def make_probe_layer(k, n, codes=None, block_scale=1.0, experts=1):
             packed.fill_(codes | (codes << 4))
         scales = torch.full((experts, rows, cols // 16), block_scale,
                             dtype=torch.float8_e4m3fn, device='cuda')
+        global_scales = torch.ones(experts, device='cuda')
+        if heterogeneous:
+            # Each window has distinct expert weights, block scales, and global
+            # scales. Exchanging two expert windows must change live outputs.
+            levels = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0)
+            for expert in range(experts):
+                scales[expert].fill_(levels[expert % len(levels)])
+                global_scales[expert] = 0.75 + (expert % 5) * 0.25
         setattr(layer, prefix + '_weight', torch.nn.Parameter(packed, requires_grad=False))
         setattr(layer, prefix + '_weight_scale', torch.nn.Parameter(scales, requires_grad=False))
-        setattr(layer, prefix + '_weight_scale_2', torch.nn.Parameter(torch.ones(experts, device='cuda'), requires_grad=False))
+        setattr(layer, prefix + '_weight_scale_2', torch.nn.Parameter(global_scales, requires_grad=False))
     prepare_moe_nvfp4_layer_for_marlin(layer, group_size=16)
     return layer
 
@@ -67,14 +75,21 @@ def decoder_checks():
         q = torch.randint(-(2**31), 2**31 - 1, (e, k // 16, n * 2), device='cuda', dtype=torch.int32)
         # Deliberately exercise raw bit fields including values not emitted by
         # normal checkpoint preparation; NaN FP8 interpretation is irrelevant.
-        s = torch.arange(e * k // 16 * n, device='cuda').to(torch.uint8).reshape(e, k // 16, n)
-        w = torch.empty((e, n, k), device='cuda', dtype=torch.bfloat16)
-        decode_marlin_bf16(q, s, w)
-        for expert in range(e):
-            expected = marlin_operand_bits(q[expert].cpu().numpy(), s[expert].cpu().numpy(), k, n)
-            actual = w[expert].view(torch.uint16).cpu().numpy()
-            assert np.array_equal(expected, actual), ('decoder', e, n, k, expert)
-            checks += 1
+        # The K16 fixture previously exercised only bytes0..63, whose decoded
+        # operands all round to zero and cannot reveal a scale-index error.
+        s = ((torch.arange(e * k // 16 * n, device='cuda') * 37 + 160) % 256)
+        s = s.to(torch.uint8).reshape(e, k // 16, n)
+        windows = ((0, e), (e - 1, 1)) if e > 1 else ((0, e),)
+        for first, count in windows:
+            w = torch.empty((count, n, k), device='cuda', dtype=torch.bfloat16)
+            decode_marlin_bf16(q, s, w, first)
+            for local in range(count):
+                expert = first + local
+                expected = marlin_operand_bits(q[expert].cpu().numpy(), s[expert].cpu().numpy(), k, n)
+                actual = w[local].view(torch.uint16).cpu().numpy()
+                assert np.any((expected & 0x7fff) != 0), ('vacuous decoder fixture', e, n, k, expert)
+                assert np.array_equal(expected, actual), ('decoder', e, n, k, first, expert)
+                checks += 1
     return checks
 
 
@@ -104,6 +119,100 @@ def numerical_checks(old_fn, report, save):
         save()
         assert torch.equal(old, new), ('MMA/WGMMA underflow behavior differs', detail)
         del layer, state
+
+
+def certify_pair_mapping(flat_ids, mapping, counts, offsets, alignment):
+    """Independent host oracle for logical route ownership, including empty segments."""
+    flat_ids = np.asarray(flat_ids, dtype=np.int64).reshape(-1)
+    mapping = np.asarray(mapping, dtype=np.int64).reshape(-1)
+    counts = np.asarray(counts, dtype=np.int64)
+    offsets = np.asarray(offsets, dtype=np.int64)
+    assert mapping.shape == flat_ids.shape
+    assert np.all((flat_ids >= -1) & (flat_ids < counts.size)), 'invalid fixture expert'
+    expected_counts = np.bincount(flat_ids[flat_ids >= 0], minlength=counts.size)
+    expected_offsets = np.concatenate(([0], np.cumsum((expected_counts + alignment - 1) // alignment * alignment)))
+    assert np.array_equal(counts, expected_counts), 'expert counts differ from logical routes'
+    assert np.array_equal(offsets, expected_offsets), 'segment padding or offsets are wrong'
+    assert np.all(mapping[flat_ids < 0] == -1), 'inactive route lacks -1 sentinel'
+    live = flat_ids >= 0
+    assert np.unique(mapping[live]).size == int(live.sum()), 'duplicated compact row'
+    for expert, count in enumerate(expected_counts):
+        rows = np.sort(mapping[flat_ids == expert])
+        expected = offsets[expert] + np.arange(count)
+        assert np.array_equal(rows, expected), ('route escaped its expert segment', expert)
+    return int(live.sum())
+
+
+def window_numerical_checks(old_fn, report, save):
+    """Exercise the real K reduction and every scratch-window offset before timing."""
+    from sglang.kernels.ops.moe.marlin_prefill import MarlinPrefillFC1
+    k, n, experts, topk, m = 4096, 256, 32, 2, 513
+    layer = make_probe_layer(k, n, experts=experts, heterogeneous=True)
+    reference_weights = []
+    for expert in range(experts):
+        bits = marlin_operand_bits(layer.w13_weight[expert].cpu().numpy(),
+            layer.w13_weight_scale[expert].view(torch.uint8).cpu().numpy(), k, n)
+        reference_weights.append(torch.from_numpy(bf16_to_float32(bits).copy()).to('cuda', torch.float64))
+    x = torch.randn((m, k), device='cuda', dtype=torch.bfloat16)
+    ids = torch.zeros((m, topk), dtype=torch.int32, device='cuda')
+    scores = torch.ones((m, topk), device='cuda', dtype=torch.float32)
+    patterns = (('all_windows', 0, 32), ('empty_first_window', 8, 32),
+                ('empty_last_window', 0, 24), ('empty_first_and_last_windows', 8, 24))
+    gamma = (k * 2**-24) / (1 - k * 2**-24)
+    for width in (128, 64):
+        state = MarlinPrefillFC1(x, ids, layer.w13_weight, layer.w13_weight_scale,
+            layer.w13_weight_scale_2, output_width=width, window=8)
+        old_graph, old_result = graph_on_warmed_stream(lambda: old_fn(layer, x, scores, ids))
+        new_graph, new_result = graph_on_warmed_stream(lambda: state(x))
+        for pattern, first, stop in patterns:
+            for iteration in range(2):
+                host_ids = first + (np.arange(m * topk) * 5 + iteration * 3) % (stop - first)
+                host_ids[::13] = -1
+                ids.copy_(torch.from_numpy(host_ids.astype(np.int32).reshape(m, topk)).cuda())
+                x.normal_()
+                scores.copy_(torch.softmax(torch.randn_like(scores), dim=-1))
+                old_graph.replay()
+                new_graph.replay()
+                torch.cuda.synchronize()
+                compact, mapping = new_result
+                live_count = certify_pair_mapping(host_ids, mapping.cpu().numpy(),
+                    state.counts.cpu().numpy(), state.offsets.cpu().numpy(), state.token_width)
+                old, returned_ids = old_result
+                assert torch.equal(returned_ids, ids), 'parent local IDs changed unexpectedly'
+                live = ids.reshape(-1) >= 0
+                gathered = compact[mapping[live].long()]
+                detail = {'probe': 'windowed_real_k', 'k': k, 'n': n, 'experts': experts,
+                          'topk': topk, 'tokens': m, 'output_width': width,
+                          'routing': pattern, 'iteration': iteration,
+                          'live_routes': live_count, 'mapping_ownership_pass': True,
+                          'forward_error_bound_pass': True, 'failed_experts': [],
+                          **bench.difference(old[live], gathered)}
+                for expert in range(experts):
+                    pairs = torch.nonzero(ids.reshape(-1) == expert, as_tuple=False).flatten()
+                    if pairs.numel() == 0:
+                        continue
+                    a = x[pairs // topk].double()
+                    weights = reference_weights[expert]
+                    exact = a @ weights.T
+                    bound = gamma * (a.abs() @ weights.abs().T)
+                    gs = layer.w13_weight_scale_2[expert].double()
+                    lo = ((exact - bound).bfloat16().double() * gs).bfloat16().float()
+                    hi = ((exact + bound).bfloat16().double() * gs).bfloat16().float()
+                    for label, values in (('parent', old[pairs]), ('candidate', compact[mapping[pairs].long()])):
+                        valid = torch.isfinite(values) & (values.float() >= lo) & (values.float() <= hi)
+                        if not bool(valid.all()):
+                            detail['forward_error_bound_pass'] = False
+                            detail['failed_experts'].append({'expert': expert, 'path': label,
+                                                            'outside_bound': int((~valid).sum())})
+                report['numerical_checks'].append(detail)
+                save()
+                assert detail['forward_error_bound_pass'], ('real-K window numerical gate failed', detail)
+        del old_graph, new_graph, old_result, new_result, state
+        gc.collect()
+
+
+def small_numerical_checks(old_fn, report, save):
+    from sglang.kernels.ops.moe.marlin_prefill import MarlinPrefillFC1
     for scale in (0.015625, 0.0625, 1.0, 16.0):
         layer = make_probe_layer(256, 512, block_scale=scale, experts=2)
         x = torch.randn((129, 256), device='cuda', dtype=torch.bfloat16)
@@ -162,6 +271,10 @@ def main():
         report['decoder_exact_cases'] = decoder_checks()
         old_fn = extract_fc1(args.stock_root)
         numerical_checks(old_fn, report, save)
+        small_numerical_checks(old_fn, report, save)
+        window_numerical_checks(old_fn, report, save)
+        report['pre_timing_numerical_gates_pass'] = True
+        save()
         gc.collect()
         torch.cuda.empty_cache()
         layer = bench.make_layer()
@@ -170,7 +283,7 @@ def main():
                 x, scores, ids = bench.make_inputs(m, 'mixed')
                 from sglang.srt.layers.moe.token_dispatcher.standard import _map_topk_ids_to_local_experts
                 local_ids = _map_topk_ids_to_local_experts(ids, layer._expert_map)
-                parent = lambda: old_fn(layer, x, scores, ids)[0]
+                parent = lambda: old_fn(layer, x, scores, ids)
                 def mutate():
                     x.normal_()
                     ids.copy_(torch.rand((m, 256), device='cuda').topk(8, dim=-1).indices)
@@ -179,8 +292,8 @@ def main():
                 # Establish the paired timing noise on the exact parent path.
                 if m in (4096, 16384):
                     aa = bench.compare(parent, parent, 30, 20, mutate,
-                                       validator=lambda a, b: bench.finite_stage(a[local_ids.reshape(-1) >= 0], b[local_ids.reshape(-1) >= 0]))
-                    aa.update(tokens=m, kind='parent_AA')
+                                       validator=lambda a, b: bench.finite_stage(a[0][local_ids.reshape(-1) >= 0], b[0][local_ids.reshape(-1) >= 0]))
+                    aa.update(tokens=m, name='parent_AA', kind='parent_AA', promotion_eligible=False)
                     report['cases'].append(aa)
                     save()
                 for width in (128, 64):
@@ -194,12 +307,13 @@ def main():
                     candidate = lambda: state(x)
                     def valid(a, b):
                         live = local_ids.reshape(-1) >= 0
-                        return bench.finite_stage(a[live], b[0][b[1][live].long()])
+                        return bench.finite_stage(a[0][live], b[0][b[1][live].long()])
                     case = bench.compare(parent, candidate, 30, 20, mutate, validator=valid)
-                    case.update(tokens=m, output_width=width, kind='complete_FC1',
+                    case.update(tokens=m, name=f'complete_FC1_N{width}', output_width=width, kind='complete_FC1',
                         raw_output_comparison=bench.difference(old, new),
                         persistent_weight_workspace_bytes=state.w.numel() * state.w.element_size(),
-                        serving_promotion_eligible=False)
+                        correctness_gate='independent real-K window/ownership probes and underflow controls; timed full-N outputs finite only',
+                        promotion_eligible=False, serving_promotion_eligible=False)
                     report['cases'].append(case)
                     bench.emit({'phase': 'FC1_timing', **{k:v for k,v in case.items() if k not in ('pairs','timing_blocks')}})
                     save()

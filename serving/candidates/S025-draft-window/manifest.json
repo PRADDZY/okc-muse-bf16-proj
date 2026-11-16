@@ -97,6 +97,22 @@
     {
       "path": "python/sglang/srt/arg_groups/fields/spec.py",
       "stock_sha256": "159db2d233b445fe3d2e3724e12e9c50acb17c4bcc50a14245b4f5faff18d123"
+    },
+    {
+      "path": "python/sglang/srt/runtime_context.py",
+      "stock_sha256": "bb78aef9599851f0b8b71d02b990f69154961fc54c2a1f3d8390addf1cb69ccd"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "stock_sha256": "18bd4c96d42a54cd70fedad9a50f73eb045e1b2519d7a78da2a227e971cefc02"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/metadata.py",
+      "stock_sha256": "17f211e4dfa32974084ab1e5bebcb8a50977a1676d554558bf40b106cd5b2aea"
+    },
+    {
+      "path": "python/sglang/srt/configs/model_config.py",
+      "stock_sha256": "281959141f1316a6a6ad6480e6494bc97958164410b36d37c5d895a2026987cb"
     }
   ],
   "numerical_policy_source": {
@@ -112,5 +128,47 @@
     "bench_moe.py",
     "paired_timing.py",
     "draft-config-46c90f4.raw.json"
-  ]
+  ],
+  "flags_sha256": "5837db04f2e444e667e5fe24d0343e2bb7ec706854e7ed9c253fdf8143197aba",
+  "protocol_revision": "resolved-runtime-production-replay-v2",
+  "protocol_updated_at": "2026-11-16T17:25:04.860107+00:00",
+  "harness_sha256": {
+    "bench_draft_window.py": "0c7760c0f82636ff4e90e0fb6aae75c3dc9bdd0b34a7e75885a81fdd3e92d2e7",
+    "test_draft_window.py": "658922f54eab5414d0d8ad4e016ae603bf2f145c26b29b88b149b07bec710874"
+  },
+  "runtime_resolution_contract": {
+    "parent": {
+      "speculative_draft_window_size": null,
+      "use_compact_draft_cache": false
+    },
+    "candidate": {
+      "speculative_draft_window_size": 2048,
+      "use_compact_draft_cache": true
+    }
+  },
+  "measurement_contract": {
+    "metadata_entry": "init_forward_metadata_out_graph",
+    "capture_setup_outside_model_graph": true,
+    "metadata_rebuilt_outside_model_graph_every_replay": true,
+    "same_static_page_table_capacity": true,
+    "clock": "synchronized enclosing perf_counter",
+    "includes": [
+      "worker CPU length bounds and sums",
+      "device compact mapping rebuild",
+      "production replay metadata",
+      "five QK-normalization/RoPE/KV-write/FA4 calls"
+    ],
+    "excludes": [
+      "scheduler and complete runner input assembly",
+      "draft projections/MLPs and selector",
+      "TP8 collectives"
+    ],
+    "performance_eligibility": "component diagnostic only; no full-model or serving-score qualification",
+    "static_graph_context_capacity": 131072
+  },
+  "launch_contract_source": {
+    "path": "snapshots/contract.json",
+    "sha256": "315ed9858ad8d3e94bac34ea15b460c0ab6ae6b35612b3845b7a6d9d9013ff31",
+    "context_length": 131072
+  }
 }

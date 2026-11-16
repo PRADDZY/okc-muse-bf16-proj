@@ -27,16 +27,35 @@ processes with seeds 1301 and 1302. Dependencies are `bench_fa4.py`,
 
 Both arms use unchanged pinned source. The candidate calls the actual
 `DFlashWorkerV2._compute_compact_draft_seq_lens` and
-`_rebuild_compact_draft_cache`. Both call the actual
-`FlashAttentionBackend.init_forward_metadata` and `forward_extend`.
-Each measured stage includes device-side length/mapping work, metadata,
+`_rebuild_compact_draft_cache`. Each worker reads its own temporary runtime
+context through `get_spec().speculative_draft_window_size`, exactly as the
+production constructor does: parent `None`, candidate `2048`. Preparation
+branches on `worker.use_compact_draft_cache`. Reports record both resolved
+values and verify the uploaded flags bytes against the manifest hash.
+
+Both call the actual `FlashAttentionBackend.init_cuda_graph_state`, then
+`init_forward_metadata_out_graph(in_capture=True)` outside capture to bind
+persistent metadata buffers. Each replay calls `init_forward_metadata_out_graph`
+outside the model graph, which reaches `_apply_cuda_graph_metadata` and
+`normal_decode_set_metadata`, followed by the captured `forward_extend` calls.
+This matches the production DFlash decode graph path, whose metadata glue is
+disabled. Both arms retain the official static context/page-table capacity
+of 131072 from the pinned launch contract. Physical synthetic KV allocation
+and sampled prefix coverage remain bounded as described below. The compact
+mapping does not reduce the graph's static width. Exact checks cover buffer
+pointer stability and every live page-table entry after changing inputs.
+
+Each measured stage includes actual host length-bound planning and sums,
+device-side length/mapping work, production replay metadata,
 absolute-position QK normalization/RoPE, BF16 KV writes and five FA4 calls.
 Both use the same global five-layer KV allocation, physical IDs and values;
 the compact arm receives a shorter mapping, not a smaller KV tensor.
 
-CPU planning uses fixed safe upper bounds. CUDA graph timings include the
-device metadata operations but exclude Python/scheduler wall time. They cannot
-alone predict the net effect of the production worker's additional host work.
+The timing clock is synchronized `perf_counter` enclosing repeated preparation
+and model-graph replay calls, so both CPU preparation and GPU work are included.
+CUDA event intervals are recorded as supplementary diagnostics. Input mutation
+and complete scheduler/runner input assembly remain outside this component.
+These timings do not predict whole-serving performance on their own.
 The five calls are independent synthetic layer inputs, not an entire draft
 transformer: no MLPs, released weights, selector, TP8 collectives or real
 accepted-token computation are represented. Selected-proposal equivalence is
@@ -77,3 +96,6 @@ CPU checks: `python -m unittest serving.test_draft_window -v`. They verify
 attention-domain equivalence, page alignment and host bounds, negative cases,
 changing prefix snapshots, all-five-layer config invariants and exact artifact
 provenance. CPU checks do not establish GPU compilation or runtime success.
+They also reject hardcoded window resolution, selection by arm index instead
+of the resolved worker flag, and replay ordering that omits current metadata
+preparation.

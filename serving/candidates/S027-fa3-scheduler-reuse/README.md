@@ -42,11 +42,18 @@ Captured dictionaries are retained for the backend lifetime so same-bucket
 recapture cannot free buffers referenced by older graphs. Warmup and eager
 caches are not retained. This conservative ownership policy grows with the
 number of capture generations; it is not bounded independently of historical
-recaptures. Validation must report capture count and actual retained bytes.
-For the tested head64 geometry at batch32, full/SWA scheduling buffers together
-contain 898 int32 values (3592 bytes) per capture; this calculation is not a
-whole-model peak-memory guarantee. Reclamation tied to graph teardown would
-require a separate lifecycle change and validation.
+recaptures. In both recorded S027 processes, every eligible lifecycle case kept
+three captured dictionaries and six distinct scheduling tensors. At batch32
+with page-table capacity 131072, their combined tensor payload was **2712 bytes
+across all three captures** (904 bytes per capture), replacing the earlier
+incorrect 3592-byte estimate. Across eligible cases the recorded totals were
+312–3480 bytes. These measurements exclude Python objects, allocator granularity
+and attention workspaces; they do not establish whole-model peak memory or
+bounded growth under indefinitely repeated recapture. Evidence:
+[seed 1301](../../results/S027-run1/session-1.json),
+[seed 1302](../../results/S027-run1/session-2.json), and the
+[integration review](../../reports/S027-integration-review.md). Reclamation
+tied to graph teardown would require separate lifecycle validation.
 
 The integration harness must use actual backend initialization, eager metadata,
 warmup, capture, replay and `forward_extend` methods against the exact S007

@@ -1,0 +1,275 @@
+{
+  "candidate": "S027-fa3-scheduler-reuse",
+  "patch_sha256": "8e80951b844917ff5292bcbaa39d3bf3ea8c7ab1bcbbdbf9dfaa0696328b7a81",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "run_status": "PASS",
+  "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK",
+  "rows": [
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "parent_AA-b1",
+      "stock_us": 759.0980882997867,
+      "candidate_us": 758.0290547123661,
+      "speedup_percent": 0.15593704311602785,
+      "ci95": [
+        0.11387052504922002,
+        0.20134774892102136
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.444032669067383,
+      "correctness_gate": "exact backend outputs and live request metadata"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "backend_sequence-b1-q8-k4096",
+      "stock_us": 758.2192103068035,
+      "candidate_us": 678.1279881795247,
+      "speedup_percent": 11.812771257479726,
+      "ci95": [
+        11.763234504090958,
+        11.848714014016892
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.297632217407227,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-1",
+      "tokens": 32,
+      "case": "backend_sequence-b4-q8-k4096",
+      "stock_us": 790.4220778366615,
+      "candidate_us": 709.0377807617188,
+      "speedup_percent": 11.81416170711227,
+      "ci95": [
+        11.654532061087375,
+        12.040165009859704
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.16431999206543,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "backend_sequence-b16-q8-k4096",
+      "stock_us": 1039.2298905745797,
+      "candidate_us": 961.7258984109629,
+      "speedup_percent": 8.205503865835805,
+      "ci95": [
+        8.142722651305569,
+        8.515407706408297
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.26038360595703,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "parent_AA-b32",
+      "stock_us": 1435.782015323639,
+      "candidate_us": 1438.1449818611145,
+      "speedup_percent": -0.06747261996797871,
+      "ci95": [
+        -0.14193902253792356,
+        0.005147907421232389
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 21.006656646728516,
+      "correctness_gate": "exact backend outputs and live request metadata"
+    },
+    {
+      "session": "session-1",
+      "tokens": 256,
+      "case": "backend_sequence-b32-q8-k4096",
+      "stock_us": 1470.5570340156555,
+      "candidate_us": 1395.5479860305786,
+      "speedup_percent": 5.520667739567198,
+      "ci95": [
+        5.40360106874791,
+        5.826602798979097
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.488576889038086,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-1",
+      "tokens": 8,
+      "case": "backend_sequence-b1-q8-k32768",
+      "stock_us": 851.8710174358175,
+      "candidate_us": 769.4598344656138,
+      "speedup_percent": 10.743841207506243,
+      "ci95": [
+        10.713625800003857,
+        10.782471809064498
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.000959396362305,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-1",
+      "tokens": 128,
+      "case": "backend_sequence-b16-q8-k2048",
+      "stock_us": 951.9099791844685,
+      "candidate_us": 872.0086812973022,
+      "speedup_percent": 9.403144344831492,
+      "ci95": [
+        9.274873472171741,
+        9.548742066924031
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.005407333374023,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "parent_AA-b1",
+      "stock_us": 758.8237126668295,
+      "candidate_us": 757.3084301418728,
+      "speedup_percent": 0.17236549690223812,
+      "ci95": [
+        0.15942899012028056,
+        0.22099960494369464
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.41980743408203,
+      "correctness_gate": "exact backend outputs and live request metadata"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "backend_sequence-b1-q8-k4096",
+      "stock_us": 757.5344085693359,
+      "candidate_us": 677.348804473877,
+      "speedup_percent": 11.815449931199185,
+      "ci95": [
+        11.748856652392735,
+        11.852770366501119
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.284128189086914,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 32,
+      "case": "backend_sequence-b4-q8-k4096",
+      "stock_us": 790.6725324433426,
+      "candidate_us": 708.2267629689184,
+      "speedup_percent": 11.828205185065588,
+      "ci95": [
+        11.51915335185243,
+        11.913885746415476
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.180160522460938,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "backend_sequence-b16-q8-k4096",
+      "stock_us": 1040.1544570922852,
+      "candidate_us": 962.4647057574728,
+      "speedup_percent": 8.198256125229886,
+      "ci95": [
+        8.05059776075876,
+        8.498416461290837
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.442527770996094,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "parent_AA-b32",
+      "stock_us": 1435.8609914779663,
+      "candidate_us": 1438.3440017700195,
+      "speedup_percent": -0.11545781197213056,
+      "ci95": [
+        -0.157631158486371,
+        0.023337162743686246
+      ],
+      "promotion_eligible": false,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.990400314331055,
+      "correctness_gate": "exact backend outputs and live request metadata"
+    },
+    {
+      "session": "session-2",
+      "tokens": 256,
+      "case": "backend_sequence-b32-q8-k4096",
+      "stock_us": 1470.7120060920715,
+      "candidate_us": 1396.8899846076965,
+      "speedup_percent": 5.3476812036496675,
+      "ci95": [
+        5.276437093691944,
+        5.6888559297199155
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.475135803222656,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 8,
+      "case": "backend_sequence-b1-q8-k32768",
+      "stock_us": 851.8707568828877,
+      "candidate_us": 769.6541639474722,
+      "speedup_percent": 10.700112862779175,
+      "ci95": [
+        10.588179508771677,
+        10.74488347705229
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.000288009643555,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    },
+    {
+      "session": "session-2",
+      "tokens": 128,
+      "case": "backend_sequence-b16-q8-k2048",
+      "stock_us": 952.6353279749553,
+      "candidate_us": 872.6200262705486,
+      "speedup_percent": 9.507153175527872,
+      "ci95": [
+        9.223281237533476,
+        9.744470341035004
+      ],
+      "promotion_eligible": true,
+      "timing_protocol_pass": true,
+      "minimum_block_ms": 20.031007766723633,
+      "correctness_gate": "exact backend outputs and live schedules; lifecycle matrix also checks LSE and ownership"
+    }
+  ],
+  "diagnostics": [],
+  "official_score": null,
+  "leaderboard_delta": "unmeasured",
+  "official_quota_consumed": 0,
+  "remaining_sandboxes": 0
+}

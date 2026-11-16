@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-11-16T18:04:01.661865+00:00",
+  "status": "PASS_SOURCE_COMPOSITION_ONLY",
+  "patch_sha256": "ce052cbe1bfd6ad4650e1654a9cac379d58d81f4c71984fe70d1885879a5d118",
+  "patch_bytes": 20491,
+  "pinned_git_apply_check": true,
+  "all_files_hashes_match": true,
+  "python_compile": true,
+  "parent_files_unchanged": true,
+  "changed_source_identity": {
+    "python/sglang/kernels/ops/moe/muse_spark_post_expert_finalize_triton.py": {
+      "constituent": "S023-bf16-finalize",
+      "sha256": "f5161e508c0c18f47f0df41f04215e3ce425ad54a0f171c70903446e5b294cbe"
+    },
+    "python/sglang/srt/layers/attention/flashattention_backend.py": {
+      "constituent": "S027-fa3-scheduler-reuse",
+      "sha256": "1e8f3ad003ae65441fb7a34ddd2a68c6287c0422746d848e9ce6bbc1740810b9"
+    }
+  },
+  "exact_artifact_gpu_validation": false,
+  "full_model_validation": false,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "limitation": "S023/S027 component evidence belongs to constituent artifacts; the exact S028 combined artifact has not been GPU qualified. S027 is the locally GPU-qualified recommendation; remote staging is incomplete."
+}

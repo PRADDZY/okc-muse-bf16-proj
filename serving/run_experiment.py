@@ -36,7 +36,7 @@ BENCHMARKS = {
     "projection_shard": ("bench_projection_shard.py", 1, False),
     "ep_tiles_diagnostic": ("bench_ep_tiles_diagnostic.py", 1, False),
     "bf16_finalize": ("bench_bf16_finalize.py", 1, False),
-    "fa3_scheduler": ("bench_fa3_scheduler.py", 1, False),
+    "fa3_scheduler": ("bench_fa3_scheduler.py", 1, True),
     "draft_window": ("bench_draft_window.py", 1, False),
 }
 
@@ -119,6 +119,9 @@ def worker(output, run_id):
     result["image"] = cfg["image"]
     result["base_commit"] = cfg["base_commit"]
     result["comparison_parent"] = manifest.get("comparison_parent")
+    flags_path = candidate / "flags"
+    if flags_path.is_file():
+        result["flags_sha256"] = hashlib.sha256(flags_path.read_bytes()).hexdigest()
     script, gpu_count, collect_trace = benchmark_spec(family)
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
@@ -137,6 +140,8 @@ def worker(output, run_id):
                                 for name in ["run_experiment.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
                      if family in ("fa4_q", "fa4_lse", "draft_window") else None)
+    if family == "fa3_scheduler":
+        model_fixture = candidate / "target-config-6b5fa7b.raw.json"
     if model_fixture:
         result["fixture_sha256"] = {model_fixture.name: hashlib.sha256(model_fixture.read_bytes()).hexdigest()}
     result["sessions"] = []
@@ -188,6 +193,8 @@ def worker(output, run_id):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
         if model_fixture:
             sandbox.fs.upload_file(model_fixture.read_bytes(), "/tmp/okc/" + model_fixture.name, timeout=60)
+        if flags_path.is_file():
+            sandbox.fs.upload_file(flags_path.read_bytes(), "/tmp/okc/flags", timeout=60)
         if manifest.get("comparison_parent"):
             parent = ROOT / "candidates" / manifest["comparison_parent"]["candidate"]
             parent_patch = (parent / "patch.diff").read_bytes()

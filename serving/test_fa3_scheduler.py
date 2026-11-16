@@ -81,6 +81,21 @@ class GeometryContracts(unittest.TestCase):
 
 
 class DiagnosticArtifact(unittest.TestCase):
+    def test_timing_and_control_rows_expose_reporter_token_field(self):
+        tree = ast.parse(Path(diagnostic.__file__).read_text())
+        rows = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Attribute) and node.func.attr == "update"
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id in ("aa", "result")]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            fields = {keyword.arg: keyword.value for keyword in row.keywords}
+            self.assertIn("tokens", fields, "Paired report rows require tokens")
+            expression = compile(ast.Expression(fields["tokens"]), "timing-row", "eval")
+            for geometry in diagnostic.timing_geometries():
+                self.assertEqual(eval(expression, {"geometry": geometry}),
+                                 geometry.batch * geometry.query)
+
     def test_actual_target_config_hash_and_layer_order(self):
         config, proof = diagnostic.load_config()
         self.assertEqual(len(config["layer_types"]), 62)

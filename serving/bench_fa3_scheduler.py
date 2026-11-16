@@ -349,13 +349,15 @@ def main():
                 if geometry.batch in (1, 32) and geometry.context == 4096:
                     aa = bench.compare(lambda: fixture.stage(False), lambda: fixture.stage(False),
                         30, 20, fixture.mutate, validator=fixture.exact)
-                    aa.update(name=f"parent_AA-b{geometry.batch}", kind="parent_AA", promotion_eligible=False)
+                    aa.update(name=f"parent_AA-b{geometry.batch}", kind="parent_AA",
+                        tokens=geometry.batch * geometry.query, promotion_eligible=False)
                     report["cases"].append(aa)
                     save()
                 result = bench.compare(lambda: fixture.stage(False), lambda: fixture.stage(True),
                     30, 20, fixture.mutate, validator=fixture.exact)
                 result.update(name=f"attention_sequence-b{geometry.batch}-q8-k{geometry.context}",
-                    kind="attention_sequence", geometry=asdict(geometry), layer_count=62,
+                    kind="attention_sequence", tokens=geometry.batch * geometry.query,
+                    geometry=asdict(geometry), layer_count=62,
                     metadata_refresh="two preparations inside every candidate graph replay",
                     promotion_eligible=False, production_patch_delta=False,
                     correctness_gate="exact outputs; live metadata vectors and reset checked separately")

@@ -1,0 +1,131 @@
+{
+  "observed_at": "2026-11-16T17:20:35.713427+00:00",
+  "status": "PASS",
+  "run_id": "117a1630b487",
+  "candidate": "S026-ep-tiles-diagnostic",
+  "benchmark_family": null,
+  "resume_from": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S026-run1.json",
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+  "family": "ep_tiles_diagnostic",
+  "artifact_family": "ep_tiles_diagnostic",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "harness_sha256": {
+    "run_experiment.py": "38d1461f02da6f9f56348df8f8a806c7d637b3c577653aad6d475f6df7ce6d0c",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_ep_tiles.py": "40291531d5fb72ddcbb5db61688912d2061ff30d6d5cfd4ba53f88063092cff0",
+    "bench_ep_tiles_diagnostic.py": "7f941e24dcc40f2045476b4380d26b6486f0abb558455dc92ed6cf2712f4b2c4",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 42
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 42
+    }
+  ],
+  "resumed_evidence": {
+    "source_report": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S026-run1.json",
+    "source_report_sha256": "6276e3103365643584e333da67b55a787050d5498517ca655039eca70b33a2ad",
+    "source_run_id": "ee4688593692",
+    "process_files_sha256": {
+      "session-1.json": "bcda17b65681f1516a69ef123a0d845ea92bd2947d9017fd075bd1336835058b",
+      "session-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "completed_seed": 1301,
+    "remaining_seed": 1302
+  },
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1,
+        "reported_limit": 2,
+        "observed_total_limit": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-16T17:20:38.176Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 145,
+        "total_h200_units": 145
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "e2c6f240-348f-4b3f-a8b7-f733f6e2c063",
+  "allocated_devices": [
+    "NVIDIA H200, 143771 MiB"
+  ],
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-16T17:29:59.288210+00:00",
+  "supervised_elapsed_seconds": 563.549754000036
+}

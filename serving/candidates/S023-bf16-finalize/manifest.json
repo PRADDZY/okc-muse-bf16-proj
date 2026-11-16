@@ -1,0 +1,149 @@
+{
+  "name": "S023-bf16-finalize",
+  "family": "bf16_finalize",
+  "created_at": "2026-11-16T17:11:28.862428+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "309d989b39b83a6bf5cd52ac236033ed7500a4022ba08b578ed2127b54635f6c",
+  "patch_bytes": 10845,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/muse_spark_post_expert_finalize_triton.py",
+      "stock_sha256": "6a015f60691f4e31ff26dbe14cb255ce33b2273e0b9e00c300da509fefa79e62",
+      "candidate_sha256": "f5161e508c0c18f47f0df41f04215e3ce425ad54a0f171c70903446e5b294cbe"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "eb6277aed0fc478b48f2353867a89b5a5d98a513cd76302673e86c91e09dca61"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "changed_from_parent": [
+    "python/sglang/kernels/ops/moe/muse_spark_post_expert_finalize_triton.py"
+  ],
+  "benchmark_reference_files": [
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_bf16_moe.py",
+      "stock_sha256": "bab3d42a06b6a3f8e4b16079daed20005f14da6344db068d2a68e2f6e3099b06"
+    }
+  ],
+  "numerical_policy": {
+    "source": "test/registered/kernels/ops/moe/test_muse_spark_routing.py",
+    "source_sha256": "3ede3ce928f6e82d2bee7a5b26aec73f54d6ed32f6cfd7afaa3363e7528cbd12",
+    "test": "test_post_expert_finalize_triton",
+    "rtol": 0.02,
+    "atol": 0.02,
+    "reference": "independent FP32 normalization and top-k reduction",
+    "additional": "exact unchanged kernel/structure, >=32 controls and candidate batch invariance; FP64 diagnostics",
+    "limitation": "component tolerance is not proof of official greedy-token agreement"
+  },
+  "benchmark_protocol": {
+    "seeds": [
+      1301,
+      1302
+    ],
+    "fresh_processes": 2,
+    "paired_blocks": 30,
+    "minimum_member_ms": 20,
+    "tokens": [
+      1,
+      4,
+      8,
+      16,
+      31,
+      32,
+      33,
+      64
+    ],
+    "routing": [
+      "mixed",
+      "skew",
+      "local",
+      "inactive"
+    ],
+    "affected_layers": [
+      0,
+      61
+    ],
+    "topology": "one simulated local rank of EP8; no collectives",
+    "parent_AA_tokens": [
+      1,
+      8,
+      31,
+      32
+    ],
+    "scope": "complete local BF16 experts and finalize; no router/pooler/unpooler"
+  },
+  "harness_dependencies": [
+    "bench_bf16_finalize.py",
+    "bench_moe.py",
+    "bench_workspace.py",
+    "paired_timing.py"
+  ],
+  "harness_sha256": {
+    "bench_bf16_finalize.py": "ce3335fe0e7d27e0302bc1c6e23757dc1298b8e26dda099bd98ba313c73e5d76",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf"
+  },
+  "target_applicability": {
+    "model": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "revision": "6b5fa7bb2d5bcf422a01852ae562a8f7f52b55c3",
+    "config_sha256": "439857095414fb030946020aea144b8d3545ce95b704893b341548db2e466567",
+    "exclude_modules": [
+      "layers.0.",
+      "layers.61.",
+      "self_attn",
+      "lm_head"
+    ],
+    "bf16_expert_layers": [
+      0,
+      61
+    ],
+    "total_sparse_layers": 62,
+    "expert_hidden": 4096,
+    "intermediate": 4096,
+    "global_experts": 256,
+    "local_experts": 32,
+    "top_k": 8,
+    "limitation": "synthetic weights; no eight-rank execution or service impact measured"
+  },
+  "upstream_reference": "https://github.com/sgl-project/sglang/pull/50802"
+}

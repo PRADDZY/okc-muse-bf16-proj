@@ -1,0 +1,116 @@
+{
+  "name": "S025-draft-window",
+  "family": "draft_window",
+  "created_at": "2026-11-16T17:11:41.687118+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+  "patch_bytes": 9439,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "eb6277aed0fc478b48f2353867a89b5a5d98a513cd76302673e86c91e09dca61"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "CPU_PREPARED_GPU_UNTESTED",
+  "official_score": null,
+  "promotion_eligible": false,
+  "comparison_parent": {
+    "candidate": "S007-map-norm-prefix",
+    "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+    "official_job": "dbdc45f15a7f4581",
+    "official_score": 1.0477
+  },
+  "changed_from_parent": [],
+  "launch_flag_delta": [
+    "--speculative-draft-window-size",
+    "2048"
+  ],
+  "selected_proposal_equivalence": "UNTESTED; no released model weights or full draft transformer/selector in component fixture",
+  "benchmark_reference_files": [
+    {
+      "path": "python/sglang/srt/speculative/dflash_worker_v2.py",
+      "stock_sha256": "d69c3a8013a02e4f8dff7d052b21d71e9059f9fbd1c579967f7977e662347c08"
+    },
+    {
+      "path": "python/sglang/srt/layers/attention/flashattention_backend.py",
+      "stock_sha256": "04dab739503d8120061d6df80a9446cc9d0edd2058f0a7d80346e1d9a77a4749"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/flash_attention_v4.py",
+      "stock_sha256": "99246f26ac32efbf98f94538e66a08b2109e09edbe40d1a3748a48fb0e3fe5e7"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/flash_attn/cute/testing.py",
+      "stock_sha256": "696717a4868c4966d3e5fcdcc075c3c36d8bdc1369803bdf1ca1d224317765fb"
+    },
+    {
+      "path": "python/sglang/kernels/ops/speculative/cache_locs.py",
+      "stock_sha256": "87904a066b7191a038536f95db993340af078e71ae9909c085c63ce456e56a3b"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/table_qk_norm_rope.py",
+      "stock_sha256": "aa61d05f25cd4dfca39b65c79988bc633ffebd1746e378a9684acc670fe377c9"
+    },
+    {
+      "path": "python/sglang/srt/models/dflash.py",
+      "stock_sha256": "d20186b16f5584b569c80de87d6bd8f13f021f83cf775f925d1c708aa93c2e0b"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/memory_pool.py",
+      "stock_sha256": "1e81b58cd9c683cca1de4a1efe34c0bd9237186d322d78dfd38ac858c7cb4526"
+    },
+    {
+      "path": "python/sglang/srt/arg_groups/speculative_hook.py",
+      "stock_sha256": "f7cd5e539c356fe7da9b702175eaf0d3ab6d6e507da191457f57e5cb470f0156"
+    },
+    {
+      "path": "python/sglang/srt/arg_groups/fields/spec.py",
+      "stock_sha256": "159db2d233b445fe3d2e3724e12e9c50acb17c4bcc50a14245b4f5faff18d123"
+    }
+  ],
+  "numerical_policy_source": {
+    "path": "test/registered/kernels/ops/attention/test_flash_attention_4.py",
+    "sha256": "58a4ff4f4a2c9e344ea47103508f937137d2595585b9b960873baa4540574f67",
+    "test": "test_flash_attn_kvcache",
+    "max_error": "2 * PyTorch low-precision max error + 1e-5",
+    "mean_error": "1.5 * PyTorch low-precision mean error"
+  },
+  "harness_dependencies": [
+    "bench_draft_window.py",
+    "bench_fa4.py",
+    "bench_moe.py",
+    "paired_timing.py",
+    "draft-config-46c90f4.raw.json"
+  ]
+}

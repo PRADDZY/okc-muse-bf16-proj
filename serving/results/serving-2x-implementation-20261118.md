@@ -1,7 +1,10 @@
 # Serving implementation: memory, projection, cache
 
-Protected scored best remains S007 at 1.0477x. Completed L16 checks are
-indicative throughput measurements, not full-ladder scores:
+Best own full-ladder score is now S037 at 1.4286x, job `77189fe684d04206`.
+It improves on prior best S007 at 1.0477x by 0.3809x (+36.36%). The official
+serving leaderboard returned hidden=true and zero visible rows, so peer rank
+cannot be verified. Completed L16 checks below are indicative throughput
+measurements, not full-ladder scores:
 
 | Artifact | L16 multiplier | Throughput/GPU | Later TTFT | Stock later TTFT |
 |---|---:|---:|---:|---:|
@@ -18,33 +21,25 @@ stock, while full KV capacity falls from 1,889,034 to 1,087,974 tokens. Raw
 terminal evidence is preserved in each official result directory. No new
 official status request was made to persist it.
 
-## Execution order and decision gates
+## Execution order and decision gates - outcomes
 
-1. D037: unchanged S034 versus exact S018 with sixty actual expert modules,
-   all allocated before real loader postprocessing. Two fresh processes per
-   arm, no between-layer allocator cleanup. Record allocated, reserved,
-   inactive split, driver memory and registered/unregistered storage. The
-   224 MiB-per-layer fragmentation arithmetic is a hypothesis until measured.
-2. Only if D037 reproduces fragmentation: initial-pack-only cleanup in the
-   allowed expert hook, before the next layer allocates packed weights.
-   Require >=90% recovery of the reproduced excess, final clean residency
-   within 0.5 GiB of matched S018, unchanged packed bytes and reload/graph
-   contracts. Then the authorized L16 check; no official polling.
-3. S038: narrow Hopper small-pooler eligibility, M<=8, unchanged workspace and
-   unpooler. One-H200 arithmetic and 62-weight timing cannot validate native
-   TP8 gather or establish a serving score. Actual TP8 remains a prerequisite
-   or needs a separately approved exploratory official check.
-4. S039: window-free at ratio0.8 first, then gated fixed-ratio0.4/H144 and
-   ratio0.2/H128 variants. Real Python/Rust cache lifecycle, KV identity,
-   foreground recompute, host transfers, progress and memory budget checks.
-   Scaled local tests explicitly exclude production32-window residency proof.
-5. One bounded CPU-count metadata-fill experiment after the primary screens.
+1. D037 reproduced the 12.8125 GiB S034 reserved-memory excess twice with
+   sixty expert layers and no between-layer allocator cleanup.
+2. S037 applied initial-pack-only synchronization/cache release, recovered
+   12.90625 GiB, passed the L16 check, and earned an official full-ladder score
+   of 1.4286x. It is the best own score in the saved serving results.
+3. S038's numerical gate failed; native TP8 gather was not run and no score is
+   claimed.
+4. S039 stopped at its host-load-abort recompute gate; stages04/02 are blocked.
+5. S040 passed metadata correctness but its trace cardinality guard did not
+   find exactly one range. Zero versus multiple matches is unknown; no timing
+   result or OKC submission is qualified.
 
-An early full-ladder score is the selected strategy after a memory-repaired
-candidate passes L16; present the exact artifact and evidence for approval.
-Do not project component timing directly into a 2x score. S007 and S034 are
-immutable fallbacks. Daytona tests are serialized and own allocations cleaned
-up. No repeated OKC polling and no new official request in this source milestone.
+The selected full-score strategy was executed after the memory-repaired
+candidate passed L16. The S037 score beats the previous S007 1.0477x result by
+0.3809x (+36.36%). Do not project component timing into a 2x score. Preserve
+S037 as the current own best; S007 and S034 remain historical fallbacks. The
+serving leaderboard is private until track close, so peer rank remains unknown.
 
 ## Initial validation
 
@@ -104,13 +99,16 @@ Receipt: `official/S037-check16-20261118/request.json`. The user monitors it;
 an identity-pinned watcher is now polling once per minute at the user's request.
 The check completed PASS: L16 throughput ratio 1.434x, first/later TTFT ratios
 0.72x/0.78x, correctness and later-turn gates passed, and GPU memory was 0.3 GiB
-below stock. This is one check rung, not a full-ladder score. The exact same
-patch was submitted once for full scoring as job `77189fe684d04206`; it was
-accepted and RUNNING at 2026-11-17 19:49:57 UTC. The saved result is in
-`official/S037-check16-20261118/terminal.json`; scored receipt and status are in
-`official/S037-scored-20261118/`. The only completed full-ladder baseline is
-S007 at 1.0477x. The peer leaderboard is hidden, so rank and peer comparison
-are unknown; no full score is available yet.
+below stock. This was one check rung, not a full-ladder score. The exact same
+patch was submitted once for full scoring as job `77189fe684d04206` and completed
+PASS with score **1.4286x**. Its four frontier ratios were 1.4077x/1.4519x/
+1.4443x/1.4109x at concurrency 1/4/16/32, with three paired repetitions at
+1/4/16 and one at 32. Correctness, later turns, memory, and full-run gates pass;
+memory is at stock and no flags were added. This exceeds S007's 1.0477x full
+score by 0.3809x (+36.36%). The official serving leaderboard query still returns
+hidden=true and zero visible rows, consistent with its private-until-close rule:
+https://openkernelchallenge.dev/rules. The full terminal, account and hidden
+leaderboard receipts are in `official/S037-scored-20261118/`.
 
 S038 completed its first one-H200 projection screen. Its empirical error gate
 failed and native TP8 gather was not run, so S038 is ineligible. S039/S040 do

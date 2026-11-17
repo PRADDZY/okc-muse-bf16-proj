@@ -1,19 +1,19 @@
 # Serving campaign
 
 Accepted objective: maximize the verified full-track serving score, targeting top five
-and then first. The protected serving baseline is S007 at **1.0477x**, scored job
-`dbdc45f15a7f4581`; see `results/official/protected-best.json`. No current rank is
-asserted. Existing Daytona credits only. The usage API reports a two-GPU quota,
+and then first. Before S037, the protected serving baseline was S007 at **1.0477x**,
+scored job `dbdc45f15a7f4581`; see `results/official/protected-best.json`. S037 is
+now the own best at 1.4286x. No current rank is asserted. Existing Daytona credits only. The usage API reports a two-GPU quota,
 but observed allocation admission enforces one total GPU. The user reported the
 slot free on November 16 and resumed implementation. Use explicit H200 requests
 and verify the returned GPU; never stop unrelated workloads.
 On November 18, the user authorized one scored submission after S037's users16
 check demonstrated a 1.434x indicative throughput ratio with TTFT, correctness,
-and later-turn gates passing. The exact S037 patch was accepted for full scoring
-as job `77189fe684d04206`; root is monitoring it at the user's request. The last
-full-ladder score remains S007 at 1.0477x until this job returns. The scoring
-submission is automatically a serving-board entry; do not duplicate it. Earlier
-per-check permission statements below are historical.
+and later-turn gates passing. The exact S037 patch completed full scoring as job
+`77189fe684d04206` at **1.4286x**, improving on S007's 1.0477x by 0.3809x
+(+36.36%). The CLI's serving leaderboard query returned hidden=true and zero
+visible rows; the peer rank is not available until the serving track ends.
+Earlier per-check permission statements below are historical.
 
 ## Current round (2026-11-17 through 2026-11-18)
 
@@ -22,9 +22,10 @@ per-check permission statements below are historical.
 TTFT ratios 0.72x/0.78x, passing correctness/later-turn gates and GPU memory
 0.3 GiB below stock. It is not a full score. The same hash-pinned patch
 (`e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860`) was
-accepted once for full scoring as `77189fe684d04206`, RUNNING as of
-2026-11-17 19:49:57 UTC. The scorer's full-ladder result and comparison against
-S007 1.0477x are pending. Private peer leaderboard rows remain hidden.
+accepted once for full scoring as `77189fe684d04206`, then completed PASS with
+score 1.4286x, above S007's 1.0477x. Correctness and later-turn gates passed;
+all four score rungs are retained. The official leaderboard query still returns
+hidden=true and zero peer rows, so no rank claim is available yet.
 Evidence: `results/official/S037-check16-20261118/` and
 `results/official/S037-scored-20261118/`.
 
@@ -36,7 +37,8 @@ processes. BalancedM1 loses2.54/2.63%. Shared/skewed gains are larger but their
 synthetic frequencies cannot predict serving performance. One GPU ran ranks
 sequentially; collectives, actual weights, interlayer cache pressure, router and
 attention are excluded. Sandbox deleted, no new official request or polling.
-S034's existing official check remains the next decision gate.
+This local diagnostic checkpoint was later superseded by the S037 official check
+and full score summarized above.
 Evidence: [D036 report](results/d036-critical-path-20261117.md).
 
 **S035 small-call 128-row tasks are rejected.** Both fresh H200 processes pass
@@ -157,7 +159,9 @@ Details and remaining gates: [implementation report](results/optimization-implem
 ## Protected state
 
 - Parent: serving preflight commit `4c87038`, official SGLang base `297e54fd105e974cdf401e5b4d20253a22c16f90`.
-- Official serving best: S007, 1.0477x. Component results cannot promote an official best.
+- Current own full-ladder best: S037, 1.4286x, job `77189fe684d04206`; see
+  `results/official/protected-best.json`. Previous S007 result: 1.0477x.
+  Component results cannot promote an official best.
 - Source patch plus flags are the submission interface. No precision changes or omitted work.
 - Full-model cache and external GPU rentals remain deferred. Sessions have a four-hour cap.
 

@@ -1,46 +1,63 @@
 {
-  "observed_at": "2026-11-15T05:36:39.372923+00:00",
-  "candidate": "S007-map-norm-prefix",
-  "job_id": "dbdc45f15a7f4581",
-  "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
-  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
-  "score": 1.0477,
-  "passed": true,
-  "evidence": "S007-scored-20261114/terminal.json",
-  "frontier": {
-    "excluded": [],
-    "paired_reps": 3,
-    "points": [
-      {
-        "concurrency": 1,
-        "ratio": 1.0704,
-        "stock_tok_s_per_gpu": 6503.9,
-        "tok_s_per_gpu": 6961.9,
-        "tok_s_per_user": 141.6
-      },
-      {
-        "concurrency": 4,
-        "ratio": 1.041,
-        "stock_tok_s_per_gpu": 9964.1,
-        "tok_s_per_gpu": 10372.7,
-        "tok_s_per_user": 56.3
-      },
-      {
-        "concurrency": 16,
-        "ratio": 1.0427,
-        "stock_tok_s_per_gpu": 12317.8,
-        "tok_s_per_gpu": 12843.5,
-        "tok_s_per_user": 17.3
-      },
-      {
-        "concurrency": 32,
-        "ratio": 1.0372,
-        "stock_tok_s_per_gpu": 12695.9,
-        "tok_s_per_gpu": 13168.3,
-        "tok_s_per_user": 9
-      }
-    ],
-    "score": 1.0477,
-    "ttft_ratio_limit": 2
-  }
+    "observed_at":  "2026-11-17T20:23:03.597585+00:00",
+    "candidate":  "S037-grouped-loading-residency",
+    "job_id":  "77189fe684d04206",
+    "patch_sha256":  "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860",
+    "flags_sha256":  "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+    "score":  1.4286,
+    "passed":  true,
+    "evidence":  "S037-scored-20261118/terminal.json",
+    "frontier":  {
+                     "excluded":  [
+
+                                  ],
+                     "paired_reps":  3,
+                     "points":  [
+                                    {
+                                        "concurrency":  1,
+                                        "ratio":  1.4077,
+                                        "stock_tok_s_per_gpu":  6500,
+                                        "tok_s_per_gpu":  9149.8,
+                                        "tok_s_per_user":  141.5
+                                    },
+                                    {
+                                        "concurrency":  4,
+                                        "ratio":  1.4519,
+                                        "stock_tok_s_per_gpu":  9917.8,
+                                        "tok_s_per_gpu":  14399.3,
+                                        "tok_s_per_user":  56.1
+                                    },
+                                    {
+                                        "concurrency":  16,
+                                        "ratio":  1.4443,
+                                        "stock_tok_s_per_gpu":  12299.6,
+                                        "tok_s_per_gpu":  17764.9,
+                                        "tok_s_per_user":  17.4
+                                    },
+                                    {
+                                        "concurrency":  32,
+                                        "ratio":  1.4109,
+                                        "stock_tok_s_per_gpu":  12695,
+                                        "tok_s_per_gpu":  17912,
+                                        "tok_s_per_user":  9
+                                    }
+                                ],
+                     "score":  1.4286,
+                     "ttft_ratio_limit":  2
+                 },
+    "leaderboard":  {
+                        "hidden":  true,
+                        "source":  "okc serve leaderboard --json",
+                        "observed_at":  "2026-11-17T20:25:56.1035200Z",
+                        "visible_rows":  0
+                    },
+    "previous_best":  {
+                          "patch_sha256":  "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2",
+                          "passed":  true,
+                          "flags_sha256":  "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+                          "evidence":  "S007-scored-20261114/terminal.json",
+                          "score":  1.0477,
+                          "job_id":  "dbdc45f15a7f4581",
+                          "candidate":  "S007-map-norm-prefix"
+                      }
 }

@@ -56,7 +56,7 @@
                                   "candidate":  "S007",
                                   "score":  1.0477
                               },
-    "status":  "RUNNING",
+    "status":  "DONE",
     "official_quota_consumed":  1,
     "submission_started_at":  "2026-11-17T19:42:07.3469598Z",
     "account_before_submit":  {
@@ -96,8 +96,84 @@
                               },
     "returncode":  0,
     "response_at":  "2026-11-17T19:42:15.3620624Z",
-    "submission_output":  "Ã¢Å“â€œ submitted /data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118/patch.diff to serving  15 files changed Ã‚Â· job 77189fe684d04206\r\n\r\nnext  okc serve status 77189fe684d04206 --wait",
+    "submission_output":  "ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ submitted /data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118/patch.diff to serving  15 files changed Ãƒâ€šÃ‚Â· job 77189fe684d04206\r\n\r\nnext  okc serve status 77189fe684d04206 --wait",
     "job_id":  "77189fe684d04206",
     "server_content_hash":  "bf673c50ca224ba9287edc6c157557d0923c80925a7581e36528ccc447b8d8c5",
-    "last_observed_at":  "2026-11-17T19:48:53.423691+00:00"
+    "last_observed_at":  "2026-11-17T19:48:53.423691+00:00",
+    "terminal_status":  "done",
+    "official_score":  1.4286,
+    "comparison_previous_best":  1.0477,
+    "score_delta_absolute":  0.3809,
+    "score_delta_percent":  36.36,
+    "correctness_passed":  true,
+    "later_turns_passed":  true,
+    "frontier_points":  [
+                            {
+                                "concurrency":  1,
+                                "ratio":  1.4077,
+                                "stock_tok_s_per_gpu":  6500,
+                                "tok_s_per_gpu":  9149.8,
+                                "tok_s_per_user":  141.5
+                            },
+                            {
+                                "concurrency":  4,
+                                "ratio":  1.4519,
+                                "stock_tok_s_per_gpu":  9917.8,
+                                "tok_s_per_gpu":  14399.3,
+                                "tok_s_per_user":  56.1
+                            },
+                            {
+                                "concurrency":  16,
+                                "ratio":  1.4443,
+                                "stock_tok_s_per_gpu":  12299.6,
+                                "tok_s_per_gpu":  17764.9,
+                                "tok_s_per_user":  17.4
+                            },
+                            {
+                                "concurrency":  32,
+                                "ratio":  1.4109,
+                                "stock_tok_s_per_gpu":  12695,
+                                "tok_s_per_gpu":  17912,
+                                "tok_s_per_user":  9
+                            }
+                        ],
+    "leaderboard_hidden":  true,
+    "leaderboard_visible_rows":  0,
+    "final_observed_at":  "2026-11-17T20:25:56.1035200Z",
+    "account_after":  {
+                          "limits":  {
+                                         "scored":  {
+                                                        "per_day":  1,
+                                                        "used":  1,
+                                                        "left":  0
+                                                    },
+                                         "checks":  {
+                                                        "per_day":  3,
+                                                        "used":  3,
+                                                        "left":  0
+                                                    }
+                                     },
+                          "priority":  {
+                                           "top":  0,
+                                           "size":  102,
+                                           "tiers":  [
+                                                         {
+                                                             "name":  "overall top 50",
+                                                             "size":  50
+                                                         },
+                                                         {
+                                                             "name":  "top 10 on a problem board",
+                                                             "size":  4
+                                                         },
+                                                         {
+                                                             "name":  "rest of the overall top 100",
+                                                             "size":  48
+                                                         }
+                                                     ]
+                                       },
+                          "resets_at":  "2026-11-18T00:00:00Z",
+                          "serving_priority":  false,
+                          "serving_tier":  null
+                      },
+    "leaderboard_status_note":  "Official serving leaderboard returned hidden=true and zero visible rows; peer rank cannot be verified."
 }

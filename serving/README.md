@@ -3,8 +3,11 @@
 Preparation targets SGLang v0.5.23 at the exact commit and image in `settings.json`.
 This directory contains isolated candidate source patches and off-board validation tools.
 Current implementation, experiment decisions and next gates are in [CAMPAIGN.md](CAMPAIGN.md).
-Protected serving score: S007 **1.0477x**. The [November 16 report](results/optimization-round-20261116.md)
-tracks the resumed S018/S019 round and the explicitly approved S018 official check.
+Best own full-ladder serving score: S037 **1.4286x** (job `77189fe684d04206`),
+up from S007 **1.0477x**. The score is recorded in
+[`protected-best.json`](results/official/protected-best.json) and the
+[S037 receipt](results/official/S037-scored-20261118/score-summary.md). The
+[November 16 report](results/optimization-round-20261116.md) is historical.
 The dated preflight snapshot below remains historical evidence. Official checks and submissions require Pratik's
 approval; no script here can consume OKC quota.
 

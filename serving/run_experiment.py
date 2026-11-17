@@ -148,6 +148,8 @@ def worker(output, run_id):
             "marlin_operand_reference.py"})
     if family == "route_buckets":
         harness_files = sorted(set(harness_files) | {"route_bucket_reference.py"})
+    if family == "hopper_grouped_moe":
+        harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"

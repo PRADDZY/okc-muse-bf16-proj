@@ -20,7 +20,7 @@ from bench_ep_tiles_diagnostic import numerical_metrics, selected_operand_bits
 from marlin_operand_reference import bf16_to_float32
 
 
-TOKENS = (1, 8, 17, 32, 64, 128, 256, 1024, 4096, 16384)
+TOKENS = (1, 8, 17, 32, 64, 128, 256, 753, 1024, 4096, 16384)
 MAX_RELATIVE_L2 = 0.01  # Declared before measurements; not full-model tolerance.
 
 
@@ -44,7 +44,7 @@ def make_pair_layer(hidden=4096, intermediate=4096, experts=32, codes=None,
         weights = torch.randint(0, 256, (experts, n, k // 2), device='cuda', dtype=torch.uint8)
         if codes is not None:
             weights.fill_(codes | (codes << 4))
-        scales = torch.full((experts, n, k // 16), block_scale or 0.0625,
+        scales = torch.full((experts, n, k // 16), 0.0625 if block_scale is None else block_scale,
                             device='cuda', dtype=torch.float8_e4m3fn)
         globals_ = torch.ones(experts, device='cuda')
         if codes is None:
@@ -238,6 +238,22 @@ def main():
         assert 'H200' in report['device']
         with local_ep8_topology():
             numerical_probes(report, save)
+            from validate_grouped_loading import fallback_checks, loading_cycle
+            report['loading'] = []
+            report['fallbacks'] = []
+            fallback_checks(report, save)
+            loading_cycle(256, 128, 3, report, save)
+            loading_cycle(4096, 4096, 32, report, save)
+            # Zero scale and no-local-route cases must still execute the kernel.
+            from sglang.kernels.ops.moe.nvfp4_w4a16_sm90 import nvfp4_w4a16_sm90_moe
+            zero = make_pair_layer(256, 128, 3, codes=1, block_scale=0.0)
+            xx = torch.randn((17, 256), device='cuda', dtype=torch.bfloat16)
+            for route in (0, -1):
+                ii = torch.full((17, 2), route, device='cuda', dtype=torch.int32)
+                yy = nvfp4_w4a16_sm90_moe(xx, ii, zero._s029_experts)
+                assert torch.isfinite(yy).all() and torch.count_nonzero(yy) == 0
+            report['zero_scale_and_empty_local_pass'] = True
+            del zero, xx, ii, yy
             bench.make_layer = make_pair_layer
             layer, moe, local, router = make_fixture(args.stock_root)
             bench.make_layer = old_layer
@@ -252,7 +268,7 @@ def main():
             local_ids = torch.where((ids >= 64) & (ids < 96), ids - 64, -1)
             oracle_check(layer, x, local_ids, report, save, 'full-muse-geometry')
             for m in TOKENS:
-                modes = ('mixed', 'local', 'concentrated') if m <= 256 else ('mixed', 'local')
+                modes = ('mixed', 'local', 'concentrated', 'remote') if m <= 256 else ('mixed', 'local')
                 for mode in modes:
                     x, scores, ids = bench.make_inputs(m, mode)
                     def mutate():
@@ -281,6 +297,17 @@ def main():
                         reference='S018', correctness_gate='independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01')
                     report['cases'].append(case)
                     save()
+                    if mode == 'mixed' and m in (1, 128, 4096):
+                        for side in (False, True):
+                            control = bench.compare(lambda: local(x, scores, ids, side),
+                                lambda: local(x, scores, ids, side), 30, 20, mutate,
+                                validator=qualified_outputs)
+                            control.update(name=f'{"candidate-BB" if side else "parent-AA"}-m{m}',
+                                tokens=m, reference='S018', promotion_eligible=False,
+                                correctness_gate='within-variant mutated replay relative L2 <= 0.01',
+                                measurement='same-variant timing control')
+                            report['cases'].append(control)
+                            save()
                 if m in (8, 128, 256, 4096, 16384):
                     hidden = torch.randn((m, 8192), device='cuda', dtype=torch.bfloat16)
                     case = bench.compare(lambda: router(hidden, False), lambda: router(hidden, True),

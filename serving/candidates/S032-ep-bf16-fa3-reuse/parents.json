@@ -1,0 +1,49 @@
+{
+  "comparison_parent": {
+    "candidate": "S018-ep-tile-correction",
+    "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+    "official_job": "827ee8fe22654896",
+    "official_score": null,
+    "official_kind": "passing users16 check; no full score"
+  },
+  "composition": {
+    "algorithm": "disjoint_parent_relative_line_edits_then_verified_S018_rebase",
+    "common_ancestor": {
+      "candidate": "S007-map-norm-prefix",
+      "patch_sha256": "8c365412a0dc25821509619924f4a1f97e2288acb21de53e0b8708b9ddeb82b2"
+    },
+    "constituents": [
+      {
+        "candidate": "S023-bf16-finalize",
+        "family": "bf16_finalize",
+        "patch_sha256": "309d989b39b83a6bf5cd52ac236033ed7500a4022ba08b578ed2127b54635f6c",
+        "manifest_sha256": "debda777063e82d30e3c27121a887b67e8337c91a9e520db9767eb3d47550d06",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+        "changed_from_parent": [
+          "python/sglang/kernels/ops/moe/muse_spark_post_expert_finalize_triton.py"
+        ],
+        "source_sha256": {
+          "python/sglang/kernels/ops/moe/muse_spark_post_expert_finalize_triton.py": "f5161e508c0c18f47f0df41f04215e3ce425ad54a0f171c70903446e5b294cbe"
+        }
+      },
+      {
+        "candidate": "S027-fa3-scheduler-reuse",
+        "family": "fa3_scheduler_integration",
+        "patch_sha256": "8e80951b844917ff5292bcbaa39d3bf3ea8c7ab1bcbbdbf9dfaa0696328b7a81",
+        "manifest_sha256": "01e7de1c4ae2469294053d98ec5d85e3264db5661ff705c9f8a5ad4952f06384",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+        "changed_from_parent": [
+          "python/sglang/srt/layers/attention/flashattention_backend.py"
+        ],
+        "source_sha256": {
+          "python/sglang/srt/layers/attention/flashattention_backend.py": "1e8f3ad003ae65441fb7a34ddd2a68c6287c0422746d848e9ce6bbc1740810b9"
+        }
+      }
+    ]
+  },
+  "validation_families": [
+    "bf16_finalize",
+    "fa3_scheduler_integration"
+  ],
+  "status": "UNTESTED"
+}

@@ -1,0 +1,148 @@
+{
+  "name": "S029b-hopper-grouped-deps",
+  "family": "hopper_grouped_moe",
+  "created_at": "2026-11-17T09:39:10.301858+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "cb10cc4d8792708319f4c398b5640e55f320b6d02780a7c248473e63272a5193",
+  "patch_bytes": 133123,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "a4a3d03527ae8df0bfeb75d24b3afc45d77856a5310a8a4fab03105bc962fde0"
+    },
+    {
+      "path": "python/sglang/kernels/jit/include/sgl_kernel/nvfp4_sm90_tma.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "d95f8be7ac2ffc0f2889cbbb3149d6cb324cdcc07b6c12f355ce0312e2f6962b"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/compile/loader.py",
+      "stock_sha256": "f4437c88aae8ae55a315bef9f52e19b2dabd3ad8a2cf0ffaab2a6786dbb52993",
+      "candidate_sha256": "e0fbe9d2a3a2a43f89f18b3fd2f2445dfac2922e7d8a96c348f44667113dfc4c"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/wgmma_rs_hazard.py",
+      "stock_sha256": null,
+      "candidate_sha256": "a5e79a69642de8a77f10edd1f7666184da1ace0f5761123d36a98c63db013d19"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py",
+      "stock_sha256": null,
+      "candidate_sha256": "025b425851fa233a179a972d601595a849df40adebad3b67788827e6b937a759"
+    },
+    {
+      "path": "python/sglang/kernels/ops/quantization/nvfp4_sm90_repack.py",
+      "stock_sha256": null,
+      "candidate_sha256": "91b3e4800054e3b8b56b36c95dd69940a9da2a9f9c2cca673c846d2c8abf272a"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "788452ea8c34de95a4f7a4057bb0e83d7c3c2836fa825ee4b03bcf35b619b713"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_nvfp4_moe.py",
+      "stock_sha256": "6a1769ef903f1771040fc97e78c3fa46662ab0311cb45a5455984562da2c8a5d",
+      "candidate_sha256": "b9856a3dd3ae96e0a7fc63b107822f24923da1059d7b8ab0a14c49e51a00d619"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S018-ep-tile-correction",
+    "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60"
+  },
+  "upstream": {
+    "repository": "sgl-project/sglang",
+    "integration_head": "2d4eeef6a4b9692dd2c24ccc379bce31ac56cc86",
+    "kernel_head": "81502f72823876ef01c1f273d7061e1705361735",
+    "source_sha256": {
+      "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh": "92219b6456049529db50af189887b7a17132b3ce53a4375bf87912ea0f19f572",
+      "python/sglang/kernels/ops/quantization/nvfp4_sm90_repack.py": "779757b0209a52c5a4fb95b966f680ca2e1593b42792db442398ea30bf874055",
+      "python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py": "1d474602eed9d4b49db041a8b15abe6916b55aa21bc497360e5995f329d5a672",
+      "python/sglang/kernels/jit/utils/wgmma_rs_hazard.py": "a5e79a69642de8a77f10edd1f7666184da1ace0f5761123d36a98c63db013d19"
+    },
+    "dependencies": [
+      "PR50799 post-build RS-WGMMA SASS hazard checker"
+    ]
+  },
+  "numerical_policy": "Marlin operands, BF16 accumulator/global boundary, single-round FP32 SiLU; FP32 MMA sum may differ",
+  "memory_policy": "one replacement packed copy; one layer conversion/reload temporaries; peak unmeasured",
+  "promotion_status": "COMPILE_REPAIR_UNTESTED",
+  "promotion_eligible": false,
+  "repair_parent": {
+    "candidate": "S029-hopper-grouped-moe",
+    "patch_sha256": "2cfd1df5185727afa62669b2394cf5cdda7f8b39f5a5a21bbc6d1dec244783a0",
+    "run": "S029-run2",
+    "failure": "missing post-pin ptx/async.cuh"
+  },
+  "repair": {
+    "number": 1,
+    "remaining": 0,
+    "scope": "host TMA dependency only; no device arithmetic/schedule changes"
+  },
+  "dependency_audit": {
+    "header_closure_sha256": {
+      "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh": "a4a3d03527ae8df0bfeb75d24b3afc45d77856a5310a8a4fab03105bc962fde0",
+      "python/sglang/kernels/jit/include/sgl_kernel/nvfp4_sm90_tma.cuh": "d95f8be7ac2ffc0f2889cbbb3149d6cb324cdcc07b6c12f355ce0312e2f6962b",
+      "python/sglang/kernels/jit/include/sgl_kernel/utils.cuh": "18b0bb2e27dccc20d7509e8b6b6c16e2b57a5ce98be648865fb75059be8a13db",
+      "python/sglang/kernels/jit/include/sgl_kernel/utils.h": "fe54010a29dd4d65110bf4afe60ff91b0f37f3b9704bb5bae4f1086347d7e32d",
+      "python/sglang/kernels/jit/include/sgl_kernel/bits.h": "5bab56d2578d151d3224994eeeae0abb939c26a1ac1e84205a1c942dab9cd605",
+      "python/sglang/kernels/jit/include/sgl_kernel/runtime.cuh": "1f989a2dee7a32ab519eeb49adf407c5e4054195faa77aa92ce4211343973213",
+      "python/sglang/kernels/jit/include/sgl_kernel/tensor.h": "c66eba28e0f7661711947309c12014d2e880025c7d91ff8a7ac544d4ece60ce2"
+    },
+    "upstream_async_sha256": "051daa6886e59a3d50b419c586440839f46730e9cbd3f492b1c349673f9264bc",
+    "upstream_async_head": "2d4eeef6a4b9692dd2c24ccc379bce31ac56cc86",
+    "cuda_system_headers": [
+      "cuda.h",
+      "cuda_bf16.h",
+      "cudaTypedefs.h"
+    ],
+    "matching_pinned_apis": [
+      "LaunchKernel.resolve_device",
+      "LaunchKernel.enable_pdl",
+      "LaunchKernel.enable_cluster",
+      "runtime.get_sm_version",
+      "runtime.get_sm_count",
+      "runtime.set_max_dynamic_smem_per_device",
+      "TensorMatcher",
+      "SymbolicDevice",
+      "SymbolicSize",
+      "CHECK_HOST",
+      "CHECK_CUDA",
+      "RuntimeCheck"
+    ],
+    "validation_limit": "include closure and source API audit; CUDA compiler still required"
+  }
+}

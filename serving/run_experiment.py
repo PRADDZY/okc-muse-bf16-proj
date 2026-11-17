@@ -46,6 +46,7 @@ BENCHMARKS = {
     "grouped_row128": ("bench_grouped_row128.py", 1, False),
     "ep8_critical_path": ("bench_ep8_critical_path.py", 1, False),
     "loading_memory": ("bench_loading_memory.py", 1, False),
+    "host_count": ("bench_host_count.py", 1, True),
     "route_buckets": ("bench_route_buckets.py", 1, False),
     "route_buckets_adaptive": ("bench_route_buckets_b.py", 1, False),
     "window_free": ("bench_window_free.py", 1, False),
@@ -176,6 +177,8 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py"})
     if family == "grouped_row128":
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "bench_grouped_front_gather.py"})
+    if family == "host_count":
+        harness_files = sorted(set(harness_files) | {"host_count_support.py"})
     if family == "loading_memory":
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     if family == "ep8_critical_path":

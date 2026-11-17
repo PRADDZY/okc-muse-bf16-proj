@@ -116,7 +116,7 @@ def tokens_for(case, user, turn):
 
 
 class Lifecycle:
-    def __init__(self, case, core, geometry):
+    def __init__(self, case, core, geometry, *, ratio=0.8, host_gb=0):
         import torch
         from sglang.srt.environ import envs
         from sglang.srt.mem_cache.allocator.swa import SWATokenToKVPoolAllocator
@@ -127,14 +127,21 @@ class Lifecycle:
         from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
         from sglang.srt.mem_cache.hybrid_cache.hybrid_pool_assembler import build_hicache_draft_sidecars
         from sglang.srt.server_args import ServerArgs, set_global_server_args_for_scheduler
+        if not 0 < ratio <= 1 or host_gb < 0:
+            raise ValueError("Invalid separate-pool cache budget")
         self.torch, self.case, self.core = torch, case, core
+        self.ratio, self.swa_capacity = ratio, int(case.capacity * ratio)
         self.stack = ExitStack()
         self.stack.enter_context(envs.SGLANG_UNIFIED_RADIX_TREE_CORE_BACKEND.override(core))
-        args = ServerArgs(model_path="s031-synthetic-no-download", device="cuda", page_size=1,
-                          hicache_ratio=2, hicache_size=0, hicache_write_policy="write_through",
+        # The published runtime context resolves ServerArgs. Its documented
+        # dummy boundary avoids model/config retrieval for this cache-only test.
+        args = ServerArgs(model_path="dummy", device="cuda", page_size=1,
+                          enable_hierarchical_cache=True, enable_unified_memory=False,
+                          hicache_ratio=2, hicache_size=host_gb, hicache_write_policy="write_through",
                           hicache_io_backend="kernel", hicache_mem_layout="page_first",
                           hicache_storage_backend=None, context_length=131072)
         args._mamba_cache_chunk_size = 64
+        self.server_args = args
         set_global_server_args_for_scheduler(args)
         # Muse text: 62 layers, 16 FULL/46 SWA, TP8-local 2 KV heads x 64.
         full_layers = [i for i, kind in enumerate(geometry["target_layer_types"]) if kind == "full_attention"]
@@ -143,10 +150,10 @@ class Lifecycle:
         assert geometry["target_head_dim"] == 64 and geometry["target_kv_heads_per_tp8_rank"] == 2
         assert geometry["draft_head_dim"] == 128 and geometry["draft_kv_heads_per_tp8_rank"] == 1
         assert geometry["draft_layers"] == 5 and geometry["window"] == WINDOW
-        self.pool = SWAKVPool(size=case.capacity, size_swa=int(case.capacity * 0.8),
+        self.pool = SWAKVPool(size=case.capacity, size_swa=self.swa_capacity,
             page_size=1, dtype=torch.float8_e4m3fn, head_num=2, head_dim=64,
             full_attention_layer_ids=full_layers, swa_attention_layer_ids=swa_layers, device="cuda")
-        self.allocator = SWATokenToKVPoolAllocator(size=case.capacity, size_swa=int(case.capacity * 0.8),
+        self.allocator = SWATokenToKVPoolAllocator(size=case.capacity, size_swa=self.swa_capacity,
             page_size=1, dtype=torch.float8_e4m3fn, device="cuda", kvcache=self.pool, need_sort=False)
         self.rows = ReqToTokenPool(size=case.concurrency + 4, max_context_len=131072,
                                   device="cuda", enable_memory_saver=False)
@@ -222,7 +229,7 @@ class Lifecycle:
         self.stats["peak_full_tokens"] = max(self.stats["peak_full_tokens"],
             self.case.capacity - self.allocator.full_available_size())
         self.stats["peak_swa_tokens"] = max(self.stats["peak_swa_tokens"],
-            int(self.case.capacity * 0.8) - self.allocator.swa_available_size())
+            self.swa_capacity - self.allocator.swa_available_size())
 
     def pattern(self, tokens, positions, layer, plane, buf):
         torch = self.torch
@@ -348,12 +355,14 @@ class Lifecycle:
         from sglang.srt.mem_cache.base_prefix_cache import EvictParams
         self.drain()
         result = self.cache.evict(EvictParams(num_tokens=self.case.capacity,
-                                             swa_num_tokens=int(self.case.capacity * 0.8)))
+                                             swa_num_tokens=self.swa_capacity))
         self.stats["full_evicted_tokens"] += result.num_tokens_evicted
         self.stats["swa_evicted_tokens"] += result.swa_num_tokens_evicted
 
     def run(self, free_window, check):
         from sglang.srt.environ import envs
+        from sglang.srt.server_args import set_global_server_args_for_scheduler
+        set_global_server_args_for_scheduler(self.server_args)
         self.reset(check)
         start_clock = time.perf_counter()
         with envs.SGLANG_OPT_UNIFIED_CACHE_FREE_OUT_OF_WINDOW_SLOTS.override(free_window):
@@ -405,7 +414,7 @@ class Lifecycle:
             self.drain()
             assert self.rows.available_size() == self.case.concurrency + 4
             assert self.allocator.full_available_size() == self.case.capacity
-            assert self.allocator.swa_available_size() == int(self.case.capacity * 0.8)
+            assert self.allocator.swa_available_size() == self.swa_capacity
             if check:
                 for sub in (self.allocator.full_attn_allocator, self.allocator.swa_attn_allocator):
                     expected = self.torch.arange(1, sub.size + 1, device="cuda", dtype=self.torch.int64)

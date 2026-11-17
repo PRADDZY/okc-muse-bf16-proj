@@ -1,0 +1,281 @@
+{
+  "observed_at": "2026-11-17T19:03:54.798877+00:00",
+  "status": "CPU_CONTRACTS_PASS",
+  "tests_run": 21,
+  "command": "python -m unittest serving.test_s039_cache serving.test_window_free -v",
+  "py_compile_pass": true,
+  "gpu_tested": false,
+  "official_calls": 0,
+  "allocations": 0,
+  "artifacts": [
+    {
+      "name": "S039-window-free-on-s034",
+      "patch_sha256": "751c8a1232c0ad7a6cac0d26878c7ae570577f5a9ec90fcd7c28dbf0cbe34e5d",
+      "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+      "comparison_parent": {
+        "candidate": "S034-grouped-fa3-reuse",
+        "patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2"
+      },
+      "cache_plan": {
+        "stage": "08",
+        "parent": {
+          "ratio": 0.8,
+          "host_gb": 160,
+          "free_window": false,
+          "local_host_gb": 20,
+          "production_model": {
+            "full_tokens": 1087974,
+            "swa_tokens": 870379,
+            "device_bytes": 17491138048,
+            "target_host_bytes": 160000000000,
+            "host_full_tokens": 11837123,
+            "host_swa_tokens": 9469696,
+            "draft_host_bytes": 30303034880,
+            "combined_host_bytes": 190303034880,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 135996,
+            "swa_tokens": 108796,
+            "device_bytes": 2186371072,
+            "target_host_bytes": 20000000000,
+            "host_full_tokens": 1479647,
+            "host_swa_tokens": 1183709,
+            "draft_host_bytes": 3787896320,
+            "combined_host_bytes": 23787896320,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "candidate": {
+          "ratio": 0.8,
+          "host_gb": 160,
+          "free_window": true,
+          "local_host_gb": 20,
+          "production_model": {
+            "full_tokens": 1087974,
+            "swa_tokens": 870379,
+            "device_bytes": 17491138048,
+            "target_host_bytes": 160000000000,
+            "host_full_tokens": 11837123,
+            "host_swa_tokens": 9469696,
+            "draft_host_bytes": 30303034880,
+            "combined_host_bytes": 190303034880,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 135996,
+            "swa_tokens": 108796,
+            "device_bytes": 2186371072,
+            "target_host_bytes": 20000000000,
+            "host_full_tokens": 1479647,
+            "host_swa_tokens": 1183709,
+            "draft_host_bytes": 3787896320,
+            "combined_host_bytes": 23787896320,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "reference_full_tokens": 1087974,
+        "reference_capacity_is_measured_occupancy": false,
+        "local_scale": 8,
+        "window_tokens": 2048,
+        "production_headroom_certified": false,
+        "qualification_requires_preceding_stage": null
+      },
+      "harness_sha256": {
+        "bench_window_free_s039.py": "5678d585c6bed5e916d8cf29bbb9cebc2a729093e53c6fe952c7e066dc210fe5",
+        "bench_window_free.py": "6fbd498316c38be0f668bd3ffcf4f6a5b5eab01f94206fd4b6bc60a218da7185",
+        "window_free_plan.py": "127eb674def84d547b4a09c9ba46f84ef234672238d39a0af1021a07890c8209",
+        "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711"
+      },
+      "protocol_revision": 2
+    },
+    {
+      "name": "S039-window-free-on-s034-04",
+      "patch_sha256": "751c8a1232c0ad7a6cac0d26878c7ae570577f5a9ec90fcd7c28dbf0cbe34e5d",
+      "flags_sha256": "3e7935461627c107ae85464c1c216250a2f343145f13dc8a5b16c0dc5075f7a9",
+      "comparison_parent": {
+        "candidate": "S039-window-free-on-s034",
+        "patch_sha256": "751c8a1232c0ad7a6cac0d26878c7ae570577f5a9ec90fcd7c28dbf0cbe34e5d",
+        "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2"
+      },
+      "cache_plan": {
+        "stage": "04",
+        "parent": {
+          "ratio": 0.8,
+          "host_gb": 160,
+          "free_window": true,
+          "local_host_gb": 20,
+          "production_model": {
+            "full_tokens": 1087974,
+            "swa_tokens": 870379,
+            "device_bytes": 17491138048,
+            "target_host_bytes": 160000000000,
+            "host_full_tokens": 11837123,
+            "host_swa_tokens": 9469696,
+            "draft_host_bytes": 30303034880,
+            "combined_host_bytes": 190303034880,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 135996,
+            "swa_tokens": 108796,
+            "device_bytes": 2186371072,
+            "target_host_bytes": 20000000000,
+            "host_full_tokens": 1479647,
+            "host_swa_tokens": 1183709,
+            "draft_host_bytes": 3787896320,
+            "combined_host_bytes": 23787896320,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "candidate": {
+          "ratio": 0.4,
+          "host_gb": 144,
+          "free_window": true,
+          "local_host_gb": 18,
+          "production_model": {
+            "full_tokens": 1538846,
+            "swa_tokens": 615538,
+            "device_bytes": 17491134464,
+            "target_host_bytes": 144000000000,
+            "host_full_tokens": 16351749,
+            "host_swa_tokens": 6540695,
+            "draft_host_bytes": 41860477440,
+            "combined_host_bytes": 185860477440,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 192355,
+            "swa_tokens": 76942,
+            "device_bytes": 2186383872,
+            "target_host_bytes": 18000000000,
+            "host_full_tokens": 2043968,
+            "host_swa_tokens": 817587,
+            "draft_host_bytes": 5232558080,
+            "combined_host_bytes": 23232558080,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "reference_full_tokens": 1087974,
+        "reference_capacity_is_measured_occupancy": false,
+        "local_scale": 8,
+        "window_tokens": 2048,
+        "production_headroom_certified": false,
+        "qualification_requires_preceding_stage": "08"
+      },
+      "harness_sha256": {
+        "bench_window_free_s039.py": "5678d585c6bed5e916d8cf29bbb9cebc2a729093e53c6fe952c7e066dc210fe5",
+        "bench_window_free.py": "6fbd498316c38be0f668bd3ffcf4f6a5b5eab01f94206fd4b6bc60a218da7185",
+        "window_free_plan.py": "127eb674def84d547b4a09c9ba46f84ef234672238d39a0af1021a07890c8209",
+        "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711"
+      },
+      "protocol_revision": 2
+    },
+    {
+      "name": "S039-window-free-on-s034-02",
+      "patch_sha256": "751c8a1232c0ad7a6cac0d26878c7ae570577f5a9ec90fcd7c28dbf0cbe34e5d",
+      "flags_sha256": "01709ee3896471dc2d541602d4aa01e480327d29ff84bc45dcd50611fdec6753",
+      "comparison_parent": {
+        "candidate": "S039-window-free-on-s034-04",
+        "patch_sha256": "751c8a1232c0ad7a6cac0d26878c7ae570577f5a9ec90fcd7c28dbf0cbe34e5d",
+        "flags_sha256": "3e7935461627c107ae85464c1c216250a2f343145f13dc8a5b16c0dc5075f7a9"
+      },
+      "cache_plan": {
+        "stage": "02",
+        "parent": {
+          "ratio": 0.4,
+          "host_gb": 144,
+          "free_window": true,
+          "local_host_gb": 18,
+          "production_model": {
+            "full_tokens": 1538846,
+            "swa_tokens": 615538,
+            "device_bytes": 17491134464,
+            "target_host_bytes": 144000000000,
+            "host_full_tokens": 16351749,
+            "host_swa_tokens": 6540695,
+            "draft_host_bytes": 41860477440,
+            "combined_host_bytes": 185860477440,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 192355,
+            "swa_tokens": 76942,
+            "device_bytes": 2186383872,
+            "target_host_bytes": 18000000000,
+            "host_full_tokens": 2043968,
+            "host_swa_tokens": 817587,
+            "draft_host_bytes": 5232558080,
+            "combined_host_bytes": 23232558080,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "candidate": {
+          "ratio": 0.2,
+          "host_gb": 128,
+          "free_window": true,
+          "local_host_gb": 16,
+          "production_model": {
+            "full_tokens": 1941044,
+            "swa_tokens": 388208,
+            "device_bytes": 17491126272,
+            "target_host_bytes": 128000000000,
+            "host_full_tokens": 19841284,
+            "host_swa_tokens": 3968248,
+            "draft_host_bytes": 50793687040,
+            "combined_host_bytes": 178793687040,
+            "scale": 1,
+            "host_unit": "decimal_GB"
+          },
+          "local_model": {
+            "full_tokens": 242630,
+            "swa_tokens": 48526,
+            "device_bytes": 2186387456,
+            "target_host_bytes": 16000000000,
+            "host_full_tokens": 2480158,
+            "host_swa_tokens": 496031,
+            "draft_host_bytes": 6349204480,
+            "combined_host_bytes": 22349204480,
+            "scale": 8,
+            "host_unit": "decimal_GB"
+          }
+        },
+        "reference_full_tokens": 1087974,
+        "reference_capacity_is_measured_occupancy": false,
+        "local_scale": 8,
+        "window_tokens": 2048,
+        "production_headroom_certified": false,
+        "qualification_requires_preceding_stage": "04"
+      },
+      "harness_sha256": {
+        "bench_window_free_s039.py": "5678d585c6bed5e916d8cf29bbb9cebc2a729093e53c6fe952c7e066dc210fe5",
+        "bench_window_free.py": "6fbd498316c38be0f668bd3ffcf4f6a5b5eab01f94206fd4b6bc60a218da7185",
+        "window_free_plan.py": "127eb674def84d547b4a09c9ba46f84ef234672238d39a0af1021a07890c8209",
+        "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711"
+      },
+      "protocol_revision": 2
+    }
+  ],
+  "limitations": [
+    "No CUDA cache correctness or timing is established.",
+    "Scaled budgets do not certify production32 scheduling or eight-rank host RAM."
+  ],
+  "protocol_revision": 2,
+  "archived_previous_receipt": "S039-cpu-contracts-protocol1.json",
+  "production_chunk_evidence": "official/S034-check16-20261117/terminal.json: resolved chunked_prefill_size=16384",
+  "additional_tests": [
+    "Actual pinned free primitive:2048-token first chunk frees0;16384-token first chunk frees14335 with window2048/page1",
+    "Both intended pressure scenarios reject100 callback invocations when actual freed-token count is0"
+  ]
+}

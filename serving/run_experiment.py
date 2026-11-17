@@ -147,6 +147,8 @@ def worker(output, run_id):
     if flags_path.is_file():
         result["flags_sha256"] = hashlib.sha256(flags_path.read_bytes()).hexdigest()
     script, gpu_count, collect_trace = benchmark_spec(family)
+    if family == "window_free" and manifest.get("cache_plan"):
+        script = "bench_window_free_s039.py"
     harness_files = sorted({"setup_experiment.py", "bench_moe.py", "bench_norm.py",
                             "bench_dflash.py", "paired_timing.py", script})
     if family in ("indexed_silu", "ep_tiles", "prefill_grouped", "projection_shard"):
@@ -179,6 +181,8 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "bench_grouped_front_gather.py"})
     if family == "host_count":
         harness_files = sorted(set(harness_files) | {"host_count_support.py"})
+    if family == "window_free" and manifest.get("cache_plan"):
+        harness_files = sorted(set(harness_files) | {"bench_window_free.py", "window_free_plan.py"})
     if family == "loading_memory":
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     if family == "ep8_critical_path":
@@ -189,8 +193,12 @@ def worker(output, run_id):
                      if family in ("fa4_q", "fa4_lse", "draft_window") else None)
     if family in ("fa3_scheduler", "fa3_scheduler_integration", "pooler_hopper"):
         model_fixture = candidate / "target-config-6b5fa7b.raw.json"
-    if model_fixture:
-        result["fixture_sha256"] = {model_fixture.name: hashlib.sha256(model_fixture.read_bytes()).hexdigest()}
+    model_fixtures = [model_fixture] if model_fixture else []
+    if family == "window_free" and manifest.get("cache_plan"):
+        model_fixtures = [candidate / name for name in
+                          ("target-config-6b5fa7b.raw.json", "draft-config-46c90f4.raw.json")]
+    if model_fixtures:
+        result["fixture_sha256"] = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in model_fixtures}
     result["sessions"] = []
     artifacts = Path(output).with_suffix("")
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -238,7 +246,7 @@ def worker(output, run_id):
         for path, remote in ((candidate / "patch.diff", "patch.diff"), (candidate / "manifest.json", "manifest.json"),
                              *((ROOT / name, name) for name in harness_files)):
             sandbox.fs.upload_file(path.read_bytes(), "/tmp/okc/" + remote, timeout=60)
-        if model_fixture:
+        for model_fixture in model_fixtures:
             sandbox.fs.upload_file(model_fixture.read_bytes(), "/tmp/okc/" + model_fixture.name, timeout=60)
         if flags_path.is_file():
             sandbox.fs.upload_file(flags_path.read_bytes(), "/tmp/okc/flags", timeout=60)

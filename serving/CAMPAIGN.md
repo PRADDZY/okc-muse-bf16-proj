@@ -7,13 +7,26 @@ asserted. Existing Daytona credits only. The usage API reports a two-GPU quota,
 but observed allocation admission enforces one total GPU. The user reported the
 slot free on November 16 and resumed implementation. Use explicit H200 requests
 and verify the returned GPU; never stop unrelated workloads.
-As of November 17, the user authorizes an OKC check after correctness and a
-repeatable complete-stage H200 gain over S018. Submit that qualifying artifact
-without asking again; report its receipt and leave monitoring to the user.
-Scored submissions still require separate approval. Earlier per-check permission
-statements below are historical and superseded by this instruction.
+On November 18, the user authorized one scored submission after S037's users16
+check demonstrated a 1.434x indicative throughput ratio with TTFT, correctness,
+and later-turn gates passing. The exact S037 patch was accepted for full scoring
+as job `77189fe684d04206`; root is monitoring it at the user's request. The last
+full-ladder score remains S007 at 1.0477x until this job returns. The scoring
+submission is automatically a serving-board entry; do not duplicate it. Earlier
+per-check permission statements below are historical.
 
-## Current round (2026-11-17)
+## Current round (2026-11-17 through 2026-11-18)
+
+**S037 passed its L16 check and entered the full scored ladder.** The check
+`0edf98cc5d754bff` reports 1.434x indicative throughput at 16 users, first/later
+TTFT ratios 0.72x/0.78x, passing correctness/later-turn gates and GPU memory
+0.3 GiB below stock. It is not a full score. The same hash-pinned patch
+(`e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860`) was
+accepted once for full scoring as `77189fe684d04206`, RUNNING as of
+2026-11-17 19:49:57 UTC. The scorer's full-ladder result and comparison against
+S007 1.0477x are pending. Private peer leaderboard rows remain hidden.
+Evidence: `results/official/S037-check16-20261118/` and
+`results/official/S037-scored-20261118/`.
 
 **D036 strengthens S034's local evidence against S018 without changing code.**
 Two H200 processes each passed16 coherent eight-ownership-map cases. Taking each

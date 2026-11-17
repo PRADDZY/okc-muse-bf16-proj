@@ -8,6 +8,7 @@ indicative throughput measurements, not full-ladder scores:
 | S018 | 1.067 | 13129.6 | 0.342 s | 0.339 s |
 | S029b | 1.373 | 16890.3 | 4.135 s | 0.356 s |
 | S034 | 1.374 | 16917.0 | 1.518 s | 0.339 s |
+| S037 | 1.434 | 17518.2 | 0.262 s | 0.336 s |
 
 S034 versus S029b throughput differs by only 0.073%; this does not establish
 a reproducible service gain. Both later checks have explicit later-TTFT
@@ -80,7 +81,7 @@ the actual production loading/reload/graph validator in two fresh processes.
 The source parent is S034; the memory comparison parent is S018. Packed layout,
 numerical kernels, workspace, launch flags and protected artifacts are unchanged.
 
-## S037 completed: 12.90625GiB reclaimed; L16 check accepted
+## S037 completed: 12.90625GiB reclaimed; L16 check passed and score submitted
 
 `S037-run1.json` passed both fresh H200 process pairs and both full production
 loading validators; its sandbox was deleted. Each pair measured S037 clean
@@ -101,8 +102,15 @@ The exact patch is `e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a346
 L16 check `0edf98cc5d754bff` was accepted using the remaining daily check.
 Receipt: `official/S037-check16-20261118/request.json`. The user monitors it;
 an identity-pinned watcher is now polling once per minute at the user's request.
-Official throughput/TTFT/capacity and leaderboard delta remain unmeasured. No
-scored submission was made.
+The check completed PASS: L16 throughput ratio 1.434x, first/later TTFT ratios
+0.72x/0.78x, correctness and later-turn gates passed, and GPU memory was 0.3 GiB
+below stock. This is one check rung, not a full-ladder score. The exact same
+patch was submitted once for full scoring as job `77189fe684d04206`; it was
+accepted and RUNNING at 2026-11-17 19:49:57 UTC. The saved result is in
+`official/S037-check16-20261118/terminal.json`; scored receipt and status are in
+`official/S037-scored-20261118/`. The only completed full-ladder baseline is
+S007 at 1.0477x. The peer leaderboard is hidden, so rank and peer comparison
+are unknown; no full score is available yet.
 
 S038 completed its first one-H200 projection screen. Its empirical error gate
 failed and native TP8 gather was not run, so S038 is ineligible. S039/S040 do
@@ -127,7 +135,9 @@ No service speedup or leaderboard delta is inferred.
 ## S040 trace harness did not reach timing
 
 `S040-run1.json` allocated one H200 and passed30 CPU/GPU metadata correctness
-cases, then failed before its timing screen because the profiler trace had no
-`host_count/parent/post_fill` range. No local timing or 3-to-1 launch result was
-measured. The trace hook must be fixed and independently checked before the
-single permitted harness-repair run. S040 has no score or OKC submission.
+cases, then failed before its timing screen because the trace validator did not
+find exactly one `host_count/parent/post_fill` range. The saved failure does not
+record whether it found zero or multiple matching ranges, and no raw trace or
+wrapper-call count was retained. No local timing or 3-to-1 launch result was
+measured. Keep S040 unqualified until cardinality is diagnosed with
+evidence-preserving instrumentation. S040 has no score or OKC submission.

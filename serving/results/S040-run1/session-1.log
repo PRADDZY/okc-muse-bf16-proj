@@ -1,0 +1,17 @@
+USDT:2026-11-17 19:24:44 203:203 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-17 19:24:44 203:203 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Traceback (most recent call last):
+  File "/tmp/okc/bench_host_count.py", line 362, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_host_count.py", line 335, in main
+    report["trace"] = trace_counts(parent, candidate, args.output.with_suffix(".trace.json"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_host_count.py", line 306, in trace_counts
+    result = {name: metadata_trace_summary(events, "host_count/" + name + "/post_fill")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/host_count_support.py", line 52, in metadata_trace_summary
+    raise ValueError(f"Expected one trace range {label}")
+ValueError: Expected one trace range host_count/parent/post_fill

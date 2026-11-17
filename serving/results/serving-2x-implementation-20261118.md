@@ -119,6 +119,15 @@ advance ratio04/02 or run another GPU attempt for this candidate.
 
 The preceding production-chunk pressure case passed that counter gate: it freed
 317,420 SWA slots versus zero in the parent, with equal foreground recompute
-counts (102,412 each). Its partial timing was39.77% faster in this synthetic
-cache-only scenario. That partial result cannot qualify the candidate. No
-service speedup or leaderboard delta is inferred.
+counts (102,412 each). Aggregate recomputation, including background sessions,
+rose from364,572 to372,764 (+8,192). Its partial timing was39.77% faster in this
+synthetic cache-only scenario. That partial result cannot qualify the candidate.
+No service speedup or leaderboard delta is inferred.
+
+## S040 trace harness did not reach timing
+
+`S040-run1.json` allocated one H200 and passed30 CPU/GPU metadata correctness
+cases, then failed before its timing screen because the profiler trace had no
+`host_count/parent/post_fill` range. No local timing or 3-to-1 launch result was
+measured. The trace hook must be fixed and independently checked before the
+single permitted harness-repair run. S040 has no score or OKC submission.

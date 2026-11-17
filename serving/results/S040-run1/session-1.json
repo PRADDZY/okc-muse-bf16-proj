@@ -1,0 +1,215 @@
+{
+  "status": "FAIL",
+  "family": "host_count",
+  "seed": 1301,
+  "cases": [],
+  "aa_controls": [],
+  "fallback_cases": [],
+  "scope": "S040 local DFlash host-preparation cycle on one H200, not full serving.\n\nActual prepare_for_verify/init_new, registry and both load_batch calls, a small\ngraph that consumes live metadata, and actual make_draft_input_v2 are timed.\nAttention planning, model compute, acceptance, scheduling and collectives are\nexcluded. Scalar-only traces establish mechanism, never a performance gain.\n",
+  "official_score": null,
+  "promotion_eligible": false,
+  "device": "NVIDIA H200",
+  "source_identity": [
+    {
+      "path": "python/sglang/srt/model_executor/forward_batch_info.py",
+      "sha256": "9a7df5e3994b50ad519efc09c532bba4f8a6f26c36f764de64811d32b05f9744"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/runner/decode_cuda_graph_runner.py",
+      "sha256": "3cd9da4d67263b2cbb1541a80768988b82428768a9e91cec942f14e3e2880e4a"
+    },
+    {
+      "path": "python/sglang/srt/speculative/dflash_info.py",
+      "sha256": "71d17803fb088089e1124a58efa5bc46734fd4404c7387a690faadacda50b2d3"
+    },
+    {
+      "path": "python/sglang/srt/speculative/draft_worker_common.py",
+      "sha256": "9ad6a13fcbce3079b794ea6f47df9030d92d6a8a1bb2c33e0ed97d2d2ce48d49"
+    },
+    {
+      "path": "python/sglang/srt/speculative/dflash_info_v2.py",
+      "sha256": "c66fd2a9629c5f0f36ad4eca34f2910dc8e8af509fd8c6b2fa3fd2722f18004f"
+    },
+    {
+      "path": "python/sglang/srt/speculative/spec_utils.py",
+      "sha256": "427bd9b723bda6a79761ff60964c01a35a781a8269d84bd26f581140deb0b27c"
+    },
+    {
+      "path": "python/sglang/srt/speculative/spec_info.py",
+      "sha256": "11d25b728ea18aeff82bc269c65a6608b5c9638b0ab754f284b2df76bead7910"
+    },
+    {
+      "path": "python/sglang/srt/managers/schedule_batch.py",
+      "sha256": "0e66c8af3cd653e7db646f31c02219587afc6c617311b72c4e286307b97e68a7"
+    },
+    {
+      "path": "python/sglang/srt/model_executor/model_runner.py",
+      "sha256": "2ef478a3c5093c476e606c46d182184722350dd87e3e84284ef421eb4cf624f0"
+    },
+    {
+      "path": "python/sglang/srt/runtime_context.py",
+      "sha256": "c36673ec3abb38e7f95c840fd6da8552de3b3f5e4ab5a498c22958e3988b4b1e"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/kv_index_translator.py",
+      "sha256": "9656087011e90f4a166f69725ce1b9d9f4bab80aba2e44969aa48ebacf4b784a"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/kv_loc_plan.py",
+      "sha256": "2afcf4d67e2265f3726c3ce4c26f7ed4c1188272712e1872cf9cf14d97aa876a"
+    }
+  ],
+  "correctness_cases": [
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 32,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 32,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 32,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 9,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 9,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 9,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 17,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 17,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 17,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 0,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 0,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 0,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 4,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 4,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 4,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 31,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 31,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 31,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 16,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 16,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 16,
+      "iteration": 2
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 0
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 1
+    },
+    {
+      "case": "mutated_reused_graph",
+      "batch_size": 1,
+      "iteration": 2
+    },
+    {
+      "case": "all_rank_scalar_boundaries_and_fallbacks",
+      "sharded": false,
+      "prefill_cp": false
+    },
+    {
+      "case": "all_rank_scalar_boundaries_and_fallbacks",
+      "sharded": true,
+      "prefill_cp": false
+    },
+    {
+      "case": "all_rank_scalar_boundaries_and_fallbacks",
+      "sharded": true,
+      "prefill_cp": true
+    }
+  ],
+  "error": "ValueError('Expected one trace range host_count/parent/post_fill')"
+}

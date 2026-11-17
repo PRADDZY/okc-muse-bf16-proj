@@ -22,16 +22,38 @@ That single-load check is not a scored-ladder replacement for protected S007.
 The observation was read during the preceding analysis; no new polling was
 performed for this update. Preserve its earlier local exact-output failure too.
 
-Three independent S018 descendants are implemented: S029 replaces both local
-MoE GEMMs with on-chip FP4 decoding and preserves Marlin rounding boundaries;
-S030 uses actual per-expert counts for16/32-row route buckets; S031 removes only
-the Muse hook's forced disabling of out-of-window SWA slot freeing. All compare
-against the exact S018 artifact, not stock or S007. No gain is claimed from
-source/CPU validation. S029-run1 hit expired SDK authentication before allocation;
-the CLI refreshed it. S029-run2 confirmed H200 and source hashes, then failed
-compilation on a missing pinned-base header before any measurements. The GPU was
-deleted. A complete dependency compatibility repair is underway while S030-run1
-runs separately. No official quota has been consumed in this round.
+**S029b was submitted once for an official users16 CHECK**, job
+`68250caff407446b`, accepted November 17 at 10:30:40 UTC. The result is unknown;
+the user owns monitoring. One check was consumed, no scored submission was made.
+Receipt: [S029b check](results/official/S029b-check16-20261117/request.json).
+
+The exact artifact beat S018 in two H200 processes, each passing 47 cases.
+The enclosing router/pooler/local-MoE sequence improved about 18% at M8,
+44-49% at M128/M256, and 111-112% at M4096/M16384. These are component speedups
+on one EP8 rank, excluding the EP collective, not a full-serving multiplier.
+S029b replaces both local MoE GEMMs with a persistent grouped Hopper FP4 core,
+preserves Marlin rounding boundaries and retains a single packed weight copy.
+Numerical, real loading/reload, changed-input graph replay and memory gates passed.
+
+The one-token mixed case regressed by about 4.2% in the second process
+(+2.136us latency); empty-rank overhead also remains. The strict review rejected
+the artifact. A separately recorded CHECK-only review accepted these bounded
+under-3us costs because every active M>=8 and actual-router confidence interval
+was positive in both processes. This exception does not authorize scoring or
+claim a full-model pass. Both raw controller FAIL reports remain: a fresh SDK
+client recovered the completed second process and verified remote hashes without
+rerunning it. All run-owned GPUs were deleted.
+
+Evidence: [recovered two-process report](results/S029b-run2-recovered.json),
+[check-only review](candidates/S029b-hopper-grouped-deps/check-review-20261117.json),
+[round report](results/s018-descendants-20261117.md). Live contract review found
+only a changed rules summary; the prior snapshot is archived. Full-model
+numerical, TTFT, memory and serving-performance gates remain pending.
+
+S030's mixed regressions reject its current form. S030b repairs tile selection;
+S031 enables out-of-window SWA slot freeing; S032 composes earlier finalize and
+FA3 reuse changes onto exact S018. Those three remain source/CPU fallbacks without
+GPU qualification, deferred while the measured S029b artifact awaits its check.
 
 Rules: preserve readable source and one packed-weight copy; validate complete
 stages, independent numerical oracles, changed-input graph replay and memory;

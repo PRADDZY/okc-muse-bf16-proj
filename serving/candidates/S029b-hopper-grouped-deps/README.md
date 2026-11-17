@@ -1,5 +1,27 @@
 # S029b: pinned-base dependency repair
 
+## Validated artifact and official check (2026-11-17)
+
+Two independent H200 processes passed 47 cases each, including numerical,
+real loading/reload, mutated-input CUDA graph replay and memory gates. The
+enclosing router/pooler/local-MoE sequence is about 18% faster at M8, 44-49%
+at M128/M256 and 111-112% at M4096/M16384 versus exact S018. These timings
+cover one EP8 rank and exclude EP collectives and the full serving pipeline.
+The one-token mixed case is about 4.2% slower in the second process
+(+2.136us latency); empty-rank overhead is also retained in the evidence.
+
+The original strict review rejected those regressions. An explicit CHECK-only
+review accepts the bounded under-3us costs for one official full-model check,
+with all numerical gates unchanged. See `strict-review-rejected.json` and
+`check-review-20261117.json`. No full-serving gain is established.
+
+Users16 check **68250caff407446b** was accepted once at 10:30:40 UTC on
+November 17. Result unknown; monitoring belongs to the user. No scored run
+was submitted. Evidence: `../../results/S029b-run2-recovered.json` and
+`../../results/official/S029b-check16-20261117/request.json`.
+
+## Dependency-repair checkpoint (before GPU validation)
+
 S029-run2 reached CUDA compilation and failed before execution because pinned
 SGLang lacks `sgl_kernel/ptx/async.cuh`. There is no performance result.
 The exact failed patch is preserved in `results/S029-run2/candidate.patch.diff`.
@@ -24,5 +46,6 @@ The numerical and one-copy memory design is unchanged from S029's README.
 The original five CPU contracts pass for the unchanged device/packing logic.
 Numerical GPU gates, production load/reload ownership, conversion/scratch peaks,
 graph replay, repeated timing and full-serving correctness remain mandatory.
-No official submission is eligible yet. No repairs remain under this campaign's
-one-repair policy.
+At that checkpoint no official submission was eligible. No repairs remained
+under this campaign's one-repair policy. Subsequent validation and the explicit
+check-only decision are recorded above.

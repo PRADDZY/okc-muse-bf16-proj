@@ -98,3 +98,50 @@ remain rejected; S030b has 8 CPU tests, S031 has 8 and S032 has 6, with their
 GPU qualification still pending. Conditional official-CHECK authorization is
 unchanged: require correctness and repeatable complete-stage gain over exact
 S018. Scored submissions remain separate; the user owns official monitoring.
+
+## 10:30 UTC / 16:00 IST milestone: recovered replication and accepted CHECK
+
+The second S029b process completed PASS, 47 cases, exit0. Its controller again
+lost the Daytona proxy connection, but a fresh SDK client recovered the complete
+seed1302 artifacts, verified their remote SHA-256 hashes and deleted the run
+GPU. Zero run-owned sandboxes remain. No benchmark was rerun. Original FAIL
+reports stay unmodified; `S029b-run2-recovered.json` binds those reports, remote
+hashes and immutable completed seed1301 to the recovered two-process evidence.
+
+| Complete router/pooler/local MoE | Seed1301 speedup | Seed1302 speedup |
+| --- | ---: | ---: |
+| M8 | +17.787% | +18.143% |
+| M128 | +47.766% | +49.247% |
+| M256 | +43.947% | +44.699% |
+| M4096 | +111.975% | +110.804% |
+| M16384 | +111.101% | +111.220% |
+
+These remain paired complete-component gains over S018, not a serving score.
+The one-token mixed tradeoff did not disappear: seed1301's CI crosses zero,
+while seed1302 is -4.235%, CI [-6.820%, -3.994%], approximately +2.136us latency.
+Empty-rank overhead also remains documented. The original strict review REJECT
+is preserved in `../candidates/S029b-hopper-grouped-deps/strict-review-rejected.json`.
+
+A separate explicit CHECK-only review accepted the bounded <3us one-token and
+empty-rank costs, with unchanged correctness, positive confidence bounds for
+all active M>=8 cases and all router cases. This is an evidence-review exception
+for one full-model check, not a strict non-regression pass, scored-run approval
+or official promotion. Review: `../candidates/S029b-hopper-grouped-deps/check-review-20261117.json`.
+
+The live pre-check contract review found only `rules.summary` changed; base,
+image, launch, flags, rungs and minimum CLI were unchanged. The old snapshot was
+archived and the updated summary reviewed. Full-model numerical, TTFT and memory
+gates remain the official check's responsibility. Evidence:
+`S029b-contract-review-20261117.json`.
+
+Exactly one users16 CHECK was accepted at2026-11-17T10:30:40.157734Z as job
+`68250caff407446b`, patch SHA
+`cb10cc4d8792708319f4c398b5640e55f320b6d02780a7c248473e63272a5193`.
+Receipt: `official/S029b-check16-20261117/request.json`. One check consumed;
+scored=false, official_score=null. No status poll or watcher was started: the
+user owns monitoring. Acceptance is not a passing check result.
+
+Protected scored S007 stays1.0477x; S018 remains preserved. No official score or
+leaderboard gain is established. S030b/S031/S032 remain CPU/source fallbacks,
+without GPU speed claims. Latest pushed milestone is a76466d; the receipt and
+this final capture await the coordinator's final commit.

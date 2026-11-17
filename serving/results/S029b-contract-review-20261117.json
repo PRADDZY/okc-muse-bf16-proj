@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-11-17T10:28:18.481587+00:00",
+  "previous_snapshot_sha256": "315ed9858ad8d3e94bac34ea15b460c0ab6ae6b35612b3845b7a6d9d9013ff31",
+  "previous_snapshot_archive": "serving\\snapshots\\contract-before-S029b-20261117.json",
+  "new_snapshot_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+  "changed_critical_fields": [
+    "rules.summary"
+  ],
+  "base_image_launch_flags_rungs_min_cli_unchanged": true,
+  "review": "Updated summary restates existing precision, 2GB memory and 2x TTFT requirements and upstream-quality/generalization requirement. Candidate preserves stock BF16 operand/rounding semantics, actual Muse norms and routing; other models unchanged; hardware/shape fallback before weight conversion; no workload/load-level dispatch; readable source133123B. Full-model numerical/TTFT/memory gates remain official-check responsibilities.",
+  "action": "Reviewed refreshed contract; proceed with already-authorized CHECK only; no score promotion"
+}

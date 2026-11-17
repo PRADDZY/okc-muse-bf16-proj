@@ -194,6 +194,35 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Significant work-bearing"):
             self.review()
 
+    def test_explicit_m1_check_tradeoff_keeps_original_rejection_and_loss(self):
+        self.case("local-m1-mixed", 2)["paired_bootstrap_95_percent"] = [-4, -1]
+        self.save()
+        result = audit.review(self.run_path, root=self.root, allow_bounded_m1_tradeoff=True)
+        self.assertEqual(result["original_strict_review"]["decision"], "REJECT")
+        self.assertEqual(result["m1_mixed"][1]["interpretation"], "measured regression")
+        self.assertFalse(result["score_authorized"])
+        receipt = self.root / "review.json"
+        write(receipt, result)
+        verified = audit.validate_review_receipt(receipt, self.run_path, audit.CANDIDATE,
+                                                self.manifest, root=self.root)
+        self.assertEqual(verified[0]["original_strict_review"]["decision"], "REJECT")
+        self.case("local-m1-mixed", 2)["candidate_us"] = 43
+        self.save()
+        with self.assertRaisesRegex(ValueError, "One-token mixed"):
+            audit.review(self.run_path, root=self.root, allow_bounded_m1_tradeoff=True)
+
+    def test_m1_tradeoff_cannot_hide_other_regression_or_correctness_failure(self):
+        self.case("local-m1-mixed", 2)["paired_bootstrap_95_percent"] = [-4, -1]
+        self.case("router-m128", 2)["paired_bootstrap_95_percent"] = [-4, -1]
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Significant work-bearing"):
+            audit.review(self.run_path, root=self.root, allow_bounded_m1_tradeoff=True)
+        self.case("router-m128", 2)["paired_bootstrap_95_percent"] = [90, 110]
+        self.sessions[1]["replay_checks"][0]["relative_l2"] = 0.02
+        self.save()
+        with self.assertRaisesRegex(ValueError, "relative L2"):
+            audit.review(self.run_path, root=self.root, allow_bounded_m1_tradeoff=True)
+
     def test_empty_rank_bound_is_strict(self):
         self.case("local-m256-remote", 2)["candidate_us"] = 43.0
         with self.assertRaisesRegex(ValueError, "<3 us"):

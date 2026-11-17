@@ -1,0 +1,542 @@
+{
+  "prepared_at": "2026-11-17T10:29:45.234241+00:00",
+  "candidate": "S029b-hopper-grouped-deps",
+  "patch_sha256": "cb10cc4d8792708319f4c398b5640e55f320b6d02780a7c248473e63272a5193",
+  "remote_path": "/data/workspace/okc-serving/prepared/S029b-hopper-grouped-deps/20261117-S029b-users16/patch.diff",
+  "evidence": "serving\\results\\S029b-run2-recovered.json",
+  "evidence_reports": [
+    {
+      "family": "hopper_grouped_moe",
+      "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S029b-run2-recovered.json",
+      "report_sha256": "0de1f4e5a7a3b03bfba7ed6200d79cf3cebf92ac7f82ed7aafe9c6761ddea6f2",
+      "session_sha256": {
+        "session-1.json": "0a110e20aa0bfec4ce1eb58021c0b323c7609e1229682abe3180ded84a678061",
+        "session-2.json": "80962d26c4db0425fba991d6b1adebc8bbf96a734c703a06a2f9d0930767d2d7"
+      },
+      "decision": "REVIEW_MIXED_COMPONENT_RESULTS",
+      "review_decision": "CHECK_ONLY_AFTER_EXPLICIT_EVIDENCE_REVIEW",
+      "review_path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\candidates\\S029b-hopper-grouped-deps\\check-review-20261117.json",
+      "review_sha256": "0459b79b70270f95b5bd98be3e0468159382812414f1094fcaf4b9da04184ee3",
+      "allowed_mode": "check",
+      "score_authorized": false,
+      "bounded_m1_tradeoff_accepted": true,
+      "original_strict_review": {
+        "decision": "REJECT",
+        "reason": "Significant work-bearing regression: local-m1-mixed"
+      },
+      "negative_ci_rows": [
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "local-m1-remote",
+          "stock_us": 14.48218496916163,
+          "candidate_us": 14.962364248457696,
+          "speedup_percent": -3.213392996672476,
+          "ci95": [
+            -3.223761867860281,
+            -3.195790869149967
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.866336822509766,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 256,
+          "case": "local-m256-remote",
+          "stock_us": 22.066984874912826,
+          "candidate_us": 23.817484213810864,
+          "speedup_percent": -7.3533861154061135,
+          "ci95": [
+            -7.357772975396893,
+            -7.346558859986074
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.950048446655273,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "local-m1-mixed",
+          "stock_us": 48.9552223199738,
+          "candidate_us": 51.091420732444256,
+          "speedup_percent": -4.23544291016682,
+          "ci95": [
+            -6.820219188473104,
+            -3.9944768950091913
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.962751388549805,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "local-m1-remote",
+          "stock_us": 14.520137479877723,
+          "candidate_us": 15.071429803692258,
+          "speedup_percent": -3.658933928264613,
+          "ci95": [
+            -3.6770729296365543,
+            -3.650249170874903
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.980192184448242,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 256,
+          "case": "local-m256-remote",
+          "stock_us": 22.227984879952448,
+          "candidate_us": 24.003571211689653,
+          "speedup_percent": -7.370073340337652,
+          "ci95": [
+            -7.3859121857724475,
+            -7.299601692422058
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.977407455444336,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        }
+      ],
+      "negative_median_rows": [
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "local-m1-mixed",
+          "stock_us": 49.07442767269151,
+          "candidate_us": 51.128509012086255,
+          "speedup_percent": -3.9707433305267936,
+          "ci95": [
+            -4.3215787870241495,
+            10.825511213130712
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.916608810424805,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "parent-AA-m1",
+          "stock_us": 49.06754610533173,
+          "candidate_us": 49.23510960439914,
+          "speedup_percent": -0.29895645404269255,
+          "ci95": [
+            -0.40438472975871664,
+            1.8235528738284157
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.961408615112305,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "local-m1-remote",
+          "stock_us": 14.48218496916163,
+          "candidate_us": 14.962364248457696,
+          "speedup_percent": -3.213392996672476,
+          "ci95": [
+            -3.223761867860281,
+            -3.195790869149967
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.866336822509766,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 256,
+          "case": "local-m256-remote",
+          "stock_us": 22.066984874912826,
+          "candidate_us": 23.817484213810864,
+          "speedup_percent": -7.3533861154061135,
+          "ci95": [
+            -7.357772975396893,
+            -7.346558859986074
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.950048446655273,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 4096,
+          "case": "candidate-BB-m4096",
+          "stock_us": 888.826480278602,
+          "candidate_us": 885.3261287395771,
+          "speedup_percent": -0.06452509959267161,
+          "ci95": [
+            -0.8008430587620519,
+            0.6971694990020261
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.84876823425293,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "local-m1-mixed",
+          "stock_us": 48.9552223199738,
+          "candidate_us": 51.091420732444256,
+          "speedup_percent": -4.23544291016682,
+          "ci95": [
+            -6.820219188473104,
+            -3.9944768950091913
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.962751388549805,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "local-m1-remote",
+          "stock_us": 14.520137479877723,
+          "candidate_us": 15.071429803692258,
+          "speedup_percent": -3.658933928264613,
+          "ci95": [
+            -3.6770729296365543,
+            -3.650249170874903
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.980192184448242,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 256,
+          "case": "local-m256-remote",
+          "stock_us": 22.227984879952448,
+          "candidate_us": 24.003571211689653,
+          "speedup_percent": -7.370073340337652,
+          "ci95": [
+            -7.3859121857724475,
+            -7.299601692422058
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.977407455444336,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 4096,
+          "case": "parent-AA-m4096",
+          "stock_us": 2090.478463606401,
+          "candidate_us": 2095.370205965909,
+          "speedup_percent": -0.06678234899554214,
+          "ci95": [
+            -1.1106378080318224,
+            0.65538819046288
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.33776092529297,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        }
+      ],
+      "m1_mixed": [
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "local-m1-mixed",
+          "stock_us": 49.07442767269151,
+          "candidate_us": 51.128509012086255,
+          "speedup_percent": -3.9707433305267936,
+          "ci95": [
+            -4.3215787870241495,
+            10.825511213130712
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.916608810424805,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01",
+          "interpretation": "inconclusive"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "local-m1-mixed",
+          "stock_us": 48.9552223199738,
+          "candidate_us": 51.091420732444256,
+          "speedup_percent": -4.23544291016682,
+          "ci95": [
+            -6.820219188473104,
+            -3.9944768950091913
+          ],
+          "promotion_eligible": true,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.962751388549805,
+          "correctness_gate": "independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01",
+          "interpretation": "measured regression"
+        }
+      ],
+      "same_variant_controls": [
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "parent-AA-m1",
+          "stock_us": 49.06754610533173,
+          "candidate_us": 49.23510960439914,
+          "speedup_percent": -0.29895645404269255,
+          "ci95": [
+            -0.40438472975871664,
+            1.8235528738284157
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.961408615112305,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 1,
+          "case": "candidate-BB-m1",
+          "stock_us": 51.16641263700629,
+          "candidate_us": 50.70001848282352,
+          "speedup_percent": 0.9115252557011733,
+          "ci95": [
+            0.8244183050826748,
+            1.9091476827942877
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.242944717407227,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 128,
+          "case": "parent-AA-m128",
+          "stock_us": 368.2408592917702,
+          "candidate_us": 367.8673484108665,
+          "speedup_percent": 0.06453027189011751,
+          "ci95": [
+            -0.4546680756911392,
+            0.3840889747153353
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.020767211914062,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 128,
+          "case": "candidate-BB-m128",
+          "stock_us": 263.12176211849675,
+          "candidate_us": 261.7563100961538,
+          "speedup_percent": 0.24465926524195325,
+          "ci95": [
+            -0.34687903808028886,
+            1.6632421485867077
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.38697624206543,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 4096,
+          "case": "parent-AA-m4096",
+          "stock_us": 2051.9578240134497,
+          "candidate_us": 2043.4327559037642,
+          "speedup_percent": 0.009799463469406522,
+          "ci95": [
+            -0.36480033774036746,
+            0.568166182989549
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.146976470947266,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-1",
+          "tokens": 4096,
+          "case": "candidate-BB-m4096",
+          "stock_us": 888.826480278602,
+          "candidate_us": 885.3261287395771,
+          "speedup_percent": -0.06452509959267161,
+          "ci95": [
+            -0.8008430587620519,
+            0.6971694990020261
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.84876823425293,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "parent-AA-m1",
+          "stock_us": 14.34615970582001,
+          "candidate_us": 14.223813394551437,
+          "speedup_percent": 0.8578897425977616,
+          "ci95": [
+            -0.21342910656212966,
+            0.9121994313108339
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.981887817382812,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 1,
+          "case": "candidate-BB-m1",
+          "stock_us": 51.16258128996818,
+          "candidate_us": 50.70418476509059,
+          "speedup_percent": 0.9133407754828293,
+          "ci95": [
+            0.6512555726097435,
+            1.0207720640425189
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.197280883789062,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 128,
+          "case": "parent-AA-m128",
+          "stock_us": 370.09547551472986,
+          "candidate_us": 370.1264806132499,
+          "speedup_percent": 0.1886109664277158,
+          "ci95": [
+            0.07450180515873317,
+            0.5470479128710015
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.03036880493164,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 128,
+          "case": "candidate-BB-m128",
+          "stock_us": 263.6163802373977,
+          "candidate_us": 261.8051369984945,
+          "speedup_percent": 0.0978072536733432,
+          "ci95": [
+            -0.6271455659791147,
+            1.0355840014644957
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.522144317626953,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 4096,
+          "case": "parent-AA-m4096",
+          "stock_us": 2090.478463606401,
+          "candidate_us": 2095.370205965909,
+          "speedup_percent": -0.06678234899554214,
+          "ci95": [
+            -1.1106378080318224,
+            0.65538819046288
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 20.33776092529297,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        },
+        {
+          "session": "session-2",
+          "tokens": 4096,
+          "case": "candidate-BB-m4096",
+          "stock_us": 912.6560069896557,
+          "candidate_us": 912.528603165238,
+          "speedup_percent": 0.09421162242895242,
+          "ci95": [
+            -0.2938011580920885,
+            0.2326303242407346
+          ],
+          "promotion_eligible": false,
+          "timing_protocol_pass": true,
+          "minimum_block_ms": 21.66486358642578,
+          "correctness_gate": "within-variant mutated replay relative L2 <= 0.01"
+        }
+      ],
+      "limitations": [
+        "Single-rank synthetic timing excludes EP collective and full serving.",
+        "The one-token mixed case may slow serving; its frequency and weighted impact are unknown. The explicit exception, when enabled, records the rejected strict review and permits measurement only.",
+        "The official check must establish full-model correctness, memory fit and distributed latency.",
+        "No weighted serving gain or 2x score is inferred; all negative rows remain visible."
+      ]
+    }
+  ],
+  "validation_families": [
+    "hopper_grouped_moe"
+  ],
+  "users": 16,
+  "attempt": "20261117-S029b-users16",
+  "working_directory": "/data/workspace/okc-serving/prepared/S029b-hopper-grouped-deps/20261117-S029b-users16",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "contract_mode": "live_verified",
+  "live_contract_verified": true,
+  "live_open_verified": true,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\snapshots\\contract.json",
+    "file_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+    "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+    "observed_at": "2026-11-17T10:27:03.870959+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": true
+  },
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 0,
+        "left": 3
+      }
+    },
+    "resets_at": "2026-11-18T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S029b-hopper-grouped-deps/20261117-S029b-users16/patch.diff",
+    "--users",
+    "16",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S029b-hopper-grouped-deps/20261117-S029b-users16 && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S029b-hopper-grouped-deps/20261117-S029b-users16/patch.diff --users 16 --no-wait",
+  "status": "PREPARED_CHECK_ONLY_REVIEW",
+  "official_quota_consumed": 0
+}

@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-11-12T06:33:41.122256+00:00",
+  "observed_at": "2026-11-17T10:27:03.870959+00:00",
   "source": "https://openkernelchallenge.dev/api/v1/serving",
-  "critical_sha256": "74dcc3d25b1eda030d71385c1cdaf78b7c5cf44d27d2d4dc92531fa2fee7f9f9",
+  "critical_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
   "contract": {
     "base": {
       "repository": "https://github.com/sgl-project/sglang",
@@ -40,29 +40,30 @@
         "not weight loading (python/sglang/srt/model_loader/)",
         "only source files (.py, .cu, .cuh, .h, .hpp, .c, .cc, .cpp, .json); no renames, mode changes, symlinks, binary patches or empty new files",
         "no added line over 400 characters; at most 400 KB",
-        "the model must stay the model: 8 routed experts per token, the 2,048-token window, every norm",
-        "lossless: no lower precision, approximations or skipped work",
-        "the drafter is DFlash with its released weights: make it run faster, but don't change, retrain or replace it",
-        "other drafting may only use the requests themselves: prompt lookup and n-grams from the conversation",
-        "readable source: no compressed, encoded or obfuscated code"
+        "lossless: no lower precision, approximations or skipped work beyond what stock SGLang does",
+        "launch flags: change them in the flags file okc serve init writes, except the ones it lists as fixed",
+        "at most 2 GB more GPU memory per GPU than stock SGLang",
+        "time to first token at most 2x stock SGLang's at each load",
+        "readable source: no compressed, encoded or obfuscated code",
+        "written like an SGLang pull request: nothing special-cased to the challenge's workload or load levels, and nothing that breaks other models or GPUs"
       ]
     },
     "per_day": 1,
-    "open": false,
+    "open": true,
     "tracks": {
       "kernels": {
         "open": false,
         "closes": "2026-11-05T00:00:00-08:00"
       },
       "serving": {
-        "open": false,
+        "open": true,
         "opens": "2026-11-12T09:00:00-08:00",
         "closes": "2026-11-20T00:00:00-08:00"
       },
       "ends": "2026-11-20T00:00:00-08:00",
       "launch": "2026-10-22T11:00:00-07:00",
-      "phase": "between",
-      "note": "The kernel track has closed. The serving track opens Nov 12 at 9 am PT."
+      "phase": "serving",
+      "note": "The kernel track has closed. The serving track is open until Nov 19 at 11:59 pm PT."
     },
     "concurrency": [
       1,

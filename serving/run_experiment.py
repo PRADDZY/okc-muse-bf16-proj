@@ -42,6 +42,7 @@ BENCHMARKS = {
     "draft_window": ("bench_draft_window.py", 1, False),
     "hopper_grouped_moe": ("bench_grouped_moe.py", 1, False),
     "grouped_front_gather": ("bench_grouped_front_gather.py", 1, False),
+    "grouped_row128": ("bench_grouped_row128.py", 1, False),
     "route_buckets": ("bench_route_buckets.py", 1, False),
     "route_buckets_adaptive": ("bench_route_buckets_b.py", 1, False),
     "window_free": ("bench_window_free.py", 1, False),
@@ -53,6 +54,13 @@ def benchmark_spec(family):
         return BENCHMARKS[family]
     except KeyError as exc:
         raise ValueError("Unregistered experiment family: " + family) from exc
+
+
+def process_timeout_seconds(manifest):
+    value = manifest.get("benchmark_timeout_seconds", 5400)
+    if type(value) is not int or not 60 <= value <= 5400:
+        raise ValueError("Benchmark process timeout must be an integer from60 through5400 seconds")
+    return value
 
 
 def selected_benchmark(manifest, requested=None):
@@ -124,6 +132,8 @@ def worker(output, run_id):
     manifest = json.loads((candidate / "manifest.json").read_text())
     result["patch_sha256"] = manifest["patch_sha256"]
     family = selected_benchmark(manifest, result.get("benchmark_family"))
+    process_timeout = process_timeout_seconds(manifest)
+    result["benchmark_timeout_seconds"] = process_timeout
     result["family"] = family
     result["artifact_family"] = manifest["family"]
     result["image"] = cfg["image"]
@@ -148,7 +158,7 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
-    if family in ("hopper_grouped_moe", "grouped_front_gather", "route_buckets", "route_buckets_adaptive"):
+    if family in ("hopper_grouped_moe", "grouped_front_gather", "grouped_row128", "route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {
             "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
             "marlin_operand_reference.py"})
@@ -161,6 +171,8 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     if family == "grouped_front_gather":
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py"})
+    if family == "grouped_row128":
+        harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "bench_grouped_front_gather.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
@@ -243,7 +255,7 @@ def worker(output, run_id):
             prefix = "/tmp/okc/session-" + str(index + 1)
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"
-            command = launch_once_command(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
+            command = launch_once_command(["timeout", "--kill-after=30s", str(process_timeout) + "s", *launcher, "/tmp/okc/" + script,
                                   "--stock-root", reference_root, "--family", family,
                                   "--seed", str(1301 + index), "--output", prefix + ".json"],
                                   lock_path=prefix + ".started", log_path=prefix + ".log",
@@ -255,7 +267,7 @@ def worker(output, run_id):
             started = time.monotonic()
             result["active_session"] = index + 1
             write_json(output, result)
-            while time.monotonic() - started < 5500:
+            while time.monotonic() - started < process_timeout + 100:
                 try:
                     code = int(retry_read(lambda: sandbox.fs.download_file(prefix + ".exit", 30)).decode().strip())
                     break

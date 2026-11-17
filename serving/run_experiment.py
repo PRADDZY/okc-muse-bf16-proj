@@ -43,6 +43,7 @@ BENCHMARKS = {
     "hopper_grouped_moe": ("bench_grouped_moe.py", 1, False),
     "grouped_front_gather": ("bench_grouped_front_gather.py", 1, False),
     "grouped_row128": ("bench_grouped_row128.py", 1, False),
+    "ep8_critical_path": ("bench_ep8_critical_path.py", 1, False),
     "route_buckets": ("bench_route_buckets.py", 1, False),
     "route_buckets_adaptive": ("bench_route_buckets_b.py", 1, False),
     "window_free": ("bench_window_free.py", 1, False),
@@ -158,7 +159,7 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
-    if family in ("hopper_grouped_moe", "grouped_front_gather", "grouped_row128", "route_buckets", "route_buckets_adaptive"):
+    if family in ("hopper_grouped_moe", "grouped_front_gather", "grouped_row128", "ep8_critical_path", "route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {
             "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
             "marlin_operand_reference.py"})
@@ -173,6 +174,8 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py"})
     if family == "grouped_row128":
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "bench_grouped_front_gather.py"})
+    if family == "ep8_critical_path":
+        harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "ep8_critical_path.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"

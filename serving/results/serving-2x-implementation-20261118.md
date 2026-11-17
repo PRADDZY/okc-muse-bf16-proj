@@ -100,11 +100,25 @@ See `S037-memory-review.json`; this qualifies a CHECK, not a score.
 The exact patch is `e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860`.
 L16 check `0edf98cc5d754bff` was accepted using the remaining daily check.
 Receipt: `official/S037-check16-20261118/request.json`. The user monitors it;
-no watcher or status polling was started. Official throughput/TTFT/capacity
-and leaderboard delta remain unmeasured. No scored submission was made.
+an identity-pinned watcher is now polling once per minute at the user's request.
+Official throughput/TTFT/capacity and leaderboard delta remain unmeasured. No
+scored submission was made.
 
-S038 is source-validated and undergoing its first one-H200 projection screen.
-S039/S040 remain source-only. Cache review found that 2048-token pressure chunks
-can make window freeing a no-op; representative16384-token chunks (from actual
-S034 startup arguments) and positive freed-token evidence are being added
-before its first GPU run. Neither source-only lane has a measured speed claim.
+S038 completed its first one-H200 projection screen. Its empirical error gate
+failed and native TP8 gather was not run, so S038 is ineligible. S039/S040 do
+not have full service scores.
+
+## S039 stage08 stopped on its lifecycle gate
+
+`S039-run1.json` stopped in its first Python-tree process during the
+`production-chunk-host-load-abort` correctness case: candidate foreground
+recomputation failed the predeclared no-increase condition. Exact offending
+counter values were not serialized because the assertion precedes the report
+append. The run is FAIL; the full Python/Rust screen did not complete. Do not
+advance ratio04/02 or run another GPU attempt for this candidate.
+
+The preceding production-chunk pressure case passed that counter gate: it freed
+317,420 SWA slots versus zero in the parent, with equal foreground recompute
+counts (102,412 each). Its partial timing was39.77% faster in this synthetic
+cache-only scenario. That partial result cannot qualify the candidate. No
+service speedup or leaderboard delta is inferred.

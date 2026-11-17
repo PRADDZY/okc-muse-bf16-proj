@@ -79,3 +79,32 @@ not enter this branch. Next test repeats the matched S018 comparison and
 the actual production loading/reload/graph validator in two fresh processes.
 The source parent is S034; the memory comparison parent is S018. Packed layout,
 numerical kernels, workspace, launch flags and protected artifacts are unchanged.
+
+## S037 completed: 12.90625GiB reclaimed; L16 check accepted
+
+`S037-run1.json` passed both fresh H200 process pairs and both full production
+loading validators; its sandbox was deleted. Each pair measured S037 clean
+reserved50.626953125GiB versus S01850.720703125GiB. S037 recovers12.90625GiB
+against unchanged S034; all59 large stranded blocks disappear. Remaining
+inactive split is1,851,392 bytes. Actual live storage inventories match D037
+exactly, including all60 layers and unregistered packed weights.
+
+Both validators passed small and full4096/4096/32-expert fresh loading,
+same-pointer reload, packed-byte equality to a fresh load, exact eager/captured
+reload outputs, changed-weight sensitivity, remote-zero graph replay, fallback
+dispatch/execution and zero-scale output. The explicit review checks recovery,
+absolute S018 floor, checkpoint/live inventory conservation, source ancestry,
+fresh-process identity, allocator environment and complete loader contracts.
+See `S037-memory-review.json`; this qualifies a CHECK, not a score.
+
+The exact patch is `e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860`.
+L16 check `0edf98cc5d754bff` was accepted using the remaining daily check.
+Receipt: `official/S037-check16-20261118/request.json`. The user monitors it;
+no watcher or status polling was started. Official throughput/TTFT/capacity
+and leaderboard delta remain unmeasured. No scored submission was made.
+
+S038 is source-validated and undergoing its first one-H200 projection screen.
+S039/S040 remain source-only. Cache review found that 2048-token pressure chunks
+can make window freeing a no-op; representative16384-token chunks (from actual
+S034 startup arguments) and positive freed-token evidence are being added
+before its first GPU run. Neither source-only lane has a measured speed claim.

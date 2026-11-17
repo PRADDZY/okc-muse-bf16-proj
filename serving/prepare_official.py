@@ -123,6 +123,8 @@ def main(argv=None):
     parser.add_argument("--attempt", help="Unique preparation ID; defaults to the UTC timestamp")
     parser.add_argument("--check-review", type=Path,
                         help="Explicit CHECK-only review receipt; revalidated without changing the default evidence decision")
+    parser.add_argument("--memory-review", type=Path,
+                        help="Exact S037 loading-memory qualification for an L16 CHECK only")
     parser.add_argument("--cached-contract", action="store_true",
                         help="Use the local contract snapshot without fetching HTTP; live open state stays "
                              "unverified. Read-only account status and SSH staging checks still run.")
@@ -140,7 +142,12 @@ def main(argv=None):
     patch = (directory / "patch.diff").read_bytes()
     if hashlib.sha256(patch).hexdigest() != manifest["patch_sha256"]:
         raise SystemExit("Candidate hash mismatch")
-    if args.check_review:
+    if args.memory_review:
+        if args.check_review or len(args.evidence) != 1 or users != 16:
+            raise SystemExit("Memory review requires one exact-artifact evidence report and L16, without another review")
+        from serving.review_loading_memory import validate_review_receipt
+        evidence = validate_review_receipt(args.memory_review, args.evidence[0], args.candidate, manifest)
+    elif args.check_review:
         if len(args.evidence) != 1:
             raise SystemExit("A reviewed grouped check requires exactly one exact-artifact report")
         from serving.review_grouped_check import validate_review_receipt
@@ -205,7 +212,7 @@ def main(argv=None):
               "check_argv": [cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"],
               "check_command": "cd " + shlex.quote(folder) + " && " + shlex.join(
                   [cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"]),
-              "status": "PREPARED_CHECK_ONLY_REVIEW" if args.check_review else "AWAITING_INDIVIDUAL_USER_PERMISSION",
+              "status": "PREPARED_CHECK_ONLY_REVIEW" if (args.check_review or args.memory_review) else "AWAITING_INDIVIDUAL_USER_PERMISSION",
               "official_quota_consumed": 0}
     write_json(record_path, record)
     print(json.dumps(record, indent=2))

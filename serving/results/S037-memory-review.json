@@ -1,0 +1,6474 @@
+{
+  "decision": "MEMORY_RECOVERY_QUALIFIES_FOR_L16_CHECK",
+  "allowed_mode": "check",
+  "users": 16,
+  "candidate": "S037-grouped-loading-residency",
+  "patch_sha256": "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860",
+  "report_path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S037-run1.json",
+  "report_sha256": "392811e899356490114674e81df7d07b1b974b9106beeeb77c7c0a9b74c311d3",
+  "baseline_path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\D037-run1.json",
+  "baseline_sha256": "fa56a537d1f8682161260510232e3a5a30aee5a0010a63f037dbbe74e46e90cd",
+  "session_sha256": {
+    "session-1.json": "79963f3d57f6e89e1dfa74c0af1cc4836a9808b2092e3c1ddb204971fb83c521",
+    "session-2.json": "de7ca536138c1a3bd3be07b803999e74b85e4656f2104dd62a15087b3e0cdca0"
+  },
+  "baseline_session_sha256": {
+    "session-1.json": "0cbd7c92ccbb876c58bdba336dc0d0629bb91eb7e7486efea13d3005f8bf88e3",
+    "session-2.json": "06e308de766a4668b3f17d965de48b2a2ea5b282dd191f64fe9c12b4f889b96d"
+  },
+  "manifest_sha256": "9a25c260809c7679327b6006bbbfe2524dcaca8ce695e3abb9d7af809749ad80",
+  "review_implementation_sha256": "a2c01068016959d0c3e19f639479d65c9f0bc168ee2bb005822106e14ca0f4a8",
+  "rows": [
+    {
+      "seed": 1301,
+      "baseline_reserved_excess_bytes": 13757317120,
+      "repaired_reserved_excess_bytes": -100663296,
+      "recovery_fraction": 1.0,
+      "recovered_reserved_bytes": 13857980416,
+      "matched_S018": {
+        "label": "all_converted_after_cleanup",
+        "allocated_bytes": 54358517760,
+        "reserved_bytes": 54460940288,
+        "driver_used_bytes": 55111909376,
+        "inactive_split_bytes": 102422528,
+        "active_bytes": 54358517760,
+        "peak_allocated_bytes": 55449037312,
+        "peak_reserved_bytes": 56088330240,
+        "allocation_retries": 0,
+        "ooms": 0,
+        "segments": {
+          "segment_count": 241,
+          "inactive_in_live_segments_bytes": 102422528,
+          "wholly_inactive_bytes": 0,
+          "stranded_block_histogram_bytes": {
+            "67108864": 1,
+            "33554432": 1,
+            "512": 2,
+            "1024": 1,
+            "1757184": 1
+          },
+          "mixed_segment_examples": [
+            {
+              "total_size": 134217728,
+              "blocks": [
+                {
+                  "state": "inactive",
+                  "size": 67108864
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 33554432
+                },
+                {
+                  "state": "inactive",
+                  "size": 33554432
+                }
+              ]
+            },
+            {
+              "total_size": 2097152,
+              "blocks": [
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "inactive",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "inactive",
+                  "size": 1757184
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "S037": {
+        "label": "all_converted_after_cleanup",
+        "allocated_bytes": 54358425600,
+        "reserved_bytes": 54360276992,
+        "driver_used_bytes": 55011246080,
+        "inactive_split_bytes": 1851392,
+        "active_bytes": 54358425600,
+        "peak_allocated_bytes": 55507763200,
+        "peak_reserved_bytes": 55536779264,
+        "allocation_retries": 0,
+        "ooms": 0,
+        "segments": {
+          "segment_count": 121,
+          "inactive_in_live_segments_bytes": 1851392,
+          "wholly_inactive_bytes": 0,
+          "stranded_block_histogram_bytes": {
+            "1851392": 1
+          },
+          "mixed_segment_examples": [
+            {
+              "total_size": 2097152,
+              "blocks": [
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 1851392
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "baseline_reserved_excess_bytes": 13757317120,
+      "repaired_reserved_excess_bytes": -100663296,
+      "recovery_fraction": 1.0,
+      "recovered_reserved_bytes": 13857980416,
+      "matched_S018": {
+        "label": "all_converted_after_cleanup",
+        "allocated_bytes": 54358517760,
+        "reserved_bytes": 54460940288,
+        "driver_used_bytes": 55111909376,
+        "inactive_split_bytes": 102422528,
+        "active_bytes": 54358517760,
+        "peak_allocated_bytes": 55449037312,
+        "peak_reserved_bytes": 56088330240,
+        "allocation_retries": 0,
+        "ooms": 0,
+        "segments": {
+          "segment_count": 241,
+          "inactive_in_live_segments_bytes": 102422528,
+          "wholly_inactive_bytes": 0,
+          "stranded_block_histogram_bytes": {
+            "67108864": 1,
+            "33554432": 1,
+            "512": 2,
+            "1024": 1,
+            "1757184": 1
+          },
+          "mixed_segment_examples": [
+            {
+              "total_size": 134217728,
+              "blocks": [
+                {
+                  "state": "inactive",
+                  "size": 67108864
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 33554432
+                },
+                {
+                  "state": "inactive",
+                  "size": 33554432
+                }
+              ]
+            },
+            {
+              "total_size": 2097152,
+              "blocks": [
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "inactive",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 2560
+                },
+                {
+                  "state": "inactive",
+                  "size": 1757184
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "S037": {
+        "label": "all_converted_after_cleanup",
+        "allocated_bytes": 54358425600,
+        "reserved_bytes": 54360276992,
+        "driver_used_bytes": 55011246080,
+        "inactive_split_bytes": 1851392,
+        "active_bytes": 54358425600,
+        "peak_allocated_bytes": 55507763200,
+        "peak_reserved_bytes": 55536779264,
+        "allocation_retries": 0,
+        "ooms": 0,
+        "segments": {
+          "segment_count": 121,
+          "inactive_in_live_segments_bytes": 1851392,
+          "wholly_inactive_bytes": 0,
+          "stranded_block_histogram_bytes": {
+            "1851392": 1
+          },
+          "mixed_segment_examples": [
+            {
+              "total_size": 2097152,
+              "blocks": [
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 1024
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "active_allocated",
+                  "size": 512
+                },
+                {
+                  "state": "inactive",
+                  "size": 1851392
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Expert-layer loading only; non-expert model weights and KV service excluded.",
+    "Memory recovery is not a throughput measurement; later-TTFT requires official L16 check."
+  ],
+  "score_authorized": false,
+  "official_score": null,
+  "leaderboard_delta": "unmeasured"
+}

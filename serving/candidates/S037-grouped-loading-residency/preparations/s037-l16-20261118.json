@@ -1,0 +1,77 @@
+{
+  "prepared_at": "2026-11-17T18:59:17.874076+00:00",
+  "candidate": "S037-grouped-loading-residency",
+  "patch_sha256": "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860",
+  "remote_path": "/data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118/patch.diff",
+  "evidence": "serving\\results\\S037-run1.json",
+  "evidence_reports": [
+    {
+      "family": "loading_memory",
+      "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S037-run1.json",
+      "report_sha256": "392811e899356490114674e81df7d07b1b974b9106beeeb77c7c0a9b74c311d3",
+      "session_sha256": {
+        "session-1.json": "79963f3d57f6e89e1dfa74c0af1cc4836a9808b2092e3c1ddb204971fb83c521",
+        "session-2.json": "de7ca536138c1a3bd3be07b803999e74b85e4656f2104dd62a15087b3e0cdca0"
+      },
+      "decision": "MEMORY_RECOVERY_QUALIFIES_FOR_L16_CHECK",
+      "review_path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\results\\S037-memory-review.json",
+      "review_sha256": "9c075bc8e08dfc2d5a24cbc92eff5874cb688f8a3ca1d84bd9b1df8428751e90",
+      "allowed_mode": "check",
+      "users": 16,
+      "score_authorized": false,
+      "limitations": [
+        "Expert-layer loading only; non-expert model weights and KV service excluded.",
+        "Memory recovery is not a throughput measurement; later-TTFT requires official L16 check."
+      ]
+    }
+  ],
+  "validation_families": [
+    "loading_memory"
+  ],
+  "users": 16,
+  "attempt": "s037-l16-20261118",
+  "working_directory": "/data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "contract_mode": "live_verified",
+  "live_contract_verified": true,
+  "live_open_verified": true,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\snapshots\\contract.json",
+    "file_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+    "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+    "observed_at": "2026-11-17T10:27:03.870959+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": true
+  },
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 2,
+        "left": 1
+      }
+    },
+    "resets_at": "2026-11-18T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118/patch.diff",
+    "--users",
+    "16",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118 && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S037-grouped-loading-residency/s037-l16-20261118/patch.diff --users 16 --no-wait",
+  "status": "PREPARED_CHECK_ONLY_REVIEW",
+  "official_quota_consumed": 0
+}

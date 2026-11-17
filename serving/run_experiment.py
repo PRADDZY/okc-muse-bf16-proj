@@ -41,6 +41,7 @@ BENCHMARKS = {
     "fa3_scheduler_integration": ("bench_fa3_scheduler_integration.py", 1, True),
     "draft_window": ("bench_draft_window.py", 1, False),
     "hopper_grouped_moe": ("bench_grouped_moe.py", 1, False),
+    "grouped_front_gather": ("bench_grouped_front_gather.py", 1, False),
     "route_buckets": ("bench_route_buckets.py", 1, False),
     "route_buckets_adaptive": ("bench_route_buckets_b.py", 1, False),
     "window_free": ("bench_window_free.py", 1, False),
@@ -147,7 +148,7 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
-    if family in ("hopper_grouped_moe", "route_buckets", "route_buckets_adaptive"):
+    if family in ("hopper_grouped_moe", "grouped_front_gather", "route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {
             "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
             "marlin_operand_reference.py"})
@@ -158,6 +159,8 @@ def worker(output, run_id):
             "bench_route_buckets.py", "route_bucket_adaptive_reference.py"})
     if family == "hopper_grouped_moe":
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
+    if family == "grouped_front_gather":
+        harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
@@ -231,6 +234,10 @@ def worker(output, run_id):
             raise RuntimeError("Pinned source setup failed; see setup.log")
         phase("benchmark")
         for index in range(len(result["sessions"]), 2):
+            # Refresh the SDK/proxy connection at each process boundary. This
+            # reacquires only the existing sandbox; it never reallocates/restarts.
+            client = daytona_client()
+            sandbox = client.get(result["sandbox_id"])
             session = "bench-" + run_id + "-" + str(index + 1)
             sandbox.process.create_session(session)
             prefix = "/tmp/okc/session-" + str(index + 1)
@@ -287,7 +294,7 @@ def worker(output, run_id):
     finally:
         phase("cleanup")
         try:
-            result["remaining_sandboxes"] = cleanup_run(client or daytona_client(), run_id)
+            result["remaining_sandboxes"] = cleanup_run(daytona_client(), run_id)
             if result["remaining_sandboxes"]:
                 result["status"] = "FAIL"
         except Exception as exc:

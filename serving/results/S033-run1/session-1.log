@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_grouped_front_gather.py", line 216, in <module>
+    main()
+  File "/tmp/okc/bench_grouped_front_gather.py", line 136, in main
+    layer, moe, local_base, router_base = make_fixture(args.stock_root)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_workspace.py", line 43, in make_fixture
+    layer.post_expert_norm.weight.fill_(1)
+RuntimeError: a leaf Variable that requires grad is being used in an in-place operation.

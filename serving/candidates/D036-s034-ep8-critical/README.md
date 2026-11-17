@@ -1,5 +1,11 @@
 # D036: S034 versus S018 across eight expert ownership maps
 
+Completed D036-run1: both H200 processes PASS;13/14 candidate scenarios gain
+beyond A/A noise, while balancedM1 regresses2.54/2.63%. UniformM8 gains47.17/51.84%
+and uniformM128 gains67.95/66.51%. Sandbox deleted; no official quota consumed.
+The manifest records the pre-run source freeze; current outcome is in
+`diagnostic-decision-20261117.json` and `../../results/d036-critical-path-20261117.md`.
+
 Diagnostic only. The source patch and flags are byte-identical to submitted
 S034; no new optimization is introduced and no official request is authorized
 by this diagnostic. S035 remains rejected.

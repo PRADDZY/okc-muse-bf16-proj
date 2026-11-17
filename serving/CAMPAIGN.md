@@ -15,6 +15,17 @@ statements below are historical and superseded by this instruction.
 
 ## Current round (2026-11-17)
 
+**D036 strengthens S034's local evidence against S018 without changing code.**
+Two H200 processes each passed16 coherent eight-ownership-map cases. Taking each
+arm's maximum rank latency within each pair gives uniformM8 gains47.17/51.84%
+and uniformM128 gains67.95/66.51%;13/14 scenarios clear the A/A envelope in both
+processes. BalancedM1 loses2.54/2.63%. Shared/skewed gains are larger but their
+synthetic frequencies cannot predict serving performance. One GPU ran ranks
+sequentially; collectives, actual weights, interlayer cache pressure, router and
+attention are excluded. Sandbox deleted, no new official request or polling.
+S034's existing official check remains the next decision gate.
+Evidence: [D036 report](results/d036-critical-path-20261117.md).
+
 **S035 small-call 128-row tasks are rejected.** Both fresh H200 processes pass
 88 exact core cases and 26 timing cases, but M8 enclosing router loses2.7-2.8%
 and all-local M8 loses22%, despite12.3-12.9% M1 router gains. The frozen <=64-route

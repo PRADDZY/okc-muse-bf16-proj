@@ -50,4 +50,32 @@ up. No repeated OKC polling and no new official request in this source milestone
 D037 builder verifies exact source and parent hashes and freezes unchanged
 patch/flags. CPU contracts cover stranded versus releasable allocator blocks,
 rejection of wrong parent source, and restoration after a child failure.
-GPU reproduction is pending at this milestone.
+Initial source milestone: f0b37d6.
+
+## D037 completed: allocator fragmentation reproduced twice
+
+`D037-run1.json` completed PASS on an explicitly requested/verified H200;
+both fresh process pairs passed and the sandbox was deleted (remaining=0).
+The second pair reversed arm order. Both produced identical memory results:
+
+| After normal final cleanup, GiB | S018 | Unchanged S034 | S034 minus S018 |
+|---|---:|---:|---:|
+| Live Torch allocation | 50.625315 | 50.625229 | -0.000086 |
+| Allocator reserved | 50.720703 | 63.533203 | +12.812500 |
+| Inactive split | 0.095388 | 12.907974 | +12.812586 |
+
+Every S034 run retains59 inactive224MiB blocks, each beside a live288MiB
+packed weight inside a512MiB segment. These account for12.90625GiB; the
+comparison's net excess is12.8125GiB because S018 has its own~96MiB slack.
+The live tensor inventories differ by only30,720 bytes. This establishes
+multilayer allocator fragmentation, not duplicate live weight storage.
+It closely explains the official12.875GiB weight-accounting increase, but
+the diagnostic omits non-expert weights and cannot claim full-model recovery.
+Leaderboard delta from D037: none; this was an unchanged-source diagnostic.
+
+S037 is now frozen as exact S034 plus device-aware synchronize/empty_cache
+inside the initial-packing branch, before new packed allocations. Reload does
+not enter this branch. Next test repeats the matched S018 comparison and
+the actual production loading/reload/graph validator in two fresh processes.
+The source parent is S034; the memory comparison parent is S018. Packed layout,
+numerical kernels, workspace, launch flags and protected artifacts are unchanged.

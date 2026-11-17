@@ -211,6 +211,14 @@ def main():
             run('parent')
         if args.seed % 2:
             run('candidate')
+        if manifest.get('loading_contracts_required'):
+            validation = args.output.with_name(args.output.stem + '.loading.json')
+            completed = subprocess.run([sys.executable, '/tmp/okc/validate_grouped_loading.py',
+                                        '--output', str(validation)], timeout=1800)
+            if validation.exists():
+                report['loading_validation'] = json.loads(validation.read_bytes())
+            if completed.returncode or report.get('loading_validation', {}).get('status') != 'PASS':
+                raise RuntimeError('Actual loading/reload/graph contracts failed')
         report['status'] = 'PASS'
     except BaseException as exc:
         report.update(status='FAIL', error=type(exc).__name__ + ': ' + str(exc))

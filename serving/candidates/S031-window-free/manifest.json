@@ -1,0 +1,180 @@
+{
+  "name": "S031-window-free",
+  "family": "window_free",
+  "created_at": "2026-11-17T09:35:26.564944+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "02444808a94f6159c904841e1b06fa5209e3f2c2e9de1c74405b8f2889639ef7",
+  "patch_bytes": 10692,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/srt/arg_groups/muse_spark_hook.py",
+      "stock_sha256": "679e2b878bcbca7edc053b4d4536b06a093393db2900349657fc9f2c30285786",
+      "candidate_sha256": "296d99828ef35e80464e7e6f21ee9ef11bb8cf5c4a1f6eb9925e6aeb2f086b41"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "f459693568752702f54e3afdc7dc4f509bd68959f7e1a4d4ee31abab8d4695cc"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S018-ep-tile-correction",
+    "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+    "official_check_job": "827ee8fe22654896",
+    "official_score": null
+  },
+  "changed_from_parent": [
+    "python/sglang/srt/arg_groups/muse_spark_hook.py"
+  ],
+  "benchmark_reference_files": [
+    {
+      "path": "python/sglang/srt/environ.py",
+      "stock_sha256": "967ede87488967cf87a95f8c38ccd72a3a0055a03cbdac303b38c2322b987c55"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/unified_radix_cache.py",
+      "stock_sha256": "9c1a1116081c266301ecfeef4faf4178d18114a8996010765d9aa238cd83deb3"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/allocator/swa.py",
+      "stock_sha256": "57e6e797556d8e6d696a9343de3fe2f447ab3ae473b7588b025e59d555a63665"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/common.py",
+      "stock_sha256": "59e2b5ce9902f7633bdcad54bd57e2e98d546b0c97cfc2e9de560c511e13ad81"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/unified_cache/components/swa.py",
+      "stock_sha256": "186b327dae0118b149c7126547570c0be3fd94898bc5e7aed25de252d861343a"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/unified_cache/unified_tree_core.py",
+      "stock_sha256": "4948b7861488a51fce728a4ada6c40c875519b8cecc07aae4d9d6bec8b6a7e47"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/rust_tree_core/adapter.py",
+      "stock_sha256": "4caf80d2d909e548b04cc44a664b7dd7adb6c919d7d1d56f9c9d7c25e5f92635"
+    },
+    {
+      "path": "python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py",
+      "stock_sha256": "95e811d544a124ebf930309060096b8c2201d263726ed7dbfba2d49076853df2"
+    }
+  ],
+  "promotion_status": "BLOCKED_PENDING_ACTUAL_CACHE_LIFECYCLE_AND_STAGE_TIMING",
+  "benchmark_geometry": {
+    "target_layer_types": [
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "target_head_dim": 64,
+    "target_kv_heads_per_tp8_rank": 2,
+    "window": 2048,
+    "draft_layers": 5,
+    "draft_head_dim": 128,
+    "draft_kv_heads_per_tp8_rank": 1,
+    "config_sha256": {
+      "target-config-6b5fa7b.raw.json": "439857095414fb030946020aea144b8d3545ce95b704893b341548db2e466567",
+      "draft-config-46c90f4.raw.json": "2f88d111418b4018678b8a80ed0bdf83c14b0e395cd6cc163153bce4dd8ba0ae"
+    }
+  },
+  "mechanism": "Remove only the Muse-specific False override; preserve explicit environment overrides.",
+  "unchanged_runtime": {
+    "page_size": 1,
+    "swa_full_tokens_ratio": 0.8,
+    "unified_memory": false,
+    "hicache_write_policy": "write_through"
+  },
+  "upstream_reference": "https://github.com/sgl-project/sglang/pull/50432"
+}

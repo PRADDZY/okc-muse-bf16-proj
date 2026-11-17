@@ -39,6 +39,9 @@ BENCHMARKS = {
     "fa3_scheduler": ("bench_fa3_scheduler.py", 1, True),
     "fa3_scheduler_integration": ("bench_fa3_scheduler_integration.py", 1, True),
     "draft_window": ("bench_draft_window.py", 1, False),
+    "hopper_grouped_moe": ("bench_grouped_moe.py", 1, False),
+    "route_buckets": ("bench_route_buckets.py", 1, False),
+    "window_free": ("bench_window_free.py", 1, False),
 }
 
 
@@ -139,6 +142,12 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
+    if family in ("hopper_grouped_moe", "route_buckets"):
+        harness_files = sorted(set(harness_files) | {
+            "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
+            "marlin_operand_reference.py"})
+    if family == "route_buckets":
+        harness_files = sorted(set(harness_files) | {"route_bucket_reference.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                                 for name in ["run_experiment.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"

@@ -1,0 +1,95 @@
+{
+  "name": "S030-route-aware-tiles",
+  "family": "route_buckets",
+  "created_at": "2026-11-17T09:33:38.334171+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "975ecbd32fb3411b7ee844635146c608e87a320004163eadb3bd0f86f01e529e",
+  "patch_bytes": 22493,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/marlin_route_buckets.py",
+      "stock_sha256": null,
+      "candidate_sha256": "a46a857c499308736f19da8e0b2c01993e9617740759e4fc4fc3b0adec4daceb"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "c9ae32030fea24201992d778dd1288e3e21fdcfdd0740bbfe64cbd6e75d7fed2"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "comparison_parent": {
+    "candidate": "S018-ep-tile-correction",
+    "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+    "official_job": "827ee8fe22654896",
+    "official_score": null,
+    "official_kind": "passing users16 check; no full score"
+  },
+  "changed_from_parent": [
+    "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+    "python/sglang/kernels/ops/moe/marlin_route_buckets.py"
+  ],
+  "promotion_eligible": false,
+  "numerical_policy": "exact route ownership and repeatability; FP64 Marlin operand envelopes; whole-stage relative L2 <= 0.01; full-model gate required",
+  "benchmark_protocol": {
+    "seeds": [
+      1301,
+      1302
+    ],
+    "paired_blocks": 30,
+    "minimum_member_ms": 20,
+    "reference": "S018-ep-tile-correction",
+    "measure": "histogram, stable packing, both GEMMs per bucket, shared activation and norm/combine"
+  },
+  "harness_dependencies": [
+    "bench_route_buckets.py",
+    "route_bucket_reference.py",
+    "bench_moe.py",
+    "bench_workspace.py",
+    "bench_ep_tiles.py",
+    "bench_ep_tiles_diagnostic.py",
+    "marlin_operand_reference.py",
+    "paired_timing.py"
+  ],
+  "harness_sha256": {
+    "bench_route_buckets.py": "88773345f31db11aac44deaa5d788b7f8fe3baac060860de4ad9506750fd2569",
+    "route_bucket_reference.py": "fb2b084c5cfa97f0be8526c3537a23abb49c336df9da082836cdc4e5f4669bb4",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "bench_ep_tiles.py": "40291531d5fb72ddcbb5db61688912d2061ff30d6d5cfd4ba53f88063092cff0",
+    "bench_ep_tiles_diagnostic.py": "7f941e24dcc40f2045476b4380d26b6486f0abb558455dc92ed6cf2712f4b2c4",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf"
+  }
+}

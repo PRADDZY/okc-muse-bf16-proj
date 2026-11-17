@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_grouped_moe.py", line 305, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_grouped_moe.py", line 240, in main
+    numerical_probes(report, save)
+  File "/tmp/okc/bench_grouped_moe.py", line 173, in numerical_probes
+    oracle_check(layer, x, ids, report, save, 'heterogeneous-real-k')
+  File "/tmp/okc/bench_grouped_moe.py", line 138, in oracle_check
+    inter, output = diagnostic_run(x, ids, layer._s029_experts)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_grouped_moe.py", line 80, in diagnostic_run
+    _module().run(x, ids, experts.w13, experts.w2, experts.gs13, experts.gs2,
+    ^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/kernels/jit/utils/common.py", line 50, in wrapper
+    result_map[key] = fn(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py", line 32, in _module
+    return load_jit(
+           ^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/kernels/jit/utils/compile/loader.py", line 190, in load_jit
+    library = ninja.build(spec=spec, build_dir=staging, build_file=build_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/kernels/jit/utils/compile/ninja.py", line 169, in build
+    raise RuntimeError(
+RuntimeError: Failed to build JIT module sgl_kernel_jit_nvfp4_w4a16_sm90_marlin_v1_0_rs-check-2 in /root/.cache/sglang/jit/sm90a/sgl_kernel_jit_nvfp4_w4a16_sm90_marlin_v1_0_rs-check-2/build-360d644afd6b417f/.staging-71712de957f74ce6851d38c02978ed2f
+stdout:
+[1/2] /usr/local/cuda/bin/nvcc -MD -MF "cuda_0.o.d" -Xcompiler -fPIC -gencode=arch=compute_90a,code=sm_90a -DSGL_CUDA_ARCH=900 -std=c++20 -O3 --expt-relaxed-constexpr -I/opt/sglang/lib/python3.12/site-packages/tvm_ffi/include -I/sgl-workspace/sglang/python/sglang/kernels/jit/include -c "cuda.cu" -o "cuda_0.o"
+FAILED: [code=1] cuda_0.o 
+/usr/local/cuda/bin/nvcc -MD -MF "cuda_0.o.d" -Xcompiler -fPIC -gencode=arch=compute_90a,code=sm_90a -DSGL_CUDA_ARCH=900 -std=c++20 -O3 --expt-relaxed-constexpr -I/opt/sglang/lib/python3.12/site-packages/tvm_ffi/include -I/sgl-workspace/sglang/python/sglang/kernels/jit/include -c "cuda.cu" -o "cuda_0.o"
+In file included from cuda.cu:6:
+/sgl-workspace/sglang/python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh:70:10: fatal error: sgl_kernel/ptx/async.cuh: No such file or directory
+   70 | #include <sgl_kernel/ptx/async.cuh>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+ninja: build stopped: subcommand failed.
+
+stderr:
+

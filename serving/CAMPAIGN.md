@@ -7,9 +7,38 @@ asserted. Existing Daytona credits only. The usage API reports a two-GPU quota,
 but observed allocation admission enforces one total GPU. The user reported the
 slot free on November 16 and resumed implementation. Use explicit H200 requests
 and verify the returned GPU; never stop unrelated workloads.
-Ask Pratik before every official check and every scored submission.
+As of November 17, the user authorizes an OKC check after correctness and a
+repeatable complete-stage H200 gain over S018. Submit that qualifying artifact
+without asking again; report its receipt and leave monitoring to the user.
+Scored submissions still require separate approval. Earlier per-check permission
+statements below are historical and superseded by this instruction.
 
-## Current round (2026-11-16)
+## Current round (2026-11-17)
+
+The active target is **gain better than S018**, with 2x/full-track top placements
+the broader objective. S018's previously read users16 check `827ee8fe22654896`
+passed with an indicative ratio of1.067x,13129.6tokens/GPU and18.4e2e-user rate.
+That single-load check is not a scored-ladder replacement for protected S007.
+The observation was read during the preceding analysis; no new polling was
+performed for this update. Preserve its earlier local exact-output failure too.
+
+Three independent S018 descendants are implemented: S029 replaces both local
+MoE GEMMs with on-chip FP4 decoding and preserves Marlin rounding boundaries;
+S030 uses actual per-expert counts for16/32-row route buckets; S031 removes only
+the Muse hook's forced disabling of out-of-window SWA slot freeing. All compare
+against the exact S018 artifact, not stock or S007. No gain is claimed from
+source/CPU validation. S029-run1 hit expired SDK authentication before allocation;
+the CLI refreshed it. S029-run2 confirmed H200 and source hashes, then failed
+compilation on a missing pinned-base header before any measurements. The GPU was
+deleted. A complete dependency compatibility repair is underway while S030-run1
+runs separately. No official quota has been consumed in this round.
+
+Rules: preserve readable source and one packed-weight copy; validate complete
+stages, independent numerical oracles, changed-input graph replay and memory;
+use two processes and30 paired blocks of at least20ms. Never infer a leaderboard
+multiplier from these component timings. No official job watcher or polling.
+
+## Previous round (2026-11-16)
 
 The later four-lane validation and conditional FA3 integration are complete.
 S027 is the current locally qualified next-check recommendation: two H200

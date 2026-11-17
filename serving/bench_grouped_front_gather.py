@@ -112,6 +112,7 @@ def main():
     args = parser.parse_args()
     torch.manual_seed(args.seed)
     torch.set_num_threads(8)
+    torch.set_grad_enabled(False)
     from sglang.srt.runtime_context import get_context
     from sglang.kernels.ops.moe import nvfp4_w4a16_sm90 as op
     parent, candidate = reference_module(args.stock_root), op._module

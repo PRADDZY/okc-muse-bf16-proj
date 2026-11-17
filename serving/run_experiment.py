@@ -35,6 +35,7 @@ BENCHMARKS = {
     "ep_tiles": ("bench_ep_tiles.py", 1, False),
     "prefill_grouped": ("bench_prefill.py", 1, False),
     "projection_shard": ("bench_projection_shard.py", 1, False),
+    "pooler_hopper": ("bench_pooler_hopper.py", 1, False),
     "ep_tiles_diagnostic": ("bench_ep_tiles_diagnostic.py", 1, False),
     "bf16_finalize": ("bench_bf16_finalize.py", 1, False),
     "fa3_scheduler": ("bench_fa3_scheduler.py", 1, True),
@@ -183,7 +184,7 @@ def worker(output, run_id):
                                 for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
                      if family in ("fa4_q", "fa4_lse", "draft_window") else None)
-    if family in ("fa3_scheduler", "fa3_scheduler_integration"):
+    if family in ("fa3_scheduler", "fa3_scheduler_integration", "pooler_hopper"):
         model_fixture = candidate / "target-config-6b5fa7b.raw.json"
     if model_fixture:
         result["fixture_sha256"] = {model_fixture.name: hashlib.sha256(model_fixture.read_bytes()).hexdigest()}

@@ -60,3 +60,41 @@ failures. Retried benchmark launches use a persistent atomic remote lock so a
 lost response cannot start a second copy or overwrite the first exit status.
 Allocation is never retried this way. Twelve focused CPU tests cover concurrent
 launch, response loss, quoting and nontransient authentication failures.
+
+## 10:07 UTC / 15:37 IST checkpoint: S029b first process completed
+
+S029b-run1 seed1301 finished PASS with 47 timing cells. Independent numerical
+checks, exact dense/sparse underflow probes, and production constructor/load/
+reload checks passed. At full-layer H4096/I4096/E32, packed codes/scales occupy
+905,969,664 bytes with no retained checkpoint tensors; initial conversion extra
+peak is 1,149,338,624 bytes. This is a measured layer fixture, not a complete
+model memory-budget certification.
+
+| Complete router/pooler/local MoE | Paired speedup over S018 | Paired 95% CI |
+| --- | ---: | --- |
+| M8 | +17.787% | [11.709%, 18.350%] |
+| M128 | +47.766% | [46.578%, 48.819%] |
+| M256 | +43.947% | [42.230%, 45.351%] |
+| M4096 | +111.975% | [110.458%, 114.207%] |
+| M16384 | +111.101% | [110.330%, 113.351%] |
+
+Keep the limitations and losses alongside these gains. Local M1 mixed is
+inconclusive: median -3.971%, CI [-4.322%, +10.826%]. Empty-rank all-remote
+M1 loses -3.213%, about +0.480us, and M256 loses -7.353%, about +1.750us.
+These are paired component results, not a 2x serving score or a leaderboard
+improvement. No official quota has been consumed.
+
+The controller failed with DaytonaConnectionError while starting the second
+process, after preserving completed seed1301. S029b-run1 ended at10:00:12UTC
+with zero run-owned sandboxes remaining. S029b-run2, started at10:03:06UTC,
+resumes the immutable completed first process and runs ONLY seed1302 on a fresh
+H200; its local controller is RUNNING at this checkpoint. The runner now uses
+bounded transient read retries, an atomic at-most-once guarded launch, and a
+separate remote session per process. No completed second-process claim is made.
+
+Sources: `S029b-run1/session-1.json`, `S029b-run1.json`, `S029b-run2.json`.
+Source commits 50ba31c, 43a224f and 6e23719 were pushed. S030's mixed regressions
+remain rejected; S030b has 8 CPU tests, S031 has 8 and S032 has 6, with their
+GPU qualification still pending. Conditional official-CHECK authorization is
+unchanged: require correctness and repeatable complete-stage gain over exact
+S018. Scored submissions remain separate; the user owns official monitoring.

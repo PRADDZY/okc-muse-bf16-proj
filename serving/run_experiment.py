@@ -88,8 +88,11 @@ def resume_completed_process(result, artifacts):
     sessions = previous.get("sessions", [])
     if len(sessions) != 1 or sessions[0].get("index") != 1 or sessions[0].get("status") != "PASS" or sessions[0].get("exit_code") != 0:
         raise ValueError("Resume requires exactly one completed passing process")
-    prior_hashes = {key: value for key, value in previous["harness_sha256"].items() if key != "run_experiment.py"}
-    current_hashes = {key: value for key, value in result["harness_sha256"].items() if key != "run_experiment.py"}
+    # Host retry/session orchestration may be repaired without changing the
+    # completed process's uploaded benchmark, setup or numerical gates.
+    host_only = {"run_experiment.py", "remote_retry.py"}
+    prior_hashes = {key: value for key, value in previous["harness_sha256"].items() if key not in host_only}
+    current_hashes = {key: value for key, value in result["harness_sha256"].items() if key not in host_only}
     if prior_hashes != current_hashes:
         raise ValueError("Resume benchmark/setup source differs from completed process")
     first = source.with_suffix("") / "session-1.json"
@@ -227,9 +230,9 @@ def worker(output, run_id):
         if setup.exit_code:
             raise RuntimeError("Pinned source setup failed; see setup.log")
         phase("benchmark")
-        session = "bench-" + run_id
-        sandbox.process.create_session(session)
         for index in range(len(result["sessions"]), 2):
+            session = "bench-" + run_id + "-" + str(index + 1)
+            sandbox.process.create_session(session)
             prefix = "/tmp/okc/session-" + str(index + 1)
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"

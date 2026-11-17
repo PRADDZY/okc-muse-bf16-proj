@@ -121,6 +121,8 @@ def main(argv=None):
                         help="Run report for one declared validation family; repeat for composites")
     parser.add_argument("--users", type=int, choices=(1, 4, 16, 32))
     parser.add_argument("--attempt", help="Unique preparation ID; defaults to the UTC timestamp")
+    parser.add_argument("--check-review", type=Path,
+                        help="Explicit CHECK-only review receipt; revalidated without changing the default evidence decision")
     parser.add_argument("--cached-contract", action="store_true",
                         help="Use the local contract snapshot without fetching HTTP; live open state stays "
                              "unverified. Read-only account status and SSH staging checks still run.")
@@ -138,7 +140,13 @@ def main(argv=None):
     patch = (directory / "patch.diff").read_bytes()
     if hashlib.sha256(patch).hexdigest() != manifest["patch_sha256"]:
         raise SystemExit("Candidate hash mismatch")
-    evidence = validate_evidence(args.candidate, manifest, args.evidence)
+    if args.check_review:
+        if len(args.evidence) != 1:
+            raise SystemExit("A reviewed grouped check requires exactly one exact-artifact report")
+        from serving.review_grouped_check import validate_review_receipt
+        evidence = validate_review_receipt(args.check_review, args.evidence[0], args.candidate, manifest)
+    else:
+        evidence = validate_evidence(args.candidate, manifest, args.evidence)
     contract, contract_metadata = resolve_contract(users, cached_contract=args.cached_contract)
     flags_bytes = (directory / "flags").read_bytes()
     flags = parse_flags(flags_bytes.decode("utf-8"))
@@ -197,7 +205,8 @@ def main(argv=None):
               "check_argv": [cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"],
               "check_command": "cd " + shlex.quote(folder) + " && " + shlex.join(
                   [cfg["okc"], "serve", "check", target, "--users", str(users), "--no-wait"]),
-              "status": "AWAITING_INDIVIDUAL_USER_PERMISSION", "official_quota_consumed": 0}
+              "status": "PREPARED_CHECK_ONLY_REVIEW" if args.check_review else "AWAITING_INDIVIDUAL_USER_PERMISSION",
+              "official_quota_consumed": 0}
     write_json(record_path, record)
     print(json.dumps(record, indent=2))
 

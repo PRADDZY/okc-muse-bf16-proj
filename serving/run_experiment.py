@@ -13,6 +13,7 @@ from serving.common import ROOT, daytona_client, daytona_credentials, daytona_ge
 from serving.preflight import allocation_checks
 from serving.storage_smoke import cleanup_run
 from serving.supervisor import read_report, supervise
+from serving.remote_retry import retry_read, launch_once_command
 
 
 BENCHMARKS = {
@@ -41,6 +42,7 @@ BENCHMARKS = {
     "draft_window": ("bench_draft_window.py", 1, False),
     "hopper_grouped_moe": ("bench_grouped_moe.py", 1, False),
     "route_buckets": ("bench_route_buckets.py", 1, False),
+    "route_buckets_adaptive": ("bench_route_buckets_b.py", 1, False),
     "window_free": ("bench_window_free.py", 1, False),
 }
 
@@ -142,16 +144,19 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"bench_fa4.py"})
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
-    if family in ("hopper_grouped_moe", "route_buckets"):
+    if family in ("hopper_grouped_moe", "route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {
             "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
             "marlin_operand_reference.py"})
-    if family == "route_buckets":
+    if family in ("route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {"route_bucket_reference.py"})
+    if family == "route_buckets_adaptive":
+        harness_files = sorted(set(harness_files) | {
+            "bench_route_buckets.py", "route_bucket_adaptive_reference.py"})
     if family == "hopper_grouped_moe":
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     result["harness_sha256"] = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                                for name in ["run_experiment.py", *harness_files]}
+                                for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
                      if family in ("fa4_q", "fa4_lse", "draft_window") else None)
     if family in ("fa3_scheduler", "fa3_scheduler_integration"):
@@ -228,17 +233,21 @@ def worker(output, run_id):
             prefix = "/tmp/okc/session-" + str(index + 1)
             launcher = ["torchrun", "--standalone", "--nproc-per-node=2"] if resources["gpu"] == 2 else ["python"]
             reference_root = "/tmp/okc/reference" if manifest.get("comparison_parent") else "/tmp/okc/stock"
-            command = shlex.join(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
+            command = launch_once_command(["timeout", "--kill-after=30s", "5400s", *launcher, "/tmp/okc/" + script,
                                   "--stock-root", reference_root, "--family", family,
-                                  "--seed", str(1301 + index), "--output", prefix + ".json"])
-            sandbox.process.execute_session_command(session, SessionExecuteRequest(
-                command=command + " > " + prefix + ".log 2>&1; code=$?; echo $code > " + prefix + ".exit", run_async=True))
+                                  "--seed", str(1301 + index), "--output", prefix + ".json"],
+                                  lock_path=prefix + ".started", log_path=prefix + ".log",
+                                  exit_path=prefix + ".exit")
+            # The remote lock makes a response-loss retry idempotent. Never
+            # apply this retry to an unguarded launch or sandbox allocation.
+            retry_read(lambda: sandbox.process.execute_session_command(session,
+                SessionExecuteRequest(command=command, run_async=True)))
             started = time.monotonic()
             result["active_session"] = index + 1
             write_json(output, result)
             while time.monotonic() - started < 5500:
                 try:
-                    code = int(sandbox.fs.download_file(prefix + ".exit", 30).decode().strip())
+                    code = int(retry_read(lambda: sandbox.fs.download_file(prefix + ".exit", 30)).decode().strip())
                     break
                 except Exception as exc:
                     if getattr(exc, "status_code", None) != 404:
@@ -246,9 +255,10 @@ def worker(output, run_id):
                 time.sleep(15)
             else:
                 raise TimeoutError("Benchmark process exceeded bounded runtime")
-            (artifacts / ("session-" + str(index + 1) + ".log")).write_bytes(sandbox.fs.download_file(prefix + ".log", 30))
+            (artifacts / ("session-" + str(index + 1) + ".log")).write_bytes(
+                retry_read(lambda: sandbox.fs.download_file(prefix + ".log", 30)))
             try:
-                data = json.loads(sandbox.fs.download_file(prefix + ".json", 30))
+                data = json.loads(retry_read(lambda: sandbox.fs.download_file(prefix + ".json", 30)))
                 write_json(artifacts / ("session-" + str(index + 1) + ".json"), data)
             except Exception as exc:
                 data = {"status": "FAIL", "error": safe_error(exc)}
@@ -257,7 +267,7 @@ def worker(output, run_id):
             if collect_trace and data["status"] == "PASS":
                 for suffix in trace_suffixes(family):
                     (artifacts / ("session-" + str(index + 1) + suffix)).write_bytes(
-                        sandbox.fs.download_file(prefix + suffix, 30))
+                        retry_read(lambda: sandbox.fs.download_file(prefix + suffix, 30)))
             write_json(output, result)
             if code or data["status"] != "PASS":
                 raise RuntimeError("Benchmark failed; see saved session log")

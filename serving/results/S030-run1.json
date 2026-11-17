@@ -1,0 +1,118 @@
+{
+  "observed_at": "2026-11-17T09:36:29.112101+00:00",
+  "status": "FAIL",
+  "run_id": "89742fb3ec49",
+  "candidate": "S030-route-aware-tiles",
+  "benchmark_family": null,
+  "resume_from": null,
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "975ecbd32fb3411b7ee844635146c608e87a320004163eadb3bd0f86f01e529e",
+  "family": "route_buckets",
+  "artifact_family": "route_buckets",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S018-ep-tile-correction",
+    "patch_sha256": "7207378a7d17ad1e5e6344cb00f9b5082d0f8e903172b5b5da8a5407368dcf60",
+    "official_job": "827ee8fe22654896",
+    "official_score": null,
+    "official_kind": "passing users16 check; no full score"
+  },
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "harness_sha256": {
+    "run_experiment.py": "ad29d2d9e8bb3daa66eaa471aacae72530fa438f3949db9f8000c3af63057d34",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_ep_tiles.py": "40291531d5fb72ddcbb5db61688912d2061ff30d6d5cfd4ba53f88063092cff0",
+    "bench_ep_tiles_diagnostic.py": "7f941e24dcc40f2045476b4380d26b6486f0abb558455dc92ed6cf2712f4b2c4",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_route_buckets.py": "88773345f31db11aac44deaa5d788b7f8fe3baac060860de4ad9506750fd2569",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "route_bucket_reference.py": "fb2b084c5cfa97f0be8526c3537a23abb49c336df9da082836cdc4e5f4669bb4",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 35
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1,
+        "reported_limit": 2,
+        "observed_total_limit": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-17T09:36:29.802Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 155,
+        "total_h200_units": 155
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "1d3f1022-8fa7-4443-b5c2-cc2adb9b3bac",
+  "allocated_devices": [
+    "NVIDIA H200, 143771 MiB"
+  ],
+  "setup_exit_code": 0,
+  "active_session": 1,
+  "error": "DaytonaConnectionError",
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-17T09:45:24.742015+00:00",
+  "supervised_elapsed_seconds": 535.5995386999566
+}

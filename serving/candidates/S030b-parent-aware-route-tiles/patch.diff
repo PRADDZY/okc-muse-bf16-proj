@@ -1,0 +1,494 @@
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h
+@@ -408,7 +408,7 @@
+       is_zp_float ? prob_n * prob_k / group_size / 8 : prob_n * prob_k / group_size / (pack_factor * 4);
+   const int b_bias_expert_stride = prob_n / 8;
+ 
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   int num_tokens_past_padded;
+   int inactive_prefix_blocks = 0;
+   if constexpr (kHasInactivePrefixCount) {
+diff --git a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+--- a/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
++++ b/python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh
+@@ -564,8 +564,11 @@
+       group_blocks = group_size == -1 ? -1 : (group_size / 16);
+     }
+ 
++    // Keep EP reduction partitioning stable when adding sorted metadata.
++    // Kernel register counts otherwise change the persistent grid and FP32 sums.
+     auto kernel =
+-        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted, kZeroInactiveOutput, kHasInactivePrefixCount>(
++        get_marlin_kernel<scalar_t, kIsEP, kHasBias, kExpertIdsAreSorted && !kIsEP,
++                          kZeroInactiveOutput, kHasInactivePrefixCount && !kIsEP>(
+             q_type,
+             thread_m_blocks,
+             th_config.thread_n / 16,
+@@ -922,8 +925,9 @@
+     bool is_zp_float) {
+   using namespace host;
+ 
+-  static_assert(!kIsEP || !kExpertIdsAreSorted, "Sorted block IDs are specialized only without EP");
+-  static_assert(!kHasInactivePrefixCount || (kExpertIdsAreSorted && !kIsEP));
++  static_assert(!kIsEP || !kExpertIdsAreSorted || kHasInactivePrefixCount,
++                "Sorted EP requires certified inactive-prefix metadata");
++  static_assert(!kHasInactivePrefixCount || kExpertIdsAreSorted);
+   RuntimeCheck(is_ep == kIsEP, "is_ep does not match the compiled Marlin MoE specialization");
+   RuntimeCheck(has_bias == kHasBias, "has_bias does not match the compiled Marlin MoE specialization");
+ 
+diff --git a/python/sglang/kernels/ops/moe/map_local_experts.py b/python/sglang/kernels/ops/moe/map_local_experts.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/map_local_experts.py
+@@ -0,0 +1,54 @@
++"""Fuse global-to-local expert mapping while preserving dropped routes."""
++
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _map_local_experts_kernel(
++    ids,
++    mapping,
++    output,
++    count,
++    width: tl.constexpr,
++    row_stride: tl.constexpr,
++    col_stride: tl.constexpr,
++    map_stride: tl.constexpr,
++    map_size: tl.constexpr,
++    BLOCK: tl.constexpr,
++):
++    offset = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
++    present = offset < count
++    expert = tl.load(
++        ids + (offset // width) * row_stride + (offset % width) * col_stride,
++        mask=present,
++        other=-1,
++    )
++    valid = present & (expert >= 0)
++    in_range = expert < map_size
++    tl.device_assert(~valid | in_range, "global expert ID exceeds mapping size")
++    local = tl.load(mapping + expert * map_stride, mask=valid & in_range, other=-1)
++    tl.store(output + offset, local, mask=present)
++
++
++def map_local_experts(ids: torch.Tensor, mapping: torch.Tensor) -> torch.Tensor:
++    output = torch.empty(ids.shape, dtype=mapping.dtype, device=ids.device)
++    count = ids.numel()
++    if count:
++        with torch.cuda.device(ids.device):
++            _map_local_experts_kernel[(triton.cdiv(count, 256),)](
++                ids,
++                mapping,
++                output,
++                count,
++                ids.shape[1],
++                ids.stride(0),
++                ids.stride(1),
++                mapping.stride(0),
++                mapping.numel(),
++                BLOCK=256,
++                num_warps=4,
++                debug=True,
++            )
++    return output
+diff --git a/python/sglang/kernels/ops/moe/marlin_route_buckets.py b/python/sglang/kernels/ops/moe/marlin_route_buckets.py
+new file mode 100644
+--- /dev/null
++++ b/python/sglang/kernels/ops/moe/marlin_route_buckets.py
+@@ -0,0 +1,70 @@
++"""Parent-aware Marlin tiles packed in one GPU launch, without host count reads."""
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _pack(Ids, RoutesSmall, ExpertsSmall, MetaSmall, RoutesLarge, ExpertsLarge,
++          MetaLarge, ROUTES: tl.constexpr, EXPERTS: tl.constexpr,
++          SMALL: tl.constexpr, LARGE: tl.constexpr, BLOCK: tl.constexpr,
++          BINS: tl.constexpr, PAD_BLOCK: tl.constexpr):
++    expert = tl.program_id(0)
++    row = tl.arange(0, BLOCK)
++    owner = tl.load(Ids + row, row < ROUTES, other=-1)
++    valid = (row < ROUTES) & (owner >= 0) & (owner < EXPERTS)
++    bins = tl.where(valid, owner, EXPERTS)
++    counts = tl.histogram(bins, BINS)
++    e = tl.arange(0, BINS)
++    nsmall = tl.where((e < EXPERTS) & (counts > 0) & (counts <= 16),
++                      tl.cdiv(counts, SMALL) * SMALL, 0)
++    nlarge = tl.where((e < EXPERTS) & (counts > 16),
++                      tl.cdiv(counts, LARGE) * LARGE, 0)
++    startsmall = tl.sum(tl.where(e < expert, nsmall, 0), 0)
++    startlarge = tl.sum(tl.where(e < expert, nlarge, 0), 0)
++    live = valid & (owner == expert)
++    count = tl.sum(live.to(tl.int32), 0)
++    rank = tl.cumsum(live.to(tl.int32), 0) - 1
++    pad = tl.arange(0, PAD_BLOCK)
++    if count > 0 and count <= 16:
++        padded = tl.cdiv(count, SMALL) * SMALL
++        tl.store(RoutesSmall + startsmall + rank, row, live)
++        tl.store(RoutesSmall + startsmall + count + pad, ROUTES, pad < padded - count)
++        tl.store(ExpertsSmall + startsmall // SMALL + row, expert, row < padded // SMALL)
++    elif count > 16:
++        padded = tl.cdiv(count, LARGE) * LARGE
++        tl.store(RoutesLarge + startlarge + rank, row, live)
++        # Separate padding lanes cover non-power-of-two tiles, including 48.
++        tl.store(RoutesLarge + startlarge + count + pad, ROUTES, pad < padded - count)
++        tl.store(ExpertsLarge + startlarge // LARGE + row, expert, row < padded // LARGE)
++    if expert == 0:
++        tl.store(MetaSmall, tl.sum(nsmall, 0))
++        tl.store(MetaSmall + 1, 0)
++        tl.store(MetaLarge, tl.sum(nlarge, 0))
++        tl.store(MetaLarge + 1, 0)
++
++
++def marlin_route_buckets(local_ids, num_local_experts, parent_tile):
++    """Use parent-compatible tiles; actual counts choose <=16 or >16 bucket.
++
++    Every program reads the route vector once and forms its own histogram;
++    work is O(experts * routes), with no experts-by-routes-by-experts tensor.
++    Separate GEMM calls retain disjoint original output slots.
++    """
++    routes = local_ids.numel()
++    if (not local_ids.is_cuda or local_ids.dtype != torch.int32
++            or not local_ids.is_contiguous() or not 1 <= num_local_experts <= 64
++            or not 1 <= routes <= 8192 or parent_tile not in (8, 16, 32, 48, 64)):
++        raise ValueError('unsupported Marlin route-bucket geometry')
++    small, large = min(parent_tile, 16), max(parent_tile, 32)
++    tables = []
++    for tile in (small, large):
++        capacity = triton.cdiv(routes + num_local_experts * (tile - 1), tile) * tile
++        sorted_routes = torch.empty(capacity, device=local_ids.device, dtype=torch.int32)
++        block_experts = torch.empty(capacity // tile, device=local_ids.device, dtype=torch.int32)
++        metadata = torch.empty(2, device=local_ids.device, dtype=torch.int32)
++        tables.append((tile, sorted_routes, block_experts, metadata))
++    _pack[(num_local_experts,)](local_ids, *tables[0][1:], *tables[1][1:],
++        routes, num_local_experts, small, large, triton.next_power_of_2(max(routes, 32)),
++        triton.next_power_of_2(num_local_experts + 1), triton.next_power_of_2(large), num_warps=4)
++    return tables
+diff --git a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+--- a/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
++++ b/python/sglang/kernels/ops/moe/moe_wna16_marlin.py
+@@ -91,10 +91,10 @@
+     ``expert_ids_are_sorted`` certifies ascending block expert IDs within the
+     padded token count, with any -1 blocks first. Unused tail entries are ignored.
+     Leave it false after remapping that can produce scattered inactive blocks.
+-    The sorted specialization is only used without expert parallelism.
++    EP uses sorted specialization only with certified prefix metadata.
+     ``has_inactive_prefix_count`` additionally certifies that a supporting
+     producer wrote an aligned int32 pair ``[padded_tokens, inactive_blocks]``
+-    for these tables and this block size. It is ignored outside sorted non-EP.
++    for these tables and this block size. Uncertified EP stays generic.
+     """
+     device = a.device
+ 
+@@ -164,13 +164,14 @@
+     b_bias_t = _or_empty(b_bias_or_none, device, a.dtype)
+     global_scale_t = _or_empty(global_scale_or_none, device, a.dtype)
+ 
++    sorted_path = expert_ids_are_sorted and (not is_ep or has_inactive_prefix_count)
+     module = _jit_moe_wna16_marlin_module(
+         a.dtype,
+         is_ep,
+         has_bias,
+-        expert_ids_are_sorted and not is_ep,
++        sorted_path,
+         zero_inactive_output,
+-        has_inactive_prefix_count and expert_ids_are_sorted and not is_ep,
++        has_inactive_prefix_count and sorted_path,
+     )
+     module.moe_wna16_marlin_gemm(
+         a,
+diff --git a/python/sglang/srt/layers/moe/token_dispatcher/standard.py b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+--- a/python/sglang/srt/layers/moe/token_dispatcher/standard.py
++++ b/python/sglang/srt/layers/moe/token_dispatcher/standard.py
+@@ -95,6 +95,18 @@
+     topk_ids: torch.Tensor, local_expert_mapping: torch.Tensor
+ ) -> torch.Tensor:
+     """Map global expert ids while preserving the ``-1`` drop sentinel."""
++    if (
++        topk_ids.is_cuda
++        and topk_ids.ndim == 2
++        and local_expert_mapping.ndim == 1
++        and local_expert_mapping.numel() > 0
++        and local_expert_mapping.device == topk_ids.device
++        and topk_ids.dtype in (torch.int32, torch.int64)
++        and local_expert_mapping.dtype in (torch.int32, torch.int64)
++    ):
++        from sglang.kernels.ops.moe.map_local_experts import map_local_experts
++
++        return map_local_experts(topk_ids, local_expert_mapping)
+     return torch.where(
+         topk_ids < 0,
+         -1,
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -377,145 +377,112 @@
+         )
+         return output.to(out_dtype)
+ 
+-    def _marlin_expert_outputs(
+-        self,
+-        hidden_states: torch.Tensor,
+-        topk_scores: torch.Tensor,
+-        topk_ids: torch.Tensor,
+-    ) -> tuple[torch.Tensor, torch.Tensor]:
++    def _marlin_expert_outputs(self, hidden_states: torch.Tensor, topk_scores: torch.Tensor, topk_ids: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+         """Project local routes; finalization skips undefined inactive slots."""
+         from sgl_kernel.scalar_type import scalar_types
+-
+         from sglang.kernels.ops.activation.activation import silu_and_mul
+         from sglang.kernels.ops.moe.moe_wna16_marlin import moe_wna16_marlin_gemm
+         from sglang.srt.layers.moe.fused_moe_triton import moe_align_block_size
+-        from sglang.srt.layers.moe.token_dispatcher.standard import (
+-            _map_topk_ids_to_local_experts,
+-        )
++        from sglang.srt.layers.moe.token_dispatcher.standard import _map_topk_ids_to_local_experts
+         from sglang.srt.layers.quantization.marlin_utils import marlin_make_workspace
+-
+         hidden_states = hidden_states.contiguous()
+         num_tokens, size_k = hidden_states.shape
+         topk = topk_ids.shape[1]
+         size_n = self.intermediate_size_per_partition
+         gemm1_n = 2 * size_n
+         expert_map = self._expert_map
+-
+         local_topk_ids = topk_ids.to(torch.int32)
+         if expert_map is not None:
+             local_topk_ids = _map_topk_ids_to_local_experts(local_topk_ids, expert_map)
+         local_topk_ids = local_topk_ids.contiguous()
+         topk_weights = topk_scores.to(torch.float32).contiguous()
+-
++        routing_num_experts = self.global_num_experts if expert_map is not None else self.num_local_experts
+         for block_size_m in _MARLIN_BLOCK_SIZE_M_CANDIDATES:
+-            if num_tokens * topk / self.num_local_experts / block_size_m < 0.9:
++            if num_tokens * topk / routing_num_experts / block_size_m < 0.9:
+                 break
+-
+-        if num_tokens == 1 and topk <= 32 and expert_map is None:
+-            from sglang.kernels.ops.moe.moe_align_single_token import (
+-                moe_align_single_token,
+-            )
+-
+-            sorted_token_ids, expert_ids, num_tokens_post_padded = (
+-                moe_align_single_token(
+-                    local_topk_ids, block_size_m, return_inactive_prefix_count=True
+-                )
+-            )
++        if expert_map is not None and hidden_states.is_cuda and (hidden_states.dtype == torch.bfloat16) and (32 <= num_tokens) and (num_tokens * topk <= 8192) and (1 <= self.num_local_experts <= 64):
++            from sglang.kernels.ops.moe.marlin_route_buckets import marlin_route_buckets
++            route_tables = marlin_route_buckets(local_topk_ids, self.num_local_experts, block_size_m)
+         else:
+-            align_num_experts = (
+-                self.global_num_experts
+-                if expert_map is not None
+-                else self.num_local_experts
+-            )
+-            sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size(
+-                local_topk_ids,
+-                block_size_m,
+-                align_num_experts,
+-                return_inactive_prefix_count=expert_map is None,
+-            )
+-
+-        # Both aligners emit ascending block IDs with inactive blocks first;
+-        # no expert remapping occurs after this ordering is established.
++            for block_size_m in _MARLIN_BLOCK_SIZE_M_CANDIDATES:
++                if num_tokens * topk / routing_num_experts / block_size_m < 0.9:
++                    break
++            if num_tokens == 1 and topk <= 32 and (expert_map is None):
++                from sglang.kernels.ops.moe.moe_align_single_token import moe_align_single_token
++                sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_single_token(local_topk_ids, block_size_m, return_inactive_prefix_count=True)
++            else:
++                align_num_experts = self.global_num_experts if expert_map is not None else self.num_local_experts
++                sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size(local_topk_ids, block_size_m, align_num_experts, return_inactive_prefix_count=True)
++            route_tables = [(block_size_m, sorted_token_ids, expert_ids, num_tokens_post_padded)]
+         workspace = marlin_make_workspace(hidden_states.device, max_blocks_per_sm=4)
+-        cache2 = torch.empty(
+-            (num_tokens * topk, size_n),
+-            device=hidden_states.device,
+-            dtype=hidden_states.dtype,
+-        )
+-        cache13 = torch.empty(
+-            (num_tokens * topk * max(gemm1_n, size_k),),
+-            device=hidden_states.device,
+-            dtype=hidden_states.dtype,
+-        )
+-        cache1 = cache13[: num_tokens * topk * gemm1_n].view(-1, gemm1_n)
+-        cache3 = cache13[: num_tokens * topk * size_k].view(-1, size_k)
+-
+-        cache1 = moe_wna16_marlin_gemm(
+-            hidden_states,
+-            cache1,
+-            self.w13_weight,
+-            None,
+-            self.w13_weight_scale,
+-            self.w13_weight_scale_2,
+-            None,
+-            None,
+-            None,
+-            workspace,
+-            sorted_token_ids,
+-            expert_ids,
+-            num_tokens_post_padded,
+-            topk_weights,
+-            moe_block_size=block_size_m,
+-            top_k=topk,
+-            mul_topk_weights=False,
+-            is_ep=expert_map is not None,
+-            b_q_type=scalar_types.float4_e2m1f,
+-            size_m=num_tokens,
+-            size_n=gemm1_n,
+-            size_k=size_k,
+-            is_k_full=True,
+-            use_atomic_add=False,
+-            use_fp32_reduce=True,
+-            is_zp_float=False,
+-            expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
+-        )
+-        silu_and_mul(
+-            cache1.view(-1, gemm1_n),
+-            cache2,
+-            expert_ids=local_topk_ids.view(-1),
+-            expert_step=1,
+-        )
+-        return moe_wna16_marlin_gemm(
+-            cache2,
+-            cache3,
+-            self.w2_weight,
+-            None,
+-            self.w2_weight_scale,
+-            self.w2_weight_scale_2,
+-            None,
+-            None,
+-            None,
+-            workspace,
+-            sorted_token_ids,
+-            expert_ids,
+-            num_tokens_post_padded,
+-            topk_weights,
+-            moe_block_size=block_size_m,
+-            top_k=1,
+-            mul_topk_weights=False,
+-            is_ep=expert_map is not None,
+-            b_q_type=scalar_types.float4_e2m1f,
+-            size_m=num_tokens * topk,
+-            size_n=size_k,
+-            size_k=size_n,
+-            is_k_full=True,
+-            use_atomic_add=False,
+-            use_fp32_reduce=True,
+-            is_zp_float=False,
+-            expert_ids_are_sorted=True,
+-            has_inactive_prefix_count=expert_map is None,
+-        ).view(num_tokens, topk, size_k), local_topk_ids
++        cache2 = torch.empty((num_tokens * topk, size_n), device=hidden_states.device, dtype=hidden_states.dtype)
++        cache13 = torch.empty((num_tokens * topk * max(gemm1_n, size_k),), device=hidden_states.device, dtype=hidden_states.dtype)
++        cache1 = cache13[:num_tokens * topk * gemm1_n].view(-1, gemm1_n)
++        cache3 = cache13[:num_tokens * topk * size_k].view(-1, size_k)
++        for block_size_m, sorted_token_ids, expert_ids, num_tokens_post_padded in route_tables:
++            cache1 = moe_wna16_marlin_gemm(
++                hidden_states,
++                cache1,
++                self.w13_weight,
++                None,
++                self.w13_weight_scale,
++                self.w13_weight_scale_2,
++                None,
++                None,
++                None,
++                workspace,
++                sorted_token_ids,
++                expert_ids,
++                num_tokens_post_padded,
++                topk_weights,
++                moe_block_size=block_size_m,
++                top_k=topk,
++                mul_topk_weights=False,
++                is_ep=expert_map is not None,
++                b_q_type=scalar_types.float4_e2m1f,
++                size_m=num_tokens,
++                size_n=gemm1_n,
++                size_k=size_k,
++                is_k_full=True,
++                use_atomic_add=False,
++                use_fp32_reduce=True,
++                is_zp_float=False,
++                expert_ids_are_sorted=True,
++                has_inactive_prefix_count=True,
++            )
++        silu_and_mul(cache1.view(-1, gemm1_n), cache2, expert_ids=local_topk_ids.view(-1), expert_step=1)
++        for block_size_m, sorted_token_ids, expert_ids, num_tokens_post_padded in route_tables:
++            cache3 = moe_wna16_marlin_gemm(
++                cache2,
++                cache3,
++                self.w2_weight,
++                None,
++                self.w2_weight_scale,
++                self.w2_weight_scale_2,
++                None,
++                None,
++                None,
++                workspace,
++                sorted_token_ids,
++                expert_ids,
++                num_tokens_post_padded,
++                topk_weights,
++                moe_block_size=block_size_m,
++                top_k=1,
++                mul_topk_weights=False,
++                is_ep=expert_map is not None,
++                b_q_type=scalar_types.float4_e2m1f,
++                size_m=num_tokens * topk,
++                size_n=size_k,
++                size_k=size_n,
++                is_k_full=True,
++                use_atomic_add=False,
++                use_fp32_reduce=True,
++                is_zp_float=False,
++                expert_ids_are_sorted=True,
++                has_inactive_prefix_count=True,
++            )
++        return (cache3.view(num_tokens, topk, size_k), local_topk_ids)
+ 
+     def _forward_marlin(
+         self,
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -836,6 +836,18 @@
+             topk_scores, topk_ids, packed_topk_ids = self._routing_op()(
+                 None, router_logits, self.top_k, True, want_packed=True
+             )
++        expert_pre_norm = self.pre_expert_norm
++        if (
++            use_side_stream
++            and self.nvfp4_checkpoint
++            and not sp_active
++            and getattr(self.experts, "use_marlin", False)
++            and expert_pre_norm is not None
++        ):
++            # Same BF16 norm, on main while routing runs on the side stream.
++            # Router inputs above remain the original hidden states.
++            expert_input = expert_pre_norm(expert_input)
++            expert_pre_norm = None
+         if use_side_stream:
+             main_stream.wait_stream(side_stream)
+         if use_side_stream and not torch.cuda.is_current_stream_capturing():
+@@ -867,7 +879,7 @@
+                 topk_scores,
+                 topk_ids,
+                 self.experts.post_expert_norm,
+-                pre_expert_norm=self.pre_expert_norm,
++                pre_expert_norm=expert_pre_norm,
+                 prepared_input=prepared_input,
+                 packed_topk_ids=packed_topk_ids,
+                 ar_workspace=ar_workspace,

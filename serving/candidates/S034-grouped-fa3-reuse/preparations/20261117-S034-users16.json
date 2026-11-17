@@ -1,0 +1,68 @@
+{
+  "prepared_at": "2026-11-17T10:54:37.078553+00:00",
+  "candidate": "S034-grouped-fa3-reuse",
+  "patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684",
+  "remote_path": "/data/workspace/okc-serving/prepared/S034-grouped-fa3-reuse/20261117-S034-users16/patch.diff",
+  "evidence": "serving\\results\\S034-run1.json",
+  "evidence_reports": [
+    {
+      "family": "fa3_scheduler_integration",
+      "path": "serving\\results\\S034-run1.json",
+      "report_sha256": "390420d4eea2038dc2910d923cce7ac183fcb77a88116292451a104ea81adfac",
+      "session_sha256": {
+        "session-1.json": "cd685556b9ed3536738a6f25a1b7261b3abae7c071d626e4205c28cd1b7b6cd0",
+        "session-2.json": "ca22c00e300e179d364cedfcfada6324a670de74c903d92517148ba0b702b9ca"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    }
+  ],
+  "validation_families": [
+    "fa3_scheduler_integration"
+  ],
+  "users": 16,
+  "attempt": "20261117-S034-users16",
+  "working_directory": "/data/workspace/okc-serving/prepared/S034-grouped-fa3-reuse/20261117-S034-users16",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "contract_mode": "live_verified",
+  "live_contract_verified": true,
+  "live_open_verified": true,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\snapshots\\contract.json",
+    "file_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+    "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+    "observed_at": "2026-11-17T10:27:03.870959+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": true
+  },
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 1,
+        "left": 2
+      }
+    },
+    "resets_at": "2026-11-18T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S034-grouped-fa3-reuse/20261117-S034-users16/patch.diff",
+    "--users",
+    "16",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S034-grouped-fa3-reuse/20261117-S034-users16 && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S034-grouped-fa3-reuse/20261117-S034-users16/patch.diff --users 16 --no-wait",
+  "status": "AWAITING_INDIVIDUAL_USER_PERMISSION",
+  "official_quota_consumed": 0
+}

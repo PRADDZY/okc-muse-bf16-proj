@@ -1,6 +1,13 @@
 # S033: byte-bounded route-plan/gather fusion
 
-Source-only descendant of exact S029b. One ordinary upstream-dependent CTA
+**Decision: REJECT current form.** S033-run2 passed two H200 processes with
+96 exact-output checks and 19 timing cases each, but the enclosing M1 gain
+was only 0.057-0.149%, with repeated zero/eight-route and M8-router losses.
+The single permitted repair corrected the benchmark's missing no-grad context;
+the candidate patch was unchanged. No further tuning or official submission.
+See `../../results/s033-followup-20261117.md` for all retained tradeoffs.
+
+This is a descendant of exact S029b. One ordinary upstream-dependent CTA
 plans routes, synchronizes after scatter, then performs the original row copy
 and remote-output zeroing. It removes the separate gather launch only for
 at most 32 routes and 64 KiB total BF16 row bytes. The persistent GEMM keeps

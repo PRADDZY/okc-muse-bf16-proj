@@ -15,6 +15,24 @@ statements below are historical and superseded by this instruction.
 
 ## Current round (2026-11-17)
 
+Follow-up: **S034-grouped-fa3-reuse** preserves all 14 S029b source files and
+adds only the separately tested FA3 scheduler reuse. Two fresh H200 processes
+now reproduce 5.47-11.80% improvement in the measured 62-call attention sequence,
+with 22 exact output/LSE lifecycle checks per process and scheduler preparations
+reduced from 62 to two. This is an incremental component result versus S029b;
+its inherited one-token MoE tradeoff remains. The production-source audit finds
+the cached launch/defaults eligible; actual full-model runtime remains unverified.
+**S034 users16 CHECK edcad6403c9a4bb5 was accepted once**, using one additional
+check (two this round including S029b). No scored run or official result exists
+for these candidates. Monitoring stays with the user; no polling or watcher.
+Evidence: [S034 report](results/s034-followup-20261117.md).
+
+**S033 small-call planner/gather fusion is rejected.** Two processes passed
+96 exact-output cases and 19 timing cases each, but fixed route counts showed
+repeated losses and the enclosing M1 router gain was only 0.057-0.149%.
+No S033 official quota was used. Both follow-up run GPUs were deleted.
+Evidence: [S033 report](results/s033-followup-20261117.md).
+
 The active target is **gain better than S018**, with 2x/full-track top placements
 the broader objective. S018's previously read users16 check `827ee8fe22654896`
 passed with an indicative ratio of1.067x,13129.6tokens/GPU and18.4e2e-user rate.

@@ -1,7 +1,18 @@
 # S034: exact S029b plus FA3 scheduler reuse
 
-Status: SOURCE ONLY / GPU UNTESTED. No gain, full-model correctness or official
-result has been established for this exact artifact.
+Status: LOCAL COMPONENT GAIN REPRODUCED, official result unknown. S034-run1
+passed two H200 processes with 22 exact backend lifecycle cases each and
+5.47-11.80% faster measured attention sequences. All six gain cases reproduced;
+traces confirm 62 to two scheduler preparation launches. Source/identity tests8
+pass and the run GPU was deleted. See `../../results/s034-followup-20261117.md`.
+No full-model correctness or serving-score gain has been established.
+
+Users16 CHECK **edcad6403c9a4bb5** was accepted once on November17 after live
+contract/source review. The user monitors it; no scored run was submitted.
+See `../../results/official/S034-check16-20261117/request.json`. The production
+source audit finds the cached launch/defaults eligible but explicitly leaves
+actual runtime enablement unverified. The inherited S029b one-token/empty-rank
+costs remain recorded in `inheritance-review-20261117.json`.
 
 The sole change from S029b-hopper-grouped-deps is the source-identical S027
 flashattention_backend.py implementation. All 14 S029b source files and the
@@ -31,7 +42,7 @@ by the builder):
 
     python -m serving.run_experiment S034-grouped-fa3-reuse --output serving/results/S034-run1.json
 
-Required: two fresh processes/seeds 1301 and 1302; 30 alternating pairs of at
+Completed validation used two fresh processes/seeds 1301 and 1302; 30 alternating pairs of at
 least 20 ms per member; all 22 lifecycle cases and six measured candidate cases;
 retain A/A controls, exact outputs/LSE, live scheduling-vector/reset checks,
 three capture generations and trace confirmation of 62 to two prepare launches.

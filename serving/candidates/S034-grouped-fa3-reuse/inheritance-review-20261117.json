@@ -1,0 +1,29 @@
+{
+  "candidate": "S034-grouped-fa3-reuse",
+  "patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684",
+  "parent": "S029b-hopper-grouped-deps",
+  "preserved_source_files": {
+    "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77",
+    "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122",
+    "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh": "a4a3d03527ae8df0bfeb75d24b3afc45d77856a5310a8a4fab03105bc962fde0",
+    "python/sglang/kernels/jit/include/sgl_kernel/nvfp4_sm90_tma.cuh": "d95f8be7ac2ffc0f2889cbbb3149d6cb324cdcc07b6c12f355ce0312e2f6962b",
+    "python/sglang/kernels/jit/utils/compile/loader.py": "e0fbe9d2a3a2a43f89f18b3fd2f2445dfac2922e7d8a96c348f44667113dfc4c",
+    "python/sglang/kernels/jit/utils/wgmma_rs_hazard.py": "a5e79a69642de8a77f10edd1f7666184da1ace0f5761123d36a98c63db013d19",
+    "python/sglang/kernels/ops/moe/map_local_experts.py": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd",
+    "python/sglang/kernels/ops/moe/moe_wna16_marlin.py": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22",
+    "python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py": "025b425851fa233a179a972d601595a849df40adebad3b67788827e6b937a759",
+    "python/sglang/kernels/ops/quantization/nvfp4_sm90_repack.py": "91b3e4800054e3b8b56b36c95dd69940a9da2a9f9c2cca673c846d2c8abf272a",
+    "python/sglang/srt/layers/moe/token_dispatcher/standard.py": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631",
+    "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py": "788452ea8c34de95a4f7a4057bb0e83d7c3c2836fa825ee4b03bcf35b619b713",
+    "python/sglang/srt/layers/muse_spark/muse_spark_nvfp4_moe.py": "b9856a3dd3ae96e0a7fc63b107822f24923da1059d7b8ab0a14c49e51a00d619",
+    "python/sglang/srt/models/muse_spark.py": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+  },
+  "parent_evidence_path": "serving\\results\\S029b-run2-recovered.json",
+  "parent_evidence_sha256": "0de1f4e5a7a3b03bfba7ed6200d79cf3cebf92ac7f82ed7aafe9c6761ddea6f2",
+  "parent_check_review_path": "serving\\candidates\\S029b-hopper-grouped-deps\\check-review-20261117.json",
+  "parent_check_review_sha256": "0459b79b70270f95b5bd98be3e0468159382812414f1094fcaf4b9da04184ee3",
+  "parent_performance_tradeoff": "S029b one-token mixed ~4.2% slower by paired speedup in process2; ~2.136us difference of arm medians and ~1.115us median paired latency penalty; empty-rank overhead retained. S034 does not alter those kernels.",
+  "incremental_evidence": "serving/results/S034-run1.json",
+  "decision": "CHECK_ONLY; combined full-model correctness and serving impact unknown",
+  "score_authorized": false
+}

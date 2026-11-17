@@ -1,0 +1,245 @@
+{
+  "status": "STATIC_CONFIG_ELIGIBLE_RUNTIME_UNVERIFIED",
+  "candidate": "S034-grouped-fa3-reuse",
+  "patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684",
+  "contract_snapshot_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+  "contract_observed_at": "2026-11-17T10:27:03.870959+00:00",
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "target_config_sha256": "439857095414fb030946020aea144b8d3545ce95b704893b341548db2e466567",
+  "launch_argv": [
+    "--model-path",
+    "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "--speculative-draft-model-path",
+    "RadixArk/Muse-Spark-Open-DFlash2",
+    "--tp-size",
+    "8",
+    "--ep-size",
+    "8",
+    "--quantization",
+    "modelopt_fp4",
+    "--moe-runner-backend",
+    "marlin",
+    "--mem-fraction-static",
+    "0.85",
+    "--speculative-algorithm",
+    "DFLASH",
+    "--speculative-num-draft-tokens",
+    "8",
+    "--speculative-draft-attention-backend",
+    "fa4",
+    "--mm-feature-transport",
+    "cpu",
+    "--enable-hierarchical-cache",
+    "--hicache-size",
+    "160",
+    "--chunked-prefill-size",
+    "16384",
+    "--context-length",
+    "131072",
+    "--enable-cache-report",
+    "--incremental-streaming-output",
+    "--random-seed",
+    "1234",
+    "--max-running-requests",
+    "32",
+    "--cuda-graph-max-bs-decode",
+    "32"
+  ],
+  "raw_fields": {
+    "enable_pdmux": false,
+    "enable_tf32_matmul": null,
+    "attention_backend": null,
+    "decode_attention_backend": null,
+    "prefill_attention_backend": null,
+    "enable_torch_compile": false,
+    "ep_join_mode": null,
+    "enable_two_batch_overlap": false,
+    "mm_enable_dp_encoder": null,
+    "kv_cache_dtype": "auto",
+    "tp_size": 8,
+    "attn_dp_size": 1,
+    "attn_cp_size": 1,
+    "enable_prefill_cp": false,
+    "enable_kv_cache_sharding": false,
+    "ep_size": 8,
+    "page_size": null,
+    "speculative_algorithm": "DFLASH",
+    "speculative_eagle_topk": null,
+    "speculative_num_draft_tokens": 8,
+    "speculative_draft_attention_backend": "fa4"
+  },
+  "resolved_selected_fields": {
+    "enable_pdmux": false,
+    "enable_tf32_matmul": true,
+    "attention_backend": null,
+    "decode_attention_backend": null,
+    "prefill_attention_backend": null,
+    "enable_torch_compile": false,
+    "ep_join_mode": null,
+    "enable_two_batch_overlap": false,
+    "mm_enable_dp_encoder": null,
+    "kv_cache_dtype": "fp8_e4m3",
+    "tp_size": 8,
+    "attn_dp_size": 1,
+    "attn_cp_size": 1,
+    "enable_prefill_cp": false,
+    "enable_kv_cache_sharding": false,
+    "ep_size": 8,
+    "page_size": null,
+    "speculative_algorithm": "DFLASH",
+    "speculative_eagle_topk": 1,
+    "speculative_num_draft_tokens": 8,
+    "speculative_draft_attention_backend": "fa4",
+    "attn_dp_enabled": false
+  },
+  "field_declarations": {
+    "enable_pdmux": {
+      "path": "python/sglang/srt/arg_groups/fields/disagg.py",
+      "line": 173
+    },
+    "enable_tf32_matmul": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 45
+    },
+    "attention_backend": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 207
+    },
+    "decode_attention_backend": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 215
+    },
+    "prefill_attention_backend": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 235
+    },
+    "enable_torch_compile": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 691
+    },
+    "ep_join_mode": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 970
+    },
+    "enable_two_batch_overlap": {
+      "path": "python/sglang/srt/arg_groups/fields/exec_.py",
+      "line": 1047
+    },
+    "mm_enable_dp_encoder": {
+      "path": "python/sglang/srt/arg_groups/fields/mm.py",
+      "line": 60
+    },
+    "kv_cache_dtype": {
+      "path": "python/sglang/srt/arg_groups/fields/model.py",
+      "line": 197
+    },
+    "tp_size": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 45
+    },
+    "attn_dp_size": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 81
+    },
+    "attn_cp_size": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 104
+    },
+    "enable_prefill_cp": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 153
+    },
+    "enable_kv_cache_sharding": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 184
+    },
+    "ep_size": {
+      "path": "python/sglang/srt/arg_groups/fields/parallel.py",
+      "line": 281
+    },
+    "page_size": {
+      "path": "python/sglang/srt/arg_groups/fields/schedule.py",
+      "line": 143
+    },
+    "speculative_algorithm": {
+      "path": "python/sglang/srt/arg_groups/fields/spec.py",
+      "line": 31
+    },
+    "speculative_eagle_topk": {
+      "path": "python/sglang/srt/arg_groups/fields/spec.py",
+      "line": 62
+    },
+    "speculative_num_draft_tokens": {
+      "path": "python/sglang/srt/arg_groups/fields/spec.py",
+      "line": 66
+    },
+    "speculative_draft_attention_backend": {
+      "path": "python/sglang/srt/arg_groups/fields/spec.py",
+      "line": 137
+    }
+  },
+  "muse_overrides": {
+    "enable_tf32_matmul": true,
+    "kv_cache_dtype": "fp8_e4m3"
+  },
+  "constructor_guard_expression": "self.fa_impl_ver == 3 and device_capability[0] == 9 and (not self.is_draft_runner) and (not self.use_mla) and (not self._disable_scheduler_metadata_precompute) and (self._kv_shard_pool is None) and (not get_exec().overlap.enable_two_batch_overlap) and (not get_exec().graph.enable_torch_compile) and (not get_disagg().enable_pdmux)",
+  "checks": {
+    "target_backend_unset_or_fa3": true,
+    "Hopper_default_backend_spec_predicate": true,
+    "target_kv_fp8_e4m3": true,
+    "DFLASH_topk_one": true,
+    "scheduler_precompute_enabled_by_parallel_config": true,
+    "two_batch_overlap_disabled": true,
+    "torch_compile_disabled": true,
+    "pdmux_disabled": true,
+    "kv_sharding_disabled": true,
+    "native_provider_default_or_explicit_launch_choice": true
+  },
+  "source_sha256": {
+    "python/sglang/kernels/aot/CMakeLists.txt": "f0f4efeef7c42f4ffacca791fce196bb55f9f108178548d2068035cd7aceccb3",
+    "python/sglang/kernels/aot/python/sgl_kernel/flash_attn.py": "610747f2c68495c5f3ba67f1247f0a1b4e4f7df116e2f89cd8e8983f0271f9ac",
+    "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+    "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+    "python/sglang/kernels/jit/utils/compile/loader.py": "f4437c88aae8ae55a315bef9f52e19b2dabd3ad8a2cf0ffaab2a6786dbb52993",
+    "python/sglang/kernels/ops/attention/flash_attention_v3.py": "8c6e0d642b44d8e233f8987bf3370a6a3310d52cfcc12d4ad45d66527f81e86d",
+    "python/sglang/kernels/ops/moe/moe_wna16_marlin.py": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+    "python/sglang/srt/arg_groups/fields/__init__.py": "1123322908fef29cc844456dee627ea579251736bf4bea26e4e02bdf265e446f",
+    "python/sglang/srt/arg_groups/fields/device.py": "4bb4b4e2999358946c510a3fd6d56c1bbbf5f1c2972c5cda8cd57e4f5595cdd7",
+    "python/sglang/srt/arg_groups/fields/disagg.py": "23f14a13a2d1d163fd857c76b633d271151f413957b0c24f8d17f50fbd69eb18",
+    "python/sglang/srt/arg_groups/fields/exec_.py": "c3f07250a0e2e96e87de9a080d1a95de5f21773f089d96453242e4c171d135af",
+    "python/sglang/srt/arg_groups/fields/lora.py": "e8fba7901df0f09dea55a096bbdf86e4436c28006177a69d5f69eff9689462a2",
+    "python/sglang/srt/arg_groups/fields/memory.py": "65e226cb676f7285bf03bf39549544cd560b9fb41117d126dd21ff68da348388",
+    "python/sglang/srt/arg_groups/fields/mm.py": "5a1d3ea911d6b1447ca235fda01f97f06b8ef13535d77b5d3bf1574d66fb3462",
+    "python/sglang/srt/arg_groups/fields/model.py": "1dc3666aa23ad1da15e7417e397025348bdfa6d517898b2ebcd9fee1ebb84e44",
+    "python/sglang/srt/arg_groups/fields/observability.py": "b8b5086afdff9fcbc65934b1fbf948188067cebc822cc67452881dbc78c1ce92",
+    "python/sglang/srt/arg_groups/fields/parallel.py": "1b4ffe3b3e17281607610a2b554df70e13c17a82580807a04603d417b114437a",
+    "python/sglang/srt/arg_groups/fields/schedule.py": "67aa6f19add93821a0aa758a5d54a42c9c65a9e408a80c3fa4402bac459aaf9e",
+    "python/sglang/srt/arg_groups/fields/serving.py": "d076f80d479b362062f43f897e017bfd69f0341bd0268018e3eae581dcc473a8",
+    "python/sglang/srt/arg_groups/fields/spec.py": "3ff1187434d9fef6ad6d290d90c02be20d9899f851eed5d879f65c4b5b8da5fb",
+    "python/sglang/srt/arg_groups/model_override_base.py": "506bb028350b67f0000189a7ed214f9df07172766434a69b1e20913f92cfa1f1",
+    "python/sglang/srt/arg_groups/overrides.py": "9e0105985a1fdb23c1bfe6d81c29f77ff41cbefcc77680d12cb68bcdf27f769b",
+    "python/sglang/srt/arg_groups/speculative_hook.py": "d10577c3b5f333ae560adc467e8ca8864196154da5a26683011328c6765a59f0",
+    "python/sglang/srt/environ.py": "967ede87488967cf87a95f8c38ccd72a3a0055a03cbdac303b38c2322b987c55",
+    "python/sglang/srt/layers/attention/flashattention_backend.py": "a7b8d205742765e12bf0bad48b151007258736e31f6c97a03725cac6ca2c1d17",
+    "python/sglang/srt/layers/moe/token_dispatcher/standard.py": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+    "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+    "python/sglang/srt/layers/muse_spark/muse_spark_nvfp4_moe.py": "6a1769ef903f1771040fc97e78c3fa46662ab0311cb45a5455984562da2c8a5d",
+    "python/sglang/srt/models/muse_spark.py": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+    "python/sglang/srt/runtime_context.py": "c36673ec3abb38e7f95c840fd6da8552de3b3f5e4ab5a498c22958e3988b4b1e",
+    "python/sglang/srt/utils/common.py": "60c3b514fcaba47dce2b1f7b74484db809c0d635ba646d94554552170cf01d73"
+  },
+  "provider_source_default": true,
+  "provider_contract_env_override": null,
+  "actual_model_runner_instantiated": false,
+  "actual_runtime_enabled": null,
+  "limitations": [
+    "Selected real source resolution blocks only; not the complete ServerArgs pipeline or model runner.",
+    "Target auto-selection still requires SM90 with CUDA >=12.3 on the actual worker.",
+    "Inherited container environment/provider identity and live tensor strides must be observed at runtime.",
+    "Model-source audit establishes causal MHA, no local-attention builder, no cross attention, logit_cap 0, dense DFLASH verify; this CPU check does not execute attention.",
+    "A separate diagnostic must inspect a normally initialized backend and verify schedules are supplied before treating enablement as observed."
+  ],
+  "test_launch_override": false,
+  "gpu_allocated": false,
+  "official_calls": 0
+}

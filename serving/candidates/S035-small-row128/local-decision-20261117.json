@@ -1,0 +1,702 @@
+{
+  "candidate": "S035-small-row128",
+  "patch_sha256": "d366e0942b9405a9db06d72cdbaa7d1658bdc038eb28d82a7c4ca6da1f27c64d",
+  "comparison_parent": "S034-grouped-fa3-reuse",
+  "comparison_parent_patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684",
+  "decision": "REJECT",
+  "reason": "Predeclared material M8 regression gate fails in both fresh processes; no posthoc dispatch threshold sweep.",
+  "numerical_status": "PASS",
+  "performance_status": "FAIL",
+  "official_submission": false,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "leaderboard_delta": null,
+  "measured_candidates": 1,
+  "bug_repairs": 0,
+  "remaining_sandboxes": 0,
+  "scope": "Complete local MoE and enclosing router on one EP8 rank; excludes EP collective and full serving.",
+  "sessions": [
+    {
+      "file": "serving/results/S035-run1/session-1.json",
+      "sha256": "7b3c652f597112252401f7f1b0f0865a52b50c0744234fd801c43118a11c276e",
+      "seed": 1301,
+      "exact_cases": 88,
+      "timing_cases": 26,
+      "all_timing_blocks_at_least_20ms": true,
+      "delayed_handoffs": [
+        {
+          "tokens": 17,
+          "replays": 8,
+          "row_block": 128
+        },
+        {
+          "tokens": 64,
+          "replays": 8,
+          "row_block": 128
+        }
+      ],
+      "explicit_pair_parent_preserved": true,
+      "module_selections": [
+        [
+          "candidate",
+          128,
+          128,
+          0
+        ],
+        [
+          "candidate",
+          128,
+          128,
+          10000
+        ],
+        [
+          "candidate",
+          256,
+          256,
+          0
+        ],
+        [
+          "parent",
+          128,
+          256,
+          0
+        ],
+        [
+          "parent",
+          256,
+          256,
+          0
+        ]
+      ],
+      "cases": [
+        {
+          "name": "local-m1-live0-distinct",
+          "speedup_percent": 5.812898713521708,
+          "paired_bootstrap_95_percent": [
+            5.802397145658378,
+            5.833950621520878
+          ],
+          "parent_arm_median_us": 15.671461780491619,
+          "candidate_arm_median_us": 14.809431971964573,
+          "median_paired_saved_us": 0.860856006155104
+        },
+        {
+          "name": "local-m1-live1-distinct",
+          "speedup_percent": 23.178313611522906,
+          "paired_bootstrap_95_percent": [
+            23.12111292022755,
+            23.249982885880982
+          ],
+          "parent_arm_median_us": 51.34166551358772,
+          "candidate_arm_median_us": 41.67118217005874,
+          "median_paired_saved_us": 9.661968910332885
+        },
+        {
+          "name": "local-m1-live2-distinct",
+          "speedup_percent": 22.5792103525717,
+          "paired_bootstrap_95_percent": [
+            22.452656492414757,
+            22.66386364038896
+          ],
+          "parent_arm_median_us": 52.54692726739524,
+          "candidate_arm_median_us": 42.9049504895424,
+          "median_paired_saved_us": 9.676825675519058
+        },
+        {
+          "name": "local-m1-live2-duplicate",
+          "speedup_percent": 22.49735812822954,
+          "paired_bootstrap_95_percent": [
+            22.378802099920957,
+            22.621876812974165
+          ],
+          "parent_arm_median_us": 51.84107801729402,
+          "candidate_arm_median_us": 42.31827625861534,
+          "median_paired_saved_us": 9.520494020902195
+        },
+        {
+          "name": "local-m1-live4-distinct",
+          "speedup_percent": 2.3916238397826417,
+          "paired_bootstrap_95_percent": [
+            2.2635195301975775,
+            2.5102776069565347
+          ],
+          "parent_arm_median_us": 56.34109351403101,
+          "candidate_arm_median_us": 54.991164344207306,
+          "median_paired_saved_us": 1.3152120178774425
+        },
+        {
+          "name": "local-m1-live4-duplicate",
+          "speedup_percent": 23.049533876511386,
+          "paired_bootstrap_95_percent": [
+            22.97202206780211,
+            23.153182788601846
+          ],
+          "parent_arm_median_us": 52.58894108071539,
+          "candidate_arm_median_us": 42.75678597464109,
+          "median_paired_saved_us": 9.854448188855809
+        },
+        {
+          "name": "local-m1-live8-distinct",
+          "speedup_percent": -11.05237067390845,
+          "paired_bootstrap_95_percent": [
+            -11.156698852671276,
+            -10.917546825509984
+          ],
+          "parent_arm_median_us": 77.59768862119863,
+          "candidate_arm_median_us": 87.18552606265874,
+          "median_paired_saved_us": -9.638084492213295
+        },
+        {
+          "name": "local-m1-live8-duplicate",
+          "speedup_percent": 23.959895782606175,
+          "paired_bootstrap_95_percent": [
+            23.914075643256247,
+            24.00488929975402
+          ],
+          "parent_arm_median_us": 54.95780514132592,
+          "candidate_arm_median_us": 44.35351602972509,
+          "median_paired_saved_us": 10.622163123605379
+        },
+        {
+          "name": "local-m1-mixed",
+          "speedup_percent": 4.441325326125767,
+          "paired_bootstrap_95_percent": [
+            4.37325341260083,
+            24.472515022568153
+          ],
+          "parent_arm_median_us": 15.880515384374819,
+          "candidate_arm_median_us": 15.218714181727101,
+          "median_paired_saved_us": 0.6747543154038471
+        },
+        {
+          "name": "parent-AA-m1",
+          "speedup_percent": 0.5058250608943271,
+          "paired_bootstrap_95_percent": [
+            0.4446819240245814,
+            1.0348659105396063
+          ],
+          "parent_arm_median_us": 51.26301601866688,
+          "candidate_arm_median_us": 51.04834979406067,
+          "median_paired_saved_us": 0.26552885481454425
+        },
+        {
+          "name": "candidate-BB-m1",
+          "speedup_percent": -0.5677592678716037,
+          "paired_bootstrap_95_percent": [
+            -0.7211561136039435,
+            -0.4703049864417497
+          ],
+          "parent_arm_median_us": 41.06463696583208,
+          "candidate_arm_median_us": 41.32395211951321,
+          "median_paired_saved_us": -0.12386343235699471
+        },
+        {
+          "name": "local-m1-concentrated",
+          "speedup_percent": 2.5837526939539335,
+          "paired_bootstrap_95_percent": [
+            2.5472953319928715,
+            2.6586328007652815
+          ],
+          "parent_arm_median_us": 56.258348683219644,
+          "candidate_arm_median_us": 54.84437942504883,
+          "median_paired_saved_us": 1.4169347225437292
+        },
+        {
+          "name": "local-m1-local",
+          "speedup_percent": -10.479136398679245,
+          "paired_bootstrap_95_percent": [
+            -10.6020981953443,
+            -10.420753787506504
+          ],
+          "parent_arm_median_us": 77.7045639467911,
+          "candidate_arm_median_us": 86.79796285652529,
+          "median_paired_saved_us": -9.122608257852285
+        },
+        {
+          "name": "local-m1-remote",
+          "speedup_percent": 2.613073281861189,
+          "paired_bootstrap_95_percent": [
+            2.6074626209715346,
+            2.6162883433590856
+          ],
+          "parent_arm_median_us": 15.766514080196785,
+          "candidate_arm_median_us": 15.365095111910858,
+          "median_paired_saved_us": 0.40150820875967064
+        },
+        {
+          "name": "local-m8-mixed",
+          "speedup_percent": -5.740176679228543,
+          "paired_bootstrap_95_percent": [
+            -11.798480091557373,
+            -2.300679097023983
+          ],
+          "parent_arm_median_us": 72.7475667171341,
+          "candidate_arm_median_us": 82.72385425704846,
+          "median_paired_saved_us": -5.411974817728826
+        },
+        {
+          "name": "parent-AA-m8",
+          "speedup_percent": -0.33857899450966955,
+          "paired_bootstrap_95_percent": [
+            -0.5025357890616922,
+            -0.09227230432692357
+          ],
+          "parent_arm_median_us": 73.37504069010417,
+          "candidate_arm_median_us": 73.49050839742026,
+          "median_paired_saved_us": -0.2613338494387847
+        },
+        {
+          "name": "candidate-BB-m8",
+          "speedup_percent": 0.08281588612619739,
+          "paired_bootstrap_95_percent": [
+            -0.005235374260681436,
+            0.2801370816123083
+          ],
+          "parent_arm_median_us": 82.37153314026108,
+          "candidate_arm_median_us": 82.4237980272966,
+          "median_paired_saved_us": 0.0684888018449854
+        },
+        {
+          "name": "local-m8-concentrated",
+          "speedup_percent": 2.8470555451756696,
+          "paired_bootstrap_95_percent": [
+            2.8103622085816404,
+            2.9243781169282723
+          ],
+          "parent_arm_median_us": 57.20464629356307,
+          "candidate_arm_median_us": 55.61802122328017,
+          "median_paired_saved_us": 1.5836981808875663
+        },
+        {
+          "name": "local-m8-local",
+          "speedup_percent": -22.323635523162558,
+          "paired_bootstrap_95_percent": [
+            -23.860867098591253,
+            -20.079143871995555
+          ],
+          "parent_arm_median_us": 217.9789940516154,
+          "candidate_arm_median_us": 282.52333402633667,
+          "median_paired_saved_us": -63.014507293701186
+        },
+        {
+          "name": "local-m8-remote",
+          "speedup_percent": -0.3057732747909381,
+          "paired_bootstrap_95_percent": [
+            -0.3126657156195922,
+            -0.2987009106829197
+          ],
+          "parent_arm_median_us": 15.147320090370677,
+          "candidate_arm_median_us": 15.193778403610995,
+          "median_paired_saved_us": -0.04645831324031935
+        },
+        {
+          "name": "local-m9-mixed",
+          "speedup_percent": 0.7661944231800777,
+          "paired_bootstrap_95_percent": [
+            0.6477002606042559,
+            1.0719037688000421
+          ],
+          "parent_arm_median_us": 83.39427683475245,
+          "candidate_arm_median_us": 82.54364807240285,
+          "median_paired_saved_us": 0.607190935427532
+        },
+        {
+          "name": "local-m128-mixed",
+          "speedup_percent": 1.1508648153236267,
+          "paired_bootstrap_95_percent": [
+            0.1340899582951638,
+            1.8384886919235788
+          ],
+          "parent_arm_median_us": 262.97067006429035,
+          "candidate_arm_median_us": 261.31679746839734,
+          "median_paired_saved_us": 2.9763539632161553
+        },
+        {
+          "name": "local-m4096-mixed",
+          "speedup_percent": -0.1216735910315403,
+          "paired_bootstrap_95_percent": [
+            -0.5488312087174263,
+            0.1756449806735727
+          ],
+          "parent_arm_median_us": 892.1990585327148,
+          "candidate_arm_median_us": 896.3040161132812,
+          "median_paired_saved_us": -1.0624313354492188
+        },
+        {
+          "name": "router-m1",
+          "speedup_percent": 12.86930638046021,
+          "paired_bootstrap_95_percent": [
+            12.537947622090297,
+            12.929101141133415
+          ],
+          "parent_arm_median_us": 83.54057489439498,
+          "candidate_arm_median_us": 73.96234467972155,
+          "median_paired_saved_us": 9.530790462050334
+        },
+        {
+          "name": "router-m8",
+          "speedup_percent": -2.8133457314542145,
+          "paired_bootstrap_95_percent": [
+            -6.12944037848695,
+            -0.5024144184503698
+          ],
+          "parent_arm_median_us": 137.75989778580205,
+          "candidate_arm_median_us": 146.87566449565273,
+          "median_paired_saved_us": -4.473913869550145
+        },
+        {
+          "name": "router-m128",
+          "speedup_percent": -0.19927957553541042,
+          "paired_bootstrap_95_percent": [
+            -0.3802517542016548,
+            0.09173957618426876
+          ],
+          "parent_arm_median_us": 293.74488194783527,
+          "candidate_arm_median_us": 294.46332984500464,
+          "median_paired_saved_us": -0.5722310807969677
+        }
+      ]
+    },
+    {
+      "file": "serving/results/S035-run1/session-2.json",
+      "sha256": "b5400956bf48c39925025ae94f8e3d81ef70a9f22de74658a520210463937363",
+      "seed": 1302,
+      "exact_cases": 88,
+      "timing_cases": 26,
+      "all_timing_blocks_at_least_20ms": true,
+      "delayed_handoffs": [
+        {
+          "tokens": 17,
+          "replays": 8,
+          "row_block": 128
+        },
+        {
+          "tokens": 64,
+          "replays": 8,
+          "row_block": 128
+        }
+      ],
+      "explicit_pair_parent_preserved": true,
+      "module_selections": [
+        [
+          "candidate",
+          128,
+          128,
+          0
+        ],
+        [
+          "candidate",
+          128,
+          128,
+          10000
+        ],
+        [
+          "candidate",
+          256,
+          256,
+          0
+        ],
+        [
+          "parent",
+          128,
+          256,
+          0
+        ],
+        [
+          "parent",
+          256,
+          256,
+          0
+        ]
+      ],
+      "cases": [
+        {
+          "name": "local-m1-live0-distinct",
+          "speedup_percent": 5.790576508722156,
+          "paired_bootstrap_95_percent": [
+            5.777520393755964,
+            5.809310582547278
+          ],
+          "parent_arm_median_us": 15.694716548662623,
+          "candidate_arm_median_us": 14.83454001941918,
+          "median_paired_saved_us": 0.8591352724680457
+        },
+        {
+          "name": "local-m1-live1-distinct",
+          "speedup_percent": 23.249092573253005,
+          "paired_bootstrap_95_percent": [
+            23.204905658377683,
+            23.29091649025508
+          ],
+          "parent_arm_median_us": 51.35082761166657,
+          "candidate_arm_median_us": 41.663517798728435,
+          "median_paired_saved_us": 9.685620062060458
+        },
+        {
+          "name": "local-m1-live2-distinct",
+          "speedup_percent": 22.425180016374934,
+          "paired_bootstrap_95_percent": [
+            22.329103851426844,
+            22.457375859766927
+          ],
+          "parent_arm_median_us": 52.519699913806875,
+          "candidate_arm_median_us": 42.92110718249346,
+          "median_paired_saved_us": 9.619385621379177
+        },
+        {
+          "name": "local-m1-live2-duplicate",
+          "speedup_percent": 22.480016826511076,
+          "paired_bootstrap_95_percent": [
+            22.40436245509938,
+            22.618776332347768
+          ],
+          "parent_arm_median_us": 51.85664617098295,
+          "candidate_arm_median_us": 42.32744620396541,
+          "median_paired_saved_us": 9.513044357299805
+        },
+        {
+          "name": "local-m1-live4-distinct",
+          "speedup_percent": 2.2898262099457667,
+          "paired_bootstrap_95_percent": [
+            2.2202929668203475,
+            2.3708619718158186
+          ],
+          "parent_arm_median_us": 56.31493060666129,
+          "candidate_arm_median_us": 55.02452695607172,
+          "median_paired_saved_us": 1.2601995468139648
+        },
+        {
+          "name": "local-m1-live4-duplicate",
+          "speedup_percent": 23.09282391828519,
+          "paired_bootstrap_95_percent": [
+            23.02797237626629,
+            23.169227617950337
+          ],
+          "parent_arm_median_us": 52.62688942325926,
+          "candidate_arm_median_us": 42.75044561589806,
+          "median_paired_saved_us": 9.870260664560263
+        },
+        {
+          "name": "local-m1-live8-distinct",
+          "speedup_percent": -11.01065190369087,
+          "paired_bootstrap_95_percent": [
+            -11.062919662443289,
+            -10.926643417536386
+          ],
+          "parent_arm_median_us": 77.53143512027364,
+          "candidate_arm_median_us": 87.08332625912948,
+          "median_paired_saved_us": -9.579019768019506
+        },
+        {
+          "name": "local-m1-live8-duplicate",
+          "speedup_percent": 24.034169861437128,
+          "paired_bootstrap_95_percent": [
+            23.99003486433041,
+            24.09891269472533
+          ],
+          "parent_arm_median_us": 54.982960347949145,
+          "candidate_arm_median_us": 44.323702453367666,
+          "median_paired_saved_us": 10.653747159470495
+        },
+        {
+          "name": "local-m1-mixed",
+          "speedup_percent": 24.242761976405614,
+          "paired_bootstrap_95_percent": [
+            4.278486967776718,
+            24.39426169115415
+          ],
+          "parent_arm_median_us": 51.255950173081004,
+          "candidate_arm_median_us": 41.178346794342325,
+          "median_paired_saved_us": 10.03060539667814
+        },
+        {
+          "name": "parent-AA-m1",
+          "speedup_percent": 0.4973503301842541,
+          "paired_bootstrap_95_percent": [
+            0.46099884499851695,
+            2.903650408170322
+          ],
+          "parent_arm_median_us": 51.261473047838976,
+          "candidate_arm_median_us": 51.022903848136266,
+          "median_paired_saved_us": 0.2574305876333014
+        },
+        {
+          "name": "candidate-BB-m1",
+          "speedup_percent": -0.4940721345901955,
+          "paired_bootstrap_95_percent": [
+            -0.6278951318691883,
+            0.089671902739763
+          ],
+          "parent_arm_median_us": 41.08319477749629,
+          "candidate_arm_median_us": 41.29086704762315,
+          "median_paired_saved_us": -0.11375859881328587
+        },
+        {
+          "name": "local-m1-concentrated",
+          "speedup_percent": 2.4910731886943926,
+          "paired_bootstrap_95_percent": [
+            2.4428478502772633,
+            2.5744401370446868
+          ],
+          "parent_arm_median_us": 56.2617316174863,
+          "candidate_arm_median_us": 54.89288787552149,
+          "median_paired_saved_us": 1.368498861641065
+        },
+        {
+          "name": "local-m1-local",
+          "speedup_percent": -10.572590971420205,
+          "paired_bootstrap_95_percent": [
+            -10.63909309161632,
+            -10.502344131923447
+          ],
+          "parent_arm_median_us": 77.71850221991119,
+          "candidate_arm_median_us": 86.92647755451569,
+          "median_paired_saved_us": -9.192806428622532
+        },
+        {
+          "name": "local-m1-remote",
+          "speedup_percent": 3.184700717390576,
+          "paired_bootstrap_95_percent": [
+            3.14823277486197,
+            3.2109487682105198
+          ],
+          "parent_arm_median_us": 15.80201188831125,
+          "candidate_arm_median_us": 15.31519521502214,
+          "median_paired_saved_us": 0.48770519620275543
+        },
+        {
+          "name": "local-m8-mixed",
+          "speedup_percent": -2.528170767221616,
+          "paired_bootstrap_95_percent": [
+            -11.870952864508372,
+            -1.8830150618623476
+          ],
+          "parent_arm_median_us": 71.45737701840565,
+          "candidate_arm_median_us": 73.14951710487242,
+          "median_paired_saved_us": -1.8443154549568774
+        },
+        {
+          "name": "parent-AA-m8",
+          "speedup_percent": -0.4496163305841627,
+          "paired_bootstrap_95_percent": [
+            -0.716624959089035,
+            -0.28704896350950637
+          ],
+          "parent_arm_median_us": 73.02365492397267,
+          "candidate_arm_median_us": 73.14547390714019,
+          "median_paired_saved_us": -0.36662483197676465
+        },
+        {
+          "name": "candidate-BB-m8",
+          "speedup_percent": 0.10479223427690698,
+          "paired_bootstrap_95_percent": [
+            0.0485199248957513,
+            0.1765999237608895
+          ],
+          "parent_arm_median_us": 72.66894680190174,
+          "candidate_arm_median_us": 72.59355938142635,
+          "median_paired_saved_us": 0.0760593654209849
+        },
+        {
+          "name": "local-m8-concentrated",
+          "speedup_percent": 2.93908903190776,
+          "paired_bootstrap_95_percent": [
+            2.8896472202294743,
+            3.042873667313828
+          ],
+          "parent_arm_median_us": 57.254384262393216,
+          "candidate_arm_median_us": 55.61347231350397,
+          "median_paired_saved_us": 1.634527489638124
+        },
+        {
+          "name": "local-m8-local",
+          "speedup_percent": -22.250346010857147,
+          "paired_bootstrap_95_percent": [
+            -23.015709393562506,
+            -21.373987930283366
+          ],
+          "parent_arm_median_us": 216.21624796014083,
+          "candidate_arm_median_us": 275.84876010292453,
+          "median_paired_saved_us": -62.54567598041737
+        },
+        {
+          "name": "local-m8-remote",
+          "speedup_percent": 0.024287644572118516,
+          "paired_bootstrap_95_percent": [
+            0.011481215511921494,
+            0.05578362777090007
+          ],
+          "parent_arm_median_us": 15.13856378841269,
+          "candidate_arm_median_us": 15.134305938697768,
+          "median_paired_saved_us": 0.0036756470901941896
+        },
+        {
+          "name": "local-m9-mixed",
+          "speedup_percent": 0.9010894739270192,
+          "paired_bootstrap_95_percent": [
+            0.7851467427303138,
+            0.9697378737711482
+          ],
+          "parent_arm_median_us": 75.5420885389698,
+          "candidate_arm_median_us": 75.17478066867574,
+          "median_paired_saved_us": 0.709695619426828
+        },
+        {
+          "name": "local-m128-mixed",
+          "speedup_percent": 0.8171193044579916,
+          "paired_bootstrap_95_percent": [
+            0.5372797733082413,
+            1.383781966548947
+          ],
+          "parent_arm_median_us": 256.06720868278956,
+          "candidate_arm_median_us": 253.68037504308364,
+          "median_paired_saved_us": 2.199150534237134
+        },
+        {
+          "name": "local-m4096-mixed",
+          "speedup_percent": -0.03404645596501443,
+          "paired_bootstrap_95_percent": [
+            -0.3510803878011781,
+            0.4500180533124176
+          ],
+          "parent_arm_median_us": 890.552978515625,
+          "candidate_arm_median_us": 890.384635925293,
+          "median_paired_saved_us": -0.3072357177734375
+        },
+        {
+          "name": "router-m1",
+          "speedup_percent": 12.338355700936155,
+          "paired_bootstrap_95_percent": [
+            0.016634587308450577,
+            12.856777572564571
+          ],
+          "parent_arm_median_us": 83.50018686896203,
+          "candidate_arm_median_us": 73.91087320826998,
+          "median_paired_saved_us": 9.284535450721847
+        },
+        {
+          "name": "router-m8",
+          "speedup_percent": -2.7134960515971027,
+          "paired_bootstrap_95_percent": [
+            -6.427438015974557,
+            -0.32179282767332285
+          ],
+          "parent_arm_median_us": 137.1536906461538,
+          "candidate_arm_median_us": 146.84174005289256,
+          "median_paired_saved_us": -4.328977144681502
+        },
+        {
+          "name": "router-m128",
+          "speedup_percent": -0.2605740407959023,
+          "paired_bootstrap_95_percent": [
+            -0.44801807316287023,
+            0.03226446194442012
+          ],
+          "parent_arm_median_us": 292.695336871677,
+          "candidate_arm_median_us": 293.2635545730591,
+          "median_paired_saved_us": -0.7771121131049199
+        }
+      ]
+    }
+  ]
+}

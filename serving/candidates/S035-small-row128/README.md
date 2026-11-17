@@ -1,6 +1,11 @@
 # S035: 128-row grouped MoE tasks for small calls
 
-Source-only descendant of exact S034; no measured improvement yet. A single
+Rejected descendant of exact S034 after two H200 processes. M1 enclosing
+router gains 12.3-12.9%, but M8 loses 2.7-2.8% and all-local M8 loses about22%.
+All exact checks pass; no official submission or leaderboard delta. See
+`local-decision-20261117.json` and `../../results/s035-followup-20261117.md`.
+
+A single
 readable CUDA header is compiled at 128 or 256 output rows. Calls with at most
 64 routes use 128 rows; larger calls and explicit CTA-pair requests use 256.
 The fixed boundary is not changed after observing the experiment's results.

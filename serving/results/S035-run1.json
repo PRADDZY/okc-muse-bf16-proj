@@ -1,0 +1,123 @@
+{
+  "observed_at": "2026-11-17T11:14:08.716750+00:00",
+  "status": "PASS",
+  "run_id": "92910efc3f48",
+  "candidate": "S035-small-row128",
+  "benchmark_family": null,
+  "resume_from": null,
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "d366e0942b9405a9db06d72cdbaa7d1658bdc038eb28d82a7c4ca6da1f27c64d",
+  "benchmark_timeout_seconds": 600,
+  "family": "grouped_row128",
+  "artifact_family": "grouped_row128",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S034-grouped-fa3-reuse",
+    "patch_sha256": "8e56ac729ac956684110f95bd9f97a6c55d02c993cd914018f329f6d5d8f9684"
+  },
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "harness_sha256": {
+    "run_experiment.py": "11b337b883df17e43959d3230ded4c2ebd6bdfd518bc9ff53672baf45069ac65",
+    "remote_retry.py": "3b52ab451af9bb89ebac41e3c5ba86c7f105848335712d4e469b7be4e106cc88",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_ep_tiles.py": "40291531d5fb72ddcbb5db61688912d2061ff30d6d5cfd4ba53f88063092cff0",
+    "bench_ep_tiles_diagnostic.py": "7f941e24dcc40f2045476b4380d26b6486f0abb558455dc92ed6cf2712f4b2c4",
+    "bench_grouped_front_gather.py": "4cc55d04c21ac5cc2696f5f439980c55698d92a319fd0547a366bdb80303f6e6",
+    "bench_grouped_moe.py": "3e06b874186989ee1a3ae9e6bd72210288b4754dc8bfac6bdd386509e5af3512",
+    "bench_grouped_row128.py": "307690fd37af99408d08231c13d942a12e6f335e8b9f6da6b6456178a1527438",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 26
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 26
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1,
+        "reported_limit": 2,
+        "observed_total_limit": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-17T11:14:09.898Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 135,
+        "total_h200_units": 135
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "4db3b203-6d0b-439d-aab1-e0c509da11b7",
+  "allocated_devices": [
+    "NVIDIA H200, 143771 MiB"
+  ],
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-17T11:18:47.031128+00:00",
+  "supervised_elapsed_seconds": 278.2892747998703
+}

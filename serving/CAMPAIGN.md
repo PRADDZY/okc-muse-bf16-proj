@@ -15,6 +15,12 @@ statements below are historical and superseded by this instruction.
 
 ## Current round (2026-11-17)
 
+**S035 small-call 128-row tasks are rejected.** Both fresh H200 processes pass
+88 exact core cases and 26 timing cases, but M8 enclosing router loses2.7-2.8%
+and all-local M8 loses22%, despite12.3-12.9% M1 router gains. The frozen <=64-route
+form is closed without a threshold sweep or official request. Sandbox deleted.
+S034 remains the best measured composite. Evidence: [S035 report](results/s035-followup-20261117.md).
+
 Follow-up: **S034-grouped-fa3-reuse** preserves all 14 S029b source files and
 adds only the separately tested FA3 scheduler reuse. Two fresh H200 processes
 now reproduce 5.47-11.80% improvement in the measured 62-call attention sequence,
@@ -54,7 +60,8 @@ preserves Marlin rounding boundaries and retains a single packed weight copy.
 Numerical, real loading/reload, changed-input graph replay and memory gates passed.
 
 The one-token mixed case regressed by about 4.2% in the second process
-(+2.136us latency); empty-rank overhead also remains. The strict review rejected
+(+2.136us difference of arm medians; +1.115us median paired penalty);
+empty-rank overhead also remains. The strict review rejected
 the artifact. A separately recorded CHECK-only review accepted these bounded
 under-3us costs because every active M>=8 and actual-router confidence interval
 was positive in both processes. This exception does not authorize scoring or

@@ -54,8 +54,11 @@ The active target is **gain better than S018**, with 2x/full-track top placement
 the broader objective. S018's previously read users16 check `827ee8fe22654896`
 passed with an indicative ratio of1.067x,13129.6tokens/GPU and18.4e2e-user rate.
 That single-load check is not a scored-ladder replacement for protected S007.
-The observation was read during the preceding analysis; no new polling was
-performed for this update. Preserve its earlier local exact-output failure too.
+A single user-requested verification on November17 at13:18:29UTC retrieved its
+DONE/PASS terminal result and confirmed1.067x. Raw evidence now exists at
+`results/official/S018-check16-20261116/terminal.json`; this resolves the earlier
+provenance gap. Preserve its earlier local exact-output failure too. The1.665-
+1.680x D036 figure is S034's local M128 gain over S018, not S018's serving score.
 
 **S029b was submitted once for an official users16 CHECK**, job
 `68250caff407446b`, accepted November 17 at 10:30:40 UTC. The result is unknown;

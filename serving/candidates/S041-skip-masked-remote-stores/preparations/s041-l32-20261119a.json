@@ -1,0 +1,68 @@
+{
+  "prepared_at": "2026-11-18T19:29:16.264413+00:00",
+  "candidate": "S041-skip-masked-remote-stores",
+  "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909",
+  "remote_path": "/data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a/patch.diff",
+  "evidence": "serving\\results\\S041-run1.json",
+  "evidence_reports": [
+    {
+      "family": "hopper_grouped_moe",
+      "path": "serving\\results\\S041-run1.json",
+      "report_sha256": "a4a93aaec0b60daa2e4f3f41044e92477c4e67b08c8576ca6814ecdeba9fd4ee",
+      "session_sha256": {
+        "session-1.json": "d67258a65d5c2316340f18f34ff7c289aebc827affae2459a5a6893ffc7a4185",
+        "session-2.json": "3760347c5d10f0ba42d2d845edc9ff7916b8a2f128bceddda0444ec749bf704c"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    }
+  ],
+  "validation_families": [
+    "hopper_grouped_moe"
+  ],
+  "users": 32,
+  "attempt": "s041-l32-20261119a",
+  "working_directory": "/data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a",
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "flag_overrides": {},
+  "contract_mode": "live_verified",
+  "live_contract_verified": true,
+  "live_open_verified": true,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving\\serving\\snapshots\\contract.json",
+    "file_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+    "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+    "observed_at": "2026-11-17T10:27:03.870959+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": true
+  },
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "account": {
+    "limits": {
+      "scored": {
+        "per_day": 1,
+        "used": 0,
+        "left": 1
+      },
+      "checks": {
+        "per_day": 3,
+        "used": 0,
+        "left": 3
+      }
+    },
+    "resets_at": "2026-11-19T00:00:00Z",
+    "serving_priority": false
+  },
+  "check_argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a/patch.diff",
+    "--users",
+    "32",
+    "--no-wait"
+  ],
+  "check_command": "cd /data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a && /data/home/.okc/bin/okc serve check /data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a/patch.diff --users 32 --no-wait",
+  "status": "AWAITING_INDIVIDUAL_USER_PERMISSION",
+  "official_quota_consumed": 0
+}

@@ -1,0 +1,122 @@
+{
+  "observed_at": "2026-11-18T19:09:41.430209+00:00",
+  "status": "PASS",
+  "run_id": "ce3c4be83545",
+  "candidate": "S041-skip-masked-remote-stores",
+  "benchmark_family": null,
+  "resume_from": null,
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909",
+  "benchmark_timeout_seconds": 5400,
+  "family": "hopper_grouped_moe",
+  "artifact_family": "hopper_grouped_moe",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S037-grouped-loading-residency",
+    "patch_sha256": "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860"
+  },
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "harness_sha256": {
+    "run_experiment.py": "f1d71a9fbb0a7067446f740306017c4021ad76010e7c4925ea4da2732cebb7fc",
+    "remote_retry.py": "3b52ab451af9bb89ebac41e3c5ba86c7f105848335712d4e469b7be4e106cc88",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_ep_tiles.py": "40291531d5fb72ddcbb5db61688912d2061ff30d6d5cfd4ba53f88063092cff0",
+    "bench_ep_tiles_diagnostic.py": "7f941e24dcc40f2045476b4380d26b6486f0abb558455dc92ed6cf2712f4b2c4",
+    "bench_grouped_moe.py": "7fc04e2f4a1102fb3ddf789793f58b2de707c20ede435804f3bb1c7e02028651",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "marlin_operand_reference.py": "6968790d69669b7531b6af4c5400395b66c086d57e2c6fdeb5dfce381d904bec",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4",
+    "validate_grouped_loading.py": "0ea09f6db06cccb4ef3c21c5bf1706838de0fab8fb39705a876ef7ec1770a67a"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 47
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 47
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1,
+        "reported_limit": 2,
+        "observed_total_limit": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-18T19:09:40.405Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 102,
+        "total_h200_units": 102
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "d0e5ebec-3036-49f1-a4a6-3d4040f6ad0b",
+  "allocated_devices": [
+    "NVIDIA H200, 143771 MiB"
+  ],
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-18T19:26:32.864084+00:00",
+  "supervised_elapsed_seconds": 1011.4090261999518
+}

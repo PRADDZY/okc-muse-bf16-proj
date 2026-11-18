@@ -1,4 +1,4 @@
-"""Compare the complete grouped Hopper MoE against exact S018 source.
+"""Compare the complete grouped Hopper MoE against its exact source parent.
 
 Both layouts are retained only in this A/B fixture. Production replaces the
 checkpoint layout once. Independent Marlin operand decoding, FP64 dot bounds,
@@ -7,6 +7,7 @@ gates. Only an official check can qualify full-model numerical behavior.
 """
 import argparse
 import gc
+import inspect
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -78,7 +79,7 @@ def diagnostic_run(x, ids, experts):
     inter = torch.full((r, i), float('nan'), device='cuda', dtype=torch.bfloat16)
     output = torch.full((r, h), float('nan'), device='cuda', dtype=torch.bfloat16)
     _module().run(x, ids, experts.w13, experts.w2, experts.gs13, experts.gs2,
-                  meta, order, gathered, inter, output, None, None, 1.0, 0, 0)
+                  meta, order, gathered, inter, output, None, None, 1.0, 0, 0, 0)
     torch.cuda.synchronize()
     counts = meta[:e].long()
     live = (ids.flatten() >= 0) & (ids.flatten() < e)
@@ -188,7 +189,102 @@ def numerical_probes(report, save):
         metrics = numerical_metrics(expected.reshape_as(actual), actual)
         report['underflow_checks'].append({'sparse': sparse, **metrics})
         save()
-        assert metrics['exact'], 'subnormal arithmetic differs from S018'
+        assert metrics['exact'], 'subnormal arithmetic differs from comparison parent'
+
+
+@torch.inference_mode()
+def zero_store_mask_checks(layer, report, save):
+    """Prove poisoned remote rows stay unread in eager and changed-route graph paths."""
+    from sglang.kernels.ops.moe.nvfp4_w4a16_sm90 import nvfp4_w4a16_sm90_moe
+    from sglang.srt.layers.muse_spark.muse_spark_fp4_moe import (
+        fused_post_expert_norm_weighted_sum,
+    )
+
+    hidden = layer.hidden_size
+    topk = 8
+    experts = layer.num_local_experts
+
+    def routes(tokens, mode):
+        ordinal = torch.arange(tokens * topk, device='cuda', dtype=torch.int32).reshape(tokens, topk)
+        local = ordinal % experts
+        if mode == 'all_local':
+            return local
+        if mode == 'all_remote':
+            return torch.full_like(local, -1)
+        if mode == 'balanced':
+            return torch.where(ordinal % topk < topk // 2, local, -1)
+        if mode == 'skewed':
+            return torch.where(ordinal % topk == 0, torch.zeros_like(local), -1)
+        raise ValueError(mode)
+
+    def finalize(rows, scores, ids):
+        return fused_post_expert_norm_weighted_sum(
+            rows.view(ids.shape[0], topk, hidden),
+            scores,
+            norm_weight=layer._post_expert_norm_weight,
+            eps=layer._post_expert_norm_eps,
+            weight_first=layer._post_expert_norm_weight_first,
+            slot_expert_ids=ids,
+        )
+
+    cases = []
+    for tokens in (1, 17, 128):
+        x = torch.randn((tokens, hidden), device='cuda', dtype=torch.bfloat16)
+        scores = torch.rand((tokens, topk), device='cuda', dtype=torch.float32)
+        for mode in ('all_local', 'balanced', 'skewed', 'all_remote'):
+            ids = routes(tokens, mode)
+            expected_rows = nvfp4_w4a16_sm90_moe(x, ids, layer._s029_experts)
+            poisoned = torch.full_like(expected_rows, float('nan'))
+            actual_rows = nvfp4_w4a16_sm90_moe(
+                x, ids, layer._s029_experts, out=poisoned,
+                skip_nonlocal_zero_stores=True,
+            )
+            torch.cuda.synchronize()
+            live = ids.flatten() >= 0
+            assert torch.count_nonzero(expected_rows[~live]) == 0, (
+                tokens, mode, 'default path stopped zeroing remote rows')
+            assert torch.isfinite(actual_rows[live]).all(), (tokens, mode, 'live row')
+            assert torch.isnan(actual_rows[~live]).all(), (tokens, mode, 'remote row was written')
+            expected = finalize(expected_rows, scores, ids)
+            actual = finalize(actual_rows, scores, ids)
+            assert torch.isfinite(actual).all() and torch.equal(expected, actual), (
+                tokens, mode, 'masked output differs')
+            cases.append({'tokens': tokens, 'routes': mode,
+                          'live_rows': int(live.sum()), 'remote_rows_poisoned': int((~live).sum()),
+                          'masked_output_bitwise_equal': True})
+            save()
+
+    tokens = 17
+    x = torch.randn((tokens, hidden), device='cuda', dtype=torch.bfloat16)
+    scores = torch.rand((tokens, topk), device='cuda', dtype=torch.float32)
+    ids = routes(tokens, 'balanced')
+    poisoned = torch.full((tokens * topk, hidden), float('nan'), device='cuda', dtype=torch.bfloat16)
+    graph, actual = graph_on_warmed_stream(
+        lambda: finalize(
+            nvfp4_w4a16_sm90_moe(
+                x, ids, layer._s029_experts, out=poisoned,
+                skip_nonlocal_zero_stores=True,
+            ),
+            scores,
+            ids,
+        )
+    )
+    for mode in ('all_remote', 'all_local', 'skewed', 'balanced'):
+        ids.copy_(routes(tokens, mode))
+        graph.replay()
+        torch.cuda.synchronize()
+        expected = finalize(nvfp4_w4a16_sm90_moe(x, ids, layer._s029_experts), scores, ids)
+        assert torch.isfinite(actual).all() and torch.equal(expected, actual), (
+            mode, 'changed-route graph replay read an inactive row')
+    del graph
+    report['zero_store_mask_contract'] = {
+        'eager_cases': cases,
+        'changed_route_graph_modes': ['all_remote', 'all_local', 'skewed', 'balanced'],
+        'remote_rows_are_undefined_only_in_opt_in_mode': True,
+        'default_remote_zero_contract_unchanged': True,
+        'masked_finalizer_bitwise_equal': True,
+    }
+    save()
 
 
 def qualified_outputs(left, right):
@@ -215,10 +311,12 @@ def main():
     parser.add_argument('--seed', type=int, default=1301)
     parser.add_argument('--family', default='hopper_grouped_moe')
     args = parser.parse_args()
+    parent_manifest = args.stock_root.parent / 'parent.manifest.json'
+    reference = json.loads(parent_manifest.read_bytes())['name'] if parent_manifest.is_file() else 'S018'
     torch.manual_seed(args.seed)
     torch.set_num_threads(8)
     report = {'status': 'RUNNING', 'family': args.family, 'seed': args.seed,
-        'reference': 'S018', 'device': torch.cuda.get_device_name(), 'cases': [],
+        'reference': reference, 'device': torch.cuda.get_device_name(), 'cases': [],
         'numerical_checks': [], 'underflow_checks': [], 'replay_checks': [],
         'scratch_checks': [],
         'official_score': None, 'leaderboard_delta': 'unmeasured',
@@ -257,6 +355,22 @@ def main():
             bench.make_layer = make_pair_layer
             layer, moe, local, router = make_fixture(args.stock_root)
             bench.make_layer = old_layer
+            from sglang.kernels.ops.moe.nvfp4_w4a16_sm90 import nvfp4_w4a16_sm90_moe
+            if 'skip_nonlocal_zero_stores' in inspect.signature(nvfp4_w4a16_sm90_moe).parameters:
+                zero_store_mask_checks(layer, report, save)
+                cached_norm_weight = layer._post_expert_norm_weight
+                layer._post_expert_norm_weight = None
+                try:
+                    x, scores, ids = bench.make_inputs(17, 'mixed')
+                    with bench.identical_routes():
+                        fallback_parent = local(x, scores, ids, False)
+                        fallback_candidate = local(x, scores, ids, True)
+                    assert torch.equal(fallback_parent, fallback_candidate), (
+                        'identity-finalizer path changed when fused norm was unavailable')
+                    report['zero_store_identity_fallback_exact'] = True
+                    save()
+                finally:
+                    layer._post_expert_norm_weight = cached_norm_weight
             packed = layer._s029_experts
             report['replacement_weight_bytes'] = sum(v.numel() * v.element_size()
                 for v in (packed.w13, packed.w2, packed.gs13, packed.gs2))
@@ -294,7 +408,8 @@ def main():
                         lambda: local(x, scores, ids, True), 30, 20, mutate, validator=qualified_outputs)
                     case.update(name=f'local-m{m}-{mode}', tokens=m, routing=mode,
                         measurement='complete local MoE, live mapping/grouping, both GEMMs, activation and Muse norm/combine',
-                        reference='S018', correctness_gate='independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01')
+                        promotion_eligible=(mode == 'mixed' and m >= 128),
+                        reference=reference, correctness_gate='independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01')
                     report['cases'].append(case)
                     save()
                     if mode == 'mixed' and m in (1, 128, 4096):
@@ -303,7 +418,7 @@ def main():
                                 lambda: local(x, scores, ids, side), 30, 20, mutate,
                                 validator=qualified_outputs)
                             control.update(name=f'{"candidate-BB" if side else "parent-AA"}-m{m}',
-                                tokens=m, reference='S018', promotion_eligible=False,
+                                tokens=m, reference=reference, promotion_eligible=False,
                                 correctness_gate='within-variant mutated replay relative L2 <= 0.01',
                                 measurement='same-variant timing control')
                             report['cases'].append(control)
@@ -312,7 +427,8 @@ def main():
                     hidden = torch.randn((m, 8192), device='cuda', dtype=torch.bfloat16)
                     case = bench.compare(lambda: router(hidden, False), lambda: router(hidden, True),
                         30, 20, lambda: hidden.normal_(), validator=qualified_outputs)
-                    case.update(name=f'router-m{m}', tokens=m, reference='S018',
+                    case.update(name=f'router-m{m}', tokens=m, reference=reference,
+                        promotion_eligible=(m >= 128),
                         measurement='router, pooler, complete local MoE',
                         correctness_gate='independent stage bounds + exact subnormal + mutated replay relative L2 <= 0.01')
                     report['cases'].append(case)

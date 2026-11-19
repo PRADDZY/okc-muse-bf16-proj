@@ -36,6 +36,7 @@ BENCHMARKS = {
     "prefill_grouped": ("bench_prefill.py", 1, False),
     "projection_shard": ("bench_projection_shard.py", 1, False),
     "pooler_hopper": ("bench_pooler_hopper.py", 1, False),
+    "projection_rows": ("bench_projection_rows.py", 1, False),
     "ep_tiles_diagnostic": ("bench_ep_tiles_diagnostic.py", 1, False),
     "bf16_finalize": ("bench_bf16_finalize.py", 1, False),
     "fa3_scheduler": ("bench_fa3_scheduler.py", 1, True),
@@ -153,6 +154,8 @@ def worker(output, run_id):
                             "bench_dflash.py", "paired_timing.py", script})
     if family in ("indexed_silu", "ep_tiles", "prefill_grouped", "projection_shard"):
         harness_files = sorted(set(harness_files) | {"bench_workspace.py"})
+    if family == "projection_rows":
+        harness_files = sorted(set(harness_files) | {"bench_pooler_hopper.py"})
     if family == "prefill_grouped":
         harness_files = sorted(set(harness_files) | {"marlin_operand_reference.py"})
     if family == "ep_tiles_diagnostic":
@@ -191,7 +194,7 @@ def worker(output, run_id):
                                 for name in ["run_experiment.py", "remote_retry.py", *harness_files]}
     model_fixture = (ROOT / "snapshots/draft-config-46c90f4.raw.json"
                      if family in ("fa4_q", "fa4_lse", "draft_window") else None)
-    if family in ("fa3_scheduler", "fa3_scheduler_integration", "pooler_hopper"):
+    if family in ("fa3_scheduler", "fa3_scheduler_integration", "pooler_hopper", "projection_rows"):
         model_fixture = candidate / "target-config-6b5fa7b.raw.json"
     model_fixtures = [model_fixture] if model_fixture else []
     if family == "window_free" and manifest.get("cache_plan"):

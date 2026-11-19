@@ -1,0 +1,93 @@
+{
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860",
+  "patch_bytes": 143155,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "a4a3d03527ae8df0bfeb75d24b3afc45d77856a5310a8a4fab03105bc962fde0"
+    },
+    {
+      "path": "python/sglang/kernels/jit/include/sgl_kernel/nvfp4_sm90_tma.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "d95f8be7ac2ffc0f2889cbbb3149d6cb324cdcc07b6c12f355ce0312e2f6962b"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/compile/loader.py",
+      "stock_sha256": "f4437c88aae8ae55a315bef9f52e19b2dabd3ad8a2cf0ffaab2a6786dbb52993",
+      "candidate_sha256": "e0fbe9d2a3a2a43f89f18b3fd2f2445dfac2922e7d8a96c348f44667113dfc4c"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/wgmma_rs_hazard.py",
+      "stock_sha256": null,
+      "candidate_sha256": "a5e79a69642de8a77f10edd1f7666184da1ace0f5761123d36a98c63db013d19"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py",
+      "stock_sha256": null,
+      "candidate_sha256": "025b425851fa233a179a972d601595a849df40adebad3b67788827e6b937a759"
+    },
+    {
+      "path": "python/sglang/kernels/ops/quantization/nvfp4_sm90_repack.py",
+      "stock_sha256": null,
+      "candidate_sha256": "91b3e4800054e3b8b56b36c95dd69940a9da2a9f9c2cca673c846d2c8abf272a"
+    },
+    {
+      "path": "python/sglang/srt/layers/attention/flashattention_backend.py",
+      "stock_sha256": "a7b8d205742765e12bf0bad48b151007258736e31f6c97a03725cac6ca2c1d17",
+      "candidate_sha256": "1e8f3ad003ae65441fb7a34ddd2a68c6287c0422746d848e9ce6bbc1740810b9"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "788452ea8c34de95a4f7a4057bb0e83d7c3c2836fa825ee4b03bcf35b619b713"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_nvfp4_moe.py",
+      "stock_sha256": "6a1769ef903f1771040fc97e78c3fa46662ab0311cb45a5455984562da2c8a5d",
+      "candidate_sha256": "068aa58b7cb56c274bc847c1a0603c2a7e513b24a3cb499a230e7c33a0d6eb01"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "53a80e0ffdd6ca87c26d8ac358c679628606016b17f59fb7bad77bb304cd2612"
+    }
+  ],
+  "flags_sha256": "83a26048e0200bafd32f4c575fb175caa64cd7a52f86f8a9ba577cbccf9953e2",
+  "name": "D042-s037-projection-rows",
+  "family": "projection_rows",
+  "source_artifact": {
+    "candidate": "S037-grouped-loading-residency",
+    "patch_sha256": "e3c19dcffdee69c332ade96ef520555620f261cb44c7ab3583ee4709a3462860"
+  },
+  "diagnostic_only": true,
+  "promotion_eligible": false,
+  "official_score": null,
+  "benchmark_timeout_seconds": 900
+}

@@ -1,0 +1,28 @@
+{
+  "requested_at": "2026-11-19T16:41:35.979388+00:00",
+  "candidate": "S043-prefill-graph-memory",
+  "source_parent": "S041-skip-masked-remote-stores",
+  "kind": "check",
+  "scored": false,
+  "users": 32,
+  "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909",
+  "flags": {
+    "--cuda-graph-backend-prefill": "disabled"
+  },
+  "baseline_score": 1.4286,
+  "argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S041-skip-masked-remote-stores/s041-l32-20261119a/patch.diff",
+    "--users",
+    "32",
+    "--flag",
+    "cuda-graph-backend-prefill=disabled",
+    "--no-wait"
+  ],
+  "status": "ACCEPTED",
+  "response_at": "2026-11-19T16:41:41.292532+00:00",
+  "returncode": 0,
+  "job_id": "77841aed87584839"
+}

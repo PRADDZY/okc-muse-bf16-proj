@@ -32,6 +32,13 @@ at all four loads. Copied target KV bytes matched at every tested layer.
 The replay timings and output comparisons cover the affected components.
 Full-model token agreement remains unmeasured.
 
+The source review also found a fallback gap for other model architectures.
+The worker checks backend and batch eligibility before entering the tree
+path. A layer that separately requests attention sinks, relative bias,
+cross-attention, noncausal masking, or LSE can still raise after scratch KV
+writes. No such request was found in Muse's normal attention call. A reusable
+implementation needs to reject those paths before verification begins.
+
 The candidate is rejected for official scoring. At one and four users, the
 measured stage penalty of 9.41 and 8.82 ms exceeds the respective
 3.6 and 6.2 ms round-cost budgets implied by applying the proxy 24.3%
@@ -43,8 +50,8 @@ The prototype applies [the incremental patch](wide-tree-on-s041.diff) after
 the exact S041 patch on pinned source `297e54fd105e974cdf401e5b4d20253a22c16f90`.
 The incremental SHA-256 is
 `d7b64b36b38291da8fc1bbd258719e2b80296dcaa66adc82a20083d692531f06`.
-The opt-in switch is `SGLANG_ENABLE_DFLASH_WIDE_TREE=1`. The 19 CPU checks
-cover selection, allocation, worker dispatch, and fallback. From the
+The opt-in switch is `SGLANG_ENABLE_DFLASH_WIDE_TREE=1`. Six prototype
+checks and 13 existing tree checks passed on CPU. From the
 `okc-serving` campaign checkout, set `SPEC_TREE_SOURCE` to the patched
 SGLang checkout and add `okc-serving` to `PYTHONPATH`. Execute the
 [CPU harness](wide_tree_cpu_test.py) and run `python -m unittest serving.test_spec_tree`.

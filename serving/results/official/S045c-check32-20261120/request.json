@@ -1,0 +1,60 @@
+{
+  "prepared_at": "2026-11-19T19:02:14.946576+00:00",
+  "candidate": "S045c-hopper-sequence-prefill",
+  "source_parent": {
+    "candidate": "S041-skip-masked-remote-stores",
+    "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909"
+  },
+  "patch_sha256": "184885eaa0557374cda2cc8c429902d6bf13880a36fada877947763462a4fb9e",
+  "flags_sha256": "27ddb9dcf8ce9d6b6d2e41fc64f3e581c3661fedf9a411c87b1be124c96b042a",
+  "evidence_reports": [
+    {
+      "family": "hopper_sequence_prefill",
+      "path": "serving\\results\\S045c-run1.json",
+      "report_sha256": "19e25776f4e5ec392d3bc92a9fff2ca25377c85c39729181d15598182db47754",
+      "session_sha256": {
+        "session-1.json": "41c0423adf6998de0d5b567c495eab964cb3487688630f856d73c3547521ee5e",
+        "session-2.json": "058b6e5391f3667e58a613b85b1ea65120ec9232d9d61fe19b3af1b19d11cc23"
+      },
+      "decision": "LOCAL_SURVIVOR_REQUIRES_OFFICIAL_CHECK"
+    }
+  ],
+  "kind": "check",
+  "users": 32,
+  "remote_path": "/data/workspace/okc-serving/prepared/S045c-hopper-sequence-prefill/s045c-l32-20261120a/patch.diff",
+  "working_directory": "/data/workspace/okc-serving/prepared/S045c-hopper-sequence-prefill/s045c-l32-20261120a",
+  "flag_overrides": {
+    "--enable-layernorm-sp": ""
+  },
+  "argv": [
+    "/data/home/.okc/bin/okc",
+    "serve",
+    "check",
+    "/data/workspace/okc-serving/prepared/S045c-hopper-sequence-prefill/s045c-l32-20261120a/patch.diff",
+    "--users",
+    "32",
+    "--flag",
+    "enable-layernorm-sp",
+    "--no-wait"
+  ],
+  "status": "ACCEPTED",
+  "official_quota_consumed": 1,
+  "contract_mode": "live_verified",
+  "live_contract_verified": true,
+  "live_open_verified": true,
+  "contract_snapshot": {
+    "path": "C:\\Users\\Pratik Daithankar\\Desktop\\kernel\\okc-serving-moe-scheduling\\serving\\snapshots\\contract.json",
+    "file_sha256": "cd06ef6bc3c0e8695392d6edbc1e0ce4e17d35b4c1c197ae072403ef4160865b",
+    "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+    "observed_at": "2026-11-17T10:27:03.870959+00:00",
+    "source": "https://openkernelchallenge.dev/api/v1/serving",
+    "open_at_snapshot": true
+  },
+  "critical_contract_sha256": "31484297384c202d897e8f8cfac413ff7f486037fce6397342cce491ee1c26e5",
+  "requested_at": "2026-11-19T19:03:13.501364+00:00",
+  "baseline_score": 1.4286,
+  "scored": false,
+  "response_at": "2026-11-19T19:03:18.966322+00:00",
+  "returncode": 0,
+  "job_id": "cc0d01a0762445fa"
+}

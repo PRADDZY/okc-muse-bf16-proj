@@ -1,0 +1,124 @@
+{
+  "observed_at": "2026-11-19T18:58:33.684139+00:00",
+  "status": "PASS",
+  "run_id": "2d7b448b015e",
+  "candidate": "S045c-hopper-sequence-prefill",
+  "benchmark_family": null,
+  "resume_from": null,
+  "gpu_allocations_confirmed": 1,
+  "official_quota_consumed": 0,
+  "official_score": null,
+  "patch_sha256": "184885eaa0557374cda2cc8c429902d6bf13880a36fada877947763462a4fb9e",
+  "benchmark_timeout_seconds": 600,
+  "family": "hopper_sequence_prefill",
+  "artifact_family": "hopper_sequence_prefill",
+  "image": "lmsysorg/sglang@sha256:f832b5c39559c9caa900b22ad37c76fcce66470676855c42052102c537812f1f",
+  "base_commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "comparison_parent": {
+    "candidate": "S041-skip-masked-remote-stores",
+    "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909"
+  },
+  "flags_sha256": "27ddb9dcf8ce9d6b6d2e41fc64f3e581c3661fedf9a411c87b1be124c96b042a",
+  "harness_sha256": {
+    "run_experiment.py": "f8071172fe470c10f1ce9f9fefa2d59da0c1725c92415d03758e91bf9a3bbb8c",
+    "remote_retry.py": "1ec91edeae1d59512df8a73eb5d1207cf735361e72b6ac4fc05e273f64d0bcfd",
+    "bench_dflash.py": "339db8bb3d2e794639a6a60b2ea7108b9f98a94987cf25421abf7db030fe857a",
+    "bench_ep8_critical_path.py": "2aa32056ad459aed48b596f405d102be3fafe5b130c70e6fcb6d169c64247b07",
+    "bench_ep_tiles.py": "eee2fbf1ef4f1506a77a0fb0c35c395325f62bb1433ae4f6d937f11a2ab556d0",
+    "bench_ep_tiles_diagnostic.py": "4ff8878ef57306b6655dd8c797052fc77736fe2cf114f7961689eb12f4a4d3e1",
+    "bench_grouped_moe.py": "61076f45aa2cb73dbbc4aad847a7da81c0fb7284c1395b0f9c0e13dd3edb9b2d",
+    "bench_hopper_sequence_prefill.py": "7b303489ba82444d8fdfeed6072c01ebe8f2cd99d453129af24419e3c9681bbe",
+    "bench_moe.py": "770d20339a27ebc3e02a0098edcae64166e9662f71379f8f4917b4ba3a2a4711",
+    "bench_norm.py": "6f2f7b81e662cfdff47e1d7c2c9a31ee0d9b6f7efc65bae691324e36520d1606",
+    "bench_workspace.py": "ac0c18cffc677a06df7ed0c4bb9229f883ca226b560e8a2d7f66595106a182fd",
+    "ep8_critical_path.py": "06d87bb075759db5ba237e11031d4694c854a97cb5dece1023ce5b7fca01e08d",
+    "marlin_operand_reference.py": "b265be8d82a7c4d25ee3a75a6fc2377a7f11c982176390dfd38fcc171979f9de",
+    "paired_timing.py": "6e5556784e1c93e297731175a5b71af8c2b63e28b575d0db48170e27474b9ebf",
+    "setup_experiment.py": "2a40bfdc592b165abc0dc9fbb745b80f22fbcdc556454023494508366c6697d4"
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 2
+    },
+    {
+      "index": 2,
+      "exit_code": 0,
+      "status": "PASS",
+      "cases": 2
+    }
+  ],
+  "phase": "finished",
+  "resource_checks": [
+    {
+      "name": "daytona.gpu_quota",
+      "status": "PASS",
+      "detail": {
+        "required": 1,
+        "remaining": 1,
+        "reported_limit": 2,
+        "observed_total_limit": 1
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.cpu_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 16,
+        "maximum": 16
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.memory_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 96,
+        "maximum": 192
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.disk_limit",
+      "status": "PASS",
+      "detail": {
+        "requested": 128,
+        "maximum": 512
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.h200_node_capacity",
+      "status": "PASS",
+      "detail": {
+        "observed_at": "2026-11-19T18:58:35.245Z",
+        "gpu_count": 1,
+        "on_demand_nodes": 151,
+        "total_h200_units": 151
+      },
+      "required": true
+    },
+    {
+      "name": "daytona.observed_admission_limit",
+      "required": true,
+      "status": "PASS",
+      "detail": {
+        "maximum": 1,
+        "required": 1,
+        "evidence": "results/S005-run1.json"
+      }
+    }
+  ],
+  "sandbox_id": "c752f73c-9e09-4d42-bfe6-c76030bfeb23",
+  "allocated_devices": [
+    "NVIDIA H200, 143771 MiB"
+  ],
+  "setup_exit_code": 0,
+  "active_session": 2,
+  "remaining_sandboxes": 0,
+  "finished_at": "2026-11-19T19:01:06.150477+00:00",
+  "supervised_elapsed_seconds": 152.40954809999675
+}

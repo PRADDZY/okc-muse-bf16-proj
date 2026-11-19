@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from serving.dflash_lookahead_replay import evaluate, load_trace, oracle_rounds, select_paths
+from serving.dflash_lookahead_replay import evaluate, evaluate_with_parity, load_trace, oracle_rounds, select_paths
 
 
 def record(offset, target, *, prompt=0):
@@ -71,6 +71,21 @@ class LookaheadReplay(unittest.TestCase):
         row["scores"][0][0][11] = float("nan")
         with self.assertRaisesRegex(ValueError, "finite"):
             evaluate([row])
+
+    def test_parity_report_preserves_diagnostic_and_rejected_cases(self):
+        rows = [record(0, 100, prompt=index) for index in range(4)]
+        stock = {"cases": [dict(prompt_index=index, output_ids=[99, 100], verify_ct=1)
+                           for index in range(4)]}
+        stock["cases"][3]["verify_ct"] = 2
+        parity = {"cases": [dict(prompt_index=index, same_shape=same, target_equal=target)
+                            for index, (same, target) in enumerate(
+                                [(True, True), (True, False), (False, False), (True, True)])]}
+        report = evaluate_with_parity(rows, stock, parity)
+        self.assertEqual(report["target_only_mismatch"], [1])
+        self.assertEqual(report["stock_vs_trace_mismatch"], [2])
+        self.assertIn("round count", report["stock_replay_mismatch"][3])
+        self.assertEqual(report["strict_target_parity"]["prompts"], 1)
+        self.assertEqual(report["same_verify_shape"]["prompts"], 2)
 
     def test_loads_utf8_jsonl(self):
         with tempfile.TemporaryDirectory() as directory:

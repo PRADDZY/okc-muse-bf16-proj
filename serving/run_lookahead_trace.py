@@ -138,34 +138,47 @@ def capture(args):
              for case in conversations[:args.cases]]
     trace = args.output / "trace.jsonl"
     stock = args.output / "stock.json"
+    serial_path = args.output / "serial.json"
+    parity_path = args.output / "parity.json"
     baseline = args.output / "target.json"
-    if any(path.exists() for path in (trace, stock, baseline)):
+    if any(path.exists() for path in (trace, stock, serial_path, parity_path, baseline)):
         raise RuntimeError("Use a fresh output directory so trace offsets cannot be duplicated.")
     spec_args = ["--speculative-algorithm", "DFLASH", "--speculative-draft-model-path", args.draft,
                  "--speculative-num-draft-tokens", "8", "--speculative-draft-attention-backend", "fa3"]
-    target_cases = []
-    with launch(args, "target", []):
-        for index, input_ids in enumerate(cases):
-            target_cases.append(generate(args, input_ids, index, "target"))
-            print(f"Target {index + 1}/{len(cases)}", flush=True)
+    if args.target_reference:
+        target_cases = json.loads(args.target_reference.read_text(encoding="utf-8"))["cases"]
+        if [case["prompt_index"] for case in target_cases] != list(range(len(cases))):
+            raise ValueError("The target reference must contain each requested prompt in order.")
+        if any(not 1 <= len(case["output_ids"]) <= args.tokens or
+               (case["finish"] == "length" and len(case["output_ids"]) != args.tokens)
+               for case in target_cases):
+            raise ValueError("The target reference must have the same output token limit.")
+    else:
+        target_cases = []
+        with launch(args, "target", []):
+            for index, input_ids in enumerate(cases):
+                target_cases.append(generate(args, input_ids, index, "target"))
+                print(f"Target {index + 1}/{len(cases)}", flush=True)
     baseline.write_text(json.dumps({"cases": target_cases}), encoding="utf-8")
-    stock_cases = []
+    stock_cases, serial_cases, parity_cases = [], [], []
     with launch(args, "dflash", spec_args, trace):
         for index, input_ids in enumerate(cases):
             reference = target_cases[index]["output_ids"]
             ordinary = generate(args, input_ids, index, "stock-normal")
             serial = generate(args, input_ids, index, "lookahead-trace")
-            values = (ordinary, serial)
-            if any(v["output_ids"] != reference for v in values):
-                details = {"target": target_cases[index], "stock": ordinary, "serial": serial}
-                (args.output / "divergence.json").write_text(json.dumps(details), encoding="utf-8")
-                raise RuntimeError(f"Greedy token mismatch at prompt {index}. See divergence.json.")
-            if ordinary["verify_ct"] is None or serial["verify_ct"] != len(reference) - 1:
+            if ordinary["verify_ct"] is None or serial["verify_ct"] != len(serial["output_ids"]) - 1:
                 raise RuntimeError(f"Prompt {index}: missing verification counters or invalid one-token trace.")
+            same_shape = ordinary["output_ids"] == serial["output_ids"]
+            target_equal = same_shape and ordinary["output_ids"] == reference
+            parity_cases.append({"prompt_index": index, "same_shape": same_shape, "target_equal": target_equal})
             stock_cases.append(ordinary)
+            serial_cases.append(serial)
             stock.write_text(json.dumps({"cases": stock_cases}), encoding="utf-8")
-            print(f"DFlash {index + 1}/{len(cases)}: {len(reference)} tokens, "
-                  f"{ordinary['verify_ct']} stock rounds, {serial['verify_ct']} trace rounds", flush=True)
+            serial_path.write_text(json.dumps({"cases": serial_cases}), encoding="utf-8")
+            parity_path.write_text(json.dumps({"cases": parity_cases}), encoding="utf-8")
+            print(f"DFlash {index + 1}/{len(cases)}: {len(serial['output_ids'])} tokens, "
+                  f"{ordinary['verify_ct']} stock rounds, {serial['verify_ct']} trace rounds, "
+                  f"target_equal={target_equal}, same_shape={same_shape}", flush=True)
 
 
 def main():
@@ -173,6 +186,8 @@ def main():
     parser.add_argument("--target", required=True)
     parser.add_argument("--draft", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--target-reference", type=Path,
+                        help="Reuse a target.json from the same models, prompts and token budget")
     parser.add_argument("--cases", type=int, choices=range(1, len(PROMPTS) + len(FOLLOW_UPS) + 1), default=24)
     parser.add_argument("--tokens", type=int, default=128)
     parser.add_argument("--port", type=int, default=30000)

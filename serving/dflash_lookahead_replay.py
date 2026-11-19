@@ -253,15 +253,67 @@ def evaluate(records, stock=None, *, bootstrap_samples=2000, seed=20261119):
     }
 
 
+def evaluate_with_parity(records, stock, parity):
+    """Report reference failures and replay only sets with matching live completions."""
+    references = load_stock_cases(stock)
+    checked = {}
+    for case in parity["cases"]:
+        prompt = nonnegative_int(case["prompt_index"], "parity prompt_index")
+        if prompt in checked or type(case["same_shape"]) is not bool or type(case["target_equal"]) is not bool:
+            raise ValueError(f"invalid parity record for prompt {prompt}")
+        if case["target_equal"] and not case["same_shape"]:
+            raise ValueError(f"inconsistent parity record for prompt {prompt}")
+        checked[prompt] = case
+    if checked.keys() != references.keys():
+        raise ValueError("parity and stock reference must cover the same prompts")
+
+    by_prompt = {prompt: [] for prompt in references}
+    for record in records:
+        by_prompt[record["prompt_index"]].append(record)
+    matched = set()
+    replay_errors = {}
+    for prompt, case in checked.items():
+        if case["same_shape"]:
+            try:
+                compare_prompt(prompt, by_prompt[prompt], references[prompt])
+            except (KeyError, OverflowError, TypeError, ValueError) as error:
+                replay_errors[prompt] = str(error)
+            else:
+                matched.add(prompt)
+
+    def report(prompts):
+        if not any(by_prompt[prompt] for prompt in prompts):
+            return None
+        return evaluate([row for row in records if row["prompt_index"] in prompts],
+                        {"cases": [case for case in stock["cases"] if case["prompt_index"] in prompts]})
+
+    return {
+        "attempted_prompts": len(checked),
+        "target_only_mismatch": sorted(p for p, c in checked.items() if c["same_shape"] and not c["target_equal"]),
+        "stock_vs_trace_mismatch": sorted(p for p, c in checked.items() if not c["same_shape"]),
+        "stock_replay_mismatch": replay_errors,
+        "strict_target_parity": report({p for p in matched if checked[p]["target_equal"]}),
+        "same_verify_shape": report(matched),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trace", type=Path, help="UTF-8 all-anchor trace JSONL")
     parser.add_argument("--stock", type=Path, help="Live stock completion and verification counts JSON")
+    parser.add_argument("--parity", type=Path, help="Live parity report from the trace driver")
     parser.add_argument("--output", type=Path, help="Write replay report here")
     args = parser.parse_args()
     try:
         reference = json.loads(args.stock.read_text(encoding="utf-8")) if args.stock else None
-        report = evaluate(load_trace(args.trace), reference)
+        records = load_trace(args.trace)
+        if args.parity:
+            if reference is None:
+                parser.error("--parity requires --stock")
+            parity = json.loads(args.parity.read_text(encoding="utf-8"))
+            report = evaluate_with_parity(records, reference, parity)
+        else:
+            report = evaluate(records, reference)
     except (KeyError, OSError, OverflowError, TypeError, ValueError) as error:
         parser.exit(1, f"replay failed: {error}\n")
     result = json.dumps(report, indent=2) + "\n"

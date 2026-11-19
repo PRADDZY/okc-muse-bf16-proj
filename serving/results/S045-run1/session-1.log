@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_hopper_sequence_prefill.py", line 242, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_hopper_sequence_prefill.py", line 222, in main
+    comparisons, reduced = replay_cases(hidden, fixtures, post_weight, dispatch)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_hopper_sequence_prefill.py", line 107, in replay_cases
+    candidate.append(candidate_prepare(fixture, shard))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_hopper_sequence_prefill.py", line 33, in candidate_prepare
+    return fixture["moe"]._prepare_prefill_sp_routes(hidden)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/muse_spark.py", line 911, in _prepare_prefill_sp_routes
+    topk_scores, topk_ids, _ = self._routing_op()(
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)

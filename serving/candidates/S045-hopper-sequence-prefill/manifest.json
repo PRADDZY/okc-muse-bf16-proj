@@ -1,0 +1,120 @@
+{
+  "name": "S045-hopper-sequence-prefill",
+  "family": "hopper_sequence_prefill",
+  "created_at": "2026-11-19T18:50:29.935182+00:00",
+  "base": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "patch_sha256": "a27b151e758fb3b9b196beb173f69724e646adaeac5460e24d799bbce411fb57",
+  "patch_bytes": 158454,
+  "files": [
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/marlin_template.h",
+      "stock_sha256": "c9aba6affa47a35db390f526d566247422bd619667ea2fc5fd8b80b4419d8e75",
+      "candidate_sha256": "f1a51fcb6d2e3c14aa4ac798fbb17db5f2feeff4a958a375213b44dbbdf06b77"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh",
+      "stock_sha256": "cf42bf331dd428789308aabb549fc5d7bc68615d27429a7952c7e6c792425787",
+      "candidate_sha256": "cb1c0cf23441f55e98ef37d8fabfafa19282ba06d0b853f754c11ad4e76b0122"
+    },
+    {
+      "path": "python/sglang/kernels/jit/csrc/moe/nvfp4_w4a16_sm90.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "f17943825a8d989fed82e47b52e95004b96a762d195ced4f423dbe00706d273f"
+    },
+    {
+      "path": "python/sglang/kernels/jit/include/sgl_kernel/nvfp4_sm90_tma.cuh",
+      "stock_sha256": null,
+      "candidate_sha256": "d95f8be7ac2ffc0f2889cbbb3149d6cb324cdcc07b6c12f355ce0312e2f6962b"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/compile/loader.py",
+      "stock_sha256": "f4437c88aae8ae55a315bef9f52e19b2dabd3ad8a2cf0ffaab2a6786dbb52993",
+      "candidate_sha256": "e0fbe9d2a3a2a43f89f18b3fd2f2445dfac2922e7d8a96c348f44667113dfc4c"
+    },
+    {
+      "path": "python/sglang/kernels/jit/utils/wgmma_rs_hazard.py",
+      "stock_sha256": null,
+      "candidate_sha256": "a5e79a69642de8a77f10edd1f7666184da1ace0f5761123d36a98c63db013d19"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/map_local_experts.py",
+      "stock_sha256": null,
+      "candidate_sha256": "d83e6c3de5b1f5714dfc829ecfee3f851b47405d5afc0affc48a437b21d321fd"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/moe_wna16_marlin.py",
+      "stock_sha256": "052c756526c990057b5b01cbdd8c029622e498bd5b3ab8ec07531ecc398e9115",
+      "candidate_sha256": "15143066db61d5baf43797e6e62ed8d95379a71f5e3c68eed0aca33d72494e22"
+    },
+    {
+      "path": "python/sglang/kernels/ops/moe/nvfp4_w4a16_sm90.py",
+      "stock_sha256": null,
+      "candidate_sha256": "ce643cb3c97cd95150f822c96dbf411c4c05ff261739d6e81d14c16b54b09aa5"
+    },
+    {
+      "path": "python/sglang/kernels/ops/quantization/nvfp4_sm90_repack.py",
+      "stock_sha256": null,
+      "candidate_sha256": "91b3e4800054e3b8b56b36c95dd69940a9da2a9f9c2cca673c846d2c8abf272a"
+    },
+    {
+      "path": "python/sglang/srt/arg_groups/layernorm_sp_hook.py",
+      "stock_sha256": "94e1eea69d600f5d2c6cc4087f904bdedfa1d4d71375c8cf3829f6c43d8aa695",
+      "candidate_sha256": "b281fa88e1f7ce1ceee5155fa9861922b272aae7907b9a755580d52f3c792564"
+    },
+    {
+      "path": "python/sglang/srt/layers/attention/flashattention_backend.py",
+      "stock_sha256": "a7b8d205742765e12bf0bad48b151007258736e31f6c97a03725cac6ca2c1d17",
+      "candidate_sha256": "1e8f3ad003ae65441fb7a34ddd2a68c6287c0422746d848e9ce6bbc1740810b9"
+    },
+    {
+      "path": "python/sglang/srt/layers/layernorm_sp.py",
+      "stock_sha256": "bc814d983b945e5bdd41db436966eb4b3fee4c410bb1dcccfc98857d4b026bda",
+      "candidate_sha256": "8e89156abd7ab38a4d893486650ca18972c1b35acdea6c5cff4be7d4cda21b9d"
+    },
+    {
+      "path": "python/sglang/srt/layers/moe/token_dispatcher/standard.py",
+      "stock_sha256": "6c9841c65cfebe1a86a59bc74cd3db78d2d931032530d689b868932f80cb3f37",
+      "candidate_sha256": "f4b7da8e9d28af9cf418d20597271d8174fc7fe4932ff31d8c9a5d1d18a68631"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py",
+      "stock_sha256": "145f49706a272e388e069eb13039c96805b35ab71dd5aa71c7b2b44cef9b0be1",
+      "candidate_sha256": "d86efd2abca9a0268abc53d1fef5ff777bcb8c9730c266311336683ae564b015"
+    },
+    {
+      "path": "python/sglang/srt/layers/muse_spark/muse_spark_nvfp4_moe.py",
+      "stock_sha256": "6a1769ef903f1771040fc97e78c3fa46662ab0311cb45a5455984562da2c8a5d",
+      "candidate_sha256": "068aa58b7cb56c274bc847c1a0603c2a7e513b24a3cb499a230e7c33a0d6eb01"
+    },
+    {
+      "path": "python/sglang/srt/models/muse_spark.py",
+      "stock_sha256": "71bbed3a8c253b046c21e18fcb2f09a9fc09820c6e7fbc1451ba693d93513a95",
+      "candidate_sha256": "151a6a714b551f797228306f71d9de8ae44e96b5c74dc95a03d58e6378900e89"
+    },
+    {
+      "path": "python/sglang/srt/runtime_context.py",
+      "stock_sha256": "c36673ec3abb38e7f95c840fd6da8552de3b3f5e4ab5a498c22958e3988b4b1e",
+      "candidate_sha256": "4f97fb59755fb0bcf5bad9eb0e6c6b23f3f3c5b08fc46bdd871a78a35f132277"
+    }
+  ],
+  "status": "UNTESTED",
+  "official_score": null,
+  "source_parent": {
+    "candidate": "S041-skip-masked-remote-stores",
+    "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909"
+  },
+  "comparison_parent": {
+    "candidate": "S041-skip-masked-remote-stores",
+    "patch_sha256": "bf30078b116b11b8953c5937267f4083015c4331932d4ba37a790cbeb5121909"
+  },
+  "flags_sha256": "27ddb9dcf8ce9d6b6d2e41fc64f3e581c3661fedf9a411c87b1be124c96b042a",
+  "changed_from_parent": [
+    "python/sglang/srt/arg_groups/layernorm_sp_hook.py",
+    "python/sglang/srt/layers/layernorm_sp.py",
+    "python/sglang/srt/models/muse_spark.py",
+    "python/sglang/srt/runtime_context.py"
+  ],
+  "benchmark_timeout_seconds": 600,
+  "tp8_validation": "NOT_RUN",
+  "serving_promotion_eligible": false
+}

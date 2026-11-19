@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/okc-tree16/bench_wide_dflash_verify.py", line 207, in <module>
+    main()
+  File "/tmp/okc-tree16/bench_wide_dflash_verify.py", line 199, in main
+    case = compare_load(batch, args.prefix, args.pairs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc-tree16/bench_wide_dflash_verify.py", line 123, in compare_load
+    errors.append(compare_attention(tree, tree_q, (keys, values, table), metadata, scale, window=window))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc-tree16/bench_wide_dflash_verify.py", line 79, in compare_attention
+    raise AssertionError(f"Target attention diverged, window={window}, relative error={relative}")
+AssertionError: Target attention diverged, window=None, relative error=0.03277243301272392

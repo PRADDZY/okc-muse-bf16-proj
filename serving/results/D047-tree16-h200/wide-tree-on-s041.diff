@@ -1,0 +1,1282 @@
+diff --git a/python/sglang/srt/layers/attention/flashattention_backend.py b/python/sglang/srt/layers/attention/flashattention_backend.py
+index 93335938d7539f1267e93389a761b5b3e46a26bd..a205351e8e0a4cf54e9b58e2644fbef96288b81a 100644
+--- a/python/sglang/srt/layers/attention/flashattention_backend.py
++++ b/python/sglang/srt/layers/attention/flashattention_backend.py
+@@ -130,6 +130,8 @@ class FlashAttentionMetadata:
+ 
+     # For sliding window attention topk>1 spec decoding
+     swa_spec_metadata: Optional[FlashAttentionMetadata] = None
++    # Explicit packed-tree layout; never aliases the rectangular Eagle buffers.
++    packed_tree_state: Optional[dict] = None
+ 
+ 
+ class FlashAttentionBackend(AttentionBackend):
+@@ -1003,6 +1005,9 @@ class FlashAttentionBackend(AttentionBackend):
+ 
+     def init_forward_metadata(self, forward_batch: ForwardBatch):
+         """Initialize forward metadata hence all layers in the forward pass can reuse it."""
++        if getattr(forward_batch.spec_info, "packed_tree", None) is not None:
++            self._init_packed_tree_metadata(forward_batch)
++            return
+         metadata = FlashAttentionMetadata()
+         seqlens_in_batch = forward_batch.seq_lens
+         batch_size = forward_batch.batch_size
+@@ -1484,6 +1489,50 @@ class FlashAttentionBackend(AttentionBackend):
+ 
+         self.forward_metadata = metadata
+ 
++    def _init_packed_tree_metadata(self, forward_batch):
++        """Eager opt-in tree layout with translated full/SWA physical IDs."""
++        from sglang.srt.speculative.dflash_tree import tree_attention_metadata
++
++        if (self.fa_impl_ver != 3 or self.page_size != 1 or self.use_mla
++                or self.kv_cache_is_mxfp8 or self.fa_skip_kv_cache
++                or self._kv_shard_pool is not None or is_cp_active(forward_batch)
++                or get_parallel().attn_dp_enabled or forward_batch.encoder_lens is not None
++                or not forward_batch.forward_mode.is_target_verify()):
++            raise NotImplementedError("Packed DFlash trees require FA3 page-size-one MHA without CP/DP or block-scaled KV")
++        tree = forward_batch.spec_info.packed_tree
++        if tree.indptr.numel() != forward_batch.batch_size + 1:
++            raise ValueError("Tree request count differs from the verify batch")
++        rows = tree.tokens.numel()
++        translator = self.kv_index_translator
++        plan = forward_batch.kv_loc_plan
++        if plan is None:
++            raise ValueError("Packed trees require an explicit KV location plan")
++        full_write = translator.write_ids(forward_batch)[:rows]
++        if translator.is_translating:
++            full_table = translator.read_table(plan, rows=forward_batch.batch_size).ids
++        else:
++            full_table = self.req_to_token[forward_batch.req_pool_indices]
++        swa_write, swa_table = full_write, full_table
++        if self.use_sliding_window_kv_pool:
++            swa_write = self._get_swa_write_locations(forward_batch)[:rows]
++            if translator.is_translating:
++                swa_table = translator.read_table(
++                    plan, kind=IdSpaceKind.SLIDING_WINDOW, rows=forward_batch.batch_size
++                ).ids
++            else:
++                swa_table = self.token_to_kv_pool.translate_loc_from_full_to_swa(full_table).int()
++        prefix = forward_batch.seq_lens
++        full = tree_attention_metadata(tree, prefix, full_table, full_write)
++        self.forward_metadata = FlashAttentionMetadata(
++            cu_seqlens_q=tree.indptr, cache_seqlens_int32=prefix.int(),
++            max_seq_len_q=tree.max_nodes_per_request, page_table=full_table,
++            swa_page_table=swa_table,
++            swa_out_cache_loc=swa_write if self.use_sliding_window_kv_pool else None,
++            packed_tree_state=dict(tree=tree, prefix=prefix, full=full,
++                                   swa_table=swa_table, swa_write=swa_write, windows={}),
++        )
++        self.forward_metadata_spec_decode_expand = None
++
+     def get_paged_mha_kv_cache(
+         self,
+         layer: RadixAttention,
+@@ -1692,6 +1741,38 @@ class FlashAttentionBackend(AttentionBackend):
+             kv_head_num=layer.tp_k_head_num,
+             is_prefill=True,
+         )
++        if metadata.packed_tree_state is not None:
++            if (sinks is not None or score_mod is not None or rel_bias is not None
++                    or return_lse or layer.is_cross_attention or not causal
++                    or self.local_attn_builder is not None):
++                raise NotImplementedError("Packed tree attention does not support attention modifiers")
++            from sglang.srt.speculative.dflash_tree import flash_attention_tree, tree_attention_metadata
++
++            state = metadata.packed_tree_state
++            tree = state["tree"]
++            tree_metadata = state["full"]
++            if is_swa_layer:
++                # The backend stores left-inclusive distance, not token count.
++                width = layer.sliding_window_size + 1
++                if width not in state["windows"]:
++                    state["windows"][width] = tree_attention_metadata(
++                        tree, state["prefix"], state["swa_table"], state["swa_write"], window=width
++                    )
++                tree_metadata = state["windows"][width]
++            key_cache, value_cache = self.get_paged_mha_kv_cache(layer)
++            queries = q.contiguous().view(-1, layer.tp_q_head_num, layer.head_dim)
++            rows = tree.tokens.numel()
++            output = flash_attention_tree(
++                queries[:rows], key_cache, value_cache, tree, tree_metadata,
++                softmax_scale=layer.scaling, k_descale=fa_k_descale, v_descale=fa_v_descale,
++                q_descale=q_descale, softcap=layer.logit_cap, num_splits=self.num_splits,
++            )
++            if queries.shape[0] != rows:
++                # Tensor-parallel alignment rows are not requests or proposals.
++                output = torch.cat((output, output.new_zeros(
++                    queries.shape[0] - rows, layer.tp_q_head_num, layer.v_head_dim
++                )), dim=0)
++            return output.view(-1, layer.tp_q_head_num * layer.v_head_dim)
+         use_local_attn = (
+             self.local_attn_builder is not None
+             and self.local_attn_builder.applies(layer, metadata)
+diff --git a/python/sglang/srt/mem_cache/allocation_sizing.py b/python/sglang/srt/mem_cache/allocation_sizing.py
+index e03a79f66d23707f3f8ccb26df34c5f52621410e..9d71fffdc47ed129f24e194d6b3b71737fafd6cd 100644
+--- a/python/sglang/srt/mem_cache/allocation_sizing.py
++++ b/python/sglang/srt/mem_cache/allocation_sizing.py
+@@ -44,6 +44,12 @@ def get_alloc_len_per_decode() -> int:
+     from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
+ 
+     spec_algo = SpeculativeAlgorithm.from_string(spec.speculative_algorithm)
++    if spec_algo.is_dflash():
++        from sglang.srt.speculative.dflash_tree_config import dflash_tree_config
++
++        tree = dflash_tree_config(spec_tokens or 16)
++        if tree.enabled:
++            return tree.allocation_length
+     if spec_algo.is_uno():
+         if spec_tokens is None:
+             raise RuntimeError("UNO requires speculative_num_draft_tokens")
+@@ -109,7 +115,12 @@ def get_req_to_token_extra_context_len() -> int:
+         from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
+ 
+         spec_algo = SpeculativeAlgorithm.from_string(spec_algorithm)
+-        if page_size > 1 or spec_algo.is_uno():
++        from sglang.srt.speculative.dflash_tree_config import dflash_tree_config
++
++        tree_enabled = spec_algo.is_dflash() and dflash_tree_config(
++            max_speculative_num_draft_tokens() or 16
++        ).enabled
++        if page_size > 1 or spec_algo.is_uno() or tree_enabled:
+             # UNO's double-buffer reserve applies at every page size. Larger
+             # pages may additionally round the allocation up by page_size - 1.
+             extra = max(extra, get_alloc_reserve_per_decode() + page_size - 1)
+diff --git a/python/sglang/srt/model_executor/model_runner.py b/python/sglang/srt/model_executor/model_runner.py
+index d7d45ccc7d4d78b9aef261d8cf8e71bf595af1d5..e589b029e559a6670646ace2441e18baa66aa11c 100644
+--- a/python/sglang/srt/model_executor/model_runner.py
++++ b/python/sglang/srt/model_executor/model_runner.py
+@@ -1988,8 +1988,12 @@ class ModelRunner:
+                 if self.device == "cpu"
+                 else forward_batch.forward_mode.is_cuda_graph
+             )
++            packed_tree_verify = (
++                getattr(forward_batch.spec_info, "packed_tree", None) is not None
++            )
+             can_run_graph = bool(
+-                mode_check()
++                not packed_tree_verify
++                and mode_check()
+                 and self.decode_cuda_graph_runner
+                 and self.decode_cuda_graph_runner.can_run_graph(forward_batch)
+             )
+@@ -2034,7 +2038,8 @@ class ModelRunner:
+                     forward_count=split_forward_count,
+                 )
+             elif (
+-                forward_batch.forward_mode.is_extend(include_draft_extend_v2=True)
++                not packed_tree_verify
++                and forward_batch.forward_mode.is_extend(include_draft_extend_v2=True)
+                 and not isinstance(self.prefill_cuda_graph_runner, EagerRunner)
+                 and self.prefill_cuda_graph_runner is not None
+                 and self.prefill_cuda_graph_runner.can_run_graph(forward_batch)
+diff --git a/python/sglang/srt/speculative/dflash_info.py b/python/sglang/srt/speculative/dflash_info.py
+index 5826777d87d3235ef6725aabdb85967540db32c7..42af55e955716c883932931e589768e72749dd5f 100644
+--- a/python/sglang/srt/speculative/dflash_info.py
++++ b/python/sglang/srt/speculative/dflash_info.py
+@@ -19,6 +19,7 @@ from sglang.srt.utils import is_npu
+ if TYPE_CHECKING:
+     from sglang.srt.managers.tp_worker import TpModelWorker
+     from sglang.srt.speculative.ragged_verify import RaggedVerifyLayout
++    from sglang.srt.speculative.dflash_tree import PackedDraftTree
+ 
+ _is_npu = is_npu()
+ 
+@@ -47,6 +48,9 @@ class DFlashVerifyInput(SpecInput):
+     num_tokens_per_req: int = -1
+ 
+     ragged_verify_layout: Optional[RaggedVerifyLayout] = None
++    # Opt-in tree verify. This requires explicit ancestor attention and packed
++    # KV commit; ragged causal attention alone is not sufficient.
++    packed_tree: Optional[PackedDraftTree] = None
+     # Committed/live lengths before the verify caller temporarily expands
+     # batch.seq_lens_cpu to the target-attention KV lengths.
+     live_seq_lens_cpu: Optional[torch.Tensor] = None
+@@ -111,6 +115,15 @@ class DFlashVerifyInput(SpecInput):
+             write_cols=self.kv_loc_cols,
+         )
+ 
++        if self.packed_tree is not None:
++            if _is_npu or defer_metadata_init:
++                raise NotImplementedError("Packed DFlash tree verify requires direct FA3 metadata initialization")
++            # Existing graph buckets capture rectangular chain metadata. Until
++            # trees have dedicated capture buffers they must never reuse one.
++            verify_forward_batch.can_run_decode_cuda_graph = False
++            target_worker.model_runner.attn_backend.init_forward_metadata(verify_forward_batch)
++            return verify_forward_batch, False
++
+         can_run_cuda_graph = bool(
+             target_worker.model_runner.decode_cuda_graph_runner
+             and target_worker.model_runner.decode_cuda_graph_runner.can_run_graph(
+@@ -148,6 +161,8 @@ class DFlashVerifyInput(SpecInput):
+         is widened here; the translator packs the read ids straight into
+         ``kv_indices``."""
+         device = req_pool_indices.device
++        if self.packed_tree is not None:
++            raise NotImplementedError("Packed tree verification requires the FA3 ancestor metadata path")
+         bs = req_pool_indices.numel()
+ 
+         layout = self.ragged_verify_layout
+diff --git a/python/sglang/srt/speculative/dflash_info_v2.py b/python/sglang/srt/speculative/dflash_info_v2.py
+index 0a22093d65e90034f66d1a327e959c119347eb26..a2cd729c7ebb1e247de431e38d844bd2f4d52230 100644
+--- a/python/sglang/srt/speculative/dflash_info_v2.py
++++ b/python/sglang/srt/speculative/dflash_info_v2.py
+@@ -138,13 +138,16 @@ class DFlashDraftInputV2(SpecInput):
+         cur_kv_lens_cpu_t = self._prepare_cur_kv_lens_cpu_buf[:bs]
+         nxt_kv_lens_cpu_t = self._prepare_nxt_kv_lens_cpu_buf[:bs]
+ 
+-        # For DFLASH, each decode step needs a fixed-size verify block.
++        # Keep the draft block width independent of the target's verify window.
+         block_size = int(get_spec().speculative_num_draft_tokens)
+         if block_size <= 0:
+             raise ValueError(
+                 f"DFLASH invalid speculative_num_draft_tokens={block_size}."
+             )
+-        reserve = 2 * block_size
++        from sglang.srt.speculative.dflash_tree_config import dflash_tree_config
++
++        tree = dflash_tree_config(block_size)
++        reserve = tree.allocation_reserve if tree.enabled else 2 * block_size
+         page_size = batch.token_to_kv_pool_allocator.page_size
+ 
+         cur_kv_lens, nxt_kv_lens, num_needed_tokens = page_aligned_decode_alloc_lens(
+diff --git a/python/sglang/srt/speculative/dflash_tree.py b/python/sglang/srt/speculative/dflash_tree.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c4aefe353129e7abf3d57dc1eb591b5cfe24e89
+--- /dev/null
++++ b/python/sglang/srt/speculative/dflash_tree.py
+@@ -0,0 +1,512 @@
++"""Packed, exact-target speculative tree building blocks.
++
++This module is deliberately independent of a worker and its KV allocator. A
++caller must use tree attention, then commit only ``accepted_rows``; a ragged
++causal mask is not a tree mask. The released draft weights remain unchanged.
++Lattice scores rank proposals, not target probabilities, and frozen draft
++hidden states are not recomputed after branching.
++
++Tensor operations have host-known output sizes and never read a device scalar.
++The implementation is a correctness baseline for graph capture, not yet an
++optimized tree selector. It is not enabled in the serving worker by default.
++"""
++
++from dataclasses import dataclass
++from typing import Optional
++
++import torch
++
++
++@dataclass
++class CopyContinuation:
++    tokens: torch.Tensor
++    lengths: torch.Tensor
++    match_lengths: torch.Tensor
++    source_ends: torch.Tensor
++
++
++@dataclass
++class PackedDraftTree:
++    tokens: torch.Tensor
++    owners: torch.Tensor
++    depths: torch.Tensor
++    parents: torch.Tensor
++    indptr: torch.Tensor
++    ancestors: torch.Tensor
++    max_depth: int
++    max_nodes_per_request: int
++
++    @property
++    def lengths(self):
++        return self.indptr[1:] - self.indptr[:-1]
++
++    def positions(self, prefix_lengths):
++        return prefix_lengths[self.owners] + self.depths
++
++    def to_ragged_layout(self):
++        from sglang.srt.speculative.ragged_verify import RaggedVerifyLayout
++
++        return RaggedVerifyLayout.from_verify_lens_device(
++            verify_lens=self.lengths, graph_num_tokens=self.tokens.numel()
++        )
++
++
++@dataclass
++class TreeAcceptance:
++    # Each request has exactly lengths[r] valid entries. The last emitted
++    # token is a bonus; its KV is not present in this verification batch.
++    tokens: torch.Tensor
++    accepted_rows: torch.Tensor
++    lengths: torch.Tensor
++    valid: torch.Tensor
++
++
++def request_local_copy(history, history_lengths, anchors, *, min_match=8, max_match=32, max_tokens=31):
++    """Find a root-anchored exact suffix only in this request's committed input.
++
++    ``history`` excludes the new anchor and includes only prompt/committed KV
++    inputs. Overlapping occurrences are allowed only within already known
++    history. The most recent occurrence wins an equal-length tie.
++    """
++    batch, capacity = history.shape
++    if not 1 <= min_match <= max_match or max_tokens < 1 or capacity < 1:
++        raise ValueError("Invalid copy lookup bounds")
++    if history_lengths.shape != (batch,) or anchors.shape != (batch,):
++        raise ValueError("History metadata shape mismatch")
++    device = history.device
++    if history.is_cuda:
++        from sglang.srt.speculative.dflash_tree_kernels import suffix_match_blocks
++
++        block = 256
++        chunks = (capacity + block - 1) // block
++        priorities = torch.empty((batch, chunks), dtype=torch.int64, device=device)
++        suffix_match_blocks[(batch, chunks)](
++            history, history_lengths, anchors, priorities, capacity, chunks,
++            min_match, max_match, block
++        )
++        priority = priorities.amax(-1)
++    else:
++        ends = torch.arange(capacity, device=device)[None].expand(batch, -1)
++        live = ends < history_lengths[:, None] - 1
++        matches = torch.zeros_like(ends)
++        for offset in range(max_match):
++            indices = ends - offset
++            left = history.gather(1, indices.clamp_min(0))
++            right = (anchors if offset == 0 else history.gather(
++                1, (history_lengths - offset).clamp(0, capacity - 1)[:, None].long()
++            )[:, 0])
++            live = live & (indices >= 0) & (offset <= history_lengths[:, None]) & (left == right[:, None])
++            matches += live
++        priority = torch.where(matches >= min_match, matches * (capacity + 1) + ends + 1, 0).amax(-1)
++    match_lengths = priority // (capacity + 1)
++    source_ends = priority % (capacity + 1) - 1
++    lengths = torch.where(priority > 0, (history_lengths - source_ends - 1).clamp(0, max_tokens), 0)
++    index = source_ends[:, None] + 1 + torch.arange(max_tokens, device=device)[None]
++    tokens = history.gather(1, index.clamp(0, capacity - 1).long())
++    tokens = torch.where(torch.arange(max_tokens, device=device)[None] < lengths[:, None], tokens, -1)
++    return CopyContinuation(tokens, lengths, match_lengths, source_ends)
++
++
++def append_committed_history(history, history_lengths, tree, acceptance):
++    """Append accepted KV input tokens; return new lengths and overflow flags.
++
++    The terminal bonus is deliberately excluded. The next lookup receives that
++    bonus separately as its anchor. A caller must fall back if overflow is set.
++    """
++    capacity = history.shape[1]
++    if history.is_cuda:
++        import triton
++        from sglang.srt.speculative.dflash_tree_kernels import append_history
++
++        stride = acceptance.accepted_rows.shape[1]
++        append_history[(history.shape[0],)](
++            history, history_lengths, tree.tokens, acceptance.accepted_rows,
++            acceptance.lengths, capacity, stride, triton.next_power_of_2(stride)
++        )
++    else:
++        steps = torch.arange(acceptance.accepted_rows.shape[1])[None]
++        positions = history_lengths[:, None] + steps
++        valid = acceptance.valid & (positions < capacity)
++        owners = torch.arange(history.shape[0])[:, None].expand_as(positions)
++        source = tree.tokens[acceptance.accepted_rows.clamp_min(0)]
++        history[owners[valid], positions[valid]] = source[valid]
++    new_lengths = history_lengths + acceptance.lengths
++    return new_lengths.clamp_max(capacity), new_lengths > capacity
++
++
++def _stable_order(score, depth, code):
++    """Descending score, then shallower depth, then candidate-index path."""
++    order = torch.argsort(code, dim=-1, stable=True)
++    order = order.gather(-1, torch.argsort(depth.gather(-1, order), stable=True))
++    return order.gather(
++        -1, torch.argsort(score.gather(-1, order), descending=True, stable=True)
++    )
++
++
++def _tree_ancestors(parents, depths, max_depth):
++    device = parents.device
++    cursor = torch.arange(parents.numel(), device=device)
++    reverse = [cursor]
++    for _ in range(max_depth):
++        cursor = torch.where(cursor >= 0, parents[cursor.clamp_min(0)], -1)
++        reverse.append(cursor)
++    reverse = torch.stack(reverse, 1)
++    offsets = torch.arange(max_depth + 1, device=device)[None]
++    ancestors = reverse.gather(1, (depths[:, None] - offsets).clamp_min(0))
++    return torch.where(offsets <= depths[:, None], ancestors, -1)
++
++
++def _pack_fixed_budget_tree(anchors, code, parent, depth, score, token, cap, slots):
++    batch = anchors.numel()
++    selected = _stable_order(score, depth, code)[:, : cap - 1]
++    # Base-encoded paths sort by depth and then candidate-index path.
++    order = code.gather(1, selected).argsort(dim=1)
++    selected = selected.gather(1, order)
++    root_code = code.new_zeros((batch, 1))
++    packed_code = torch.cat((root_code, code.gather(1, selected)), dim=1)
++    packed_depth = torch.cat((root_code, depth.gather(1, selected)), dim=1)
++    packed_token = torch.cat((anchors[:, None], token.gather(1, selected)), dim=1)
++    parent_code = parent.gather(1, selected)
++    parent_matches = parent_code[:, :, None] == packed_code[:, None, :]
++    local_parents = parent_matches.to(torch.int32).argmax(-1)
++    indptr = torch.arange(0, (batch + 1) * cap, cap, dtype=torch.int32, device=code.device)
++    parents = torch.cat((root_code - 1, local_parents + indptr[:-1, None]), dim=1).flatten()
++    owners = torch.arange(batch, device=code.device).repeat_interleave(cap)
++    depths = packed_depth.flatten()
++    ancestors = _tree_ancestors(parents, depths, slots)
++    return PackedDraftTree(
++        packed_token.flatten(), owners, depths, parents, indptr, ancestors, slots, cap
++    )
++
++
++def build_packed_tree(
++    candidate_ids,
++    edge_scores,
++    anchors,
++    *,
++    total_rows: int,
++    max_nodes_per_request: int = 32,
++    copies: Optional[CopyContinuation] = None,
++    copy_fraction: float = 0.0,
++    preserve_chain: bool = False,
++    fixed_budget: bool = False,
++):
++    """Select a fixed total row budget and pack by actual request length.
++
++    Scores have shape [batch, slots, K, K]; row zero at the first slot is
++    conditioned on the anchor. Candidate IDs must be unique within each slot,
++    scores finite, and copy tokens must come only from this request's history.
++    These value invariants are checked outside the captured serving path.
++
++    Global allocation is prefix-closed because cumulative log probabilities
++    cannot increase with depth. A per-depth beam of cap-1 preserves every node
++    that can fit within the per-request cap. Explicit copy/control prefixes
++    are added independently of that beam, then deduplicated by full prefix.
++    Fixed budgets select exactly the cap in each request without copy or
++    control prefixes or cross-request ranking.
++    """
++    batch, slots, top_k = candidate_ids.shape
++    cap = int(max_nodes_per_request)
++    width = cap - 1
++    if not batch or not slots or not top_k or cap < 2:
++        raise ValueError("Nonempty lattice and cap >= 2 required")
++    if edge_scores.shape != (batch, slots, top_k, top_k):
++        raise ValueError("Expected full parent-conditional lattice")
++    if anchors.shape != (batch,) or not batch <= total_rows <= batch * cap:
++        raise ValueError("Invalid anchors or row budget")
++    if sum(top_k**d for d in range(1, slots + 1)) < width:
++        raise ValueError("Lattice cannot fill the configured per-request cap")
++    if copy_fraction not in (0.0, 0.5, 1.0):
++        raise ValueError("Copy fraction must be 0, 1/2 or 1")
++    if preserve_chain and (cap < slots + 1 or total_rows < batch * (slots + 1)):
++        raise ValueError("Mandatory chain does not fit")
++    if fixed_budget and (
++        total_rows != batch * cap or copies is not None or copy_fraction or preserve_chain
++    ):
++        raise ValueError("Fixed tree budgets require every request to fill its cap from the lattice")
++    base = top_k + 1
++    namespace = base**slots
++    if namespace + cap >= 2**63:
++        raise ValueError("Lattice path code exceeds int64")
++    device = candidate_ids.device
++    req = torch.arange(batch, device=device)[:, None]
++    child = torch.arange(top_k, device=device)[None, None, :]
++    logp = edge_scores.float().log_softmax(-1)
++    prev_codes = torch.zeros((batch, 1), device=device, dtype=torch.int64)
++    prev_scores = torch.zeros((batch, 1), device=device, dtype=torch.float32)
++    prev_last = torch.zeros_like(prev_codes)
++    codes, parents, depths, scores, tokens = [], [], [], [], []
++    chain_codes, chain_tokens = [], []
++    chain_code = torch.zeros(batch, device=device, dtype=torch.int64)
++    chain_last = torch.zeros_like(chain_code)
++    for slot in range(slots):
++        expanded_scores = prev_scores[:, :, None] + logp[:, slot][req, prev_last]
++        expanded_codes = (prev_codes[:, :, None] * base + child + 1).expand_as(expanded_scores)
++        expanded_parents = prev_codes[:, :, None].expand_as(expanded_codes)
++        flat_codes = expanded_codes.flatten(1)
++        flat_scores = expanded_scores.flatten(1)
++        # Initial code sort makes equal-score ordering deterministic.
++        order = torch.argsort(flat_codes, stable=True)
++        order = order.gather(1, torch.argsort(
++            flat_scores.gather(1, order), descending=True, stable=True
++        ))[:, :width]
++        prev_codes = flat_codes.gather(1, order)
++        prev_scores = flat_scores.gather(1, order)
++        prev_last = (prev_codes - 1) % base
++        codes.append(prev_codes)
++        scores.append(prev_scores)
++        parents.append(expanded_parents.flatten(1).gather(1, order))
++        depths.append(torch.full_like(prev_codes, slot + 1))
++        tokens.append(candidate_ids[:, slot].gather(1, prev_last))
++        # Preserve the released greedy selector exactly: normalization can
++        # round two very close FP32 logits into an artificial tie.
++        if preserve_chain:
++            chain_last = edge_scores[req[:, 0], slot, chain_last].argmax(-1)
++            chain_code = chain_code * base + chain_last + 1
++            chain_codes.append(chain_code)
++            chain_tokens.append(candidate_ids[req[:, 0], slot, chain_last])
++    code = torch.cat(codes, 1)
++    parent = torch.cat(parents, 1)
++    depth = torch.cat(depths, 1)
++    score = torch.cat(scores, 1)
++    token = torch.cat(tokens, 1)
++    if fixed_budget:
++        return _pack_fixed_budget_tree(anchors, code, parent, depth, score, token, cap, slots)
++    mandatory = torch.zeros_like(code, dtype=torch.bool)
++    valid = torch.ones_like(mandatory)
++
++    if preserve_chain:
++        control_codes = torch.stack(chain_codes, 1)
++        code = torch.cat((code, control_codes), 1)
++        parent = torch.cat((parent, torch.cat((torch.zeros_like(control_codes[:, :1]), control_codes[:, :-1]), 1)), 1)
++        depth = torch.cat((depth, torch.arange(1, slots + 1, device=device)[None].expand(batch, -1)), 1)
++        token = torch.cat((token, torch.stack(chain_tokens, 1)), 1)
++        score = torch.cat((score, torch.zeros_like(control_codes, dtype=torch.float32)), 1)
++        mandatory = torch.cat((mandatory, torch.ones_like(control_codes, dtype=torch.bool)), 1)
++        valid = torch.cat((valid, torch.ones_like(control_codes, dtype=torch.bool)), 1)
++
++    copy_cap = 0
++    if copies is not None and copy_fraction:
++        copy_cap = copies.tokens.shape[1]
++        if copies.tokens.shape[0] != batch or copy_cap > width:
++            raise ValueError("Copy continuation shape exceeds request capacity")
++        if any(x.shape != (batch,) for x in (copies.lengths, copies.match_lengths, copies.source_ends)):
++            raise ValueError("Copy metadata shape mismatch")
++        copy_depth = torch.arange(1, copy_cap + 1, device=device)[None].expand(batch, -1)
++        copy_codes, copy_parents = [], []
++        previous = torch.zeros(batch, device=device, dtype=torch.int64)
++        lattice_prefix = torch.ones(batch, device=device, dtype=torch.bool)
++        for slot in range(copy_cap):
++            copy_parents.append(previous)
++            if slot < slots:
++                matches = candidate_ids[:, slot] == copies.tokens[:, slot, None]
++                lattice_prefix = lattice_prefix & matches.any(-1)
++                index = matches.to(torch.int32).argmax(-1)
++                next_code = previous * base + index + 1
++            else:
++                lattice_prefix = torch.zeros_like(lattice_prefix)
++                next_code = torch.zeros_like(previous)
++            previous = torch.where(lattice_prefix, next_code, namespace + slot + 1)
++            copy_codes.append(previous)
++        copy_code = torch.stack(copy_codes, 1)
++        copy_valid = copy_depth <= copies.lengths[:, None]
++        already_control = (
++            (copy_code[:, :, None] == control_codes[:, None, :]).any(-1)
++            if preserve_chain else torch.zeros_like(copy_valid)
++        )
++        eligible = copy_valid & ~already_control
++        available = width - (slots if preserve_chain else 0)
++        eligible = eligible & (eligible.to(torch.int32).cumsum(1) <= available)
++        # Request priority: longest match, most recent source, then slot.
++        request_order = torch.argsort(copies.source_ends, descending=True, stable=True)
++        request_order = request_order[torch.argsort(
++            copies.match_lengths[request_order], descending=True, stable=True
++        )]
++        ordered = eligible[request_order]
++        quota = min(total_rows - batch * (slots + 1 if preserve_chain else 1),
++                    int(copy_fraction * (total_rows - batch)))
++        chosen_ordered = ordered & (ordered.flatten().to(torch.int32).cumsum(0).view_as(ordered) <= quota)
++        chosen = torch.zeros_like(eligible).scatter(0, request_order[:, None].expand_as(eligible), chosen_ordered)
++        code = torch.cat((code, copy_code), 1)
++        parent = torch.cat((parent, torch.stack(copy_parents, 1)), 1)
++        depth = torch.cat((depth, copy_depth), 1)
++        token = torch.cat((token, copies.tokens), 1)
++        score = torch.cat((score, torch.full_like(copy_code, -torch.inf, dtype=torch.float32)), 1)
++        mandatory = torch.cat((mandatory, chosen), 1)
++        # Unchosen copy-only nodes must not leak into lattice allocation.
++        valid = torch.cat((valid, chosen), 1)
++
++    # A path code identifies the full candidate-index prefix, not its last
++    # token. Invalid lattice prefixes have a separate copy-only namespace.
++    size = code.shape[1]
++    ids = torch.arange(size, device=device)
++    equal = code[:, :, None] == code[:, None, :]
++    mandatory = (equal & mandatory[:, None, :]).any(-1)
++    first = torch.where(equal & valid[:, None, :], ids[None, None, :], size).amin(-1)
++    unique = valid & (first == ids[None])
++    mandatory = mandatory & unique
++    normal = unique & ~mandatory
++    normal_score = torch.where(normal, score, -torch.inf)
++    order = _stable_order(normal_score, depth, code)
++    rank = torch.zeros_like(order).scatter(1, order, ids[None].expand(batch, -1))
++    remaining = width - mandatory.to(torch.int32).sum(-1)
++    eligible = mandatory | (normal & (rank < remaining[:, None]))
++    priority = torch.where(mandatory, torch.inf, torch.where(eligible, score, -torch.inf))
++
++    # Global ties: depth, request slot, candidate-index path. Stable sorts
++    # avoid overflowing a combined integer key at longer generic blocks.
++    flat_owner = req.expand(batch, size).flatten()
++    flat_depth, flat_code = depth.flatten(), code.flatten()
++    global_order = torch.argsort(flat_code, stable=True)
++    global_order = global_order[torch.argsort(flat_owner[global_order], stable=True)]
++    global_order = global_order[torch.argsort(flat_depth[global_order], stable=True)]
++    global_order = global_order[torch.argsort(priority.flatten()[global_order], descending=True, stable=True)]
++    selected = global_order[:total_rows - batch]
++    owners = torch.cat((torch.arange(batch, device=device), flat_owner[selected]))
++    packed_code = torch.cat((torch.zeros(batch, dtype=torch.int64, device=device), flat_code[selected]))
++    packed_depth = torch.cat((torch.zeros(batch, dtype=torch.int64, device=device), flat_depth[selected]))
++    packed_parent = torch.cat((torch.full((batch,), -1, dtype=torch.int64, device=device), parent.flatten()[selected]))
++    packed_token = torch.cat((anchors, token.flatten()[selected]))
++    pack = torch.argsort(packed_code, stable=True)
++    pack = pack[torch.argsort(packed_depth[pack], stable=True)]
++    pack = pack[torch.argsort(owners[pack], stable=True)]
++    owners, packed_code = owners[pack], packed_code[pack]
++    packed_depth, packed_parent = packed_depth[pack], packed_parent[pack]
++    packed_token = packed_token[pack]
++    parent_match = ((owners[:, None] == owners[None, :]) &
++                    (packed_parent[:, None] == packed_code[None, :]))
++    packed_parent = torch.where(packed_depth == 0, -1, parent_match.to(torch.int32).argmax(-1))
++    lengths = torch.zeros(batch, dtype=torch.int32, device=device).scatter_add(
++        0, owners, torch.ones(total_rows, dtype=torch.int32, device=device)
++    )
++    indptr = torch.cat((torch.zeros(1, dtype=torch.int32, device=device), lengths.cumsum(0).to(torch.int32)))
++    max_depth = max(slots, copy_cap)
++    ancestors = _tree_ancestors(packed_parent, packed_depth, max_depth)
++    return PackedDraftTree(packed_token, owners, packed_depth, packed_parent, indptr, ancestors, max_depth, cap)
++
++
++def accept_tree_greedy(tree: PackedDraftTree, target_predictions):
++    """Walk exact target argmax predictions; proposal scores never accept a node."""
++    if target_predictions.shape != tree.tokens.shape:
++        raise ValueError("Expected one target prediction per packed node")
++    current = tree.indptr[:-1].long()
++    active = torch.ones_like(current, dtype=torch.bool)
++    output, accepted, validity = [], [], []
++    for _ in range(tree.max_depth + 1):
++        prediction = target_predictions[current]
++        output.append(torch.where(active, prediction, -1))
++        accepted.append(torch.where(active, current, -1))
++        validity.append(active)
++        matches = ((tree.parents[None, :] == current[:, None]) &
++                   (tree.tokens[None, :] == prediction[:, None]) & active[:, None])
++        active = active & matches.any(-1)
++        current = matches.to(torch.int32).argmax(-1)
++    valid = torch.stack(validity, 1)
++    return TreeAcceptance(torch.stack(output, 1), torch.stack(accepted, 1),
++                          valid.to(torch.int32).sum(-1), valid)
++
++
++def packed_commit_locations(tree, acceptance, verification_locations, request_token_map, prefix_lengths):
++    """Return safe KV move mappings plus validity; caller must mask invalid rows.
++
++    Destinations are the request's contiguous logical sequence slots. They do
++    not depend on rectangular verification windows or packed physical order.
++    """
++    if verification_locations.shape != tree.tokens.shape:
++        raise ValueError("One cache location per packed verification node required")
++    steps = torch.arange(acceptance.tokens.shape[1], device=tree.tokens.device)[None]
++    positions = prefix_lengths[:, None] + steps
++    valid = acceptance.valid & (positions < request_token_map.shape[1])
++    source = verification_locations[acceptance.accepted_rows.clamp_min(0)]
++    destination = request_token_map.gather(1, positions.clamp_max(request_token_map.shape[1] - 1).long())
++    return source, destination, valid
++
++
++def tree_attention_metadata(tree, prefix_lengths, prefix_page_table, verification_locations, *, window=None):
++    """Build page-size-one metadata for exact full or sliding-window attention.
++
++    Full attention uses two noncausal calls (shared prefix and ancestor rows)
++    followed by an LSE merge. SWA uses one query per sequence, with only the
++    last ``window`` logical tokens including self. Neither sees siblings.
++    """
++    device = tree.tokens.device
++    rows = tree.tokens.numel()
++    ancestors = verification_locations[tree.ancestors.clamp_min(0)]
++    ancestors = torch.where(tree.ancestors >= 0, ancestors, 0)
++    one_query_indptr = torch.arange(rows + 1, device=device, dtype=torch.int32)
++    if window is None:
++        return dict(prefix_q_indptr=tree.indptr, prefix_page_table=prefix_page_table,
++                    prefix_lengths=prefix_lengths, ancestor_q_indptr=one_query_indptr,
++                    ancestor_page_table=ancestors, ancestor_lengths=(tree.depths + 1).int(),
++                    positions=tree.positions(prefix_lengths))
++    if window < 1:
++        raise ValueError("Window must include at least the current token")
++    end = tree.positions(prefix_lengths) + 1
++    lengths = end.clamp_max(window).int()
++    logical = (end - lengths)[:, None] + torch.arange(window, device=device)[None]
++    prefix_count = prefix_lengths[tree.owners, None]
++    prefix_locations = prefix_page_table[tree.owners[:, None], logical.clamp(0, prefix_page_table.shape[1] - 1).long()]
++    ancestor_offset = (logical - prefix_count).clamp(0, tree.ancestors.shape[1] - 1).long()
++    ancestor_locations = ancestors.gather(1, ancestor_offset)
++    page_table = torch.where(logical < prefix_count, prefix_locations, ancestor_locations)
++    page_table = torch.where(torch.arange(window, device=device)[None] < lengths[:, None], page_table, 0)
++    return dict(q_indptr=one_query_indptr, page_table=page_table, lengths=lengths,
++                positions=tree.positions(prefix_lengths))
++
++
++def flash_attention_tree(q, key_cache, value_cache, tree, metadata, *,
++                         softmax_scale, k_descale=None, v_descale=None,
++                         q_descale=None, softcap=0.0, num_splits=0):
++    """Execute page-size-one FA3 tree attention without a dense custom mask.
++
++    Query/K/V precision and checkpoint scales are supplied by the existing
++    backend. This helper does not quantize tensors or write KV. Prefix metadata
++    must exclude every uncommitted proposal. Per-request scales are expanded
++    to packed rows for the ancestor/SWA call, preserving request ownership.
++    """
++    from sglang.kernels.ops.attention.flash_attention import flash_attn_with_kvcache
++
++    if key_cache.ndim != 4 or key_cache.shape[1] != 1 or value_cache.shape[1] != 1:
++        raise ValueError("Packed tree attention currently requires page size one")
++    if q.shape[0] != tree.tokens.numel():
++        raise ValueError("Query rows must equal the actual packed row budget")
++    batch = tree.indptr.numel() - 1
++
++    def scales(expand):
++        result = {}
++        for name, value in (("q_descale", q_descale), ("k_descale", k_descale), ("v_descale", v_descale)):
++            if value is None:
++                continue
++            if value.ndim != 2 or value.shape[0] != batch:
++                raise ValueError("Expected scales shaped [requests, heads]")
++            result[name] = value[tree.owners] if expand else value
++        return result
++
++    common = dict(q=q, k_cache=key_cache, v_cache=value_cache,
++                  softmax_scale=softmax_scale, causal=False, window_size=(-1, -1),
++                  softcap=softcap, num_splits=num_splits, ver=3)
++    if "q_indptr" in metadata:
++        return flash_attn_with_kvcache(
++            **common, page_table=metadata["page_table"].int(),
++            cache_seqlens=metadata["lengths"].int(),
++            cu_seqlens_q=metadata["q_indptr"], max_seqlen_q=1, **scales(True)
++        )
++    prefix_output, prefix_lse, *_ = flash_attn_with_kvcache(
++        **common, page_table=metadata["prefix_page_table"].int(),
++        cache_seqlens=metadata["prefix_lengths"].int(),
++        cu_seqlens_q=metadata["prefix_q_indptr"],
++        max_seqlen_q=tree.max_nodes_per_request, return_softmax_lse=True,
++        **scales(False)
++    )
++    tree_output, tree_lse, *_ = flash_attn_with_kvcache(
++        **common, page_table=metadata["ancestor_page_table"].int(),
++        cache_seqlens=metadata["ancestor_lengths"],
++        cu_seqlens_q=metadata["ancestor_q_indptr"], max_seqlen_q=1,
++        return_softmax_lse=True, **scales(True)
++    )
++    from sglang.srt.layers.attention.flashattention_backend import merge_state_v2_wrapper
++
++    output, _ = merge_state_v2_wrapper(
++        prefix_output, prefix_lse.T.contiguous(), tree_output, tree_lse.T.contiguous()
++    )
++    return output
+diff --git a/python/sglang/srt/speculative/dflash_tree_config.py b/python/sglang/srt/speculative/dflash_tree_config.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6c1150648e591ca48938059ce65027115890b9f7
+--- /dev/null
++++ b/python/sglang/srt/speculative/dflash_tree_config.py
+@@ -0,0 +1,58 @@
++"""Default-off bounds shared by tree verification and scheduler allocation."""
++
++from dataclasses import dataclass
++import os
++
++
++WIDE_TREE_DRAFT_WIDTH = 8
++WIDE_TREE_VERIFY_ROWS = 16
++
++
++@dataclass(frozen=True)
++class DFlashTreeConfig:
++    enabled: bool
++    max_nodes: int
++    copy_fraction: float
++    history_budget_bytes: int = 128 * 1024 * 1024
++    fixed_budget: bool = False
++
++    @property
++    def scratch_offset(self) -> int:
++        return WIDE_TREE_DRAFT_WIDTH if self.fixed_budget else self.max_nodes
++
++    @property
++    def allocation_length(self) -> int:
++        # Keep the commit destination and verify scratch disjoint.
++        return self.scratch_offset + self.max_nodes
++
++    @property
++    def allocation_reserve(self) -> int:
++        # Scheduler's CPU committed length may lag the GPU by one commit.
++        # Keep the normal double buffer on the entire destination+scratch window.
++        return 2 * self.allocation_length
++
++    def has_output_headroom(self, remaining: int) -> bool:
++        # Allow both an in-flight result and the next commit before the limit.
++        return remaining >= 2 * self.scratch_offset + 1
++
++
++def dflash_tree_config(block_size: int) -> DFlashTreeConfig:
++    wide = os.environ.get("SGLANG_ENABLE_DFLASH_WIDE_TREE", "0").lower() in (
++        "1", "true", "yes"
++    )
++    if wide:
++        if block_size != WIDE_TREE_DRAFT_WIDTH:
++            raise ValueError("Wide DFLASH trees require a draft width of 8")
++        return DFlashTreeConfig(True, WIDE_TREE_VERIFY_ROWS, 0.0, fixed_budget=True)
++    enabled = os.environ.get("SGLANG_ENABLE_DFLASH_TREE", "0").lower() in (
++        "1", "true", "yes"
++    )
++    if not enabled:
++        return DFlashTreeConfig(False, 4 * block_size, 0.0)
++    cap = int(os.environ.get("SGLANG_DFLASH_TREE_MAX_NODES", 4 * block_size))
++    fraction = float(os.environ.get("SGLANG_DFLASH_TREE_COPY_FRACTION", "0.5"))
++    if not 2 <= block_size <= cap <= 64:
++        raise ValueError("DFLASH tree requires 2 <= block size <= max nodes <= 64")
++    if fraction not in (0.0, 0.5, 1.0):
++        raise ValueError("DFLASH tree copy fraction must be 0, 0.5, or 1")
++    return DFlashTreeConfig(True, cap, fraction)
+diff --git a/python/sglang/srt/speculative/dflash_tree_kernels.py b/python/sglang/srt/speculative/dflash_tree_kernels.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4131c588e02cafee5855e3d7ab454397e53b4544
+--- /dev/null
++++ b/python/sglang/srt/speculative/dflash_tree_kernels.py
+@@ -0,0 +1,46 @@
++"""CUDA request-local history operations; no host synchronization."""
++
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def suffix_match_blocks(HISTORY, LENGTHS, ANCHORS, PRIORITY,
++                        CAPACITY: tl.constexpr, CHUNKS: tl.constexpr,
++                        MIN_MATCH: tl.constexpr, MAX_MATCH: tl.constexpr,
++                        BLOCK: tl.constexpr):
++    req = tl.program_id(0)
++    chunk = tl.program_id(1)
++    end = chunk * BLOCK + tl.arange(0, BLOCK)
++    length = tl.load(LENGTHS + req)
++    anchor = tl.load(ANCHORS + req)
++    live = (end < length - 1) & (end < CAPACITY)
++    match_length = tl.full((BLOCK,), 0, tl.int32)
++    for offset in range(MAX_MATCH):
++        source = end - offset
++        left = tl.load(HISTORY + req * CAPACITY + source,
++                       (source >= 0) & (source < length) & (source < CAPACITY), other=-1)
++        if offset == 0:
++            right = anchor
++        else:
++            right = tl.load(HISTORY + req * CAPACITY + length - offset,
++                            (length >= offset) & (length - offset < CAPACITY), other=-2)
++        live = live & (source >= 0) & (offset <= length) & (left == right)
++        match_length += live.to(tl.int32)
++    priority = tl.where(match_length >= MIN_MATCH,
++                        match_length.to(tl.int64) * (CAPACITY + 1) + end + 1, 0)
++    tl.store(PRIORITY + req * CHUNKS + chunk, tl.max(priority, 0))
++
++
++@triton.jit
++def append_history(HISTORY, LENGTHS, TOKENS, ACCEPTED, ACCEPT_LENS,
++                   CAPACITY: tl.constexpr, STRIDE: tl.constexpr,
++                   BLOCK: tl.constexpr):
++    req = tl.program_id(0)
++    offset = tl.arange(0, BLOCK)
++    length = tl.load(LENGTHS + req)
++    accepted_len = tl.load(ACCEPT_LENS + req)
++    row = tl.load(ACCEPTED + req * STRIDE + offset, offset < STRIDE, other=-1)
++    token = tl.load(TOKENS + row, row >= 0, other=-1)
++    valid = (offset < accepted_len) & (length + offset < CAPACITY)
++    tl.store(HISTORY + req * CAPACITY + length + offset, token, valid)
+diff --git a/python/sglang/srt/speculative/dflash_worker_v2.py b/python/sglang/srt/speculative/dflash_worker_v2.py
+index 27b845ed21ed7d3c923005c0978b12555a198c35..84b56613fffc22e3992a66878ee197b04c18b154 100644
+--- a/python/sglang/srt/speculative/dflash_worker_v2.py
++++ b/python/sglang/srt/speculative/dflash_worker_v2.py
+@@ -30,7 +30,7 @@ from sglang.srt.lora.layers import unwrap_lora_layer
+ from sglang.srt.managers.schedule_batch import ScheduleBatch
+ from sglang.srt.managers.scheduler import GenerationBatchResult
+ from sglang.srt.managers.tp_worker import TpModelWorker
+-from sglang.srt.mem_cache.kv_loc_plan import KVLocPlan
++from sglang.srt.mem_cache.kv_loc_plan import IdSpaceKind, KVLocPlan
+ from sglang.srt.mem_cache.memory_pool import KVWriteLoc
+ from sglang.srt.model_executor.cuda_graph_config import Backend
+ from sglang.srt.model_executor.forward_batch_info import (
+@@ -59,6 +59,7 @@ from sglang.srt.speculative.base_spec_worker import BaseSpecWorker
+ from sglang.srt.speculative.dflash_dp import gather_draft_embedding
+ from sglang.srt.speculative.dflash_info import DFlashVerifyInput
+ from sglang.srt.speculative.dflash_info_v2 import DFlashDraftInputV2
++from sglang.srt.speculative.dflash_tree_config import dflash_tree_config
+ from sglang.srt.speculative.dflash_utils import (
+     _get_or_create_chain_verify_buffers,
+     apply_dflash_simulated_acceptance,
+@@ -121,6 +122,33 @@ logger = logging.getLogger(__name__)
+ _FusedKVMaterializeHelper = None
+ 
+ 
++def _tree_commit_rows(tree, acceptance):
++    """Pad each request with its own root, never a different request's KV.
++
++    Padded destinations are unique, allocated but uncommitted tail slots. Copying
++    roots there avoids a device-to-host length read and overlapping sink writes.
++    All sources are in the disjoint tree scratch window.
++    """
++    roots = tree.indptr[:-1].to(torch.long)[:, None]
++    return torch.where(acceptance.valid, acceptance.accepted_rows, roots).long()
++
++
++def _move_tree_target_kv(pool, translator, source_plan, destination_plan, rows):
++    """Translate FULL and SWA independently; composite pools need not implement move."""
++    subpools = (
++        ((pool.full_kv_pool, IdSpaceKind.FULL),
++         (pool.swa_kv_pool, IdSpaceKind.SLIDING_WINDOW))
++        if hasattr(pool, "full_kv_pool") and hasattr(pool, "swa_kv_pool")
++        else ((pool, IdSpaceKind.FULL),)
++    )
++    for subpool, kind in subpools:
++        source = source_plan.write_ids(translator, kind=kind)
++        destination = destination_plan.write_ids(translator, kind=kind)
++        if source is None or destination is None:
++            raise RuntimeError(f"Missing DFLASH tree KV translation for {kind}")
++        subpool.move_kv_cache(destination, source[rows.reshape(-1)])
++
++
+ def _get_fused_kv_materialize_helper():
+     global _FusedKVMaterializeHelper
+     if _FusedKVMaterializeHelper is None:
+@@ -257,12 +285,18 @@ class _SelectorDraftSampler:
+     """
+ 
+     def __init__(
+-        self, *, draft_model, block_size, max_bs, device, sampling_enabled: bool
++        self, *, draft_model, block_size, max_bs, device, sampling_enabled: bool,
++        lattice_callback=None,
+     ):
+         self.draft_model = draft_model
+         self.selector = draft_model.candidate_selector
+         self.block_size = int(block_size)
+         self.sampling_enabled = sampling_enabled
++        # Optional capture-time consumer of the full parent-conditional scores.
++        # Tree proposals must not be reconstructed from greedy one-hot q_rows.
++        # The default worker leaves this unset until its attention and KV commit
++        # paths support packed trees; installing a callback alone does not do so.
++        self.lattice_callback = lattice_callback
+         max_bs, gamma, top_k = int(max_bs), self.block_size - 1, self.selector.top_k
+         self.out = torch.empty((max_bs * gamma,), dtype=torch.int64, device=device)
+         # Written by the host before replay, or read after it; the addresses are
+@@ -300,6 +334,8 @@ class _SelectorDraftSampler:
+         block_ids = input_ids.view(bs, self.block_size)
+         hs = hidden_states.view(bs, self.block_size, -1)[:, 1:, :]  # pos 0 = anchor
+         candidate_ids, scores = _selector_lattice(self.draft_model, hs, block_ids[:, 0])
++        if self.lattice_callback is not None:
++            self.lattice_callback(candidate_ids, scores, block_ids[:, 0])
+         # In-graph philox draw: each replay advances the generator and redraws.
+         tokens, q_rows = self.selector.sample_path(
+             candidate_ids=candidate_ids,
+@@ -522,6 +558,17 @@ class DFlashWorkerV2(BaseSpecWorker):
+                 )
+         self.draft_model.set_block_size(self.block_size)
+         self.speculative_num_draft_tokens = int(self.block_size)
++        self._tree_config = dflash_tree_config(self.block_size)
++        self._tree_candidate_ids = None
++        self._tree_scores = None
++        self._tree_history = None
++        self._tree_history_lengths = None
++        self._tree_history_owners = {}
++        self._tree_history_disabled = False
++        self._logged_wide_tree_verify = False
++        if self._tree_config.enabled and self.selector is not None:
++            graph_bs = get_exec().graph.cuda_graph_config.decode.bs
++            self._ensure_tree_lattice_buffers(max(graph_bs) if graph_bs else 1)
+         if self._is_domino and self.block_size <= 1:
+             raise ValueError(
+                 "DFLASH Domino requires speculative_num_draft_tokens > 1, "
+@@ -626,6 +673,255 @@ class DFlashWorkerV2(BaseSpecWorker):
+         processors[0].defer_verify_gather = True
+         return processors[0]
+ 
++    def _ensure_tree_lattice_buffers(self, bs):
++        if self._tree_candidate_ids is not None and self._tree_candidate_ids.shape[0] >= bs:
++            return
++        if torch.cuda.is_current_stream_capturing():
++            raise RuntimeError("DFLASH tree lattice capacity must be reserved before capture")
++        gamma, top_k = self.block_size - 1, self.selector.top_k
++        self._tree_candidate_ids = torch.empty(
++            (bs, gamma, top_k), dtype=torch.long, device=self.device
++        )
++        self._tree_scores = torch.empty(
++            (bs, gamma, top_k, top_k), dtype=torch.float32, device=self.device
++        )
++
++    def _capture_tree_lattice(self, candidate_ids, scores, anchors):
++        # These copies are captured with the draft graph; reading a Python
++        # reference to its last warmup output would return stale lattice data.
++        bs = candidate_ids.shape[0]
++        self._ensure_tree_lattice_buffers(bs)
++        self._tree_candidate_ids[:bs].copy_(candidate_ids)
++        self._tree_scores[:bs].copy_(scores)
++
++    def _can_verify_tree(self, batch):
++        if not self._tree_config.enabled or self.selector is None:
++            return False
++        runner = self.target_worker.model_runner
++        backend = runner.attn_backend
++        parallel = get_parallel()
++        if self._tree_config.fixed_budget and (
++            self.selector.top_k < 2
++            or getattr(backend, "local_attn_builder", None) is not None
++            or parallel.pp_size != 1
++        ):
++            return False
++        if (
++            not is_cuda() or self._is_domino or self._need_mamba_verify_commit
++            or get_schedule().page_size != 1 or parallel.attn_dp_enabled
++            or getattr(parallel, "attn_cp_size", 1) != 1
++            or getattr(parallel, "attn_dcp_size", 1) != 1
++            or getattr(backend, "fa_impl_ver", None) != 3
++            or getattr(backend, "use_mla", True)
++            or getattr(backend, "kv_cache_is_mxfp8", True)
++            or getattr(backend, "fa_skip_kv_cache", True)
++            or getattr(backend, "_kv_shard_pool", None) is not None
++            or getattr(batch, "encoder_lens", None) is not None
++            or getattr(batch, "return_routed_experts", False)
++            or getattr(batch, "return_hidden_states", False)
++            or SIMULATE_ACC_LEN > 0
++            or not self._can_skip_verify_logits(batch, batch.sampling_info)
++            or self._tree_candidate_ids is None
++            or len(batch.reqs) > self._tree_candidate_ids.shape[0]
++        ):
++            return False
++        pool = runner.token_to_kv_pool
++        pools = (pool.full_kv_pool, pool.swa_kv_pool) if (
++            hasattr(pool, "full_kv_pool") and hasattr(pool, "swa_kv_pool")
++        ) else (pool,)
++        if any(not callable(getattr(p, "move_kv_cache", None))
++               or getattr(p, "page_size", 1) != 1 for p in pools):
++            return False
++        # Stop tokens inside a committed path are truncated by the scheduler.
++        # Near a length limit use the stock path; CPU output counts may lag one
++        # in-flight cap-sized commit in overlap scheduling.
++        return all(
++            req.req_pool_idx is not None
++            and self._tree_config.has_output_headroom(
++                req.sampling_params.max_new_tokens - len(req.output_ids)
++            )
++            for req in batch.reqs
++        )
++
++    def _tree_request_history(self, batch, prefix_lens, anchors):
++        from sglang.srt.speculative.dflash_tree import (
++            CopyContinuation, request_local_copy,
++        )
++
++        cfg = self._tree_config
++        if not cfg.copy_fraction or self._tree_history_disabled:
++            return None, None
++        table = self.target_worker.model_runner.req_to_token_pool.req_to_token
++        if self._tree_history is None:
++            # History is request-local input state, never model output reuse.
++            if table.numel() * 4 > cfg.history_budget_bytes:
++                self._tree_history_disabled = True
++                logger.warning("DFLASH tree copy disabled: request history exceeds 128 MiB")
++                return None, None
++            self._tree_history = torch.empty_like(table, dtype=torch.int32)
++            self._tree_history_lengths = torch.zeros(
++                table.shape[0], device=self.device, dtype=torch.long
++            )
++        for req in batch.reqs:
++            slot = req.req_pool_idx
++            identity = (id(req), req.rid, len(req.origin_input_ids))
++            previous = self._tree_history_owners.get(slot)
++            known = list(req.origin_input_ids) + list(req.output_ids)
++            # The current anchor is emitted but has not yet acquired target KV.
++            known = known[:-1]
++            count = min(len(known), self._tree_history.shape[1])
++            if previous is None or previous[0] != identity:
++                self._tree_history_lengths[slot] = 0
++                previous = (identity, 0)
++            if count > previous[1]:
++                self._tree_history[slot, :count] = torch.tensor(
++                    known[:count], dtype=torch.int32, device=self.device
++                )
++                self._tree_history_lengths[slot] = torch.maximum(
++                    self._tree_history_lengths[slot],
++                    self._tree_history_lengths.new_tensor(count),
++                )
++            self._tree_history_owners[slot] = (identity, count)
++        history = self._tree_history[batch.req_pool_indices]
++        lengths = self._tree_history_lengths[batch.req_pool_indices]
++        covered = lengths == prefix_lens
++        copies = request_local_copy(
++            history, lengths, anchors, max_tokens=cfg.max_nodes - 1
++        )
++        copies = CopyContinuation(
++            copies.tokens, torch.where(covered, copies.lengths, 0),
++            copies.match_lengths, copies.source_ends,
++        )
++        return copies, (history, lengths, covered)
++
++    def _forward_tree_verify(self, *, batch, draft_input, anchors, prefix_lens, on_publish):
++        from sglang.srt.speculative.dflash_tree import (
++            TreeAcceptance, accept_tree_greedy, append_committed_history,
++            build_packed_tree,
++        )
++
++        runner = self.target_worker.model_runner
++        translator = runner.kv_index_translator
++        config = self._tree_config
++        bs, cap = len(batch.reqs), config.max_nodes
++        verify_width = cap if config.fixed_budget else self.block_size
++        copies, history_state = (
++            (None, None) if config.fixed_budget
++            else self._tree_request_history(batch, prefix_lens, anchors)
++        )
++        candidate_ids = self._tree_candidate_ids[:bs]
++        scores = self._tree_scores[:bs]
++        # Every rank must verify the same tree. Respect the same existing TP
++        # synchronization policy as stock selector/greedy verification.
++        self._tp_sync.sync(SpecTpSyncSite.DFLASH_ACCEPT_GREEDY, candidate_ids)
++        self._tp_sync.sync(SpecTpSyncSite.DFLASH_ACCEPT_GREEDY, scores)
++        tree = build_packed_tree(
++            candidate_ids, scores, anchors, total_rows=bs * verify_width,
++            max_nodes_per_request=cap, copies=copies,
++            copy_fraction=config.copy_fraction if copies is not None else 0.0,
++            fixed_budget=config.fixed_budget,
++        )
++        request_map = runner.req_to_token_pool.req_to_token
++        request_slots = batch.req_pool_indices
++        local_rows = torch.arange(tree.tokens.numel(), device=self.device) - tree.indptr[tree.owners]
++        scratch_virtual = request_map[
++            request_slots[tree.owners],
++            prefix_lens[tree.owners] + config.scratch_offset + local_rows,
++        ]
++        host_prefix = batch.seq_lens_cpu
++        if host_prefix is None:
++            host_prefix = draft_input.nxt_kv_lens_cpu
++        scratch_plan = translator.plan(
++            req_pool_indices=request_slots, seq_lens=prefix_lens,
++            seq_lens_cpu=host_prefix, write_virtual=scratch_virtual,
++            read_extent=config.allocation_length,
++        )
++        verify_input = DFlashVerifyInput(
++            draft_token=tree.tokens, positions=tree.positions(prefix_lens),
++            draft_token_num=verify_width, capture_hidden_mode=CaptureHiddenMode.FULL,
++            ragged_verify_layout=tree.to_ragged_layout(), packed_tree=tree,
++            kv_loc_plan=scratch_plan, live_seq_lens_cpu=batch.seq_lens_cpu,
++        )
++        batch.out_cache_loc = scratch_virtual
++        verify_batch, _ = verify_input.prepare_for_verify(batch, self.target_worker)
++        target_out = self.target_worker.forward_batch_generation(
++            batch=None, forward_batch=verify_batch, is_verify=True,
++            skip_attn_backend_init=True,
++        )
++        logits_output = target_out.logits_output
++        target_lp = self._target_logits_processor
++        if target_lp is not None and target_lp.is_deferred_shard(logits_output.next_token_logits):
++            prediction = target_lp.deferred_argmax(logits_output.next_token_logits)
++            logits_output.next_token_logits = None
++        else:
++            prediction = logits_output.next_token_logits.argmax(dim=-1)
++        prediction = prediction[:tree.tokens.numel()]
++        self._tp_sync.sync(SpecTpSyncSite.DFLASH_ACCEPT_GREEDY, prediction)
++        acceptance = accept_tree_greedy(tree, prediction)
++        stride = acceptance.tokens.shape[1]
++        rows = _tree_commit_rows(tree, acceptance)
++        logical_positions = prefix_lens[:, None] + torch.arange(stride, device=self.device)
++        destination_virtual = request_map[request_slots[:, None], logical_positions].reshape(-1)
++        destination_plan = translator.plan(
++            req_pool_indices=request_slots, seq_lens=prefix_lens,
++            seq_lens_cpu=host_prefix, write_virtual=destination_virtual, read_extent=stride,
++        )
++        # Verify scratch and commit destinations are disjoint even if one
++        # request accepts another branch. Copy target first: unified page
++        # envelopes may include draft bytes, which are regenerated below.
++        _move_tree_target_kv(
++            runner.token_to_kv_pool, translator, scratch_plan, destination_plan, rows
++        )
++        # Compaction tracks the scheduler batch's write set. It includes the
++        # scratch verify, draft forward and accepted-path materialization.
++        batch.out_cache_loc = torch.cat((scratch_virtual, destination_virtual))
++        hidden = logits_output.hidden_states
++        if hidden is None:
++            raise RuntimeError("DFLASH tree verify requires target hidden states")
++        accepted_hidden = hidden[rows.reshape(-1)]
++        draft_locations = self._draft_write_ids(destination_plan)
++        self._append_target_hidden_to_draft_kv_by_loc(
++            target_hidden=accepted_hidden, cache_loc=draft_locations,
++            cache_loc_2d=draft_locations.view(bs, stride),
++            positions=logical_positions.reshape(-1), commit_lens=acceptance.lengths,
++        )
++        if history_state is not None:
++            history, lengths, covered = history_state
++            safe_acceptance = TreeAcceptance(
++                acceptance.tokens, acceptance.accepted_rows,
++                torch.where(covered, acceptance.lengths, 0),
++                acceptance.valid & covered[:, None],
++            )
++            new_lengths, overflow = append_committed_history(history, lengths, tree, safe_acceptance)
++            self._tree_history[batch.req_pool_indices] = history
++            self._tree_history_lengths[batch.req_pool_indices] = torch.where(overflow, 0, new_lengths)
++        bonus = acceptance.tokens.gather(1, (acceptance.lengths.long() - 1)[:, None]).flatten()
++        new_seq_lens = prefix_lens + acceptance.lengths.to(prefix_lens.dtype)
++        logits_output.hidden_states = None
++        if (
++            config.fixed_budget
++            and not self._logged_wide_tree_verify
++            and self._target_tp_rank == 0
++        ):
++            logger.info(
++                "DFLASH wide tree verified %d rows per request at draft width %d.",
++                verify_width,
++                self.block_size,
++            )
++            self._logged_wide_tree_verify = True
++        if on_publish is not None:
++            on_publish(new_seq_lens)
++        return GenerationBatchResult(
++            logits_output=logits_output, next_token_ids=acceptance.tokens.reshape(-1),
++            accept_lens=acceptance.lengths, can_run_cuda_graph=False,
++            next_draft_input=self._make_next_draft_input_decode(
++                bonus_tokens=bonus, new_seq_lens=new_seq_lens,
++            ),
++            speculative_num_draft_tokens=stride, new_seq_lens=new_seq_lens,
++            routed_experts_output=target_out.routed_experts_output,
++            indexer_topk_output=target_out.indexer_topk_output,
++        )
++
+     def _can_skip_verify_logits(self, batch: ScheduleBatch, sampling_info) -> bool:
+         if (
+             self._selector_sample is not None
+@@ -921,6 +1217,9 @@ class DFlashWorkerV2(BaseSpecWorker):
+                 max_bs=max(get_exec().graph.cuda_graph_config.decode.bs),
+                 device=self.device,
+                 sampling_enabled=self._selector_sampling_enabled,
++                lattice_callback=(
++                    self._capture_tree_lattice if self._tree_config.enabled else None
++                ),
+             )
+         if self.lilicorr is not None:
+             if not head_supported:
+@@ -1494,6 +1793,8 @@ class DFlashWorkerV2(BaseSpecWorker):
+         candidate_ids, scores = _selector_lattice(
+             draft_model, pred_hidden, anchor_token_ids
+         )
++        if self._tree_config.enabled:
++            self._capture_tree_lattice(candidate_ids, scores, anchor_token_ids)
+         device = pred_hidden.device
+         # Clamped like DSpark so greedy rows don't divide by zero.
+         temperatures = (
+@@ -2476,6 +2777,10 @@ class DFlashWorkerV2(BaseSpecWorker):
+                 new_seq_lens=next_draft_input.new_seq_lens,
+             )
+ 
++        if self._tree_config.fixed_budget and batch.hicache_consumer_index >= 0:
++            self._wait_for_fused_hicache_load(batch)
++            self.target_worker.set_hicache_consumer(batch.hicache_consumer_index)
++
+         # `seq_lens` is carried over from the previous overlap iteration and may have been
+         # produced on another stream.
+         batch.seq_lens.record_stream(
+@@ -2811,6 +3116,17 @@ class DFlashWorkerV2(BaseSpecWorker):
+         draft_tokens[:, 0].copy_(block_ids[:, 0])
+         draft_tokens[:, 1:].copy_(draft_next)
+ 
++        if self._can_verify_tree(batch):
++            return self._forward_tree_verify(
++                batch=batch, draft_input=draft_input, anchors=block_ids[:, 0],
++                prefix_lens=prefix_lens, on_publish=on_publish,
++            )
++        if self._tree_config.enabled:
++            # A stock chain step commits inputs that the tree history did not see.
++            # Reseed on the next eligible step; slot reuse also changes identity.
++            for req in batch.reqs:
++                self._tree_history_owners.pop(req.req_pool_idx, None)
++
+         # Must stay ahead of the target verify launch below.
+         grammar_tree = (
+             GrammarTree.from_linear_chain(draft_tokens) if batch.has_grammar else None

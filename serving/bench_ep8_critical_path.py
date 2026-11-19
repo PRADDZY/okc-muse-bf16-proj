@@ -45,7 +45,7 @@ def build_rank_fixtures(stock_root, seed, report, save):
         for rank in range(RANKS):
             torch.manual_seed(seed + 1009 * rank)
             with rank_context(rank):
-                layer, moe, local, _ = make_fixture(stock_root)
+                layer, moe, local, router = make_fixture(stock_root)
                 # make_pair_layer's default map owns rank 2; replace every entry.
                 layer._expert_map.fill_(-1)
                 layer._expert_map[32 * rank:32 * (rank + 1)] = torch.arange(
@@ -70,7 +70,7 @@ def build_rank_fixtures(stock_root, seed, report, save):
                     'packed_w13_prefix_sha256': weight_digest,
                     'norm_weights_equal_to_rank0': True,
                 })
-                fixtures.append({'rank': rank, 'layer': layer, 'moe': moe, 'local': local})
+                fixtures.append({'rank': rank, 'layer': layer, 'moe': moe, 'local': local, 'router': router})
                 save()
     finally:
         bench.make_layer = original

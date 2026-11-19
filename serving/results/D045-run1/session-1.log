@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 179, in <module>
+    main()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 168, in main
+    run_case(tokens, mode, layers, args.seed + i, flush, report, save)
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 93, in run_case
+    pairs = [graph_on_warmed_stream(lambda rank=rank: rank_forward(rank)) for rank in range(8)]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_workspace.py", line 93, in graph_on_warmed_stream
+    fn()
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 93, in <lambda>
+    pairs = [graph_on_warmed_stream(lambda rank=rank: rank_forward(rank)) for rank in range(8)]
+                                                      ^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 86, in rank_forward
+    return tuple(layer[rank]["router"](x, True) for layer in layers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/okc/bench_grouped_schedule_profile.py", line 86, in <genexpr>
+    return tuple(layer[rank]["router"](x, True) for layer in layers)
+                 ~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'router'

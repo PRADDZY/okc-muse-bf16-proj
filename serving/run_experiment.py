@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import shlex
+import tempfile
 import time
 import uuid
 
@@ -46,6 +47,7 @@ BENCHMARKS = {
     "grouped_front_gather": ("bench_grouped_front_gather.py", 1, False),
     "grouped_row128": ("bench_grouped_row128.py", 1, False),
     "ep8_critical_path": ("bench_ep8_critical_path.py", 1, False),
+    "expert_placement": ("bench_expert_placement.py", 1, False),
     "grouped_schedule_profile": ("bench_grouped_schedule_profile.py", 1, False),
     "grouped_schedule_compare": ("bench_grouped_schedule_compare.py", 1, False),
     "hopper_sequence_prefill": ("bench_hopper_sequence_prefill.py", 1, False),
@@ -74,7 +76,8 @@ def process_timeout_seconds(manifest):
 def selected_benchmark(manifest, requested=None):
     """An explicit composite screen must cover a declared changed subsystem."""
     family = requested or manifest["family"]
-    if requested and requested not in manifest.get("validation_families", []):
+    declared = set(manifest.get("validation_families", ())) | set(manifest.get("diagnostic_families", ()))
+    if requested and requested not in declared:
         raise ValueError("Benchmark override is not a declared composite validation family")
     benchmark_spec(family)
     return family
@@ -171,7 +174,7 @@ def worker(output, run_id):
     if family == "fa3_scheduler_integration":
         harness_files = sorted(set(harness_files) | {"bench_fa3_scheduler.py"})
     if family in ("hopper_grouped_moe", "grouped_front_gather", "grouped_row128", "ep8_critical_path",
-                  "grouped_schedule_profile", "grouped_schedule_compare", "hopper_sequence_prefill",
+                  "grouped_schedule_profile", "grouped_schedule_compare", "hopper_sequence_prefill", "expert_placement",
                   "route_buckets", "route_buckets_adaptive"):
         harness_files = sorted(set(harness_files) | {
             "bench_workspace.py", "bench_ep_tiles.py", "bench_ep_tiles_diagnostic.py",
@@ -195,6 +198,9 @@ def worker(output, run_id):
         harness_files = sorted(set(harness_files) | {"validate_grouped_loading.py"})
     if family == "ep8_critical_path":
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "ep8_critical_path.py"})
+    if family == "expert_placement":
+        harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "bench_ep8_critical_path.py",
+            "ep8_critical_path.py", "bench_grouped_schedule_profile.py", "expert_placement.py"})
     if family in ("grouped_schedule_profile", "grouped_schedule_compare"):
         harness_files = sorted(set(harness_files) | {"bench_grouped_moe.py", "ep8_critical_path.py",
                                                     "bench_ep8_critical_path.py", "profile_grouped_wait.py"})
@@ -211,6 +217,8 @@ def worker(output, run_id):
     if family in ("fa3_scheduler", "fa3_scheduler_integration", "pooler_hopper", "projection_rows"):
         model_fixture = candidate / "target-config-6b5fa7b.raw.json"
     model_fixtures = [model_fixture] if model_fixture else []
+    if family == "expert_placement":
+        model_fixtures = [Path(tempfile.gettempdir()) / "okc-expert-routes-4239e4db.npz"]
     if family == "window_free" and manifest.get("cache_plan"):
         model_fixtures = [candidate / name for name in
                           ("target-config-6b5fa7b.raw.json", "draft-config-46c90f4.raw.json")]

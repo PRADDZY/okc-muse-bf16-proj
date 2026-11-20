@@ -114,6 +114,7 @@
   "validation_families": [
     "hopper_grouped_moe"
   ],
+  "diagnostic_families": ["expert_placement"],
   "mechanism": "Avoid gather_k zero stores for nonlocal routed rows only when the production fused finalizer receives the same mapped IDs and skips those rows",
   "benchmark_entry": "bench_grouped_moe.py",
   "qualification": {

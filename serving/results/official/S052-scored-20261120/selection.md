@@ -1,6 +1,6 @@
 # S052 final serving submission
 
-OKC accepted job `8ae9680a63f14261` at 13:20:55 IST on November 20, 2026. Its first status was queued. The previous full-ladder result was S041 at 1.4578×. S052 keeps S041's MoE and verifier code and takes only S042's prefill unpooler. Across separate official 16-user checks, S042's stock-point ratio was 1.470× and its parent S037's was 1.434×. The combined full-ladder score is pending.
+OKC accepted job `8ae9680a63f14261` at 13:20:55 IST on November 20, 2026. Its first status was queued. The previous full-ladder result was S041 at 1.4578×. S052 keeps S041's MoE and verifier code and takes only S042's prefill unpooler. Across separate official 16-user checks, S042's stock-point ratio was 1.470× and its parent S037's was 1.434×. The official combined full-ladder score was 1.5018×, up 3.02% from S041.
 
 ## Eight-row target verification
 
@@ -22,6 +22,6 @@ All 15 installed files matched the frozen combined manifest in the official pinn
 | 8,192 | 834–884 | 106–113 |
 | 16,384 | 1,664–1,671 | 210–212 |
 
-The locally measured delta is a component result. OKC's official S052 delta from 1.4578× is pending. The remote patch passed its pinned-base apply check and matched `0cb261b4b124ae6b079de4ce8e19a426efff0ad8afe4fad7b8ac62f2e8f3ecfa` before submission. Daytona deleted the sandbox after results were retrieved.
+The locally measured delta is a component result. OKC measured an official gain of 0.0440× over S041. All four frontier ratios increased, with the largest increase at four concurrent users (1.4515× to 1.5407×). See the [verified result](verified-result.json). The remote patch passed its pinned-base apply check and matched `0cb261b4b124ae6b079de4ce8e19a426efff0ad8afe4fad7b8ac62f2e8f3ecfa` before submission. Daytona deleted the sandbox after results were retrieved.
 
 [Projection timings](../../S052-unpool-H200.json) · [Submission receipt](submission.json)
